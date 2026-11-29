@@ -1,7 +1,75 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-11-28T02:06:01Z",
+ "generated_at": "2026-11-29T00:45:53Z",
  "days": [
+  {
+   "id": "2026-11-29",
+   "from": "2026-11-28T02:06:01Z",
+   "to": "2026-11-29T00:45:53Z",
+   "counts": {
+    "items": 3,
+    "threads": 2,
+    "people": 2,
+    "opened": 0,
+    "merged": 0,
+    "closed": 0
+   },
+   "threads": [
+    {
+     "n": 2871,
+     "kind": "pr",
+     "title": "FR #2521: Add context-window pricing properties to SKU Price Details",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 0,
+     "people": [
+      "jerrysr99"
+     ],
+     "objects": [
+      "column:CostAndUsage.SkuPriceDetails",
+      "dataset:SkuPrice",
+      "column:CostAndUsage.SkuPriceId",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.SkuId",
+      "column:CostAndUsage.SkuMeter"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2487,
+     "kind": "issue",
+     "title": "[FR] Standardize billing representation for AI reasoning tokens",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "rtoffolo"
+     ],
+     "objects": [
+      "column:CostAndUsage.SkuPriceDetails",
+      "dataset:SkuPrice",
+      "column:CostAndUsage.SkuPriceId",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.ConsumedUnit",
+      "column:CostAndUsage.SkuMeter"
+     ],
+     "change": null,
+     "opened": false
+    }
+   ],
+   "cost": 0.00163,
+   "runs": 1,
+   "text": "jerrysr99 told #2871 (Add context-window pricing properties to SKU Price Details) that #2872 (Add context-window pricing columns to SKU Price (stacked on the properties PR)) has not been touched, and asked for alignment on #2871 before anyone changes #2872. In a second comment on #2871, jerrysr99 said ContextWindow is a recommended column name, shaped by past naming constraints for string values that are not types. This follows Task Force 1's 24 November decision to replace the two numeric bounds with one String tier label, and the naming question is what the latest exchange concerns.\n\nOn #2487 (Standardize billing representation for AI reasoning tokens), rtoffolo of Tier Zero Solutions commented that bundled reasoning tokens understate cost per step in agentic AI workflows. They support the revised criteria and inclusion in 1.6.",
+   "written_by": "claude-haiku-5-5",
+   "titles": {
+    "2487": "[FR] Standardize billing representation for AI reasoning tokens",
+    "2871": "FR #2521: Add context-window pricing properties to SKU Price Details",
+    "2872": "FR #2521: Add context-window pricing columns to SKU Price (stacked on the properties PR)"
+   }
+  },
   {
    "id": "2026-11-28",
    "from": "2026-11-27T02:20:50Z",
