@@ -934,7 +934,7 @@
   unchanged.
   Powered by <a href="https://duckdb.org/docs/api/wasm/overview">DuckDB-WASM</a>, with the response explorer by
   <a href="https://perspective.finos.org">Perspective</a> (FINOS). Not affiliated with the FinOps Foundation.
-  <br>This lab is open source: <a href="https://github.com/jonstevenshall/focus-sql-lab">source on GitHub</a>, code under the
+  <br><span id="lab-version"></span>This lab is open source: <a href="https://github.com/jonstevenshall/focus-sql-lab">source on GitHub</a>, code under the
   <a href="https://github.com/jonstevenshall/focus-sql-lab/blob/main/LICENSE">Apache License 2.0</a>, and its writing and curated
   content under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
   (<a href="https://github.com/jonstevenshall/focus-sql-lab/blob/main/NOTICE.md">which is which</a>).
@@ -4203,6 +4203,15 @@ $('ip-body').addEventListener('click', (e) => {
 document.addEventListener('click', (e) => { if (e.target.closest('.log-open')) { if ($('cost-pop').matches(':popover-open')) $('cost-pop').hidePopover(); openLog(); } });
 $('log').querySelector('.about-close').addEventListener('click', () => $('log').close());
 $('log').addEventListener('click', (e) => { if (e.target === $('log')) $('log').close(); }); // click outside to close
+// The lab's own version, 0.<number of commits on main> (site/version.json, written by tools/stamp_version.sh at each
+// commit), with the date in the reader's time zone. Named as the lab's so it isn't read as a FOCUS release.
+fetch('version.json').then((r) => (r.ok ? r.json() : null)).then((v) => {
+  if (!v || !v.version) return;
+  const at = new Date(v.stamped_at);
+  const date = isNaN(at) ? '' : at.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  $('lab-version').textContent = `FOCUS SQL Lab version ${v.version}${date ? ` (${date})` : ''}. `;
+}).catch(() => {});
+
 // When the site was last rebuilt from the specification (site/focus/refresh.json, written by tools/summarise.py --stamp).
 fetch('focus/refresh.json').then((r) => (r.ok ? r.json() : null)).then((f) => {
   if (!f) return;

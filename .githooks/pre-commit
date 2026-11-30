@@ -1,0 +1,3 @@
+#!/bin/sh
+# Stamps site/version.json with this commit's number. Turn on once per clone: git config core.hooksPath .githooks
+exec sh tools/stamp_version.sh
