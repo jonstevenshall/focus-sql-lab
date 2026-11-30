@@ -34,12 +34,10 @@ jobs:
     timeout-minutes: 90
     steps:
       # The latest main, not the commit the run was queued on: a run that waited behind another must build on
-      # what that one pushed, or the two clash on site/update-log.json. Full history, so tools/stamp_version.sh can
-      # count the commits for the lab's version number.
+      # what that one pushed, or the two clash on site/update-log.json.
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -110,7 +108,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Recent discussion, $(date -u +%Y-%m-%d)"
           git pull --rebase
-          # The lab's version number counts this commit on main as it now stands, so it is stamped after the rebase.
-          sh tools/stamp_version.sh --head
-          git commit -q --amend --no-edit --no-verify
           git push

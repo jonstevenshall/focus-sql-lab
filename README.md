@@ -174,7 +174,7 @@ site/
   recent.json                 the last two weeks of FOCUS_Spec discussion, rebuilt daily by tools/recent.py
   open-requests.json          the open FOCUS_Spec issues and pull requests behind each dataset and column, rebuilt daily
   update-log.json             every rebuild and batch of AI-written text: what it did, escalations and cost
-  version.json                the lab's own version, 0.<commits on main>, shown in the footer (tools/stamp_version.sh)
+  version.json                the lab's own version, 0.<commits that changed the lab>, shown in the footer (tools/stamp_version.sh)
   focus/                      FOCUS-derived, rebuilt by the tools; not edited by hand
     data/*.parquet            sample data and the specification's worked examples
     data/manifest.json        table list, row counts, column types, the columns the lab added, and each table's source files
@@ -414,14 +414,13 @@ python -I tools/build_search.py site
 python3 -m http.server 8644 --directory site
 ```
 
-The lab's version is 0.N, where N is the number of commits on `main`, shown in the footer with the date. A commit hook
-writes it to `site/version.json`; turn the hook on once in each clone:
+The lab's version is 0.N, where N is the number of commits that changed the lab, shown in the footer with the date
+and linked to those commits on GitHub. The workflows' daily data refreshes (commits by `github-actions[bot]`) don't
+count. A commit hook writes it to `site/version.json`; turn the hook on once in each clone:
 
 ```bash
 git config core.hooksPath .githooks
 ```
-
-The workflows stamp their own commits after rebasing, with `tools/stamp_version.sh --head`.
 
 ## Deploy
 

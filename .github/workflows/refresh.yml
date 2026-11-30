@@ -47,12 +47,10 @@ jobs:
     timeout-minutes: 180  # Haiku at high effort takes about 20 seconds a summary
     steps:
       # The latest main, not the commit the run was queued on: a run that waited behind another must build on
-      # what that one pushed, or the two clash on site/update-log.json. Full history, so tools/stamp_version.sh can
-      # count the commits for the lab's version number.
+      # what that one pushed, or the two clash on site/update-log.json.
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
 
       - name: Check out FOCUS_Spec working_draft, with full history
         uses: actions/checkout@v4
@@ -136,7 +134,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Refresh from FOCUS_Spec working_draft @ $(git -C .spec rev-parse --short=7 HEAD)"
           git pull --rebase  # in case main moved during the run
-          # The lab's version number counts this commit on main as it now stands, so it is stamped after the rebase.
-          sh tools/stamp_version.sh --head
-          git commit -q --amend --no-edit --no-verify
           git push
