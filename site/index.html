@@ -685,7 +685,7 @@
   <span class="header-end">
     <span id="refreshed-at" hidden></span>
     <div id="cost-pop" popover></div>
-    <span id="status">Loading DuckDB…</span>
+    <span id="status">Downloading DuckDB (cdn.jsdelivr.net)…</span>
   </span>
 </header>
 <dialog id="log" aria-labelledby="log-title">
@@ -1067,13 +1067,42 @@ function sqlStatements(text) {
   return text.replace(/^\s*--.*$/gm, '').split(/;\s*(?:\n|$)/).map((s) => s.trim()).filter(Boolean);
 }
 
+// While the page starts, the header names the step and the server it is waiting on. After 10 seconds on one step it
+// adds how long it has waited and for which files, so a slow or stuck load shows whether this site, the CDN or
+// DuckDB's extension server is holding it up.
+const loading = { step: '', since: 0, files: new Set(), timer: null };
+
 function setStatus(text, ready = false) {
+  loading.step = text;
+  loading.since = performance.now();
   $('status').textContent = text;
   $('status').classList.toggle('ready', ready);
 }
 
+function showWait() {
+  const s = Math.round((performance.now() - loading.since) / 1000);
+  if (s < 10) return;
+  const files = [...loading.files];
+  const which = !files.length ? '' : files.length <= 2 ? ` for ${files.join(', ')}` : ` for ${files.length} files`;
+  $('status').textContent = `${loading.step} (waiting ${s} s${which})`;
+}
+
+async function download(url, as) {
+  const name = url.split('/').pop();
+  loading.files.add(name);
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error(`Could not load ${url} (${r.status})`);
+    return await r[as]();
+  } finally {
+    loading.files.delete(name);
+  }
+}
+
 async function init() {
+  loading.timer = setInterval(showWait, 1000);
   const bundle = await duckdb.selectBundle(duckdb.getJsDelivrBundles());
+  setStatus(`Starting DuckDB (${new URL(bundle.mainModule).host})…`);
   const workerUrl = URL.createObjectURL(
     new Blob([`importScripts("${bundle.mainWorker}");`], { type: 'text/javascript' }));
   db = new duckdb.AsyncDuckDB(new duckdb.ConsoleLogger(duckdb.LogLevel.WARNING), new Worker(workerUrl));
@@ -1081,36 +1110,40 @@ async function init() {
   URL.revokeObjectURL(workerUrl);
   conn = await db.connect();
 
-  setStatus('Loading data…');
-  const getJson = (url) => fetch(url).then((r) => {
-    if (!r.ok) throw new Error(`Could not load ${url} (${r.status})`);
-    return r.json();
-  });
+  setStatus(`Downloading the model and queries (${location.host})…`);
   let practice, specQueries, labSetup;
   [manifest, practice, specQueries, model, labSetup] = await Promise.all([
-    getJson('focus/data/manifest.json'),
-    getJson('practice-queries.json'),
-    getJson('focus/spec-queries.json'),
-    getJson('focus/model.json'),
-    fetch('lab-setup.sql').then((r) => {
-      if (!r.ok) throw new Error(`Could not load lab-setup.sql (${r.status})`);
-      return r.text();
-    }),
+    download('focus/data/manifest.json', 'json'),
+    download('practice-queries.json', 'json'),
+    download('focus/spec-queries.json', 'json'),
+    download('focus/model.json', 'json'),
+    download('lab-setup.sql', 'text'),
   ]);
   examples = practice.concat(specQueries);
   const names = Object.keys(manifest.tables);
+  let downloaded = 0;
+  const dataStep = () => setStatus(`Downloading data (${location.host}): ${downloaded} of ${names.length} files`);
+  dataStep();
   const buffers = await Promise.all(names.map(async (t) => {
-    const r = await fetch('focus/data/' + manifest.tables[t].file);
-    if (!r.ok) throw new Error(`Could not load ${manifest.tables[t].file} (${r.status})`);
-    return new Uint8Array(await r.arrayBuffer());
+    const buffer = new Uint8Array(await download('focus/data/' + manifest.tables[t].file, 'arrayBuffer'));
+    downloaded++;
+    dataStep();
+    return buffer;
   }));
+  // DuckDB-WASM fetches its Parquet and JSON extensions from its extension server the first time they're used.
+  // Parquet is loaded here as its own step; DuckDB would otherwise load it inside the first CREATE TABLE.
+  setStatus("Loading DuckDB's Parquet extension (extensions.duckdb.org)…");
+  await conn.query('LOAD parquet');
   for (let i = 0; i < names.length; i++) {
+    setStatus(`Loading tables into DuckDB: ${i + 1} of ${names.length}`);
     const { file } = manifest.tables[names[i]];
     await db.registerFileBuffer(file, buffers[i]);
     await conn.query(`CREATE TABLE "${names[i]}" AS SELECT * FROM read_parquet('${file}')`);
   }
   tablesLoaded = true;
+  setStatus("Loading DuckDB's JSON extension (extensions.duckdb.org)…");
   try { await conn.query(`SELECT '{"a":1}'::JSON ->> '$.a'`); } catch { /* json loads on first use */ }
+  setStatus("Setting up the datasets and the lab's SQL functions…");
 
   // Each FOCUS dataset name is a view onto the chosen source's table. A dataset the source doesn't have points at an
   // empty table with the spec's columns, so queries and joins still run.
@@ -1139,7 +1172,8 @@ async function init() {
   } else pickExample(examples[0].id);
   $('run').disabled = false;
   const total = names.reduce((n, t) => n + manifest.tables[t].rows, 0);
-  setStatus(`Ready · ${total.toLocaleString()} rows in ${names.length} tables`, true);
+  clearInterval(loading.timer);
+  setStatus(`Ready ·${total.toLocaleString()} rows in ${names.length} tables`, true);
   if (!saved) run();
   if (tab === 'model') renderModel();
   if (tab === 'ref') renderRef();
@@ -4309,8 +4343,10 @@ route(); // open what the address names: a panel, an example query, an evidence 
 
 init().catch((err) => {
   console.error(err);
+  clearInterval(loading.timer);
+  const step = loading.step;
   setStatus('Failed to start');
-  $('error').textContent = 'Could not start DuckDB or load the data: ' + (err && err.message ? err.message : err);
+  $('error').textContent = `Could not start DuckDB or load the data (at "${step}"): ` + (err && err.message ? err.message : err);
   $('error').hidden = false;
 });
 </script>
