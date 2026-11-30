@@ -1,7 +1,52 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-11-29T00:45:53Z",
+ "generated_at": "2026-11-30T01:30:18Z",
  "days": [
+  {
+   "id": "2026-11-30",
+   "from": "2026-11-29T00:45:53Z",
+   "to": "2026-11-30T01:30:18Z",
+   "counts": {
+    "items": 1,
+    "threads": 1,
+    "people": 1,
+    "opened": 1,
+    "merged": 0,
+    "closed": 0
+   },
+   "threads": [
+    {
+     "n": 2905,
+     "kind": "issue",
+     "title": "[Feedback] ServiceName refers to a ServiceSubcategory value \"Other\" that is not an allowed value",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 0,
+     "people": [
+      "finops-DaveMoreau"
+     ],
+     "objects": [
+      "column:CostAndUsage.ServiceSubcategory",
+      "column:CostAndUsage.ServiceName",
+      "column:CostAndUsage.ServiceCategory",
+      "dataset:CostAndUsage"
+     ],
+     "change": null,
+     "opened": true
+    }
+   ],
+   "cost": 0.00164,
+   "runs": 1,
+   "text": "finops-DaveMoreau opened #2905 (ServiceName refers to a ServiceSubcategory value \"Other\" that is not an allowed value) to flag a mismatch in the Cost and Usage dataset. The ServiceName requirements tell producers to use ServiceSubcategory \"Other\" when no suitable subcategory exists, but ServiceSubcategory's allowed values include only category-qualified catch-alls such as \"Other (Compute)\", not a bare \"Other\". ServiceCategory does allow a plain \"Other\", which makes the gap look possibly unintended.\n\nThe problem surfaced while checking semantic tags for #2779 (Enable verifiable entity references in specification source) and #2868 (Add semantic tag tooling to the specification build), where an \"Other\" tag would not resolve. The issue offers three readings: treat the requirement as the category-qualified value, add a bare \"Other\" to the allowed values, or confirm the difference is intended. It has no replies yet, and #1072 covers related relationships more broadly.",
+   "written_by": "claude-haiku-5-5",
+   "titles": {
+    "1072": "[FR] Clarify nullability conditions and column relationships",
+    "2779": "[FR] Enable verifiable entity references in specification source",
+    "2868": "AI #2860: Add semantic tag tooling to the specification build",
+    "2905": "[Feedback] ServiceName refers to a ServiceSubcategory value \"Other\" that is not an allowed value"
+   }
+  },
   {
    "id": "2026-11-29",
    "from": "2026-11-28T02:06:01Z",
