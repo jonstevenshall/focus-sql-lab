@@ -1,6 +1,171 @@
 {
  "runs": [
   {
+   "at": "2026-12-01T09:12:40Z",
+   "task": "open-requests",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "threads": 254,
+   "kept": 251,
+   "attempted": 3,
+   "first_pass": 3,
+   "escalated": 0,
+   "escalated_passed": 0,
+   "failed": 0,
+   "escalated_pct": 0.0,
+   "left": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 7916,
+     "output": 6843,
+     "cost": 0.0042,
+     "price": [
+      0.1,
+      0.5
+     ]
+    }
+   },
+   "cost": 0.0042,
+   "estimate": {
+    "input": 9055,
+    "output": 6244,
+    "cost": 0.0048
+   },
+   "escalations": [],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/46612500822"
+  },
+  {
+   "at": "2026-12-01T09:11:39Z",
+   "task": "daily",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "reviewer": "claude-haiku-5-5",
+   "days": 1,
+   "threads": 14,
+   "items": 53,
+   "attempted": 1,
+   "first_pass": 1,
+   "escalated": 0,
+   "escalated_passed": 0,
+   "failed": 0,
+   "escalated_pct": 0.0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 35803,
+     "output": 10061,
+     "cost": 0.0086,
+     "price": [
+      0.1,
+      0.5
+     ]
+    }
+   },
+   "cost": 0.0086,
+   "estimate": {
+    "input": 46662,
+    "output": 4196,
+    "cost": 0.0149
+   },
+   "escalations": [],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/46612500822"
+  },
+  {
+   "at": "2026-12-01T09:10:57Z",
+   "task": "recent",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "threads": 70,
+   "kept": 50,
+   "attempted": 20,
+   "first_pass": 19,
+   "escalated": 1,
+   "escalated_passed": 1,
+   "failed": 0,
+   "escalated_pct": 5.0,
+   "partly": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 196371,
+     "output": 119377,
+     "cost": 0.0793,
+     "price": [
+      0.1,
+      0.5
+     ]
+    },
+    "claude-sonnet-5-5": {
+     "input": 17465,
+     "output": 2289,
+     "cost": 0.0578,
+     "price": [
+      2.0,
+      10.0
+     ]
+    }
+   },
+   "cost": 0.1371,
+   "escalations": [
+    {
+     "key": "2869",
+     "title": "Editorial #2834: Correct metadata links, key names, and examples",
+     "result": "passed",
+     "tries": [
+      {
+       "model": "claude-haiku-5-5",
+       "try": 1,
+       "problems": [
+        "summary: it uses he or she; use the username or they/them",
+        "gist i4633437175: write dates as 29 October 2026, or as a month and year"
+       ],
+       "input": 8106,
+       "output": 3522,
+       "cost": 0.00257
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "try": 2,
+       "problems": [
+        "summary: it uses he or she; use the username or they/them"
+       ],
+       "input": 9307,
+       "output": 1920,
+       "cost": 0.00189
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 1,
+       "problems": [
+        "gist i4604095115: it has 32 words; the limit is 30",
+        "gist i4604155158: it has 31 words; the limit is 30",
+        "gist i4633437175: write dates as 29 October 2026, or as a month and year"
+       ],
+       "input": 8105,
+       "output": 1152,
+       "cost": 0.02773
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 2,
+       "problems": [
+        "gist i4604095115: it has 31 words; the limit is 30"
+       ],
+       "input": 9360,
+       "output": 1137,
+       "cost": 0.03009
+      }
+     ],
+     "cost": 0.06228
+    }
+   ],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/46612500822"
+  },
+  {
    "at": "2026-12-01T08:41:36Z",
    "task": "summaries",
    "model": "claude-haiku-5-5",

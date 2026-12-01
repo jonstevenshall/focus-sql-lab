@@ -1,7 +1,334 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-11-30T01:30:18Z",
+ "generated_at": "2026-12-01T09:02:17Z",
  "days": [
+  {
+   "id": "2026-12-01",
+   "from": "2026-11-30T01:30:18Z",
+   "to": "2026-12-01T09:02:17Z",
+   "counts": {
+    "items": 53,
+    "threads": 14,
+    "people": 6,
+    "opened": 2,
+    "merged": 0,
+    "closed": 0
+   },
+   "threads": [
+    {
+     "n": 2848,
+     "kind": "pr",
+     "title": "AI #2847: Restructure the Editorial Guidelines and align the AGENTS.md grouping",
+     "state": "draft",
+     "items": 27,
+     "comments": 27,
+     "statuses": 0,
+     "people": [
+      "ijurica",
+      "jpradocueva"
+     ],
+     "objects": [
+      "column:CostAndUsage.BilledCost",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.CommitmentDiscountId",
+      "column:CostAndUsage.ContractedCost",
+      "column:CostAndUsage.ChargeCategory",
+      "column:SkuPrice.ContractId"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2853,
+     "kind": "pr",
+     "title": "Editorial #2833: Correct the split cost allocation and commitment discount examples",
+     "state": "open",
+     "items": 7,
+     "comments": 7,
+     "statuses": 1,
+     "people": [
+      "Matt-Cowsert",
+      "finops-DaveMoreau"
+     ],
+     "objects": [
+      "topic:commitment-discounts",
+      "topic:examples-commitment-discount-flexibility-examples",
+      "topic:split-cost-allocation-examples",
+      "topic:split-cost-allocation-field-mapping",
+      "column:CostAndUsage.AllocatedServiceName",
+      "column:CostAndUsage.EffectiveCost"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2880,
+     "kind": "pr",
+     "title": "Editorial #2836: Correct casing, IDs, and links in 1.5 requirement text",
+     "state": "open",
+     "items": 5,
+     "comments": 5,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert",
+      "finops-DaveMoreau"
+     ],
+     "objects": [
+      "column:ContractCommitment.PricingCurrency",
+      "column:ContractCommitment.PricingCurrencyContractCommitmentCost",
+      "dataset:ContractCommitment",
+      "column:CostAndUsage.AllocatedMethodDetails",
+      "column:CostAndUsage.HostProviderName",
+      "column:CostAndUsage.InvoiceDetailId"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2888,
+     "kind": "issue",
+     "title": "[AI] Finalize where SKU properties live for SKU Price general availability",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 2,
+     "people": [
+      "ijurica"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.SkuPriceDetails",
+      "column:CostAndUsage.SkuPriceId",
+      "column:CostAndUsage.SkuId",
+      "column:CostAndUsage.SkuMeter"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2826,
+     "kind": "pr",
+     "title": "Period and Update Date Filtering for DatasetConfiguration",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 0,
+     "people": [
+      "jerrysr99"
+     ],
+     "objects": [
+      "attribute:DatasetConfiguration",
+      "column:SkuPrice.SkuPriceLastUpdated",
+      "dataset:SkuPrice",
+      "column:SkuPrice.SkuPriceEffectiveStart",
+      "dataset:CostAndUsage",
+      "column:SkuPrice.SkuPriceEffectiveEnd"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2753,
+     "kind": "pr",
+     "title": "AI #2751: Adding CommitmentApplicability to the SKU Price dataset",
+     "state": "draft",
+     "items": 2,
+     "comments": 2,
+     "statuses": 0,
+     "people": [
+      "jerrysr99"
+     ],
+     "objects": [
+      "topic:json-object-examples",
+      "topic:sku-price-examples",
+      "column:SkuPrice.CommitmentDiscountCategory",
+      "column:SkuPrice.UnitPriceType",
+      "dataset:SkuPrice",
+      "dataset:CostAndUsage"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2907,
+     "kind": "pr",
+     "title": "AI #2860: Add semantic tags and the entity registry to the specification build",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 1,
+     "people": [
+      "finops-DaveMoreau"
+     ],
+     "objects": [],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2906,
+     "kind": "issue",
+     "title": "[AI] Add migration tooling for semantic tags",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 0,
+     "people": [
+      "finops-DaveMoreau"
+     ],
+     "objects": [
+      "dataset:BillingPeriod"
+     ],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2887,
+     "kind": "issue",
+     "title": "[AI] Clarify relationship between BillingAccountId and ContractId",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 1,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "column:SkuPrice.ContractId",
+      "column:CostAndUsage.ContractApplied",
+      "dataset:ContractCommitment",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.BillingAccountId"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2870,
+     "kind": "pr",
+     "title": "Editorial #2835: Correct summary tables, glossary entries, labels, and links",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 1,
+     "people": [
+      "finops-DaveMoreau"
+     ],
+     "objects": [
+      "dataset:ContractCommitment",
+      "column:CostAndUsage.SkuPriceDetails",
+      "dataset:CostAndUsage",
+      "column:InvoiceDetail.PaymentCurrency",
+      "dataset:InvoiceDetail",
+      "column:SkuPrice.PurchaseDurationType"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2869,
+     "kind": "pr",
+     "title": "Editorial #2834: Correct metadata links, key names, and examples",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 1,
+     "people": [
+      "finops-DaveMoreau"
+     ],
+     "objects": [
+      "topic:metadata-examples",
+      "topic:dataset-instance",
+      "topic:recency",
+      "topic:schema",
+      "dataset:CostAndUsage",
+      "dataset:ContractCommitment"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2807,
+     "kind": "issue",
+     "title": "[FR] Promote the SKU Price dataset to general availability",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.ContractedUnitPrice",
+      "condition:IncludesUnitPricing",
+      "column:SkuPrice.SkuPriceLastUpdated",
+      "dataset:ContractCommitment"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2806,
+     "kind": "issue",
+     "title": "[AI] Consolidate findings on gaps and conflicts in the contributor guidelines",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 1,
+     "people": [
+      "ijurica"
+     ],
+     "objects": [],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2768,
+     "kind": "issue",
+     "title": "[AI] Track the open questions for the SKU Price dataset",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.ChargeCategory",
+      "column:CostAndUsage.SkuPriceId",
+      "column:CostAndUsage.ServiceProviderName",
+      "column:SkuPrice.UnitPriceType"
+     ],
+     "change": null,
+     "opened": false
+    }
+   ],
+   "cost": 0.00861,
+   "runs": 1,
+   "text": "ijurica and jpradocueva settled most open points on #2848 (Restructure the Editorial Guidelines and align the AGENTS.md grouping), mostly by deferring stricter wording. jpradocueva agreed to defer the MUST subsection-name, linking, JSON indentation and HTML entity changes, and ijurica accepted the interim exception note. Still open are whether table width is measured before or after padding, the comparison wording, and whether the Valid SQL rule enters step 1, which jpradocueva supports and ijurica has not decided. On 1 December ijurica proposed a table of contents link for Example Conventions.\n\nOn #2853 (Correct the split cost allocation and commitment discount examples), Matt-Cowsert applied the wording and spacing fixes in 197d3cc9, and finops-DaveMoreau approved on 1 December, taking approvals to three. On #2880 (Correct casing, IDs, and links in 1.5 requirement text), Matt-Cowsert reverted a lowercase 'must' change that belongs to a later errata item and kept the allocated method wording, adding 'the'. finops-DaveMoreau asked whether that wording means the glossary term. Matt-Cowsert re-requested qquigley's review after three commits landed following approval. finops-DaveMoreau also approved #2869 (Correct metadata links, key names, and examples) on 1 December and #2870 (Correct summary tables, glossary entries, labels, and links) on 30 November, which now has four approvals.\n\nOn #2888 (Finalize where SKU properties live for SKU Price general availability), ijurica set out assumptions, compared one combined dataset with two linked ones, and moved the due date to 9 December so TF2 can decide. On #2887 (Clarify relationship between BillingAccountId and ContractId), flanakin reported that TF2 agreed the contract ID is the source agreement with commitments as child items, while several points stay open. flanakin's 25 November TF2 findings also appear on #2807 (Promote the SKU Price dataset to general availability) and #2768 (Track the open questions for the SKU Price dataset): contracts and commitments need separate datasets, and the missing Cost and Usage mapping to SKU Price blocks general availability.\n\njerrysr99 asked on #2826 (Period and Update Date Filtering for DatasetConfiguration) what resets SkuPriceLastUpdated, and on #2753 (Adding CommitmentApplicability to the SKU Price dataset) who will flatten the JSON column for analysts. finops-DaveMoreau opened #2907 (Add semantic tags and the entity registry to the specification build) and #2906 (Add migration tooling for semantic tags), which add semantic tags to the build without changing content. ijurica marked #2806 (Consolidate findings on gaps and conflicts in the contributor guidelines) as Completed after posting the remaining editorial findings list.",
+   "written_by": "claude-haiku-5-5",
+   "titles": {
+    "2753": "AI #2751: Adding CommitmentApplicability to the SKU Price dataset",
+    "2768": "[AI] Track the open questions for the SKU Price dataset",
+    "2806": "[AI] Consolidate findings on gaps and conflicts in the contributor guidelines",
+    "2807": "[FR] Promote the SKU Price dataset to general availability",
+    "2826": "Period and Update Date Filtering for DatasetConfiguration",
+    "2848": "AI #2847: Restructure the Editorial Guidelines and align the AGENTS.md grouping",
+    "2853": "Editorial #2833: Correct the split cost allocation and commitment discount examples",
+    "2869": "Editorial #2834: Correct metadata links, key names, and examples",
+    "2870": "Editorial #2835: Correct summary tables, glossary entries, labels, and links",
+    "2880": "Editorial #2836: Correct casing, IDs, and links in 1.5 requirement text",
+    "2887": "[AI] Clarify relationship between BillingAccountId and ContractId",
+    "2888": "[AI] Finalize where SKU properties live for SKU Price general availability",
+    "2906": "[AI] Add migration tooling for semantic tags",
+    "2907": "AI #2860: Add semantic tags and the entity registry to the specification build"
+   }
+  },
   {
    "id": "2026-11-30",
    "from": "2026-11-29T00:45:53Z",
