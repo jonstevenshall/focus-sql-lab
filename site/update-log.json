@@ -1,6 +1,156 @@
 {
  "runs": [
   {
+   "at": "2026-12-02T15:56:29Z",
+   "task": "open-requests",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "threads": 254,
+   "kept": 253,
+   "attempted": 1,
+   "first_pass": 1,
+   "escalated": 0,
+   "escalated_passed": 0,
+   "failed": 0,
+   "escalated_pct": 0.0,
+   "left": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 727,
+     "output": 1394,
+     "cost": 0.0008,
+     "price": [
+      0.1,
+      0.5
+     ]
+    }
+   },
+   "cost": 0.0008,
+   "estimate": {
+    "input": 899,
+    "output": 2082,
+    "cost": 0.0013
+   },
+   "escalations": [],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/46918022899"
+  },
+  {
+   "at": "2026-12-02T15:55:37Z",
+   "task": "daily",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "reviewer": "claude-haiku-5-5",
+   "days": 1,
+   "threads": 13,
+   "items": 63,
+   "attempted": 1,
+   "first_pass": 1,
+   "escalated": 0,
+   "escalated_passed": 0,
+   "failed": 0,
+   "escalated_pct": 0.0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 39763,
+     "output": 8697,
+     "cost": 0.0083,
+     "price": [
+      0.1,
+      0.5
+     ]
+    }
+   },
+   "cost": 0.0083,
+   "estimate": {
+    "input": 50982,
+    "output": 4195,
+    "cost": 0.0159
+   },
+   "escalations": [],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/46918022899"
+  },
+  {
+   "at": "2026-12-02T15:54:58Z",
+   "task": "recent",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "threads": 67,
+   "kept": 48,
+   "attempted": 19,
+   "first_pass": 18,
+   "escalated": 1,
+   "escalated_passed": 1,
+   "failed": 0,
+   "escalated_pct": 5.3,
+   "partly": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 234750,
+     "output": 158858,
+     "cost": 0.1029,
+     "price": [
+      0.1,
+      0.5
+     ]
+    },
+    "claude-sonnet-5-5": {
+     "input": 23906,
+     "output": 4864,
+     "cost": 0.0965,
+     "price": [
+      2.0,
+      10.0
+     ]
+    }
+   },
+   "cost": 0.1994,
+   "escalations": [
+    {
+     "key": "2848",
+     "title": "AI #2847: Restructure the Editorial Guidelines and align the AGENTS.md grouping",
+     "result": "passed",
+     "tries": [
+      {
+       "model": "claude-haiku-5-5",
+       "try": 1,
+       "problems": [
+        "the reply stopped early (max_tokens)"
+       ],
+       "input": 23907,
+       "output": 16000,
+       "cost": 0.01039
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "try": 2,
+       "problems": [
+        "summary: it has 141 words; the limit is 140"
+       ],
+       "input": 26837,
+       "output": 11909,
+       "cost": 0.00864
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 1,
+       "problems": [],
+       "input": 23906,
+       "output": 4864,
+       "cost": 0.09645
+      }
+     ],
+     "cost": 0.11548
+    }
+   ],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/46918022899"
+  },
+  {
    "at": "2026-12-02T15:17:27Z",
    "task": "summaries",
    "model": "claude-haiku-5-5",

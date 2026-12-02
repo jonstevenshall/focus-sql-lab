@@ -1,7 +1,327 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-12-01T09:02:17Z",
+ "generated_at": "2026-12-02T15:43:28Z",
  "days": [
+  {
+   "id": "2026-12-03",
+   "from": "2026-12-01T09:02:17Z",
+   "to": "2026-12-02T15:43:28Z",
+   "counts": {
+    "items": 63,
+    "threads": 13,
+    "people": 6,
+    "opened": 0,
+    "merged": 0,
+    "closed": 0
+   },
+   "threads": [
+    {
+     "n": 2843,
+     "kind": "pr",
+     "title": "FR #2782: Define the preview lifecycle for whole datasets",
+     "state": "open",
+     "items": 17,
+     "comments": 17,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert",
+      "ijurica"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "column:CostAndUsage.ChargeCategory",
+      "dataset:BillingPeriod",
+      "dataset:CostAndUsage"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2871,
+     "kind": "pr",
+     "title": "FR #2521: Add context-window pricing properties to SKU Price Details",
+     "state": "open",
+     "items": 16,
+     "comments": 16,
+     "statuses": 0,
+     "people": [
+      "ijurica",
+      "jerrysr99"
+     ],
+     "objects": [
+      "column:CostAndUsage.SkuPriceDetails",
+      "dataset:SkuPrice",
+      "column:CostAndUsage.SkuId",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.SkuPriceId",
+      "column:CostAndUsage.SkuMeter"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2826,
+     "kind": "pr",
+     "title": "Period and Update Date Filtering for DatasetConfiguration",
+     "state": "open",
+     "items": 11,
+     "comments": 11,
+     "statuses": 0,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "attribute:DatasetConfiguration",
+      "column:SkuPrice.SkuPriceLastUpdated",
+      "dataset:SkuPrice",
+      "column:SkuPrice.SkuPriceEffectiveStart",
+      "dataset:CostAndUsage",
+      "column:SkuPrice.SkuPriceEffectiveEnd"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2880,
+     "kind": "pr",
+     "title": "Editorial #2836: Correct casing, IDs, and links in 1.5 requirement text",
+     "state": "open",
+     "items": 5,
+     "comments": 5,
+     "statuses": 1,
+     "people": [
+      "ijurica",
+      "jpradocueva"
+     ],
+     "objects": [
+      "column:ContractCommitment.PricingCurrency",
+      "column:ContractCommitment.PricingCurrencyContractCommitmentCost",
+      "dataset:ContractCommitment",
+      "column:CostAndUsage.AllocatedMethodDetails",
+      "column:CostAndUsage.HostProviderName",
+      "column:CostAndUsage.InvoiceDetailId"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2900,
+     "kind": "pr",
+     "title": "AI #2460: Remove dependency loop from 1.5 Requirements Model",
+     "state": "open",
+     "items": 3,
+     "comments": 3,
+     "statuses": 1,
+     "people": [
+      "jpradocueva",
+      "mike-finopsorg"
+     ],
+     "objects": [
+      "column:CostAndUsage.ChargeCategory",
+      "column:CostAndUsage.SkuPriceId",
+      "column:CostAndUsage.SkuId",
+      "column:CostAndUsage.ChargeClass",
+      "column:CostAndUsage.ServiceProviderName",
+      "column:CostAndUsage.PricingCategory"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2848,
+     "kind": "pr",
+     "title": "AI #2847: Restructure the Editorial Guidelines and align the AGENTS.md grouping",
+     "state": "open",
+     "items": 3,
+     "comments": 3,
+     "statuses": 0,
+     "people": [
+      "ijurica"
+     ],
+     "objects": [
+      "column:CostAndUsage.BilledCost",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.CommitmentDiscountId",
+      "column:CostAndUsage.ContractedCost",
+      "column:CostAndUsage.ChargeCategory",
+      "column:SkuPrice.ContractId"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2869,
+     "kind": "pr",
+     "title": "Editorial #2834: Correct metadata links, key names, and examples",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 0,
+     "people": [
+      "ijurica",
+      "jpradocueva"
+     ],
+     "objects": [
+      "topic:metadata-examples",
+      "topic:dataset-instance",
+      "topic:recency",
+      "topic:schema",
+      "dataset:ContractCommitment",
+      "dataset:CostAndUsage"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2901,
+     "kind": "issue",
+     "title": "[AI] Open a feature request to improve the structure of SkuPriceDetails",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 1,
+     "people": [
+      "ijurica"
+     ],
+     "objects": [
+      "column:CostAndUsage.SkuPriceDetails",
+      "column:CostAndUsage.AllocatedTags",
+      "column:InvoiceDetail.InvoiceDetailGrain"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2898,
+     "kind": "issue",
+     "title": "[AI] Publish the FOCUS 1.5 Data Model spreadsheet",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "jpradocueva"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "column:CostAndUsage.RequesterDetails",
+      "dataset:BillingPeriod",
+      "dataset:CostAndUsage",
+      "attribute:UnitFormat",
+      "column:CostAndUsage.AllocatedServiceName"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2896,
+     "kind": "pr",
+     "title": "AI #2460: Remove dependency loop from 1.5 Requirements Model",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 1,
+     "people": [
+      "jpradocueva"
+     ],
+     "objects": [
+      "column:CostAndUsage.SkuPriceId",
+      "column:CostAndUsage.ChargeCategory",
+      "dataset:SkuPrice",
+      "condition:IncludesUnitPricing",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.ServiceProviderName"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2887,
+     "kind": "issue",
+     "title": "[AI] Clarify relationship between BillingAccountId and ContractId",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 1,
+     "people": [
+      "ijurica"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "column:SkuPrice.ContractId",
+      "dataset:ContractCommitment",
+      "column:CostAndUsage.ContractApplied",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.BillingAccountId"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2881,
+     "kind": "pr",
+     "title": "Feedback #2783: Skip null values in the 1.5 CommitmentDiscount allowed-values rules",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 1,
+     "people": [
+      "jpradocueva"
+     ],
+     "objects": [
+      "column:CostAndUsage.CommitmentDiscountStatus",
+      "column:CostAndUsage.CommitmentDiscountCategory",
+      "column:CostAndUsage.CapacityReservationStatus",
+      "attribute:CurrencyFormat",
+      "column:CostAndUsage.CommitmentDiscountId",
+      "column:CostAndUsage.ChargeCategory"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2853,
+     "kind": "pr",
+     "title": "Editorial #2833: Correct the split cost allocation and commitment discount examples",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 1,
+     "people": [
+      "jpradocueva"
+     ],
+     "objects": [
+      "topic:commitment-discounts",
+      "topic:examples-commitment-discount-flexibility-examples",
+      "topic:split-cost-allocation-examples",
+      "topic:split-cost-allocation-field-mapping",
+      "column:CostAndUsage.AllocatedServiceName",
+      "column:CostAndUsage.EffectiveCost"
+     ],
+     "change": null,
+     "opened": false
+    }
+   ],
+   "cost": 0.00833,
+   "runs": 1,
+   "text": "Matt-Cowsert split the open questions on #2843 (Define the preview lifecycle for whole datasets) into separate review threads for Task Force 1, one per question. ijurica argued that a requirement existing only for a preview should keep its keyword and sit outside conformance while the dataset is a preview, and that the bare word 'entity' is too broad. Matt-Cowsert also asked how the glossary should define supporting entity. Nothing is decided.\n\nOn #2871 (Add context-window pricing properties to SKU Price Details), jerrysr99 committed 1aeb2be, which replaces the two numeric bounds with one String ContextWindow, as Task Force 1 directed on 24 November. jerrysr99 then asked reviewers whether their threads can close. Two points are undecided: whether each tier gets its own SkuId or the tiers share a SkuId with distinct SkuPriceIds, which ijurica raised and jerrysr99 has asked the group to settle, and whether the Token prefix stays in the name. On #2826 (Period and Update Date Filtering for DatasetConfiguration), flanakin marked most earlier review points as implemented on 1 December and moved the SkuPriceEffectiveStart row-key question to a separate discussion. No merge is recorded.\n\njpradocueva approved #2896 (Remove dependency loop from 1.5 Requirements Model) on 2 December, noting that the loop is gone but that #2900 (Remove dependency loop from 1.5 Requirements Model) alone would leave 26 rules looping, so both could land. #2896 now has two approvals. #2900 has one approval, from mike-finopsorg. jpradocueva then reported seven circular paths still running through the whole-group dependency and asked kk09v to review that. No reply is recorded.\n\njpradocueva also approved #2880 (Correct casing, IDs, and links in 1.5 requirement text), which now has two approvals. No reply from Matt-Cowsert is recorded on ijurica's suggestion to link the glossary term for the UsageUnit wording. ijurica accepted Blockquote Usage on #2848 (Restructure the Editorial Guidelines and align the AGENTS.md grouping). On #2869 (Correct metadata links, key names, and examples), ijurica said the PR needs no change, and jpradocueva's suggestion to change 'whenever' to 'when' in the Schema requirement has no reply yet. ijurica moved the due date on #2901 (Open a feature request to improve the structure of SkuPriceDetails) to 4 December. On #2898 (Publish the FOCUS 1.5 Data Model spreadsheet), jpradocueva found the draft matches the spec and suggested BIP for Billing Period. On #2887 (Clarify relationship between BillingAccountId and ContractId), ijurica ranked adding ContractId to Cost and Usage as likely, and the due date is now 9 December. jpradocueva approved #2881 (Skip null values in the 1.5 CommitmentDiscount allowed-values rules) and #2853 (Correct the split cost allocation and commitment discount examples), the latter now with four approvals.",
+   "written_by": "claude-haiku-5-5",
+   "titles": {
+    "2826": "Period and Update Date Filtering for DatasetConfiguration",
+    "2843": "FR #2782: Define the preview lifecycle for whole datasets",
+    "2848": "AI #2847: Restructure the Editorial Guidelines and align the AGENTS.md grouping",
+    "2853": "Editorial #2833: Correct the split cost allocation and commitment discount examples",
+    "2869": "Editorial #2834: Correct metadata links, key names, and examples",
+    "2871": "FR #2521: Add context-window pricing properties to SKU Price Details",
+    "2880": "Editorial #2836: Correct casing, IDs, and links in 1.5 requirement text",
+    "2881": "Feedback #2783: Skip null values in the 1.5 CommitmentDiscount allowed-values rules",
+    "2887": "[AI] Clarify relationship between BillingAccountId and ContractId",
+    "2896": "AI #2460: Remove dependency loop from 1.5 Requirements Model",
+    "2898": "[AI] Publish the FOCUS 1.5 Data Model spreadsheet",
+    "2900": "AI #2460: Remove dependency loop from 1.5 Requirements Model",
+    "2901": "[AI] Open a feature request to improve the structure of SkuPriceDetails"
+   }
+  },
   {
    "id": "2026-12-01",
    "from": "2026-11-30T01:30:18Z",
