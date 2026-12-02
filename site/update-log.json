@@ -1,6 +1,96 @@
 {
  "runs": [
   {
+   "at": "2026-12-02T15:17:27Z",
+   "task": "summaries",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "pages": 0,
+   "threads": 5,
+   "attempted": 5,
+   "first_pass": 4,
+   "escalated": 1,
+   "escalated_passed": 1,
+   "failed": 0,
+   "escalated_pct": 20.0,
+   "left": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 89052,
+     "output": 19890,
+     "cost": 0.0189,
+     "price": [
+      0.1,
+      0.5
+     ]
+    },
+    "claude-sonnet-5-5": {
+     "input": 8746,
+     "output": 305,
+     "cost": 0.0205,
+     "price": [
+      2.0,
+      10.0
+     ]
+    }
+   },
+   "cost": 0.0394,
+   "estimate": {
+    "input": 58307,
+    "output": 10407,
+    "cost": 0.0148
+   },
+   "escalations": [
+    {
+     "key": "2853",
+     "title": "Editorial #2833: Correct the split cost allocation and commitment discount examples",
+     "result": "passed",
+     "tries": [
+      {
+       "model": "claude-haiku-5-5",
+       "try": 1,
+       "problems": [
+        "it has 144 words; the limit is 130"
+       ],
+       "input": 8747,
+       "output": 1683,
+       "cost": 0.00172
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "try": 2,
+       "problems": [
+        "it has 140 words; the limit is 130"
+       ],
+       "input": 9132,
+       "output": 325,
+       "cost": 0.00108
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 1,
+       "problems": [],
+       "input": 8746,
+       "output": 305,
+       "cost": 0.02054
+      }
+     ],
+     "cost": 0.02334
+    }
+   ],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/46911911342"
+  },
+  {
+   "at": "2026-12-02T15:15:31Z",
+   "task": "rebuild",
+   "spec": "87fcbc8",
+   "spec_date": "2026-11-19",
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/46911911342"
+  },
+  {
    "at": "2026-12-01T09:12:40Z",
    "task": "open-requests",
    "model": "claude-haiku-5-5",
