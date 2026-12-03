@@ -1,7 +1,407 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-12-02T15:43:28Z",
+ "generated_at": "2026-12-03T20:15:34Z",
  "days": [
+  {
+   "id": "2026-12-04",
+   "from": "2026-12-02T15:43:28Z",
+   "to": "2026-12-03T20:15:34Z",
+   "counts": {
+    "items": 47,
+    "threads": 17,
+    "people": 8,
+    "opened": 1,
+    "merged": 2,
+    "closed": 0
+   },
+   "threads": [
+    {
+     "n": 2900,
+     "kind": "pr",
+     "title": "AI #2460: Remove dependency loop from 1.5 Requirements Model",
+     "state": "open",
+     "items": 9,
+     "comments": 9,
+     "statuses": 3,
+     "people": [
+      "Matt-Cowsert",
+      "finops-DaveMoreau",
+      "ijurica",
+      "jpradocueva",
+      "kk09v",
+      "mike-finopsorg"
+     ],
+     "objects": [
+      "column:CostAndUsage.ChargeCategory",
+      "column:CostAndUsage.SkuPriceId",
+      "column:CostAndUsage.EffectiveCost",
+      "column:CostAndUsage.PricingCategory",
+      "column:CostAndUsage.ListUnitPrice",
+      "column:CostAndUsage.SkuId"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2880,
+     "kind": "pr",
+     "title": "Editorial #2836: Correct casing, IDs, and links in 1.5 requirement text",
+     "state": "open",
+     "items": 7,
+     "comments": 7,
+     "statuses": 1,
+     "people": [
+      "Matt-Cowsert",
+      "finops-DaveMoreau",
+      "ijurica",
+      "jpradocueva"
+     ],
+     "objects": [
+      "column:ContractCommitment.PricingCurrency",
+      "column:ContractCommitment.PricingCurrencyContractCommitmentCost",
+      "dataset:ContractCommitment",
+      "column:CostAndUsage.AllocatedMethodDetails",
+      "column:CostAndUsage.HostProviderName",
+      "column:CostAndUsage.InvoiceDetailId"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2896,
+     "kind": "pr",
+     "title": "AI #2460: Remove dependency loop from 1.5 Requirements Model",
+     "state": "open",
+     "items": 5,
+     "comments": 5,
+     "statuses": 3,
+     "people": [
+      "finops-DaveMoreau",
+      "ijurica",
+      "jpradocueva",
+      "kk09v"
+     ],
+     "objects": [
+      "column:CostAndUsage.SkuPriceId",
+      "column:CostAndUsage.ChargeCategory",
+      "dataset:SkuPrice",
+      "condition:IncludesUnitPricing",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.ServiceProviderName"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2869,
+     "kind": "pr",
+     "title": "Editorial #2834: Correct metadata links, key names, and examples",
+     "state": "open",
+     "items": 4,
+     "comments": 4,
+     "statuses": 2,
+     "people": [
+      "flanakin",
+      "ijurica",
+      "jpradocueva"
+     ],
+     "objects": [
+      "topic:metadata-examples",
+      "topic:dataset-instance",
+      "topic:recency",
+      "topic:schema",
+      "dataset:ContractCommitment",
+      "dataset:CostAndUsage"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2853,
+     "kind": "pr",
+     "title": "Editorial #2833: Correct the split cost allocation and commitment discount examples",
+     "state": "merged",
+     "items": 3,
+     "comments": 3,
+     "statuses": 1,
+     "people": [
+      "ijurica",
+      "jpradocueva"
+     ],
+     "objects": [
+      "topic:commitment-discounts",
+      "topic:examples-commitment-discount-flexibility-examples",
+      "topic:split-cost-allocation-examples",
+      "topic:split-cost-allocation-field-mapping",
+      "column:CostAndUsage.AllocatedServiceName",
+      "column:CostAndUsage.EffectiveCost"
+     ],
+     "change": "merged",
+     "opened": false
+    },
+    {
+     "n": 2846,
+     "kind": "pr",
+     "title": "Editorial #2832: Correct the Contract Commitment and commitment program examples",
+     "state": "merged",
+     "items": 3,
+     "comments": 3,
+     "statuses": 1,
+     "people": [
+      "Matt-Cowsert",
+      "ijurica",
+      "jpradocueva"
+     ],
+     "objects": [
+      "topic:contract-commitments",
+      "topic:json-object-examples",
+      "column:ContractCommitment.ContractCommitmentApplicability",
+      "column:ContractCommitment.ContractCommitmentDiscountPercentage",
+      "column:ContractCommitment.ContractCommitmentPeriodEnd",
+      "column:ContractCommitment.ContractCommitmentPeriodStart"
+     ],
+     "change": "merged",
+     "opened": false
+    },
+    {
+     "n": 2881,
+     "kind": "pr",
+     "title": "Feedback #2783: Skip null values in the 1.5 CommitmentDiscount allowed-values rules",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 1,
+     "people": [
+      "flanakin",
+      "jpradocueva"
+     ],
+     "objects": [
+      "column:CostAndUsage.CommitmentDiscountStatus",
+      "column:CostAndUsage.CommitmentDiscountCategory",
+      "column:CostAndUsage.CapacityReservationStatus",
+      "attribute:CurrencyFormat",
+      "column:CostAndUsage.CommitmentDiscountId",
+      "column:CostAndUsage.ChargeCategory"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2845,
+     "kind": "pr",
+     "title": "AI #2735: Align SKU Price record wording across the SKU Price dataset",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 2,
+     "people": [
+      "kk09v",
+      "thecloudman"
+     ],
+     "objects": [
+      "topic:sku-price-examples",
+      "column:SkuPrice.SkuPriceCreated",
+      "column:SkuPrice.SkuPriceEligibility",
+      "column:SkuPrice.SkuPriceLastUpdated",
+      "dataset:SkuPrice"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2840,
+     "kind": "pr",
+     "title": "AI #2825: Add 1.5 Changelog",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert",
+      "jpradocueva"
+     ],
+     "objects": [
+      "column:CostAndUsage.SkuPriceId",
+      "dataset:ContractCommitment",
+      "column:CostAndUsage.ConsumedQuantity",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.ContractedUnitPrice",
+      "column:ContractCommitment.ContractCommitmentDurationType"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2830,
+     "kind": "pr",
+     "title": "AI #2825: Add 1.5 Contributors",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert",
+      "jpradocueva"
+     ],
+     "objects": [],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2826,
+     "kind": "pr",
+     "title": "Period and Update Date Filtering for DatasetConfiguration",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 0,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "attribute:DatasetConfiguration",
+      "column:SkuPrice.SkuPriceLastUpdated",
+      "dataset:SkuPrice",
+      "column:SkuPrice.SkuPriceEffectiveStart",
+      "dataset:CostAndUsage",
+      "column:SkuPrice.SkuPriceEffectiveEnd"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2908,
+     "kind": "issue",
+     "title": "[FR] Consider promoting row key to an attribute or column in each dataset",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 0,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "dataset:SkuPrice"
+     ],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2904,
+     "kind": "pr",
+     "title": "[ADMIN] Merge working_draft into candidate_recommendation (Editorial changes) - FOCUS v1.5 Release",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "jpradocueva"
+     ],
+     "objects": [
+      "topic:commitment-discounts",
+      "topic:contract-commitments",
+      "topic:examples-commitment-discount-flexibility-examples",
+      "topic:json-object-examples",
+      "topic:split-cost-allocation-examples",
+      "topic:split-cost-allocation-field-mapping"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2903,
+     "kind": "pr",
+     "title": "[ADMIN] FOCUS 1.5 Release - candidate_recommendation into main",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "jpradocueva"
+     ],
+     "objects": [
+      "topic:ai-model-billing-examples",
+      "topic:ai-model-identity-examples",
+      "topic:ai-prompt-caching-examples",
+      "topic:commitment-discounts",
+      "topic:commitment-program-eligibility-details-examples",
+      "topic:contract-commitments"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2887,
+     "kind": "issue",
+     "title": "[AI] Clarify relationship between BillingAccountId and ContractId",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "column:SkuPrice.ContractId",
+      "dataset:ContractCommitment",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.ContractApplied",
+      "column:CostAndUsage.BillingAccountId"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2870,
+     "kind": "pr",
+     "title": "Editorial #2835: Correct summary tables, glossary entries, labels, and links",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "jpradocueva"
+     ],
+     "objects": [
+      "dataset:ContractCommitment",
+      "column:CostAndUsage.SkuPriceDetails",
+      "dataset:CostAndUsage",
+      "column:InvoiceDetail.PaymentCurrency",
+      "dataset:InvoiceDetail",
+      "column:SkuPrice.PurchaseDurationType"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2807,
+     "kind": "issue",
+     "title": "[FR] Promote the SKU Price dataset to general availability",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "dataset:CostAndUsage",
+      "column:SkuPrice.ContractId",
+      "dataset:ContractCommitment",
+      "column:CostAndUsage.BillingAccountId",
+      "column:CostAndUsage.ContractedUnitPrice"
+     ],
+     "change": null,
+     "opened": false
+    }
+   ],
+   "cost": 0.10326,
+   "runs": 1,
+   "text": null,
+   "failed": true
+  },
   {
    "id": "2026-12-03",
    "from": "2026-12-01T09:02:17Z",

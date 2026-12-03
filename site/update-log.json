@@ -1,6 +1,174 @@
 {
  "runs": [
   {
+   "at": "2026-12-03T20:25:38Z",
+   "task": "open-requests",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "threads": 251,
+   "kept": 250,
+   "attempted": 1,
+   "first_pass": 1,
+   "escalated": 0,
+   "escalated_passed": 0,
+   "failed": 0,
+   "escalated_pct": 0.0,
+   "left": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 938,
+     "output": 1531,
+     "cost": 0.0009,
+     "price": [
+      0.1,
+      0.5
+     ]
+    }
+   },
+   "cost": 0.0009,
+   "estimate": {
+    "input": 1136,
+    "output": 2082,
+    "cost": 0.0013
+   },
+   "escalations": [],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/47193964373"
+  },
+  {
+   "at": "2026-12-03T20:24:54Z",
+   "task": "daily",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "reviewer": "claude-haiku-5-5",
+   "days": 1,
+   "threads": 17,
+   "items": 47,
+   "attempted": 1,
+   "first_pass": 0,
+   "escalated": 1,
+   "escalated_passed": 0,
+   "failed": 1,
+   "escalated_pct": 100.0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 52157,
+     "output": 13391,
+     "cost": 0.0119,
+     "price": [
+      0.1,
+      0.5
+     ]
+    },
+    "claude-sonnet-5-5": {
+     "input": 35319,
+     "output": 2071,
+     "cost": 0.0913,
+     "price": [
+      2.0,
+      10.0
+     ]
+    }
+   },
+   "cost": 0.1033,
+   "estimate": {
+    "input": 44150,
+    "output": 4195,
+    "cost": 0.0141
+   },
+   "escalations": [
+    {
+     "key": "2026-12-04",
+     "title": "Daily summary for 4 December 2026",
+     "result": "failed",
+     "tries": [
+      {
+       "model": "claude-haiku-5-5",
+       "try": 1,
+       "input": 17091,
+       "output": 7603,
+       "cost": 0.00551,
+       "problems": [
+        "it uses a filler phrase; say what a thread is waiting on, or nothing (\"is still open.\")"
+       ]
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "try": 2,
+       "input": 18207,
+       "output": 3975,
+       "cost": 0.00381,
+       "review": {
+        "model": "claude-haiku-5-5",
+        "input": 16859,
+        "output": 1813,
+        "cost": 0.00259
+       },
+       "problems": [
+        "fact check: \"#2869 (Correct metadata links, key names, and examples) and #2881 (Skip null values in the 1.5 CommitmentDiscount allowed-values rules) have three approvals each.\": #2869 has four approvals, not three. Its approvals went 2 → 3 (s7367571613) and then 3 → 4 (s7384640911), and the background lists four approvers (flanakin, finops-DaveMoreau, jpradocueva, ijurica). Only #2881 has three approvals."
+       ]
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 1,
+       "input": 17090,
+       "output": 1036,
+       "cost": 0.04454,
+       "problems": [
+        "give the title in brackets the first time you mention #2904, as \"#2904 (Merge working_draft into candidate_recommendation (Editorial changes) - FOCUS v1.5 Release)\""
+       ]
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 2,
+       "input": 18229,
+       "output": 1035,
+       "cost": 0.04681,
+       "problems": [
+        "give the title in brackets the first time you mention #2900, as \"#2900 (Remove dependency loop from 1.5 Requirements Model)\""
+       ]
+      }
+     ],
+     "cost": 0.10326
+    }
+   ],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/47193964373"
+  },
+  {
+   "at": "2026-12-03T20:23:48Z",
+   "task": "recent",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "threads": 63,
+   "kept": 43,
+   "attempted": 20,
+   "first_pass": 20,
+   "escalated": 0,
+   "escalated_passed": 0,
+   "failed": 0,
+   "escalated_pct": 0.0,
+   "partly": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 153746,
+     "output": 119235,
+     "cost": 0.075,
+     "price": [
+      0.1,
+      0.5
+     ]
+    }
+   },
+   "cost": 0.075,
+   "escalations": [],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/47193964373"
+  },
+  {
    "at": "2026-12-03T19:49:45Z",
    "task": "summaries",
    "model": "claude-haiku-5-5",
