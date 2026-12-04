@@ -422,6 +422,7 @@
   .dy-threads .tag { margin: 0 0 0 6px; }
   .dy-threads .tag.ch-merged, .dy-threads .tag.ch-completed { color: var(--ok); border-color: var(--ok); }
   .dy-threads .who { color: var(--muted); font-size: 12px; }
+  .dy-threads .tree li { padding: 0; border-top: 0; } /* a failed day's items under each thread */
   #recent-back { margin: 0 0 10px; position: sticky; top: 8px; z-index: 5; width: fit-content; }
   #recent:has(#recent-back:not([hidden])) .rc { scroll-margin-top: 52px; } /* the card opened clears the button */
   #recent-back button { border: 1px solid var(--accent); background: var(--panel); color: var(--fg); border-radius: 14px; padding: 4px 12px;
@@ -2860,10 +2861,20 @@ function dayCost(d) {
   return `<div class="dy-cost">Cost to write: US$${d.cost.toFixed(4)}${runs}</div>`;
 }
 
-function dayCard(d, latest, inWindow, titles, panels) {
+// A thread's comments and reviews in a day, as Most recent updates gives them (each with its one-line summary): what a
+// day whose summary failed shows instead, while recent.json still covers it.
+function dayItems(d, rt) {
+  const evs = rt ? rt.events.filter((e) => e.kind !== 'status' && e.at > d.from && e.at <= d.to) : [];
+  return evs.length ? `<ol class="tree">${evs.map((e) => `<li>${recentEvent(rt, e)}</li>`).join('')}</ol>` : '';
+}
+
+function dayCard(d, latest, inWindow, titles, panels, recent) {
   const first = d.text ? dayPeek(d, titles, d.text.split(/(?<=[.?!])\s/)[0]) : '';
+  const items = d.failed && recent && d.from >= recent.since; // the next run tries such a day again
+  const byN = items ? new Map(recent.threads.map((t) => [t.number, t])) : null;
   const body = d.text ? `<div class="dy-text">${dayText(d, inWindow, titles, panels)}</div>`
-    : d.failed ? '<p class="dy-note">No summary for this day: what was written didn\'t pass the lab\'s checks, so it isn\'t shown. The threads are listed below, and the next run tries again.</p>'
+    : items ? '<p class="dy-note">No summary for this day: the one written didn\'t pass the lab\'s checks, so it isn\'t shown, and the next run tries again. Until then, each thread below lists its comments and reviews from the day, with the one-line summary of each that Most recent updates shows.</p>'
+    : d.failed ? '<p class="dy-note">No summary for this day: what was written didn\'t pass the lab\'s checks, so it isn\'t shown. The threads are listed below.</p>'
     : '<p class="dy-note">Nothing new: nobody opened, commented on or reviewed a thread, and nothing was merged or closed.</p>';
   const rows = d.threads.map((t) => {
     const num = threadLink(t.n, '', inWindow, panels);
@@ -2871,9 +2882,9 @@ function dayCard(d, latest, inWindow, titles, panels) {
       t.change ? `<span class="tag ch-${escapeHtml(DY_CHANGE[t.change] || 'closed').replace(/ /g, '-')}">${escapeHtml(DY_CHANGE[t.change] || t.change)}</span>` : ''].join('');
     const what = !t.comments ? '' : t.comments === 1 ? '1 comment or review' : `${t.comments} comments and reviews`;
     const who = t.people.length ? `${what} · ${t.people.map(escapeHtml).join(', ')}` : what;
-    return `<li>${num} ${escapeHtml(t.title)}${tags}${who ? `<div class="who">${who}</div>` : ''}</li>`;
+    return `<li>${num} ${escapeHtml(t.title)}${tags}${who ? `<div class="who">${who}</div>` : ''}${items ? dayItems(d, byN.get(t.n)) : ''}</li>`;
   }).join('');
-  const list = d.threads.length ? `<details class="dy-threads"${latest ? ' open' : ''}><summary>${
+  const list = d.threads.length ? `<details class="dy-threads"${latest || items ? ' open' : ''}><summary>${
     d.threads.length === 1 ? 'The thread' : `The ${d.threads.length} threads`}, busiest first</summary><ul>${rows}</ul></details>` : '';
   const note = d.background ? '<p class="dy-note">Written afterwards, with each thread\'s earlier comments as background.</p>' : '';
   return `<details class="dy" id="daily-${escapeHtml(d.id)}" data-day="${escapeHtml(d.id)}"${latest ? ' open' : ''}>
@@ -2901,7 +2912,7 @@ async function renderDaily() {
     updates, or else the panel in the lab that lists it; one the lab has nothing on opens on GitHub (↗).`;
   const panels = ssIndex ? ssIndex.threads : null;
   const open = new Set([...document.querySelectorAll('#daily-list .dy[open]')].map((x) => x.dataset.day));
-  $('daily-list').innerHTML = d.days.map((x, k) => dayCard(x, k === 0, inWindow, titles, panels)).join('');
+  $('daily-list').innerHTML = d.days.map((x, k) => dayCard(x, k === 0, inWindow, titles, panels, r)).join('');
   if (open.size) document.querySelectorAll('#daily-list .dy').forEach((x) => { x.open = open.has(x.dataset.day); }); // as the reader left them
   // Which threads have a panel comes from the search index (1.6 MB), so the days show first and their links are
   // redrawn once it has loaded; the site search uses the same copy.

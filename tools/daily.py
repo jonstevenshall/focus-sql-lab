@@ -27,8 +27,10 @@ Each summary is written by Claude Haiku 5.5 (high effort) and must pass the chec
 passes (common.problems), and those of a daily summary: every thread named by its number, no thread number that isn't
 in the material, a length that fits the day. A text that passes is then fact-checked against the material by a second
 call, which returns only errors of substance, each quoting the summary. A text that fails either gets one retry naming
-what failed; one that fails twice goes to Claude Sonnet 5.5 for two more tries. A day that fails on both is listed
-with its threads and no summary, and is tried again on the next run while recent.json still covers it.
+what failed; one that fails twice goes to Claude Sonnet 5.5 for two more tries. A thread title missing at a thread's
+first mention isn't a failure: the script adds it (add_titles). A day that fails on both is listed with its threads and
+no summary (the page shows each thread's items from recent.json instead), and is tried again on the next run while
+recent.json still covers it.
 """
 import datetime
 import json
@@ -160,6 +162,40 @@ def without_titles(text, titles):
     """The text with each "(title)" after a thread number taken out: what the length and wording checks count."""
     for n, t in titles.items():
         text = text.replace(f"#{n} ({t})", f"#{n}")
+    return text
+
+
+def bracket_end(s, i):
+    """The index of the ")" that closes the "(" at s[i], counting nested brackets; None if it isn't closed."""
+    depth = 0
+    for k in range(i, len(s)):
+        depth += {"(": 1, ")": -1}.get(s[k], 0)
+        if depth == 0:
+            return k
+    return None
+
+
+def add_titles(text, threads):
+    """The text with each of the day's threads titled at its first mention, as the checks require: where the model left
+    that mention bare, or gave a shortened title in brackets, the script puts in the title itself (the page would add it
+    anyway), so a missing title doesn't cost a retry. A mention inside brackets (in another thread's title) is skipped."""
+    titles = src_titles(threads)
+    for r in threads:
+        n, t = r["n"], titles[r["n"]]
+        if not t or f"#{n} ({t})" in text:
+            continue
+        for m in re.finditer(rf"(?<![\w&/])#{n}\b", text):
+            if text[:m.start()].count("(") > text[:m.start()].count(")"):
+                continue
+            at = m.end()
+            if not text.startswith(" (", at):
+                text = f"{text[:at]} ({t}){text[at:]}"
+            else:
+                close = bracket_end(text, at + 1)
+                given = norm(text[at + 2:close]) if close else ""
+                if given and norm(t).startswith(given):
+                    text = f"{text[:at]} ({t}){text[close + 1:]}"
+            break
     return text
 
 
@@ -468,7 +504,7 @@ def attempt(model_, settings, src, threads, tries, newest):
         r = client.messages.create(model=model_, max_tokens=settings["max_tokens"], system=RULES, messages=messages,
                                    thinking=settings["thinking"], output_config={"effort": settings["effort"]})
         spend.add(model_, r.usage)
-        text = "".join(b.text for b in r.content if b.type == "text").strip()
+        text = add_titles("".join(b.text for b in r.content if b.type == "text").strip(), threads)
         entry = {"model": model_, "try": n, "input": r.usage.input_tokens, "output": r.usage.output_tokens,
                  "cost": call_cost(model_, r.usage)}
         if r.stop_reason != "end_turn":
