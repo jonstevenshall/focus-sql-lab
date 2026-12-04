@@ -1,17 +1,17 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-12-03T20:15:34Z",
+ "generated_at": "2026-12-04T11:43:40Z",
  "days": [
   {
    "id": "2026-12-04",
    "from": "2026-12-02T15:43:28Z",
-   "to": "2026-12-03T20:15:34Z",
+   "to": "2026-12-04T11:43:40Z",
    "counts": {
-    "items": 47,
-    "threads": 17,
+    "items": 52,
+    "threads": 18,
     "people": 8,
     "opened": 1,
-    "merged": 2,
+    "merged": 11,
     "closed": 0
    },
    "threads": [
@@ -46,7 +46,7 @@
      "n": 2880,
      "kind": "pr",
      "title": "Editorial #2836: Correct casing, IDs, and links in 1.5 requirement text",
-     "state": "open",
+     "state": "merged",
      "items": 7,
      "comments": 7,
      "statuses": 1,
@@ -64,14 +64,14 @@
       "column:CostAndUsage.HostProviderName",
       "column:CostAndUsage.InvoiceDetailId"
      ],
-     "change": null,
+     "change": "merged",
      "opened": false
     },
     {
      "n": 2896,
      "kind": "pr",
      "title": "AI #2460: Remove dependency loop from 1.5 Requirements Model",
-     "state": "open",
+     "state": "merged",
      "items": 5,
      "comments": 5,
      "statuses": 3,
@@ -89,14 +89,14 @@
       "dataset:CostAndUsage",
       "column:CostAndUsage.ServiceProviderName"
      ],
-     "change": null,
+     "change": "merged",
      "opened": false
     },
     {
      "n": 2869,
      "kind": "pr",
      "title": "Editorial #2834: Correct metadata links, key names, and examples",
-     "state": "open",
+     "state": "merged",
      "items": 4,
      "comments": 4,
      "statuses": 2,
@@ -113,7 +113,7 @@
       "dataset:ContractCommitment",
       "dataset:CostAndUsage"
      ],
-     "change": null,
+     "change": "merged",
      "opened": false
     },
     {
@@ -164,10 +164,78 @@
      "opened": false
     },
     {
+     "n": 2848,
+     "kind": "pr",
+     "title": "AI #2847: Restructure the Editorial Guidelines and align the AGENTS.md grouping",
+     "state": "open",
+     "items": 3,
+     "comments": 3,
+     "statuses": 0,
+     "people": [
+      "jpradocueva"
+     ],
+     "objects": [
+      "column:CostAndUsage.BilledCost",
+      "column:CostAndUsage.ChargeCategory",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.CommitmentDiscountId",
+      "column:CostAndUsage.ContractedCost",
+      "column:SkuPrice.ContractId"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2904,
+     "kind": "pr",
+     "title": "[ADMIN] Merge working_draft into candidate_recommendation (Editorial changes) - FOCUS v1.5 Release",
+     "state": "merged",
+     "items": 2,
+     "comments": 2,
+     "statuses": 1,
+     "people": [
+      "jpradocueva",
+      "mike-finopsorg"
+     ],
+     "objects": [
+      "topic:commitment-discounts",
+      "topic:contract-commitments",
+      "topic:examples-commitment-discount-flexibility-examples",
+      "topic:json-object-examples",
+      "topic:metadata-examples",
+      "topic:split-cost-allocation-examples"
+     ],
+     "change": "merged",
+     "opened": false
+    },
+    {
+     "n": 2903,
+     "kind": "pr",
+     "title": "[ADMIN] FOCUS 1.5 Release - candidate_recommendation into main",
+     "state": "merged",
+     "items": 2,
+     "comments": 2,
+     "statuses": 1,
+     "people": [
+      "jpradocueva",
+      "mike-finopsorg"
+     ],
+     "objects": [
+      "topic:ai-model-billing-examples",
+      "topic:ai-model-identity-examples",
+      "topic:ai-prompt-caching-examples",
+      "topic:commitment-discounts",
+      "topic:commitment-program-eligibility-details-examples",
+      "topic:contract-commitments"
+     ],
+     "change": "merged",
+     "opened": false
+    },
+    {
      "n": 2881,
      "kind": "pr",
      "title": "Feedback #2783: Skip null values in the 1.5 CommitmentDiscount allowed-values rules",
-     "state": "open",
+     "state": "merged",
      "items": 2,
      "comments": 2,
      "statuses": 1,
@@ -183,7 +251,46 @@
       "column:CostAndUsage.CommitmentDiscountId",
       "column:CostAndUsage.ChargeCategory"
      ],
-     "change": null,
+     "change": "merged",
+     "opened": false
+    },
+    {
+     "n": 2840,
+     "kind": "pr",
+     "title": "AI #2825: Add 1.5 Changelog",
+     "state": "merged",
+     "items": 2,
+     "comments": 2,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert",
+      "jpradocueva"
+     ],
+     "objects": [
+      "column:CostAndUsage.SkuPriceId",
+      "dataset:ContractCommitment",
+      "column:CostAndUsage.ConsumedQuantity",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.ContractedUnitPrice",
+      "column:ContractCommitment.ContractCommitmentDurationType"
+     ],
+     "change": "merged",
+     "opened": false
+    },
+    {
+     "n": 2830,
+     "kind": "pr",
+     "title": "AI #2825: Add 1.5 Contributors",
+     "state": "merged",
+     "items": 2,
+     "comments": 2,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert",
+      "jpradocueva"
+     ],
+     "objects": [],
+     "change": "merged",
      "opened": false
     },
     {
@@ -205,45 +312,6 @@
       "column:SkuPrice.SkuPriceLastUpdated",
       "dataset:SkuPrice"
      ],
-     "change": null,
-     "opened": false
-    },
-    {
-     "n": 2840,
-     "kind": "pr",
-     "title": "AI #2825: Add 1.5 Changelog",
-     "state": "open",
-     "items": 2,
-     "comments": 2,
-     "statuses": 0,
-     "people": [
-      "Matt-Cowsert",
-      "jpradocueva"
-     ],
-     "objects": [
-      "column:CostAndUsage.SkuPriceId",
-      "dataset:ContractCommitment",
-      "column:CostAndUsage.ConsumedQuantity",
-      "dataset:CostAndUsage",
-      "column:CostAndUsage.ContractedUnitPrice",
-      "column:ContractCommitment.ContractCommitmentDurationType"
-     ],
-     "change": null,
-     "opened": false
-    },
-    {
-     "n": 2830,
-     "kind": "pr",
-     "title": "AI #2825: Add 1.5 Contributors",
-     "state": "open",
-     "items": 2,
-     "comments": 2,
-     "statuses": 0,
-     "people": [
-      "Matt-Cowsert",
-      "jpradocueva"
-     ],
-     "objects": [],
      "change": null,
      "opened": false
     },
@@ -270,6 +338,28 @@
      "opened": false
     },
     {
+     "n": 2870,
+     "kind": "pr",
+     "title": "Editorial #2835: Correct summary tables, glossary entries, labels, and links",
+     "state": "merged",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "jpradocueva"
+     ],
+     "objects": [
+      "dataset:ContractCommitment",
+      "column:CostAndUsage.SkuPriceDetails",
+      "dataset:CostAndUsage",
+      "column:InvoiceDetail.PaymentCurrency",
+      "dataset:InvoiceDetail",
+      "column:SkuPrice.PurchaseDurationType"
+     ],
+     "change": "merged",
+     "opened": false
+    },
+    {
      "n": 2908,
      "kind": "issue",
      "title": "[FR] Consider promoting row key to an attribute or column in each dataset",
@@ -285,50 +375,6 @@
      ],
      "change": null,
      "opened": true
-    },
-    {
-     "n": 2904,
-     "kind": "pr",
-     "title": "[ADMIN] Merge working_draft into candidate_recommendation (Editorial changes) - FOCUS v1.5 Release",
-     "state": "open",
-     "items": 1,
-     "comments": 1,
-     "statuses": 0,
-     "people": [
-      "jpradocueva"
-     ],
-     "objects": [
-      "topic:commitment-discounts",
-      "topic:contract-commitments",
-      "topic:examples-commitment-discount-flexibility-examples",
-      "topic:json-object-examples",
-      "topic:split-cost-allocation-examples",
-      "topic:split-cost-allocation-field-mapping"
-     ],
-     "change": null,
-     "opened": false
-    },
-    {
-     "n": 2903,
-     "kind": "pr",
-     "title": "[ADMIN] FOCUS 1.5 Release - candidate_recommendation into main",
-     "state": "open",
-     "items": 1,
-     "comments": 1,
-     "statuses": 0,
-     "people": [
-      "jpradocueva"
-     ],
-     "objects": [
-      "topic:ai-model-billing-examples",
-      "topic:ai-model-identity-examples",
-      "topic:ai-prompt-caching-examples",
-      "topic:commitment-discounts",
-      "topic:commitment-program-eligibility-details-examples",
-      "topic:contract-commitments"
-     ],
-     "change": null,
-     "opened": false
     },
     {
      "n": 2887,
@@ -348,28 +394,6 @@
       "dataset:CostAndUsage",
       "column:CostAndUsage.ContractApplied",
       "column:CostAndUsage.BillingAccountId"
-     ],
-     "change": null,
-     "opened": false
-    },
-    {
-     "n": 2870,
-     "kind": "pr",
-     "title": "Editorial #2835: Correct summary tables, glossary entries, labels, and links",
-     "state": "open",
-     "items": 1,
-     "comments": 1,
-     "statuses": 0,
-     "people": [
-      "jpradocueva"
-     ],
-     "objects": [
-      "dataset:ContractCommitment",
-      "column:CostAndUsage.SkuPriceDetails",
-      "dataset:CostAndUsage",
-      "column:InvoiceDetail.PaymentCurrency",
-      "dataset:InvoiceDetail",
-      "column:SkuPrice.PurchaseDurationType"
      ],
      "change": null,
      "opened": false
@@ -397,10 +421,30 @@
      "opened": false
     }
    ],
-   "cost": 0.10326,
-   "runs": 1,
-   "text": null,
-   "failed": true
+   "cost": 0.11252,
+   "runs": 2,
+   "text": "#2896 (Remove dependency loop from 1.5 Requirements Model) merged on 3 December after five approvals, and Matt-Cowsert said it will be the 1.5 loop fix. kk09v had approved it, calling its dependencies not ideal but good enough to ship 1.5. The alternative #2900 (Remove dependency loop from 1.5 Requirements Model) stays open. finops-DaveMoreau requested changes on it because the loop remained, falling only from 36 rules to 26. mike-finopsorg then pushed a commit adding ChargeCategory dependencies to about 29 rules and approved, and Matt-Cowsert moved #2900 to v1.6 so that commit can be reviewed later. kk09v said they would return it to draft.\n\nThe Members' call on 3 December approved a run of pull requests without objections or abstentions, as jpradocueva reported on each. #2880 (Correct casing, IDs, and links in 1.5 requirement text) merged after Matt-Cowsert linked the glossary term allocated method, as finops-DaveMoreau suggested, and left the AllocatedMethodId pairing for 1.6. #2869 (Correct metadata links, key names, and examples), #2853 (Correct the split cost allocation and commitment discount examples), #2846 (Correct the Contract Commitment and commitment program examples), #2881 (Skip null values in the 1.5 CommitmentDiscount allowed-values rules) and #2870 (Correct summary tables, glossary entries, labels, and links) also merged. #2840 (Add 1.5 Changelog) merged after Matt-Cowsert listed four late commits and asked for a second look at its Migration Compatible list. #2830 (Add 1.5 Contributors) merged with one held entry now added after its CLA steps finished. The release PRs #2904 (Merge working_draft into candidate_recommendation (Editorial changes) - FOCUS v1.5 Release) and #2903 (FOCUS 1.5 Release - candidate_recommendation into main) merged too.\n\n#2848 (Restructure the Editorial Guidelines and align the AGENTS.md grouping), ijurica's open draft, drew three inline comments from jpradocueva on 4 December, including a proposal to remove the Display Names Usage rule, which conflicts with a MUST rule. No reply is recorded yet. #2845 (Align SKU Price record wording across the SKU Price dataset) has five approvals and no merge yet. flanakin's follow-ups on #2826 (Period and Update Date Filtering for DatasetConfiguration) drop a PeriodStart default when UpdatedSince is set. flanakin also opened #2908 (Consider promoting row key to an attribute or column in each dataset) to propose promoting the row key, with three open questions and no comments yet.\n\nOn the SKU Price side, flanakin recorded TF2's 2 December decisions on #2807 (Promote the SKU Price dataset to general availability) and #2887 (Clarify relationship between BillingAccountId and ContractId): add ContractId to Cost and Usage, create a minimal Contract dataset, and treat the contract-to-billing-account link as many-to-many. Follow-ups on #2807 are due 9 December.",
+   "written_by": "claude-haiku-5-5",
+   "titles": {
+    "2807": "[FR] Promote the SKU Price dataset to general availability",
+    "2826": "Period and Update Date Filtering for DatasetConfiguration",
+    "2830": "AI #2825: Add 1.5 Contributors",
+    "2840": "AI #2825: Add 1.5 Changelog",
+    "2845": "AI #2735: Align SKU Price record wording across the SKU Price dataset",
+    "2846": "Editorial #2832: Correct the Contract Commitment and commitment program examples",
+    "2848": "AI #2847: Restructure the Editorial Guidelines and align the AGENTS.md grouping",
+    "2853": "Editorial #2833: Correct the split cost allocation and commitment discount examples",
+    "2869": "Editorial #2834: Correct metadata links, key names, and examples",
+    "2870": "Editorial #2835: Correct summary tables, glossary entries, labels, and links",
+    "2880": "Editorial #2836: Correct casing, IDs, and links in 1.5 requirement text",
+    "2881": "Feedback #2783: Skip null values in the 1.5 CommitmentDiscount allowed-values rules",
+    "2887": "[AI] Clarify relationship between BillingAccountId and ContractId",
+    "2896": "AI #2460: Remove dependency loop from 1.5 Requirements Model",
+    "2900": "AI #2460: Remove dependency loop from 1.5 Requirements Model",
+    "2903": "[ADMIN] FOCUS 1.5 Release - candidate_recommendation into main",
+    "2904": "[ADMIN] Merge working_draft into candidate_recommendation (Editorial changes) - FOCUS v1.5 Release",
+    "2908": "[FR] Consider promoting row key to an attribute or column in each dataset"
+   }
   },
   {
    "id": "2026-12-03",
