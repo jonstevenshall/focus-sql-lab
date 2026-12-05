@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-04T11:48:17Z",
+ "checked_at": "2026-12-05T02:00:44Z",
  "wide": 15,
  "counts": {
   "open": 344,
@@ -462,8 +462,8 @@
    "reviews": 0,
    "summary": "Issue #972, opened by Matt-Cowsert in May 2025, asks FOCUS to add optional carbon, power and water columns beside cost and usage, at resource and region level. Two recent comments have no maintainer reply yet. guillermollopis narrows the idea to AI token rows, proposing estimated kWh and location-based kg CO2e plus a provenance field stating method and grid basis, so modelled values are labelled as estimates. seanmcilroy29, for the Green Software Foundation, asks FOCUS to reuse its SCI, SWI and SEI definitions through an ISO reference rather than define its own, and suggests a supplemental dataset as an option to optional columns. Both are constructive and offer collaboration. Open questions on placement, default basis and energy unit have no answers yet, so the thread seems early and waiting on working group direction.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "973": {
    "number": 973,
@@ -515,7 +515,7 @@
    "reviews": 0,
    "summary": "Matt-Cowsert opened this feature request for a normalized recommendations dataset, because practitioners receive optimization recommendations such as rightsizing and commitment purchases from many providers in different formats; eleven organizations backed it. In 2026 the work moved to task force 2 through #2444, and the thread recorded decisions there: evaluation period start and end columns with duration deferred, past-participle date column names, and RecommendationProviderName in place of DataGeneratorName. flanakin and rileyjenk disagreed over resource configuration columns, and the scope was trimmed before initial Member review in September 2026. In October 2026 maintainers moved the dataset and its supported feature, #2583, to the 1.6 cycle for lack of consensus on its shape and names. The request remained open.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "977": {
    "number": 977,
@@ -1251,7 +1251,7 @@
    "reviews": 0,
    "summary": "Matt-Cowsert opened this request because practitioners could not tell which charges can be tagged or where a tag value came from. With kk09v and qquigley as sponsors and work starting in 1.4, TF-2 widened it from resource to charge tagging after cnharris10 noted SaaS tags without resources, and ruled out SKUs as the basis. From eleven candidate structures the group chose a key-driven TagDetails column alongside Tags, after kk09v's BigQuery tests, drafted as #1904. An AWS test showed data growing seven to eight times, tying it to column selection (#1091). In March 2026 shawnalpay opposed adding Recommended columns; maintainers found little support for #1904 as written, felt the scope had grown without re-review, and believed time had run out in the release.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "1133": {
    "number": 1133,
@@ -1591,7 +1591,7 @@
    "reviews": 0,
    "summary": "shawnalpay asked that ListUnitPrice and ListCost requirements say which pricing tier they reflect, because AWS fills them from the highest tier, inflating savings. cnharris10 asked about negotiated tiers, which udam-stitcher said affect only contracted prices. udam-stitcher also noted a contradiction in the issue text and argued list price should follow the row's SKU Price ID, so existing rules may already cover tiers. It remained open, last discussed in November 2025.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "1687": {
    "number": 1687,
@@ -2111,7 +2111,7 @@
    "reviews": 0,
    "summary": "shawnalpay asked to make Mandatory columns such as HostProviderName, ListCost and ContractedCost conditional so flat-fee SaaS and other non-cloud vendors could conform without inventing data. Earlier pull requests closed unmerged, and in 2026 the work narrowed to a contributor rubric for classifying new columns as Mandatory or Conditional (#2604), deferring existing columns to 1.6. In November 2026 the request, still open, went back to Seeking Champion for 1.6.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "2371": {
    "number": 2371,
@@ -2253,7 +2253,7 @@
    "reviews": 0,
    "summary": "Matt-Cowsert proposed a FOCUS property distinguishing globally routed from region-pinned prices, mainly driven by AI model serving. The group debated its name and its link to the SKU Price dataset, with flanakin and ijurica raising naming and consistency concerns. On 23 September 2026 PR #2613 was postponed to the 1.6 cycle, and by 7 October 2026 no one had volunteered to take it up. The issue remains open.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "2418": {
    "number": 2418,
@@ -2287,7 +2287,7 @@
    "reviews": 0,
    "summary": "Matt-Cowsert opened this request on 2 June 2026 to distinguish AI inference processing tiers, such as Standard, Priority and Batch, which are priced differently. At the 3 June 2026 Task Force 2 meeting it was kept separate from #2018, and its inclusion in 1.5 was left open. On 15 November 2026 thecloudman volunteered as champion and opened #2873, proposing a ProcessingTier property. The thread doesn't record the outcome.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "2444": {
    "number": 2444,
@@ -2304,7 +2304,7 @@
    "files": 36,
    "summary": "qquigley proposed a Recommendation dataset, toward #975, to normalize optimization recommendations such as rightsizing and commitment purchases across providers and join them to Cost and Usage data. Matt-Cowsert asked what anchors a recommendation when ResourceId is null, and tfcross, flanakin, ijurica and kk09v requested further columns and statuses; the group widened the scope beyond cost. flanakin wanted the resource configuration columns folded into a JSON RecommendationDetails column, while rileyjenk wanted them kept. Task force 2 renamed Currency to RecommendationCurrency after shawnalpay asked for a prefix. Merges with working_draft dropped and then duplicated a section of data_model.md, and thecloudman found links that would break; these were fixed. shawnalpay named two threads as blocking in September 2026, and the pull request was still open after its October 2026 activity.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "2447": {
    "number": 2447,
@@ -2339,7 +2339,7 @@
    "files": 9,
    "summary": "finops-DaveMoreau proposed extending the Dataset Configuration attribute for #2415 so data generators could offer optional, higher-cardinality detail for documented parts of a dataset, which practitioners could select. ijurica argued the mapping from a chosen detail level to columns must be deterministic and raised aggregating records when high-cardinality columns are left out. The task force dropped the granularity framing for an opt-in documented by FOCUS dimensions, later renamed scoped detail, and ijurica explained split cost allocation as a narrower subset. Matt-Cowsert's reviews flagged undefined terms, which led to glossary entries, and how detail columns interact with column selection. ijurica's renames to detail variant and detail representation were adopted, qquigley kept Version Introduced at 1.4, and jpradocueva proposed restating requirements as checkable states. It remained open, last active in August 2026.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "2487": {
    "number": 2487,
@@ -2355,8 +2355,8 @@
    "reviews": 0,
    "summary": "This request asks FOCUS to standardize how reasoning tokens, the internal thinking tokens used by models such as OpenAI o-series, Gemini 2.5 and Claude extended thinking, are represented. Some providers bill them as a separate meter, others fold them into output tokens with no label, so practitioners cannot see how much spend is reasoning. Options are separate charge rows or a SkuPriceDetails property, with success measured by filtering by token type and comparing reasoning share across providers. The only recent activity is a comment from rtoffolo of Tier Zero Solutions, who supports the revised criteria, especially being able to tell whether output charges include reasoning tokens, and would back inclusion in 1.6. No objections or maintainer replies appear yet, so the thread looks early and lightly reviewed, and it is unclear whether it will make 1.6.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2488": {
    "number": 2488,
@@ -2444,7 +2444,7 @@
    "reviews": 0,
    "summary": "Matt-Cowsert opened this enhancement request in July 2026 so FOCUS can separate charges for one AI model priced at a long-context rate from standard-rate charges. In November 2026, jerrysr99 reported 24 models across six providers priced by prompt size and took the work on. Task Force 1 later swapped PR #2871's numeric bounds for one String value. The thread does not record the outcome; it remains open.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "2540": {
    "number": 2540,
@@ -2571,7 +2571,7 @@
    "files": 7,
    "summary": "Matt-Cowsert opened #2613 on 10 August 2026 to implement FR #2414 by adding a FOCUS-defined region scope property to SkuPriceDetails, with example values \"Global\", \"Regional\" and \"DataZone\", a footnote separating it from RegionId and Redundancy, and an appendix example. It was drafted as ServingScope.\n\nReviewers questioned the name: flanakin and marc-perreaut found \"serving\" unclear, and udam-stitcher and mike-finopsorg backed GeographicScope. ijurica wanted pricing framing dropped, and qquigley objected to an undefined population rule. Matt-Cowsert amended the footnote and argued PricingRegionId cannot close the gap. After flanakin's research (#2672), RegionScope was settled on 17 September, and #2667 merged into the branch on 23 September. jpradocueva's validation passed. On 18 November, jerrysr99 asked whether SKU versus SKU Price placement should be decided once. The PR remains open.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "2635": {
    "number": 2635,
@@ -2642,7 +2642,7 @@
    "files": 57,
    "summary": "rileyjenk proposed example custom columns, with CSV data, for the SKU Price dataset appendix as part of #2807. Matt-Cowsert requested changes because the branch had fallen behind and its rate card edits would undo later fixes, beau-finopsorg flagged conflicts and an unedited description, and flanakin asked whether the columns duplicated existing SkuPriceDetails properties. It remained open as of September 2026, with conflicts and a change request outstanding.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "2654": {
    "number": 2654,
@@ -2966,7 +2966,7 @@
    "reviews": 0,
    "summary": "thecloudman opened issue #2712 on 22 September 2026 because the AllocatedRatio requirements do not state what time period the ratio covers. On 29 September 2026, Matt-Cowsert rewrote the problem statement and success criteria. On 8 October 2026, thecloudman was recorded as planning the change for the 1.6 cycle, and pull request #2713 was assigned to them. The issue remains open with no merge recorded.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "2713": {
    "number": 2713,
@@ -2983,7 +2983,7 @@
    "files": 3,
    "summary": "Pull request #2713, opened as a draft by thecloudman on 22 September 2026, resolves #2712 by stating the charge period over which AllocatedRatio applies. It ties both requirements to the allocated charge's ChargePeriodStart and ChargePeriodEnd and adds an informative note on finer-grained calculation. The author expects the wording may change once #2515 and #2578 settle the origin-row model. The thread is still open and records no outcome.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "2715": {
    "number": 2715,
@@ -3162,8 +3162,8 @@
    "reviews": 0,
    "summary": "The request asks Unit Format to accept magnitude abbreviations, so a per-million token price reads as 1M Tokens rather than 1000000 Tokens. The aim is that practitioners can spot a unit's scale at a glance and generators can carry AWS and Microsoft style units into FOCUS data unchanged. Task Force 1 agreed the principle in September 2026. In the last two weeks, Matt-Cowsert said the practical application needs refinement before estimation starts. kk09v raised doubts: M can mean thousand or million, billion differs between short and long scale, and numbers are easier to parse as strings. kk09v suggested scientific notation such as 1E9 instead, which avoids local numbering conventions but not dozen or gross. The goal seems accepted, but the notation is unsettled and no one has picked a form. The thread looks stalled until that refinement happens.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2733": {
    "number": 2733,
@@ -3197,7 +3197,7 @@
    "reviews": 0,
    "summary": "Matt-Cowsert opened this issue on 30 September 2026 to fix six lines in the SKU Price dataset and examples that call a single record the SKU Price, per #2725. It proposed \"SKU Price record\" in informative text and \"SkuPrice record\" in requirements. A 26 October 2026 comment by Matt-Cowsert said maintainers agreed to defer the work to the 1.6 cycle instead of the 1.5 review. The issue was still open.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "2737": {
    "number": 2737,
@@ -3267,7 +3267,7 @@
    "reviews": 0,
    "summary": "Matt-Cowsert asked for FOCUS price data that lets practitioners compare commitment discounts with on-demand rates, since the SKU Price dataset does not link purchases to covered usage. Draft pull request #2753 by ijurica adds a CommitmentApplicability column. In November 2026, flanakin questioned its size and complexity, and ijurica agreed to add worked examples and a size comparison. The thread does not record a decision, and the issue remains open.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "2743": {
    "number": 2743,
@@ -3338,7 +3338,7 @@
    "files": 58,
    "summary": "shawnalpay proposed adding a QuantityTierCategory column to SKU Price, with allowed values Graduated or Retroactive, so tiered pricing can be calculated correctly. mike-finopsorg, jpradocueva and jerrysr99 approved. On 16 November 2026, Matt-Cowsert requested wording, version, example and rebase changes. The pull request was still open.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "2749": {
    "number": 2749,
@@ -3355,7 +3355,7 @@
    "files": 3,
    "summary": "shawnalpay opened #2749 to add a mandatory, nullable SkuMeter column to the SKU Price dataset, mirroring the existing Cost and Usage column so practitioners can filter price catalogs by meter without custom x_ columns. jpradocueva, flanakin and jerrysr99 approved. Matt-Cowsert suggested rewording, a consistency-rule fix, a preview version label, and raised example CSVs and rebasing. FR #2807 questions where SkuMeter belongs. The PR remains open.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "2753": {
    "number": 2753,
@@ -3372,7 +3372,7 @@
    "files": 25,
    "summary": "ijurica opened this pull request on 8 October 2026 to add a CommitmentApplicability JSON column, so commitment records state coverage and covered unit prices without separate usage rows. In November 2026 Matt-Cowsert set an action item to present it to TF2 with a size estimate. flanakin requested examples and a size comparison, and jerrysr99 questioned how analysts would query the JSON. No outcome is recorded; the pull request is open.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "2759": {
    "number": 2759,
@@ -3389,7 +3389,7 @@
    "files": 24,
    "summary": "finops-DaveMoreau opened this draft pull request on 9 October 2026 to close #2758. It adds lint rule MD992, which checks and auto-fixes Display Name casing in column file introductions, plus tooling such as make lint-fix and pre-commit hooks. On 12 October 2026, ijurica asked that the rule first be added to the editorial guidelines and that the team agree how custom lint rules are tested. The thread is still open.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "2760": {
    "number": 2760,
@@ -3459,8 +3459,8 @@
    "reviews": 0,
    "summary": "This issue tracks the SKU Price dataset as a preview, with the preview label limited to SKU Price and #2752 proposing it for FOCUS 1.5, pending Members' approval on 29 October 2026. The open questions concern whether one price per row works at provider scale, how list and contracted prices match usage over time, how commitment discounts fit, and whether each price type keeps its own record. The latest activity is flanakin's findings from a 25 November Task Force 2 session: contract IDs identify contracts rather than commitments, contracts and commitments may need separate datasets, and Cost and Usage has no mapping to SKU Price, which flanakin says blocks general availability. The billing account question remains undecided. No replies appear in the window, so the thread looks at an early stage.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2769": {
    "number": 2769,
@@ -3514,7 +3514,7 @@
    "files": 229,
    "summary": "flanakin proposed an editorial change prefixing every Version Introduced value with a GA label, matching the Preview and GA format from #2762. Matt-Cowsert asked how content first published in 0.5 and 1.0-preview should be labelled, which flanakin considered implicitly preview, and in October 2026 said the change did not clearly suit consistency review. It remains an open draft pull request.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "2778": {
    "number": 2778,
@@ -3549,7 +3549,7 @@
    "reviews": 0,
    "summary": "finops-DaveMoreau proposed verifiable entity references in the specification source, so that each reference names its column, glossary term or other entity and a check reports mismatches in each pull request. They built a prototype on a branch, with no pull request yet. Matt-Cowsert edited the issue for triage, asking finops-DaveMoreau to confirm seven changes. The thread doesn't record a confirmation. The issue is still open.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "2780": {
    "number": 2780,
@@ -3584,8 +3584,8 @@
    "reviews": 0,
    "summary": "Matt-Cowsert updated Task Force 1 on PR #2843, which rewrites the Preview Process in the spec change guidelines so a whole-dataset preview has rules from start to finish. It must land before January and should shape Task Force 2's guideline work. ijurica has started review: the PR covers FOCUS entities only, with normative requirements left to separate work, and they want \"column\" checked wherever the data model is meant, since it is also a FOCUS entity. ijurica asked whether the requirements model can mark content as preview, which the PR assumes. Matt-Cowsert will work on that basis, confirm it with the requirements model contact, and remove links to other PRs, possibly moving the PR back to draft. No disagreement shows yet; review is at an early stage.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2783": {
    "number": 2783,
@@ -3691,7 +3691,7 @@
    "reviews": 0,
    "summary": "Matt-Cowsert asked on 31 October 2026 to move SKU Price out of preview. Task Force 2 discussed open questions, including a time filter in PR #2826, into December 2026. The group called the missing join between Cost and Usage and SKU Price a blocker. On 2 December 2026 it chose to add ContractId to Cost and Usage and a minimal Contract dataset. The thread doesn't record the outcome.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "2811": {
    "number": 2811,
@@ -3815,10 +3815,9 @@
    "comments": 3,
    "reviews": 20,
    "files": 7,
-   "summary": "flanakin's PR adds PeriodStart, PeriodEnd and UpdatedSince to DatasetConfiguration and applies them to SKU Price, so practitioners can take only changed rows. Without it, monthly re-sends would be about three times today's price sheet size. Matt-Cowsert's 25 November review found the UpdatedSince rules contradicted each other, so some rows were both required and forbidden, and raised scope, units and cutoff questions. flanakin has since reworked most of these, and a 3 December follow-up confirms no PeriodStart default when UpdatedSince is set. Still open: whether SkuPriceEffectiveStart belongs in the row key, now in feature request #2908, and how corrections reach practitioners under Append. jerrysr99's question on what resets SkuPriceLastUpdated got a non-normative note. No re-review from Matt-Cowsert appears yet, so the PR stays open.",
-   "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary": "flanakin opened this pull request on 4 November 2026 to add period and UpdatedSince options to DatasetConfiguration and SKU Price, since re-sending every price monthly would make deliveries about three times today's price sheet size. On 25 November 2026, Matt-Cowsert requested changes, citing contradictory UpdatedSince rules and raising questions about defaults, scope and size units. flanakin corrected the size estimates on 26 November and the rules by 1 December. On 2 December, flanakin answered jerrysr99's question about what resets SkuPriceLastUpdated with a clarifying note, leaving it for the author. On 3 December, PeriodStart stopped defaulting when UpdatedSince is set, and a feature request to promote the row key was filed as #2908. The thread doesn't record whether the cutoff and key-change concerns were resolved. It remains open.",
+   "summary_from": "history",
+   "summary_to": "2026-12-05"
   },
   "2831": {
    "number": 2831,
@@ -3834,8 +3833,8 @@
    "reviews": 0,
    "summary": "The issue covers lining up practitioners to review SKU Price sample data once it exists, and asking whether they would use spot prices. Task Force 2 agreed on 4 November 2026 that practitioners give the best feedback once they have data to try, and wants outreach to start early. The sample should load easily into a small local database such as SQLite. Reviewer answers would feed open questions on AI #2768, which stand between the SKU Price preview and general availability under FR #2807. Spot pricing is not needed for general availability, and the dataset shape will not change for it without evidence of need. beau-finopsorg moved the task to In Progress on 24 November 2026 and has prepared a tracking sheet and outreach emails. No practitioners have been named or responded yet, so this is at an early stage.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2832": {
    "number": 2832,
@@ -4014,8 +4013,8 @@
    "files": 1,
    "summary": "Matt-Cowsert's pull request adds a FOCUS 1.4 to 1.5 section to the version migration guidance, implementing #2841. The main point is that 1.5 renames and removes no columns and changes no types, so the impact is in values: queries can run cleanly yet return different results. Beyond the Migration Compatible changes, it covers revised column presence rules and renames that affect tools, and says the SKU Price preview is optional and excluded from conformance. Feedback is light but positive: flanakin approved on 24 November 2026 with three suggestions, two applied and one declined, with no objections. Still open: #2840 should merge first or alongside, and Members must approve the section before the working group approves v1.5 on 3 December 2026.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2843": {
    "number": 2843,
@@ -4032,8 +4031,8 @@
    "files": 1,
    "summary": "This PR proposes guideline text for whole-dataset previews, from marking through to promotion or removal, changing only the Preview Process section of the spec change guidelines. Matt-Cowsert has put the open questions to Task Force 1 as review threads. The main point so far is whether a requirement that exists only for a preview, when added to stable content, should drop from MUST to SHOULD. ijurica argues it should keep its keyword and sit outside conformance while the dataset is a preview, and Matt-Cowsert's draft asks TF-1 to agree. ijurica also questions whether 'entity' is too broad. For practitioners, this would make clear which content is preview and what evidence moves it on. Reaction so far is limited to ijurica and Matt-Cowsert; nothing is settled as of 1 December 2026.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2845": {
    "number": 2845,
@@ -4050,7 +4049,7 @@
    "files": 5,
    "summary": "finops-DaveMoreau proposed PR #2845 (10 November 2026) to close #2735 by changing six lines so eligibility, audit timestamps and currency refer to the SKU Price record. finops-DaveMoreau also questioned the dataset name. ijurica approved but flagged a release-target mismatch. On 11 November 2026 TF2 agreed the change belongs in 1.6, and Matt-Cowsert asked for the base branch to change. Other reviewers approved. No merge is recorded; the PR remains open.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "2849": {
    "number": 2849,
@@ -4174,8 +4173,8 @@
    "reviews": 0,
    "summary": "ijurica opened this issue because the SKU Price construct and dataset share one name, though records carry their own unit price, currency and dates. Since #2725 the spec uses SKU Price record for a single row, but the qualifier is easy to miss. #2845 and #2854 show the problem, such as a requirement that could be read as covering negotiated records too. The proposal renames the dataset to Price List and adds Price List Item to the glossary for individual records, with column names to follow. The description was revised on 23 November 2026, and it notes Price List is already a glossary term. No other activity has appeared in the last two weeks, so there is no visible reaction or stated next step. The issue looks to be waiting for feedback.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2860": {
    "number": 2860,
@@ -4296,13 +4295,13 @@
    "milestone": "v1.6",
    "author": "jerrysr99",
    "opened": "2026-11-14",
-   "last": "2026-12-02T13:12:29Z",
+   "last": "2026-12-04T14:57:57Z",
    "comments": 15,
-   "reviews": 31,
+   "reviews": 32,
    "files": 7,
-   "summary": "Opened by jerrysr99 on 14 November 2026, this pull request proposed a context-window pricing property on SkuPriceDetails so a charge's pricing tier could be identified without parsing provider text. thecloudman questioned the MUST inclusion and nullability rules, the cached-token counting basis and the explicit null for an open maximum. jerrysr99 accepted most as SHOULD-level changes, and Matt-Cowsert asked for tighter wording. On 24 November 2026, Task Force 1 replaced the two numeric bounds with one String property, ContextWindow, which jerrysr99 committed on 2 December. finops-DaveMoreau then questioned whether each tier should be its own SKU, and ijurica asked whether tiers are SKUs or SKU Prices. The thread does not record a decision, and the pull request remains open.",
+   "summary": "Pull request #2871, opened by jerrysr99 on 14 November 2026, proposed a context-window property for SkuPriceDetails in Cost and Usage so practitioners could see which input-token tier a charge was priced at. Reviewer thecloudman asked for a SHOULD inclusion level, a defined counting basis and fewer mandatory conditions, and jerrysr99 applied most of these. At Task Force 1 on 24 November, the group replaced the two numeric bounds with one String property holding the provider's own tier label. Later, finops-DaveMoreau argued each tier should be its own SKU, while jerrysr99 weighed current practice against the quantity tier precedent. On 4 December, ijurica proposed treating tiers as SKU properties and asked for feedback. The thread doesn't record an outcome, and the pull request remains open.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "2872": {
    "number": 2872,
@@ -4338,7 +4337,7 @@
    "files": 7,
    "summary": "thecloudman opened #2873 on 15 November 2026 to add ProcessingTier, with allowed values Standard, Priority, Flex, Batch and Other, to SkuPriceDetails for AI inference tiers, implementing #2437's MVP. Matt-Cowsert's review on 18 November asked for normative MUST NOT and SHOULD rules, PricingCategory wording, example fixes and shared SkuPriceId corrections. jerrysr99 asked for one rule on SKU versus SKU Price across tier types. The PR stayed open.",
    "summary_from": "history",
-   "summary_to": "2026-12-03"
+   "summary_to": "2026-12-05"
   },
   "2877": {
    "number": 2877,
@@ -4354,8 +4353,8 @@
    "reviews": 0,
    "summary": "Issue #2877 asks for a 1.6 example dataset showing how providers bill context window pricing, supporting #2521 and draft PRs #2871 and #2872. At Task Force 1 on 17 November 2026, Google Cloud gives each tier its own SKU ID, while the draft CSVs in #2871 give both tiers one SkuId with separate SkuPriceIds. The group did not settle how quantity columns should read, since a billing row adds up many requests. The assignee, finops-DaveMoreau, will draft a spreadsheet first, covering the Cost and Usage and SKU Price datasets, and include any SKU labelled only long or short context. It is meant to be unfinished, to ground the next discussion. The only recent activity is a 24 November 2026 comment from Matt-Cowsert linking to draft SKU mapping content, so it looks early with no reactions yet.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2879": {
    "number": 2879,
@@ -4426,8 +4425,8 @@
    "reviews": 0,
    "summary": "An LLM gateway that meters usage and prices it per team, but neither invoices nor originates the provider's cost, asks where its computed cost should go. FOCUS 1.4 sets BilledCost and EffectiveCost to 0 for such entities to avoid double counting, yet says nothing about ListCost, ContractedCost or custom columns. andrasKelle first exported the computed cost in BilledCost and raised this after a FinOps Foundation review. roy-tong wants estimates kept separate from billed cost, with BilledCost left absent and a provenance field added. andrasKelle replies that BilledCost cannot be null and must equal EffectiveCost on usage rows, so an estimate in either column would not conform and would double count once merged. roy-tong then suggests separate meter and invoice columns. No maintainer has replied, so the thread looks unresolved and probably needs a spec decision.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2886": {
    "number": 2886,
@@ -4442,10 +4441,11 @@
    "comments": 1,
    "reviews": 0,
    "files": 4,
-   "summary": "jpradocueva has opened a draft review of step 1 of the editorial guidelines restructuring, stacked on #2848. It changes no rule wording. Instead it adds HTML comments the editor can accept, adapt or drop, each tied to a rule ID and its recorded verdict. Many rules are marked as in agreement, while others have gaps, duplicates or conflicts with suggested alternative wording. Some assumptions are only raised as open questions. The author asks the group for decisions, including whether to link to the specification file or keep a full example, and whether rule IDs are published. The A-16 verdict is corrected to approve after the rule was reversed, and a pilot dataset is proposed before follow-up work is sized. The PR has no approvals, change requests or replies yet, so there is no visible reaction so far.",
-   "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary": "Pull request #2886, opened by jpradocueva on 20 November 2026, adds HTML review comments to the step-1 editorial guidelines file, stacked on #2848, without changing any rule text. The comments flag 45 findings, from gaps and conflicts to open assumptions, often with alternative wording. Decisions for the editor and group remain, including F-42 and F-43. The pull request is still open; the thread doesn't record an outcome.",
+   "summary_from": "written",
+   "summary_to": "2026-12-05",
+   "basis": "1/0",
+   "written_by": "claude-haiku-5-5"
   },
   "2887": {
    "number": 2887,
@@ -4461,8 +4461,8 @@
    "reviews": 0,
    "summary": "The thread asks how SKU Price links billing accounts, contracts and commitments, left open at #2807's 18 November discussion. ijurica found contract undefined and no ContractId in Cost and Usage, and proposed a separate Contract dataset for discussion. flanakin asked whether the contract ID on commitment prices scopes locked prices or names one commitment; the proposal answers this by defining prices once under a pricing contract. TF2 on 2 December agreed to add ContractId to Cost and Usage, create a minimal Contract dataset, and treat contract-to-billing-account as many-to-many because contracts renew. For users, Cost and Usage would show which contract's negotiated prices applied. The group looks to agree on the core points, but whether billing accounts move into the Contract dataset is still open. Status: In Progress, due 9 December.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2888": {
    "number": 2888,
@@ -4478,8 +4478,8 @@
    "reviews": 0,
    "summary": "Issue #2888, opened by flanakin under parent #2807, asks where SKU properties should live for SKU Price general availability: the SKU Price dataset, a separate SKU Details dataset, or only the SkuPriceDetails column. In a 30 November 2026 comment, ijurica compares one combined dataset, which avoids joins but repeats SKU properties for every price, with two linked datasets, which store each SKU once and save space but need joins. Keeping SKU properties only in SkuPriceDetails is presented as a temporary option. The size comparison is cut off, so no preferred outcome shows. No one else has replied, so reaction is unknown. Status is In Progress, and the due date moved to 9 December 2026 because TF2 must decide, possibly at its 2 December meeting. If the decision needs specification changes, a PR or feature request follows.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2889": {
    "number": 2889,
@@ -4495,8 +4495,8 @@
    "reviews": 0,
    "summary": "This is a task issue opened by flanakin on 21 November 2026 under the parent feature request #2807. That request asks whether the SKU Price dataset supports enough analysis of tiered pricing, and in particular whether tiers are based on quantity, spend, or something else. The work is to summarize what the dataset supports today, list gaps including spend-based tiers, and decide in TF2 whether any gap blocks general availability. #2748, which adds QuantityTierCategory, is the related change. The issue is assigned to ijurica, with a due date of 9 December 2026 for the TF2 discussion. There are no comments yet, so no view has been recorded on whether spend-based tiers would block general availability. The issue remains open, and nothing has happened beyond its setup.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2890": {
    "number": 2890,
@@ -4512,8 +4512,8 @@
    "reviews": 0,
    "summary": "flanakin opened this issue on 21 November 2026 as the working piece under #2807, which asks which columns guarantee a SKU Price record is unique and what the SKU Price ID should cover. The open questions are whether billing account ID or SkuPriceEligibility belongs in the key, whether dev/test pricing must be separated from production, and which provider-specific columns are needed. The 18 November TF2 discussion showed that contract ID is required for uniqueness. Settling the final key columns and the meaning of SKU Price ID would also decide the dataset name. There are no replies beyond the opening description, so no options have been debated yet. The issue is assigned to ijurica, sits with TF-Core 2 with a due date of 2 December 2026, and remains open, with the candidate-column discussion in TF2 as the next step.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2891": {
    "number": 2891,
@@ -4529,8 +4529,8 @@
    "reviews": 0,
    "summary": "flanakin opened this issue on 21 November 2026 after the scenario review of PR #2879 found minor gaps in the SKU Price dataset. The scenario queries have not yet been run against a database. Three gaps are named: commitment eligibility, which the toolkit exposes in Prices() but has no query for; tiered commitment rates, which are not repriced; and SKU attribute comparisons such as VM size or generation, which have no query. Until then, people relying on SKU price data for commitment or VM-level questions have no ready query. The work is to run the queries, then add or defer each gap with a reason, and confirm in TF2 which gaps block general availability. There are no comments yet, so no view on which gaps matter most. It is open and at an early stage.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2892": {
    "number": 2892,
@@ -4546,8 +4546,8 @@
    "reviews": 0,
    "summary": "Issue #2892 is an assessment task under #2807, which asks whether storing one price per row keeps the FOCUS dataset a workable size across a provider's full price list. flanakin ran a preliminary comparison on 18 November 2026 using Microsoft price sheet data in a FOCUS-style layout, compressed, but AWS and GCP results are still missing. The goal is a finished size report, shared in Google Doc and Slack, with guidelines so other providers can reproduce the figures. No one has commented yet, so there is no visible view on whether the approach holds. Opened 21 November 2026 with a due date of 25 November, the work looks to be at data gathering, and the next step is collecting AWS and GCP figures to compare with the Microsoft results.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2893": {
    "number": 2893,
@@ -4563,8 +4563,8 @@
    "reviews": 0,
    "summary": "flanakin has opened an analysis task on the SKU Price dataset, tracked under #2807, which asks how easily practitioners can join SKU Price to Cost and Usage data and whether its shape holds up for query performance. The report would cover complexity, size and performance of the supported features, providing evidence for a general availability decision. So far there is only a status change assigning the work to TF-Core 2, due 2 December 2026. Two steps remain: a draft shared with TF2, then a final report after practitioner feedback and confirmation of supported features. Nobody has commented yet, so support or objection is unknown. If the report is sound, it would give the working group a basis for deciding whether SKU Price is ready for general availability.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2894": {
    "number": 2894,
@@ -4581,8 +4581,8 @@
    "files": 8,
    "summary": "This draft PR from flanakin, opened on 21 November 2026, splits the Append delivery mechanism into two. Additive Append adds new rows that practitioners sum. Versioned Append adds new versions of earlier rows, and practitioners keep the latest per row key, which needs a row key and a last-updated column. The no-deduplication rule would exclude Versioned Append, while the preserve-all-artifacts rule would cover both. SKU Price would use Versioned Append when UpdatedSince is configured, and Delta and Ledger corrections would move to Additive Append. It updates the 1.5 requirements model text for three DeliveryHandling rules. The description covers the mechanics but gives little motivation, so the reason is implied. No comments, reviews or approvals exist yet, and the PR is stacked on #2826, which must merge first, so it looks like it is waiting on that work.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2895": {
    "number": 2895,
@@ -4598,8 +4598,8 @@
    "reviews": 0,
    "summary": "undiscopurrr proposes a conditional column, provisionally Capacity Reservation Delivered Quantity, stating how much of a reserved charge the data generator counts as delivered. Today, capacity made unavailable by host failures or unscheduled maintenance shows as Unused, just like capacity the customer chose not to use, and reserved GPU clusters often settle shortfalls later through service credits. Practitioners therefore rebuild delivered capacity outside FOCUS. The proposal counts hours the agreement excludes, such as scheduled maintenance, as delivered, and wants consistent treatment across generators. PSYCHE wants it to compare with its SQCD-1 format. Generator support is unknown. The issue was opened on 22 November 2026 and has had no replies, so its direction is untested.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2898": {
    "number": 2898,
@@ -4615,8 +4615,8 @@
    "reviews": 0,
    "summary": "Matt-Cowsert plans to publish the FOCUS 1.5 Data Model spreadsheet as the main Data Model page link, replacing 1.4. The plan settles five open choices, from descriptions to version labels, and was open for questions until 30 November; none were raised. jpradocueva reviewed it on 2 December against the v1.5-cr tag and found the columns, allowed values, conditions and links match the spec, so nothing blocks publishing. The main suggestion is BIP rather than BPD for Billing Period, matching the requirements model. jpradocueva also notes the spec's constraint tables disagree with the workbook on some value format rows. The thread is in review with a 7 December target. The review text is cut off, so later points are unknown, and the BIP choice still needs Matt-Cowsert's decision.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2899": {
    "number": 2899,
@@ -4632,8 +4632,8 @@
    "reviews": 0,
    "summary": "Matt-Cowsert opened this to publish the FOCUS 1.5 use cases and SQL queries to the Use Case Library before the 10 December Summit, with everything live by 9 December 2026. The build has 107 queries: 24 new ones on existing use cases, 36 for new use cases, and 47 site-only use cases carried forward. Thirteen SKU Price queries are labeled Preview. Many carried-forward queries differ from the 1.4 site beyond the table name, so they are not simple renames. Text follows the v1.5 tag, and #2853, #2882 and #2879 could still change wording or add queries. The plan has Working Group approval and Steering Committee ratification on 3 December and publishing on 7 December. No one has replied yet, so the mood is unknown. It is open and assigned to Task Force F2.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2900": {
    "number": 2900,
@@ -4650,8 +4650,8 @@
    "files": 12,
    "summary": "kk09v's PR #2900 tries to break a circular dependency in the 1.5 Requirements Model by pointing two SkuPriceId rules at ChargeCategory rules, as an alternative to #2896. jpradocueva and finops-DaveMoreau traced the dependency lists and found the loop only shrank, from 36 rules to 26, because ChargeCategory-C-009-C still depends on the whole SkuPriceId group, which #2896 narrows. finops-DaveMoreau requested changes. mike-finopsorg then pushed a commit adding ChargeCategory dependencies to about 29 rules, which the validator reports loop-free, and jpradocueva approved on that basis. Matt-Cowsert has chosen #2896 as the 1.5 loop fix and moved this PR to v1.6 so the new commit can be reviewed later. Three approvals are recorded, but the change request has not been withdrawn and kk09v plans to return the PR to draft, so it looks like it won't go into 1.5 as it stands.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2901": {
    "number": 2901,
@@ -4667,8 +4667,8 @@
    "reviews": 0,
    "summary": "Matt-Cowsert wants a feature request opened on the structure of SkuPriceDetails and other key-value JSON columns. Providers are only advised (SHOULD) to fill in FOCUS properties, so attributes often land in description fields. The proposed fix adds separate column and object requirements and a JSON Schema, aligned with JSON Object Format columns, while keeping the flat value format. ijurica, assigned to the work, says it will cover SkuPriceDetails, Tags, AllocatedTags and InvoiceDetailGrain, though scope may narrow. Nobody has objected, but reaction in the thread is thin. The FR was still unopened at the 1 December 2026 update, and ijurica moved the due date to 4 December 2026. Matt-Cowsert will share items from the 23 November 2026 Maintainers meeting, which also discussed #2717.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2905": {
    "number": 2905,
@@ -4684,8 +4684,8 @@
    "reviews": 0,
    "summary": "finops-DaveMoreau reports a mismatch: ServiceName's requirements say to use ServiceSubcategory \"Other\" when no suitable subcategory exists, but ServiceSubcategory's Allowed Values only include category-qualified catch-alls such as \"Other (Compute)\", not a bare \"Other\". The neighbouring ServiceCategory line does allow plain \"Other\", which makes the gap look possibly unintended. The problem surfaced while checking semantic tags for #2779 and #2868, where an \"Other\" tag would not resolve. Three resolutions are offered: read the requirement as the category-qualified value, add a bare \"Other\" to the allowed values, or confirm the difference is intended. For producers, the ServiceName wording currently points at a value the spec does not allow. No one has replied since the issue was opened on 29 November 2026, so the Working Group's position is unknown and the thread looks unresolved. #1072 covers related relationships more broadly.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2906": {
    "number": 2906,
@@ -4701,8 +4701,8 @@
    "reviews": 0,
    "summary": "finops-DaveMoreau opened this issue on 30 November 2026 to add tooling converting existing references in the specification to semantic tags. It depends on #2860, which adds the tag infrastructure, and draws on the prototype in #2819. The tooling has four parts: a converter that rewrites links, italic glossary terms and plain IDs as tags, a check that fails when a file would change on rerun, a rendered comparison sorting differences by kind, and a rules document whose tests are tied to Editorial Guidelines sections. No specification content changes. For later conversion PRs, this gives a repeatable method with evidence, and new old-style references get flagged. No replies in the last 14 days, so reaction is not visible. It remains open; merging follows #2860 and targets working_draft_interim, or working_draft after the 1.5 IPR Review ends on 3 December 2026.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   },
   "2908": {
    "number": 2908,
@@ -4718,8 +4718,8 @@
    "reviews": 0,
    "summary": "flanakin opened this feature request on 3 December 2026 after the Task Force 2 discussion on 2 December 2026 and #2826, which added a row key glossary term and requires each dataset to declare the columns that identify a row. Today that declaration sits only in each dataset's prose. The proposal is to consider making the row key a first-class attribute or column so practitioners and tools can find it without reading the text. It is a set of open questions rather than a decision: attribute or column, which datasets would declare one (SKU Price first), and how it interacts with last-updated columns and UpdatedSince. No one has commented yet, so there is no evidence of support or objection. Nothing is decided; the next step would be discussion of those questions.",
    "summary_from": "recent",
-   "summary_to": "2026-12-04",
-   "recent_since": "2026-11-20"
+   "summary_to": "2026-12-05",
+   "recent_since": "2026-11-21"
   }
  },
  "objects": {
@@ -10555,12 +10555,12 @@
     "changes skupriceid.md"
    ],
    [
-    2900,
+    2871,
     "weak",
     "description names SkuPriceId"
    ],
    [
-    2871,
+    2900,
     "weak",
     "description names SkuPriceId"
    ],
@@ -12569,12 +12569,12 @@
     "changes dataset.md; description names Cost and Usage"
    ],
    [
-    2807,
+    2871,
     "weak",
     "description names Cost and Usage"
    ],
    [
-    2871,
+    2807,
     "weak",
     "description names Cost and Usage"
    ],
@@ -13203,6 +13203,11 @@
   ],
   "dataset:SkuPrice": [
    [
+    2871,
+    "strong",
+    "title names SKU Price"
+   ],
+   [
     2826,
     "strong",
     "changes dataset.md; description names SKU Price"
@@ -13216,11 +13221,6 @@
     2845,
     "strong",
     "changes dataset.md; title names SKU Price"
-   ],
-   [
-    2871,
-    "strong",
-    "title names SKU Price"
    ],
    [
     2753,

@@ -1,10 +1,375 @@
 {
- "generated_at": "2026-12-04T11:43:40Z",
- "since": "2026-11-20T11:43:40Z",
+ "generated_at": "2026-12-05T01:58:18Z",
+ "since": "2026-11-21T01:58:18Z",
  "days": 14,
  "model": "claude-haiku-5-5",
  "about": "FOCUS_Spec issues and pull requests that people opened, commented on or reviewed in the last 14 days. Each summary (what is proposed and why, where the debate lies, how people feel and where it stands) and each one-line gist is written by an AI model from the thread and the issue it implements, and rewritten when the thread gains comments or reviews: they interpret, so check the thread before relying on one. Status changes are posted by the repository's own automation.",
  "threads": [
+  {
+   "number": 2871,
+   "kind": "pr",
+   "title": "FR #2521: Add context-window pricing properties to SKU Price Details",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871",
+   "state": "open",
+   "labels": [],
+   "author": "jerrysr99",
+   "opened": "2026-11-14",
+   "last": "2026-12-04T14:57:57Z",
+   "earlier": 8,
+   "objects": [
+    "column:CostAndUsage.SkuPriceDetails",
+    "dataset:SkuPrice",
+    "column:CostAndUsage.SkuId",
+    "dataset:CostAndUsage",
+    "column:CostAndUsage.SkuPriceId",
+    "column:CostAndUsage.SkuMeter",
+    "column:CostAndUsage.ChargeDescription",
+    "column:SkuPrice.QuantityTierMinimum"
+   ],
+   "files_matched": true,
+   "refs": [
+    {
+     "n": 2521,
+     "title": "[FR] Distinguish AI model costs by context window size"
+    },
+    {
+     "n": 2817,
+     "title": null
+    },
+    {
+     "n": 2872,
+     "title": "FR #2521: Add context-window pricing columns to SKU Price (stacked on the properties PR)"
+    },
+    {
+     "n": 2873,
+     "title": "FR #2437: Add ProcessingTier as a SkuPriceDetails property"
+    },
+    {
+     "n": 2613,
+     "title": "FR #2414: Region scope as a SkuPriceDetails property"
+    },
+    {
+     "n": 2877,
+     "title": "[AI] Build a 1.6 example dataset for context window pricing"
+    },
+    {
+     "n": 2807,
+     "title": "[FR] Promote the SKU Price dataset to general availability"
+    }
+   ],
+   "basis": [
+    "c7123076498",
+    "c7144314471",
+    "c7242458799",
+    "c7242588825",
+    "c7324719795",
+    "c7346163748",
+    "c7346352404",
+    "i4675933423",
+    "i4682744689",
+    "i4682745157",
+    "i4682745593",
+    "i4682745944",
+    "i4756867942",
+    "i4769808081",
+    "i4769817451",
+    "i4769823583",
+    "i4769829569",
+    "i4769848318",
+    "i4769885868",
+    "i4769897939",
+    "i4769905941",
+    "i4769913899",
+    "i4769921491",
+    "i4769954726",
+    "i4770050749",
+    "i4801463023"
+   ],
+   "events": [
+    {
+     "id": "c7123076498",
+     "kind": "comment",
+     "author": "Matt-Cowsert",
+     "at": "2026-11-24T05:34:36Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#issuecomment-7123076498",
+     "parent": null,
+     "excerpt": "@jerrysr99, before choosing between null at both ends and the current rule (Minimum never null on a tier, null Maximum for an open top), let's test: Zero input tokens: an exclusive Minimum of 0 leaves them out (open…"
+    },
+    {
+     "id": "i4675933423",
+     "kind": "inline",
+     "author": "Matt-Cowsert",
+     "at": "2026-11-24T05:34:43Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4675933423",
+     "path": "specification/appendix/ai_context_window_pricing_examples.md",
+     "parent": null,
+     "excerpt": "@thecloudman, I lean toward option 1 for open question 7: require whole numbers on both bounds (e.g., \"ContextWindowMinimum MUST be a non-negative whole number,\" and matching text for ContextWindowMaximum when not…"
+    },
+    {
+     "id": "i4682744689",
+     "kind": "inline",
+     "author": "jerrysr99",
+     "at": "2026-11-24T15:56:55Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4682744689",
+     "path": "specification/appendix/ai_context_window_pricing_examples.md",
+     "parent": null,
+     "excerpt": "Agree. The tier is selected by the request's input size, so every meter in the tier, cache rows included, should carry the same bounds. This wording matches footnote 5 and closes that misreading."
+    },
+    {
+     "id": "i4682745157",
+     "kind": "inline",
+     "author": "jerrysr99",
+     "at": "2026-11-24T15:56:57Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4682745157",
+     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
+     "parent": null,
+     "excerpt": "Agree. Grouping the not-null conditions removes the reading that the SKU Price applies only when Maximum is set, and it follows the pattern Quantity Tier Maximum already uses. The same change would apply to the…"
+    },
+    {
+     "id": "i4682745593",
+     "kind": "inline",
+     "author": "jerrysr99",
+     "at": "2026-11-24T15:56:58Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4682745593",
+     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
+     "parent": null,
+     "excerpt": "Agree. Moving the sentence to the end keeps \"both properties\" pointing at TokenDirection and TokenCacheAction, which is what the AI Prompt Caching example shows."
+    },
+    {
+     "id": "i4682745944",
+     "kind": "inline",
+     "author": "jerrysr99",
+     "at": "2026-11-24T15:57:00Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4682745944",
+     "path": "specification/appendix/ai_context_window_pricing_examples.md",
+     "parent": null,
+     "excerpt": "Agree. Providers count tokens in whole units, and footnote 5 already depends on it. Whole-number values still fit the Decimal type in 2872."
+    },
+    {
+     "id": "c7144314471",
+     "kind": "comment",
+     "author": "Matt-Cowsert",
+     "at": "2026-11-24T20:58:52Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#issuecomment-7144314471",
+     "excerpt": "TF1 Action Item - 2026-11-24 At Task Force 1 (TF1) on November 24, the group agreed to replace ContextWindowMinimum and ContextWindowMaximum with one String property in SkuPriceDetails. The property holds what the…"
+    },
+    {
+     "id": "c7242458799",
+     "kind": "comment",
+     "author": "jerrysr99",
+     "at": "2026-11-28T16:43:11Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#issuecomment-7242458799",
+     "excerpt": "I realize 2872 has not been touched yet. I want alignment on this PR before making any changes to 2872."
+    },
+    {
+     "id": "c7242588825",
+     "kind": "comment",
+     "author": "jerrysr99",
+     "at": "2026-11-28T16:53:14Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#issuecomment-7242588825",
+     "excerpt": "ContextWindow is a recommendation on the column name, taking into consideration the constraints and patterns used on column naming in the past associated with string non-type values."
+    },
+    {
+     "id": "i4756867942",
+     "kind": "inline",
+     "author": "ijurica",
+     "at": "2026-12-01T15:53:19Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4756867942",
+     "path": "specification/appendix/ai_context_window_pricing_examples.md",
+     "parent": null,
+     "excerpt": "The example gives the two context-window tiers of a meter one SKU ID and two SKU Price IDs: Nothing in the requirements says whether a context-window tier is a different SKU or a different SKU Price of the same SKU, so…"
+    },
+    {
+     "id": "c7324719795",
+     "kind": "comment",
+     "author": "jerrysr99",
+     "at": "2026-12-01T20:27:31Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#issuecomment-7324719795",
+     "excerpt": "This comment summarizes what I walked through at TF-1 on December 1, 2026, and invites comments on this pull request. Working assumption This work continues on the assumption that building part of the solution on the…"
+    },
+    {
+     "id": "i4769808081",
+     "kind": "inline",
+     "author": "jerrysr99",
+     "at": "2026-12-02T12:53:28Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4769808081",
+     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
+     "parent": null,
+     "excerpt": "1aeb2be replaced ContextWindowMinimum and ContextWindowMaximum with the single String ContextWindow per the Nov 24 TF-1 direction. The current ContextWindow block also does not restate its table type, so this line is…"
+    },
+    {
+     "id": "i4769817451",
+     "kind": "inline",
+     "author": "jerrysr99",
+     "at": "2026-12-02T12:54:11Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4769817451",
+     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
+     "parent": null,
+     "excerpt": "1aeb2be replaced ContextWindowMaximum with the single String ContextWindow per the Nov 24 TF-1 direction, so this type-restatement line no longer applies. Does that close the thread?"
+    },
+    {
+     "id": "i4769823583",
+     "kind": "inline",
+     "author": "jerrysr99",
+     "at": "2026-12-02T12:54:41Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4769823583",
+     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
+     "parent": null,
+     "excerpt": "1aeb2be replaced ContextWindowMaximum with the single String ContextWindow per the Nov 24 TF-1 direction, so this bound-specific MUST is no longer in 2871. The service provider’s own counting basis is now in footnote 5…"
+    },
+    {
+     "id": "i4769829569",
+     "kind": "inline",
+     "author": "jerrysr99",
+     "at": "2026-12-02T12:55:08Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4769829569",
+     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
+     "parent": null,
+     "excerpt": "1aeb2be replaced the two numeric properties with the single String ContextWindow per the Nov 24 TF-1 direction. ContextWindow MUST NOT be null, and it is omitted when the SKU Price does not depend on context-window…"
+    },
+    {
+     "id": "i4769848318",
+     "kind": "inline",
+     "author": "jerrysr99",
+     "at": "2026-12-02T12:56:34Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4769848318",
+     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
+     "parent": null,
+     "excerpt": "1aeb2be replaced ContextWindowMaximum with the single String ContextWindow per the Nov 24 TF-1 direction, so the Maximum nullability structure no longer applies to 2871. The same change will carry into 2872 when it is…"
+    },
+    {
+     "id": "c7346163748",
+     "kind": "comment",
+     "author": "jerrysr99",
+     "at": "2026-12-02T12:58:32Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#issuecomment-7346163748",
+     "parent": "c7144314471",
+     "excerpt": "@Matt-Cowsert The Nov 24 TF-1 direction, recorded in your follow-up, replaced the two numeric bounds with the single String ContextWindow, implemented in 1aeb2be. The null-and-bounds tests you listed are off this PR, as…"
+    },
+    {
+     "id": "i4769885868",
+     "kind": "inline",
+     "author": "jerrysr99",
+     "at": "2026-12-02T12:59:26Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4769885868",
+     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
+     "parent": null,
+     "excerpt": "The property-specific nullability lines are still out in 1aeb2be, which replaced the two numeric properties with the single String ContextWindow per the Nov 24 TF-1 direction. SkuPriceDetails MAY still be null when…"
+    },
+    {
+     "id": "i4769897939",
+     "kind": "inline",
+     "author": "jerrysr99",
+     "at": "2026-12-02T13:00:26Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4769897939",
+     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
+     "parent": null,
+     "excerpt": "1aeb2be replaced the two numeric keys with the single String ContextWindow per the Nov 24 TF-1 direction, and inclusion is still SHOULD when the SKU Price depends on context-window size. Does that still address your…"
+    },
+    {
+     "id": "i4769905941",
+     "kind": "inline",
+     "author": "jerrysr99",
+     "at": "2026-12-02T13:01:07Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4769905941",
+     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
+     "parent": null,
+     "excerpt": "Those one-value bullets stayed out in 1aeb2be, which replaced the two numeric properties with the single String ContextWindow per the Nov 24 TF-1 direction. Consistency over time still rests on the existing SHOULD…"
+    },
+    {
+     "id": "i4769913899",
+     "kind": "inline",
+     "author": "jerrysr99",
+     "at": "2026-12-02T13:01:45Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4769913899",
+     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
+     "parent": null,
+     "excerpt": "The “including cached input tokens” MUST is gone. 1aeb2be replaced the numeric bounds with the single String ContextWindow per the Nov 24 TF-1 direction, and footnote 5 now defines the tier against the service…"
+    },
+    {
+     "id": "i4769921491",
+     "kind": "inline",
+     "author": "jerrysr99",
+     "at": "2026-12-02T13:02:22Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4769921491",
+     "path": "specification/appendix/ai_context_window_pricing_examples.md",
+     "parent": null,
+     "excerpt": "1aeb2be replaced ContextWindowMinimum with the single String ContextWindow per the Nov 24 TF-1 direction, and Scenario B no longer converts range text to numeric bounds. The current example no longer has the sentence…"
+    },
+    {
+     "id": "i4769954726",
+     "kind": "inline",
+     "author": "jerrysr99",
+     "at": "2026-12-02T13:05:03Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4769954726",
+     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
+     "parent": null,
+     "excerpt": "ca678c0 moved the ContextWindow sentence after the AI Prompt Caching link in footnote 4, so \"both properties\" again refers to TokenDirection and TokenCacheAction. Does that close this thread?"
+    },
+    {
+     "id": "c7346352404",
+     "kind": "comment",
+     "author": "jerrysr99",
+     "at": "2026-12-02T13:06:11Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#issuecomment-7346352404",
+     "parent": null,
+     "excerpt": "@finops-DaveMoreau Two of the points in your Nov 16 comment have changed shape since 1aeb2be, which replaced ContextWindowMinimum and ContextWindowMaximum with the single String ContextWindow per the Nov 24 TF-1…"
+    },
+    {
+     "id": "i4770050749",
+     "kind": "inline",
+     "author": "jerrysr99",
+     "at": "2026-12-02T13:12:29Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4770050749",
+     "path": "specification/appendix/ai_context_window_pricing_examples.md",
+     "parent": "i4756867942",
+     "excerpt": "This has come up in several discussions, and it may come down to a more basic question for the group: should 2871 follow how data generators and practitioners structure SKUs today, or what the group considers the…"
+    },
+    {
+     "id": "i4801463023",
+     "kind": "inline",
+     "author": "ijurica",
+     "at": "2026-12-04T14:57:57Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4801463023",
+     "path": "specification/appendix/ai_context_window_pricing_examples.md",
+     "parent": "i4756867942",
+     "excerpt": "@jerrysr99, @finops-DaveMoreau, @flanakin, @rileyjenk, @Matt-Cowsert please share your feedback on this. - I would especially like your view on the description of the context-window-based tiering (section 1). - If we…"
+    }
+   ],
+   "summary": "The pull request adds a ContextWindow property to SkuPriceDetails on Cost and Usage, so practitioners can see which context-window pricing tier an AI charge was priced at. After Task Force 1 on 24 November, jerrysr99 replaced two numeric bounds with one String holding the provider's own tier label, and says most earlier review points about the bounds no longer apply. The open question is structural: is a context-window tier a separate SKU or a separate SKU Price? finops-DaveMoreau noted that generators commonly issue one SkuId per tier, while ijurica argued on 4 December that tiers should be different SKUs and asked for feedback. Naming is also unsettled. No reply is recorded, so the thread looks stalled, with the SKU Price columns in #2872 waiting on the outcome.",
+   "gists": {
+    "c7123076498": "Matt-Cowsert proposes testing zero input tokens, threshold-only surcharges, label-only tiers, stated top limits and explicit nulls before settling bound rules, leaning towards keeping 0 as the lowest Minimum.",
+    "i4675933423": "Matt-Cowsert prefers requiring whole-number bounds on both context-window bounds, which rules out fractional token counts and fits footnote 5.",
+    "i4682744689": "jerrysr99 agrees that every meter in a tier, including cache rows, should carry the same bounds, since the tier is selected by request input size.",
+    "i4682745157": "jerrysr99 agrees to group the not-null conditions so the SKU Price does not look as if it applies only when Maximum is set, matching Quantity Tier Maximum.",
+    "i4682745593": "jerrysr99 agrees to move a sentence to the end so that both properties refers only to TokenDirection and TokenCacheAction.",
+    "i4682745944": "jerrysr99 agrees whole-number values suit providers, which count whole tokens, and still fit the Decimal type in #2872.",
+    "c7144314471": "Matt-Cowsert records the 24 November Task Force 1 decision to replace the two bounds with one String tier label, notes billing rows aggregate many requests, and lists the follow-up scope.",
+    "c7242458799": "jerrysr99 asks for alignment on #2871 before changing #2872, which has not yet been touched.",
+    "c7242588825": "jerrysr99 explains that ContextWindow is a recommended name, following past column naming for string values that are not types.",
+    "i4756867942": "ijurica notes the example shows each tier as its own SkuPriceId under a shared SkuId, which the requirements leave open, and offers to decide the question or allow both patterns.",
+    "c7324719795": "jerrysr99 summarises the history from July to December, states the working assumption that building on the preview SKU Price dataset is acceptable, and invites comments.",
+    "i4769808081": "jerrysr99 says a commit replaced the two bounds with the single String ContextWindow, removing the type-restatement line, and asks whether the thread can close.",
+    "i4769817451": "jerrysr99 says the same commit removed the line restating the type for the Maximum property, so the point no longer applies, and asks whether to close.",
+    "i4769823583": "jerrysr99 says the bound-specific MUST has been removed, with the counting basis now in footnote 5, and asks whether the thread still needs to stay open.",
+    "i4769829569": "jerrysr99 says ContextWindow must not be null and is omitted when the price does not depend on context size, so the explicit-null question no longer applies.",
+    "i4769848318": "jerrysr99 says Maximum nullability no longer applies to #2871 and will carry into #2872 when it is realigned, and asks whether this closes the thread.",
+    "c7346163748": "jerrysr99 replies to Matt-Cowsert that the null-and-bounds tests are off this pull request now that the two bounds are replaced, and asks whether that closes the comment.",
+    "i4769885868": "jerrysr99 says the property-specific nullability lines are gone and SkuPriceDetails may still be null, asking whether this settles the point or should stay open for #2872.",
+    "i4769897939": "jerrysr99 says the inclusion level remains SHOULD when the SKU Price depends on context-window size, and asks whether this addresses the point.",
+    "i4769905941": "jerrysr99 says the one-value bullets were removed, leaving consistency to the existing SHOULD rules, and asks whether anything else is needed.",
+    "i4769913899": "jerrysr99 says the cached-input MUST has gone, and footnote 5 now defines the tier against the provider's own threshold count, asking whether that addresses the point.",
+    "i4769921491": "jerrysr99 says Scenario B no longer converts range text to numbers and drops the cache-write sentence, asking whether a clarification is still wanted there.",
+    "i4769954726": "jerrysr99 says a commit moved the ContextWindow sentence after the AI Prompt Caching link in footnote 4, so both properties refers correctly, and asks whether to close.",
+    "c7346352404": "jerrysr99 tells finops-DaveMoreau the top-tier ceiling point no longer applies as ContextWindow is a label, and asks whether the Token prefix is still preferred after the 1 December discussion.",
+    "i4770050749": "jerrysr99 asks whether the pull request should follow current SKU practice, where one SkuId per tier is common, or the stronger design of shared SkuId with distinct SkuPriceIds.",
+    "i4801463023": "ijurica asks named reviewers for feedback and argues that context-window tiers, as a technical characteristic of processing, should be different SKUs rather than SKU Prices."
+   },
+   "written_by": [
+    "claude-haiku-5-5"
+   ],
+   "style": 2
+  },
   {
    "number": 2848,
    "kind": "pr",
@@ -2635,7 +3000,7 @@
    "author": "Matt-Cowsert",
    "opened": "2026-11-13",
    "last": "2026-12-03T19:23:21Z",
-   "earlier": 3,
+   "earlier": 4,
    "objects": [
     "dataset:ContractCommitment",
     "column:CostAndUsage.SkuPriceDetails",
@@ -2667,28 +3032,9 @@
    ],
    "basis": [
     "c7389617532",
-    "r5999734479",
     "r6106207512"
    ],
    "events": [
-    {
-     "id": "r5999734479",
-     "kind": "review",
-     "state": "approved",
-     "author": "flanakin",
-     "at": "2026-11-20T21:36:58Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2870#pullrequestreview-5999734479",
-     "excerpt": ""
-    },
-    {
-     "id": "s7051219322",
-     "kind": "status",
-     "at": "2026-11-20T21:37:22Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2870#issuecomment-7051219322",
-     "lines": [
-      "Review Bot updated PR Approvals: 2 → 3"
-     ]
-    },
     {
      "id": "r6106207512",
      "kind": "review",
@@ -2716,11 +3062,10 @@
      "excerpt": "The group approved this PR without objections or abstentions during the December 3rd Members’ call."
     }
    ],
-   "summary": "Matt-Cowsert's editorial pull request fixes small problems in the 1.5 draft, most found in a review of that specification (#2835): a wrong Allows Nulls value in a summary table, a missing 'Open' in the FOCUS glossary name, out-of-order glossary entries, columns and sections, a wrong link target, and two Preview labels. No requirement text changes. Such fixes can merge into working_draft during the 1.5 IP review, which ends 1 December 2026. Reaction is positive: flanakin and finops-DaveMoreau approved in late November, and jpradocueva reported that members approved it without objections on 3 December 2026. ijurica also approved, suggesting an Invoice Detail to Billing Period relationship; the outcome isn't recorded. The PR remains open with four approvals and no merge yet.",
+   "summary": "This editorial pull request corrects a batch of informative errors in the 1.5 specification, all listed in #2835 after a review of the draft. The fixes cover a summary table that wrongly said Allows Nulls is False for Host Provider Name, a broken link for Billing Currency, Preview labels, a note naming Week, glossary and section ordering, and missing or misplaced relationship entries. None of them changes a requirement. Because the 1.5 IP review is running, the changes can merge into working_draft now. Activity in the last two weeks was light: finops-DaveMoreau approved it on 30 November 2026, and on 3 December 2026 jpradocueva reported that the Members' call approved it without objections or abstentions. Nobody has raised doubts in the thread. The PR header shows it as merged, though the activity itself doesn't record the merge.",
    "gists": {
-    "r5999734479": "flanakin approved the pull request on 20 November 2026, with no written comment attached to the review.",
-    "r6106207512": "finops-DaveMoreau approved the pull request on 30 November 2026, with no written comment attached to the review.",
-    "c7389617532": "jpradocueva reported that the group approved this pull request without objections or abstentions during the members' call on 3 December 2026."
+    "r6106207512": "finops-DaveMoreau approved the pull request on 30 November 2026, with no accompanying comment.",
+    "c7389617532": "jpradocueva reported that the group approved the pull request without objections or abstentions on the 3 December 2026 Members' call."
    },
    "written_by": [
     "claude-haiku-5-5"
@@ -2739,7 +3084,7 @@
    "author": "Matt-Cowsert",
    "opened": "2026-11-13",
    "last": "2026-12-03T19:21:36Z",
-   "earlier": 1,
+   "earlier": 2,
    "objects": [
     "topic:metadata-examples",
     "topic:dataset-instance",
@@ -2776,31 +3121,12 @@
     "i4673900710",
     "i4674282996",
     "i4769433241",
-    "r5999737660",
     "r6124344539",
     "r6163646278",
     "r6166772374",
     "r6173759389"
    ],
    "events": [
-    {
-     "id": "r5999737660",
-     "kind": "review",
-     "state": "approved",
-     "author": "flanakin",
-     "at": "2026-11-20T21:37:18Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2869#pullrequestreview-5999737660",
-     "excerpt": ""
-    },
-    {
-     "id": "s7051224321",
-     "kind": "status",
-     "at": "2026-11-20T21:37:38Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2869#issuecomment-7051224321",
-     "lines": [
-      "Review Bot updated PR Approvals: 0 → 1"
-     ]
-    },
     {
      "id": "i4673172137",
      "kind": "inline",
@@ -2921,19 +3247,18 @@
      "excerpt": "The group approved this PR without objections or abstentions during the December 3rd Members’ call."
     }
    ],
-   "summary": "PR #2869 fixes informative text in the Metadata section and its appendix examples: wrong links, key names, Dataset ID examples, dates and recency times, all collected in #2834 from a review of the 1.5 specification. Only one requirement line changes, the FocusVersion casing, which jpradocueva applied and Matt-Cowsert kept. The main open point is ijurica's note that several Schema examples declare FocusVersion 1.0 or 1.1 while using DatasetInstanceId, which arrived in 1.3; ijurica said this is outside this PR and asked for a backlog issue. Support looks solid: flanakin, finops-DaveMoreau, jpradocueva and ijurica have approved, and members approved it without objections on 3 December 2026. jpradocueva's suggested change from \"whenever\" to \"when\" is not recorded as applied. No merge is recorded.",
+   "summary": "This editorial pull request corrects wrong links, key names, example dates and timestamps in the Metadata section and its appendix examples, so readers land on the right material for the 1.5 release (#2834). Most changes are to informative text; the one requirement-line change is FOCUSVersion to FocusVersion, the defined Metadata ID. Discussion was brief. jpradocueva made the casing change and proposed changing 'whenever' to 'when' in the Schema collection requirement, a wording change that doesn't alter meaning. ijurica noted that many Schema examples declare FocusVersion 1.0 or 1.1 while using DatasetInstanceId, introduced in 1.3, and suggested a backlog issue rather than changes here. finops-DaveMoreau, flanakin, ijurica and jpradocueva approved, and on 3 December 2026 the members' call approved it without objections. The thread doesn't record whether the 'whenever' change was applied; the header shows the PR as merged.",
    "gists": {
-    "r5999737660": "flanakin approved the pull request.",
-    "i4673172137": "jpradocueva applied the FocusVersion casing fix on line 15, noting that FOCUSVersion is not defined in Schema metadata and the property is FocusVersion.",
-    "i4673900710": "jpradocueva thanked Matt-Cowsert for an explanation on the recency time series example and resolved that conversation.",
-    "i4674282996": "Matt-Cowsert kept FocusVersion as the defined Metadata ID and noted the PR description now lists it as the one requirement line changed.",
-    "r6124344539": "finops-DaveMoreau approved the pull request.",
-    "c7316306195": "ijurica said the Schema examples declaring FocusVersion 1.0 or 1.1 while using DatasetInstanceId predate this PR and need no change here, and proposed a backlog issue instead.",
-    "i4769433241": "jpradocueva suggested changing \"whenever\" to \"when\" in the Schema collection requirement, since FOCUS allows only when-style conditions and the meaning is unchanged.",
-    "r6163646278": "jpradocueva approved the pull request, saying it looks good.",
-    "r6166772374": "flanakin approved the pull request.",
-    "r6173759389": "ijurica approved the pull request.",
-    "c7389569347": "jpradocueva reported that members approved the pull request on the 3 December call without objections or abstentions."
+    "i4673172137": "jpradocueva applied the casing fix on line 15 of the Schema overview, noting FocusVersion is the defined Schema property and FOCUSVersion is defined nowhere.",
+    "i4673900710": "jpradocueva accepted Matt-Cowsert's explanation on the recency time series example and resolved that conversation.",
+    "i4674282996": "Matt-Cowsert kept the FocusVersion fix because it is the defined Metadata ID, and noted the PR description now lists it as the only requirement line changed.",
+    "r6124344539": "finops-DaveMoreau approved the PR with no written comment.",
+    "c7316306195": "ijurica said no change is needed here, but noted many Schema examples declare FocusVersion 1.0 or 1.1 while using DatasetInstanceId, and proposed a backlog issue.",
+    "i4769433241": "jpradocueva suggested changing 'whenever' to 'when' in the Schema collection requirement, since FOCUS conditions use only allowed conditional words, without changing what the requirement means.",
+    "r6163646278": "jpradocueva approved the PR, saying it looks good.",
+    "r6166772374": "flanakin approved the PR with no written comment.",
+    "r6173759389": "ijurica approved the PR with no written comment.",
+    "c7389569347": "jpradocueva reported that the group approved the PR without objections or abstentions on the 3 December 2026 members' call."
    },
    "written_by": [
     "claude-haiku-5-5"
@@ -2952,18 +3277,18 @@
    "author": "Matt-Cowsert",
    "opened": "2026-11-11",
    "last": "2026-12-03T19:19:56Z",
-   "earlier": 1,
+   "earlier": 2,
    "objects": [
     "topic:commitment-discounts",
     "topic:examples-commitment-discount-flexibility-examples",
     "topic:split-cost-allocation-examples",
     "topic:split-cost-allocation-field-mapping",
-    "column:CostAndUsage.AllocatedServiceName",
     "column:CostAndUsage.EffectiveCost",
+    "column:CostAndUsage.AllocatedServiceName",
     "column:CostAndUsage.AllocatedResourceId",
-    "column:CostAndUsage.AllocatedMethodId",
     "column:CostAndUsage.ListCost",
-    "column:CostAndUsage.BilledCost"
+    "column:CostAndUsage.BilledCost",
+    "column:CostAndUsage.ContractedUnitPrice"
    ],
    "files_matched": true,
    "refs": [
@@ -3006,9 +3331,6 @@
    ],
    "basis": [
     "c7389522695",
-    "i4645079004",
-    "i4645104915",
-    "i4646314772",
     "i4668487482",
     "i4668487910",
     "i4672666389",
@@ -3024,7 +3346,6 @@
     "i4747621151",
     "i4747621845",
     "i4747622492",
-    "r5999735745",
     "r6030284248",
     "r6124188941",
     "r6150302266",
@@ -3033,61 +3354,13 @@
    ],
    "events": [
     {
-     "id": "i4645079004",
-     "kind": "inline",
-     "author": "ijurica",
-     "at": "2026-11-20T16:40:23Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2853#discussion_r4645079004",
-     "path": "specification/appendix/split_cost_allocation_examples.md",
-     "parent": null,
-     "excerpt": "The last two sentences of this paragraph rest on assumptions that the normative text doesn't confirm. \"Related to a data generator-calculated split cost allocation\" isn't defined anywhere, and the glossary only…"
-    },
-    {
-     "id": "i4645104915",
-     "kind": "inline",
-     "author": "ijurica",
-     "at": "2026-11-20T16:42:49Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2853#discussion_r4645104915",
-     "path": "specification/appendix/split_cost_allocation_field_mapping.md",
-     "parent": null,
-     "excerpt": "This sentence states the same assumption (a retained origin row is related to the split), followed by a note on the requirements that then prevent us from retaining it. The normative text doesn't confirm that assumption…"
-    },
-    {
-     "id": "i4646314772",
-     "kind": "inline",
-     "author": "ijurica",
-     "at": "2026-11-20T18:40:22Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2853#discussion_r4646314772",
-     "path": "specification/appendix/split_cost_allocation_examples.md",
-     "parent": "i4645079004",
-     "excerpt": "Following up on my sentence above: There are two issues, and only one of them is open: 2515 (open) covers the origin-row model: zero-out, omit, or a separate offsetting row. 2578 (closed) covers whether the origin…"
-    },
-    {
-     "id": "r5999735745",
-     "kind": "review",
-     "state": "approved",
-     "author": "flanakin",
-     "at": "2026-11-20T21:37:06Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2853#pullrequestreview-5999735745",
-     "excerpt": ""
-    },
-    {
-     "id": "s7051221959",
-     "kind": "status",
-     "at": "2026-11-20T21:37:31Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2853#issuecomment-7051221959",
-     "lines": [
-      "Review Bot updated PR Approvals: 0 → 1"
-     ]
-    },
-    {
      "id": "i4668487482",
      "kind": "inline",
      "author": "Matt-Cowsert",
      "at": "2026-11-23T16:12:58Z",
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2853#discussion_r4668487482",
      "path": "specification/appendix/split_cost_allocation_examples.md",
-     "parent": "i4645079004",
+     "parent": null,
      "excerpt": "Thanks, Irena. I applied your suggestion in 8d07656f. The paragraph now ends at the sum check, so the appendix no longer says whether a retained origin row is related to the split or which origin row models are valid.…"
     },
     {
@@ -3097,7 +3370,7 @@
      "at": "2026-11-23T16:13:00Z",
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2853#discussion_r4668487910",
      "path": "specification/appendix/split_cost_allocation_field_mapping.md",
-     "parent": "i4645104915",
+     "parent": null,
      "excerpt": "Applied in 8d07656f. The intro now says the data generator emits three allocated charge rows and no longer explains why an origin row is left out. The open question moves to 2515."
     },
     {
@@ -3320,33 +3593,29 @@
      "excerpt": "The group approved this PR without objections or abstentions during the December 3rd Members’ call."
     }
    ],
-   "summary": "This pull request corrects editorial errors in the 1.5 appendix examples listed in #2833: normalization factors and CSV values in commitment discount examples, the CrestNode no upfront fee, 'Virtual Machines' replacing 'Compute Instances' in 14 CSVs, and the zeroed origin row in split cost allocation examples. The main discussion, led by ijurica, was whether the origin row examples rested on a 'related to' assumption the normative text does not confirm. The origin row was dropped and the question moved to #2515, extended by Matt-Cowsert after ijurica showed #2578 was closed with open items. Other reviewers raised wording and em dash points, all applied. Five reviewers approved, and the group approved without objections on 3 December 2026. The pull request is listed as merged, and the origin row model stays open.",
+   "summary": "This pull request corrects the split cost allocation and commitment discount examples flagged in #2833, mostly numbers, row labels and example data in the appendix and CSVs, with no requirement text changed. The main discussion in the last two weeks was about the split examples. Matt-Cowsert removed the zeroed origin row and dropped the claims about whether an origin charge is related to a split, moving that question to #2515. qquigley and jpradocueva suggested wording changes, and jpradocueva flagged leftover em dashes that break the Dash Usage rule, which Matt-Cowsert fixed on 1 December 2026. finops-DaveMoreau caught a lost space in a glossary sentence, now restored. Approvals came from qquigley, finops-DaveMoreau, jpradocueva and ijurica, and the group approved without objection on the 3 December 2026 Members' call. The header records the pull request as merged.",
    "gists": {
-    "i4645079004": "ijurica argues the examples assume a retained origin row is related to the split, which the glossary and normative text do not define, so this needs settling.",
-    "i4645104915": "ijurica makes the same point on the field mapping example and suggests dropping the origin row sentence, describing three allocated charge records instead.",
-    "i4646314772": "ijurica notes the origin row model is in open #2515 but #2578 closed with two Definition of Done items unmet, and asks to extend #2515 or reopen #2578.",
-    "r5999735745": "flanakin approved the pull request without a written comment.",
-    "i4668487482": "Matt-Cowsert applied the change in 8d07656f, ending the paragraph at the sum check, and extended #2515 to cover the 'related to' question after closing #2578.",
-    "i4668487910": "Matt-Cowsert applied ijurica's change to the field mapping intro, which now says three allocated charge rows and leaves the missing origin row question to #2515.",
-    "i4672666389": "qquigley asks whether 'related to' still fits the AllocatedMethodId description, since every row is an allocated charge, and suggests simpler wording.",
-    "r6030284248": "qquigley approved the pull request.",
-    "i4672792851": "jpradocueva proposes detailed rewrites of the three allocated charge rows, giving each consumer's preserved ServiceName, AllocatedServiceName and EffectiveCost.",
-    "i4672851771": "jpradocueva suggests explaining why ListCost and ContractedCost match and why BilledCost is zero, because the usage is covered by a Resource Reservation purchase charge.",
-    "i4672864779": "jpradocueva proposes an intro for the host-aura-prod-07 example that explains the column-augmentation format and how it becomes three consumer rows.",
-    "i4672952509": "jpradocueva flags that the renumbered row labels use an em dash, contrary to the Dash Usage rule, and asks for spaced hyphens instead.",
-    "i4672969945": "jpradocueva notes that line 9 of the field mapping still has three em dashes after the change, so it only partly follows the Dash Usage rule.",
-    "i4672974625": "jpradocueva notes that line 148 still has two em dashes after changing 'four rows' to 'three rows'.",
-    "i4734539850": "finops-DaveMoreau points out a lost space in the glossary link text, so 'commitment discountrates' renders wrongly, and suggests restoring it.",
-    "i4747438374": "Matt-Cowsert applied qquigley's wording in 197d3cc9, since every row on that line is an allocated charge.",
-    "i4747439667": "Matt-Cowsert changed the three row labels to use spaced hyphens.",
-    "i4747621151": "Matt-Cowsert replaced both em dashes on the line with spaced hyphens.",
-    "i4747621845": "Matt-Cowsert replaced the remaining three em dashes on the line with spaced hyphens and fixed one more on line 3.",
-    "i4747622492": "Matt-Cowsert restored the missing space before 'rates' in the glossary link text.",
-    "r6124188941": "finops-DaveMoreau approved the pull request.",
-    "r6150302266": "jpradocueva approved and added an editorial fix restoring a missing double quote on line 21.",
-    "r6161904707": "jpradocueva approved the pull request, saying everything looks good.",
-    "r6174599109": "ijurica approved the pull request without a written comment.",
-    "c7389522695": "jpradocueva reports that the group approved the pull request without objections or abstentions during the 3 December 2026 Members' call."
+    "i4668487482": "Matt-Cowsert applied a suggested change so the appendix no longer states whether an origin row is related to a split, and moved that open question into #2515.",
+    "i4668487910": "Matt-Cowsert applied a change so the field mapping intro says the generator emits three allocated rows and no longer explains the omitted origin row.",
+    "i4672666389": "qquigley asked whether related to still applies to the AllocatedMethodId line, suggesting allocated charge wording instead since every row is an allocated charge.",
+    "r6030284248": "qquigley approved the pull request in review on 23 November 2026.",
+    "i4672792851": "jpradocueva proposed rewording the three allocated charge rows to state the percentages, resource IDs, service names and EffectiveCost for each consumer.",
+    "i4672851771": "jpradocueva proposed a clearer explanation of why ListCost and ContractedCost match and why BilledCost is zero, pointing to the covering charge.",
+    "i4672864779": "jpradocueva proposed a rewritten intro for the host example, explaining the column-augmentation format and that the generator splits it into three allocated rows.",
+    "i4672952509": "jpradocueva noted that the renumbered row labels use Unicode em dashes, which the Dash Usage rule asks writers to avoid in favour of spaced hyphens.",
+    "i4672969945": "jpradocueva noted that the intro line keeps three earlier em dashes after the PR removed one, so it only partly follows the Dash Usage rule.",
+    "i4672974625": "jpradocueva noted that the changed line from four rows to three still contains two em dashes, which break the Dash Usage rule.",
+    "i4734539850": "finops-DaveMoreau pointed out that a lost space made the rendered text read commitment discountrates and suggested restoring it.",
+    "i4747438374": "Matt-Cowsert agreed the related to wording did not fit because every row is an allocated charge, and applied qquigley's wording.",
+    "i4747439667": "Matt-Cowsert changed the three row labels to use spaced hyphens, as jpradocueva requested.",
+    "i4747621151": "Matt-Cowsert replaced both em dashes on the flagged line with spaced hyphens.",
+    "i4747621845": "Matt-Cowsert replaced the three remaining em dashes on the flagged line and one more on line 3 that the PR also changed.",
+    "i4747622492": "Matt-Cowsert restored the missing space before rates in the commitment discount flexibility example, as finops-DaveMoreau suggested.",
+    "r6124188941": "finops-DaveMoreau approved the pull request on 1 December 2026.",
+    "r6150302266": "jpradocueva approved the pull request on 2 December 2026 and added a small fix to restore a missing double quote on line 21.",
+    "r6161904707": "jpradocueva approved the pull request on 3 December 2026, saying everything looks good.",
+    "r6174599109": "ijurica approved the pull request on 3 December 2026 without leaving a written comment.",
+    "c7389522695": "jpradocueva reported that the group approved the pull request without objections or abstentions on the 3 December 2026 Members' call."
    },
    "written_by": [
     "claude-haiku-5-5"
@@ -3365,7 +3634,7 @@
    "author": "Matt-Cowsert",
    "opened": "2026-11-10",
    "last": "2026-12-03T19:17:43Z",
-   "earlier": 3,
+   "earlier": 4,
    "objects": [
     "topic:contract-commitments",
     "topic:json-object-examples",
@@ -3393,28 +3662,9 @@
     "c7389459627",
     "i4671954205",
     "i4779819155",
-    "r5999770312",
     "r6176007076"
    ],
    "events": [
-    {
-     "id": "r5999770312",
-     "kind": "review",
-     "state": "approved",
-     "author": "flanakin",
-     "at": "2026-11-20T21:40:45Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2846#pullrequestreview-5999770312",
-     "excerpt": ""
-    },
-    {
-     "id": "s7051287907",
-     "kind": "status",
-     "at": "2026-11-20T21:41:08Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2846#issuecomment-7051287907",
-     "lines": [
-      "Review Bot updated PR Approvals: 2 → 3"
-     ]
-    },
     {
      "id": "i4671954205",
      "kind": "inline",
@@ -3462,13 +3712,12 @@
      "excerpt": "The group approved this PR without objections or abstentions during the December 3rd Members’ call."
     }
    ],
-   "summary": "Matt-Cowsert's pull request fixes informative examples flagged in #2832 during the 1.5 review: allowed service values such as Databases and NoSQL Databases, an egress filter that used a non-FOCUS column, a CDN filter on an invalid category, the discount percentage formula, and contract period dates. Only examples and guidance change, no requirements. The main discussion was the Interval Spend Commitment, which kk09v and ijurica questioned because a full-period row conflicted with fixed intervals; it now uses Monthly, and the Datadog label was reworded to describe a minimum rather than a term. Support looks solid: flanakin and ijurica approved, and the Members' call on 3 December 2026 approved it without objections or abstentions. The PR is marked merged, and the fixes are meant to reach the 1.5 release through #2904.",
+   "summary": "Matt-Cowsert's pull request corrects informative examples flagged in #2832 after a review of the 1.5 specification, covering service values, filters, a discount formula, dates and the Interval Spend Commitment program. Only examples and guidance change. Recent discussion centred on that program. kk09v and ijurica questioned its wording, so Matt-Cowsert gave its Common Offering row a Monthly reset, dropped period names from program types, and relabelled the Datadog example as 'Monthly Minimum Commitments', since its annual and monthly options describe term and payment not reset frequency. Unlike a Flexible Spend Plan, which is measured hourly, it is measured over each month or year. kk09v, jpradocueva and flanakin approved earlier. ijurica approved on 3 December 2026, and jpradocueva reported group approval without objections at the 3 December Members' call. The pull request is merged.",
    "gists": {
-    "r5999770312": "flanakin approved the pull request on 20 November 2026 without leaving a written comment.",
-    "i4671954205": "Matt-Cowsert reworded the Datadog label as a monthly minimum, since Datadog's options describe commitment length rather than reset timing, and asked kk09v and ijurica to confirm.",
-    "i4779819155": "Matt-Cowsert resolved the thread on 3 December 2026 so the pull request could merge, noting the relevant commits and inviting anyone with questions to reopen it.",
-    "r6176007076": "ijurica approved the pull request on 3 December 2026, saying the changes improve the examples.",
-    "c7389459627": "jpradocueva recorded that the group approved the pull request without objections or abstentions at the Members' call on 3 December 2026."
+    "i4671954205": "Matt-Cowsert relabelled the Datadog example as 'Monthly Minimum Commitments', since its options describe term and payment, not reset frequency.",
+    "i4779819155": "Matt-Cowsert resolved the Datadog label thread so the PR could merge, pointing to the two commits that carry the changes and noting it can be reopened.",
+    "r6176007076": "ijurica approved the pull request, saying the changes improve the examples.",
+    "c7389459627": "jpradocueva reported that the group approved the pull request without objections or abstentions at the 3 December Members' call."
    },
    "written_by": [
     "claude-haiku-5-5"
@@ -4175,359 +4424,6 @@
     "o2898": "Opens the plan to publish the 1.5 spreadsheet in place of 1.4, with five choices made where the spec is silent and questions accepted until 30 November.",
     "c7114405448": "Matt-Cowsert asked rileyjenk and jpradocueva to review the draft.",
     "c7349846093": "jpradocueva reviewed the draft against v1.5-cr and found it matches the spec, suggests BIP for Billing Period, and flags spec tables inconsistent on some Value format rows; nothing blocks publishing."
-   },
-   "written_by": [
-    "claude-haiku-5-5"
-   ],
-   "style": 2
-  },
-  {
-   "number": 2871,
-   "kind": "pr",
-   "title": "FR #2521: Add context-window pricing properties to SKU Price Details",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871",
-   "state": "open",
-   "labels": [],
-   "author": "jerrysr99",
-   "opened": "2026-11-14",
-   "last": "2026-12-02T13:12:29Z",
-   "earlier": 8,
-   "objects": [
-    "column:CostAndUsage.SkuPriceDetails",
-    "dataset:SkuPrice",
-    "column:CostAndUsage.SkuId",
-    "dataset:CostAndUsage",
-    "column:CostAndUsage.SkuPriceId",
-    "column:CostAndUsage.SkuMeter",
-    "column:CostAndUsage.ChargeDescription",
-    "column:SkuPrice.QuantityTierMinimum"
-   ],
-   "files_matched": true,
-   "refs": [
-    {
-     "n": 2521,
-     "title": "[FR] Distinguish AI model costs by context window size"
-    },
-    {
-     "n": 2817,
-     "title": null
-    },
-    {
-     "n": 2872,
-     "title": "FR #2521: Add context-window pricing columns to SKU Price (stacked on the properties PR)"
-    },
-    {
-     "n": 2873,
-     "title": "FR #2437: Add ProcessingTier as a SkuPriceDetails property"
-    },
-    {
-     "n": 2613,
-     "title": "FR #2414: Region scope as a SkuPriceDetails property"
-    },
-    {
-     "n": 2877,
-     "title": "[AI] Build a 1.6 example dataset for context window pricing"
-    },
-    {
-     "n": 2807,
-     "title": "[FR] Promote the SKU Price dataset to general availability"
-    }
-   ],
-   "basis": [
-    "c7123076498",
-    "c7144314471",
-    "c7242458799",
-    "c7242588825",
-    "c7324719795",
-    "c7346163748",
-    "c7346352404",
-    "i4675933423",
-    "i4682744689",
-    "i4682745157",
-    "i4682745593",
-    "i4682745944",
-    "i4756867942",
-    "i4769808081",
-    "i4769817451",
-    "i4769823583",
-    "i4769829569",
-    "i4769848318",
-    "i4769885868",
-    "i4769897939",
-    "i4769905941",
-    "i4769913899",
-    "i4769921491",
-    "i4769954726",
-    "i4770050749"
-   ],
-   "events": [
-    {
-     "id": "c7123076498",
-     "kind": "comment",
-     "author": "Matt-Cowsert",
-     "at": "2026-11-24T05:34:36Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#issuecomment-7123076498",
-     "parent": null,
-     "excerpt": "@jerrysr99, before choosing between null at both ends and the current rule (Minimum never null on a tier, null Maximum for an open top), let's test: Zero input tokens: an exclusive Minimum of 0 leaves them out (open…"
-    },
-    {
-     "id": "i4675933423",
-     "kind": "inline",
-     "author": "Matt-Cowsert",
-     "at": "2026-11-24T05:34:43Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4675933423",
-     "path": "specification/appendix/ai_context_window_pricing_examples.md",
-     "parent": null,
-     "excerpt": "@thecloudman, I lean toward option 1 for open question 7: require whole numbers on both bounds (e.g., \"ContextWindowMinimum MUST be a non-negative whole number,\" and matching text for ContextWindowMaximum when not…"
-    },
-    {
-     "id": "i4682744689",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-11-24T15:56:55Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4682744689",
-     "path": "specification/appendix/ai_context_window_pricing_examples.md",
-     "parent": null,
-     "excerpt": "Agree. The tier is selected by the request's input size, so every meter in the tier, cache rows included, should carry the same bounds. This wording matches footnote 5 and closes that misreading."
-    },
-    {
-     "id": "i4682745157",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-11-24T15:56:57Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4682745157",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": null,
-     "excerpt": "Agree. Grouping the not-null conditions removes the reading that the SKU Price applies only when Maximum is set, and it follows the pattern Quantity Tier Maximum already uses. The same change would apply to the…"
-    },
-    {
-     "id": "i4682745593",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-11-24T15:56:58Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4682745593",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": null,
-     "excerpt": "Agree. Moving the sentence to the end keeps \"both properties\" pointing at TokenDirection and TokenCacheAction, which is what the AI Prompt Caching example shows."
-    },
-    {
-     "id": "i4682745944",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-11-24T15:57:00Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4682745944",
-     "path": "specification/appendix/ai_context_window_pricing_examples.md",
-     "parent": null,
-     "excerpt": "Agree. Providers count tokens in whole units, and footnote 5 already depends on it. Whole-number values still fit the Decimal type in 2872."
-    },
-    {
-     "id": "c7144314471",
-     "kind": "comment",
-     "author": "Matt-Cowsert",
-     "at": "2026-11-24T20:58:52Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#issuecomment-7144314471",
-     "excerpt": "TF1 Action Item - 2026-11-24 At Task Force 1 (TF1) on November 24, the group agreed to replace ContextWindowMinimum and ContextWindowMaximum with one String property in SkuPriceDetails. The property holds what the…"
-    },
-    {
-     "id": "c7242458799",
-     "kind": "comment",
-     "author": "jerrysr99",
-     "at": "2026-11-28T16:43:11Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#issuecomment-7242458799",
-     "excerpt": "I realize 2872 has not been touched yet. I want alignment on this PR before making any changes to 2872."
-    },
-    {
-     "id": "c7242588825",
-     "kind": "comment",
-     "author": "jerrysr99",
-     "at": "2026-11-28T16:53:14Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#issuecomment-7242588825",
-     "excerpt": "ContextWindow is a recommendation on the column name, taking into consideration the constraints and patterns used on column naming in the past associated with string non-type values."
-    },
-    {
-     "id": "i4756867942",
-     "kind": "inline",
-     "author": "ijurica",
-     "at": "2026-12-01T15:53:19Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4756867942",
-     "path": "specification/appendix/ai_context_window_pricing_examples.md",
-     "parent": null,
-     "excerpt": "The example gives the two context-window tiers of a meter one SKU ID and two SKU Price IDs: Nothing in the requirements says whether a context-window tier is a different SKU or a different SKU Price of the same SKU, so…"
-    },
-    {
-     "id": "c7324719795",
-     "kind": "comment",
-     "author": "jerrysr99",
-     "at": "2026-12-01T20:27:31Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#issuecomment-7324719795",
-     "excerpt": "This comment summarizes what I walked through at TF-1 on December 1, 2026, and invites comments on this pull request. Working assumption This work continues on the assumption that building part of the solution on the…"
-    },
-    {
-     "id": "i4769808081",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-02T12:53:28Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4769808081",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": null,
-     "excerpt": "1aeb2be replaced ContextWindowMinimum and ContextWindowMaximum with the single String ContextWindow per the Nov 24 TF-1 direction. The current ContextWindow block also does not restate its table type, so this line is…"
-    },
-    {
-     "id": "i4769817451",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-02T12:54:11Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4769817451",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": null,
-     "excerpt": "1aeb2be replaced ContextWindowMaximum with the single String ContextWindow per the Nov 24 TF-1 direction, so this type-restatement line no longer applies. Does that close the thread?"
-    },
-    {
-     "id": "i4769823583",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-02T12:54:41Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4769823583",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": null,
-     "excerpt": "1aeb2be replaced ContextWindowMaximum with the single String ContextWindow per the Nov 24 TF-1 direction, so this bound-specific MUST is no longer in 2871. The service provider’s own counting basis is now in footnote 5…"
-    },
-    {
-     "id": "i4769829569",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-02T12:55:08Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4769829569",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": null,
-     "excerpt": "1aeb2be replaced the two numeric properties with the single String ContextWindow per the Nov 24 TF-1 direction. ContextWindow MUST NOT be null, and it is omitted when the SKU Price does not depend on context-window…"
-    },
-    {
-     "id": "i4769848318",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-02T12:56:34Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4769848318",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": null,
-     "excerpt": "1aeb2be replaced ContextWindowMaximum with the single String ContextWindow per the Nov 24 TF-1 direction, so the Maximum nullability structure no longer applies to 2871. The same change will carry into 2872 when it is…"
-    },
-    {
-     "id": "c7346163748",
-     "kind": "comment",
-     "author": "jerrysr99",
-     "at": "2026-12-02T12:58:32Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#issuecomment-7346163748",
-     "parent": "c7144314471",
-     "excerpt": "@Matt-Cowsert The Nov 24 TF-1 direction, recorded in your follow-up, replaced the two numeric bounds with the single String ContextWindow, implemented in 1aeb2be. The null-and-bounds tests you listed are off this PR, as…"
-    },
-    {
-     "id": "i4769885868",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-02T12:59:26Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4769885868",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": null,
-     "excerpt": "The property-specific nullability lines are still out in 1aeb2be, which replaced the two numeric properties with the single String ContextWindow per the Nov 24 TF-1 direction. SkuPriceDetails MAY still be null when…"
-    },
-    {
-     "id": "i4769897939",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-02T13:00:26Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4769897939",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": null,
-     "excerpt": "1aeb2be replaced the two numeric keys with the single String ContextWindow per the Nov 24 TF-1 direction, and inclusion is still SHOULD when the SKU Price depends on context-window size. Does that still address your…"
-    },
-    {
-     "id": "i4769905941",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-02T13:01:07Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4769905941",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": null,
-     "excerpt": "Those one-value bullets stayed out in 1aeb2be, which replaced the two numeric properties with the single String ContextWindow per the Nov 24 TF-1 direction. Consistency over time still rests on the existing SHOULD…"
-    },
-    {
-     "id": "i4769913899",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-02T13:01:45Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4769913899",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": null,
-     "excerpt": "The “including cached input tokens” MUST is gone. 1aeb2be replaced the numeric bounds with the single String ContextWindow per the Nov 24 TF-1 direction, and footnote 5 now defines the tier against the service…"
-    },
-    {
-     "id": "i4769921491",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-02T13:02:22Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4769921491",
-     "path": "specification/appendix/ai_context_window_pricing_examples.md",
-     "parent": null,
-     "excerpt": "1aeb2be replaced ContextWindowMinimum with the single String ContextWindow per the Nov 24 TF-1 direction, and Scenario B no longer converts range text to numeric bounds. The current example no longer has the sentence…"
-    },
-    {
-     "id": "i4769954726",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-02T13:05:03Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4769954726",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": null,
-     "excerpt": "ca678c0 moved the ContextWindow sentence after the AI Prompt Caching link in footnote 4, so \"both properties\" again refers to TokenDirection and TokenCacheAction. Does that close this thread?"
-    },
-    {
-     "id": "c7346352404",
-     "kind": "comment",
-     "author": "jerrysr99",
-     "at": "2026-12-02T13:06:11Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#issuecomment-7346352404",
-     "parent": null,
-     "excerpt": "@finops-DaveMoreau Two of the points in your Nov 16 comment have changed shape since 1aeb2be, which replaced ContextWindowMinimum and ContextWindowMaximum with the single String ContextWindow per the Nov 24 TF-1…"
-    },
-    {
-     "id": "i4770050749",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-02T13:12:29Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4770050749",
-     "path": "specification/appendix/ai_context_window_pricing_examples.md",
-     "parent": "i4756867942",
-     "excerpt": "This has come up in several discussions, and it may come down to a more basic question for the group: should 2871 follow how data generators and practitioners structure SKUs today, or what the group considers the…"
-    }
-   ],
-   "summary": "This pull request adds one String property, ContextWindow, to SkuPriceDetails on Cost and Usage, so a charge's context-window tier is visible without parsing provider text. Task Force 1 replaced the earlier numeric bounds with this single value on 24 November, and jerrysr99 committed it on 2 December; it holds the provider's own tier label or range, unnormalized. Earlier bound-related review points from thecloudman and finops-DaveMoreau now look addressed, and jerrysr99 asks for them to be closed. The open question is whether each tier should be its own SkuId or a SkuPriceId under a shared SkuId, which ijurica raised and jerrysr99 wants settled as a principle. The name is also open. No reply yet to the 2 December questions, so the thread looks stalled until the SKU question is settled; PR #2872 waits on it.",
-   "gists": {
-    "c7123076498": "Matt-Cowsert asked jerrysr99 to test the bound rules first: zero input tokens, threshold-only surcharges, label-only tiers, stated top limits, and explicit null versus omitted keys.",
-    "i4675933423": "Matt-Cowsert proposed requiring whole, non-negative numbers for both bounds, ruling out fractional values, since footnote 5 already relies on whole tokens.",
-    "i4682744689": "jerrysr99 agreed that the tier is selected by request input size, so every meter in the tier, including cache rows, should carry the same bounds, matching footnote 5.",
-    "i4682745157": "jerrysr99 agreed to group the not-null conditions so the SKU Price is not read as applying only when Maximum is set, and to carry this into #2872.",
-    "i4682745593": "jerrysr99 agreed to move a sentence to the end so 'both properties' points at TokenDirection and TokenCacheAction, as the AI Prompt Caching example shows.",
-    "i4682745944": "jerrysr99 agreed that whole-number bounds match how providers count tokens and footnote 5, and still fit the Decimal type in #2872.",
-    "c7144314471": "Matt-Cowsert recorded the 24 November Task Force 1 decision to replace the two bounds with one String property for the provider's tier label; the name is still open.",
-    "c7242458799": "jerrysr99 noted that #2872 has not been touched and asked for alignment on #2871 before changing #2872.",
-    "c7242588825": "jerrysr99 explained that ContextWindow is a recommended column name, chosen with past naming patterns for string non-type values in mind.",
-    "i4756867942": "ijurica noted nothing in the requirements settles whether tiers are SKUs or SKU Prices, and offered two options: decide it, or allow both patterns.",
-    "c7324719795": "jerrysr99 recapped the work's history, the original numeric-bound PR split, and the example data, and asked for comments on relying on the preview SKU Price dataset.",
-    "i4769808081": "jerrysr99 said commit 1aeb2be replaced the two bounds with ContextWindow, removed the type-restatement line, and asked whether that closes the thread.",
-    "i4769817451": "jerrysr99 said the type-restatement line for the Maximum property no longer applies after the switch to ContextWindow, and asked whether that closes the thread.",
-    "i4769823583": "jerrysr99 said the bound-specific MUST is gone from #2871, with the counting basis now in footnote 5, and asked whether the thread still needs to stay open.",
-    "i4769829569": "jerrysr99 said the explicit-null question no longer applies, since ContextWindow is a String omitted when the price does not depend on context-window size, and asked if this closes it.",
-    "i4769848318": "jerrysr99 said the Maximum nullability structure no longer applies to #2871, will carry into #2872 when realigned, and asked whether this closes the thread.",
-    "c7346163748": "jerrysr99 replied to Matt-Cowsert that the bounds and null tests were replaced by the 24 November direction and are off this PR, and asked whether that closes the comment.",
-    "i4769885868": "jerrysr99 said the property-specific nullability lines were removed, that SkuPriceDetails may still be null when SkuPriceId is not null, and asked whether this stays open for #2872.",
-    "i4769897939": "jerrysr99 said the two numeric keys were replaced by ContextWindow, with inclusion still SHOULD when the price depends on context-window size, and asked whether that addresses the point.",
-    "i4769905941": "jerrysr99 said the one-value bullets were removed, that consistency now rests on the existing SHOULD rules, and asked whether anything else is wanted on the thread.",
-    "i4769913899": "jerrysr99 said the including cached input tokens MUST was removed, and footnote 5 now defines the tier against the provider's own threshold count, and asked whether that addresses it.",
-    "i4769921491": "jerrysr99 said Scenario B no longer converts range text to numeric bounds and the unmetered cache-write sentence was dropped, and asked whether that clarification should stay.",
-    "i4769954726": "jerrysr99 moved the ContextWindow sentence in footnote 4 so 'both properties' again refers to the two token properties, and asked if this closes the thread.",
-    "c7346352404": "jerrysr99 told finops-DaveMoreau the top-tier ceiling no longer applies to a label, and asked whether the Token prefix is still preferred, since TokenContextWindow was raised at Task Force 1.",
-    "i4770050749": "jerrysr99 asked whether SkuIds should follow current generator practice of one per tier, or a shared SkuId with distinct SkuPriceIds as a price variation, and to decide first."
    },
    "written_by": [
     "claude-haiku-5-5"
@@ -7158,110 +7054,6 @@
    "summary": "This is a task issue opened by flanakin on 21 November 2026 under the parent feature request #2807. That request asks whether the SKU Price dataset supports enough analysis of tiered pricing, and in particular whether tiers are based on quantity, spend, or something else. The work is to summarize what the dataset supports today, list gaps including spend-based tiers, and decide in TF2 whether any gap blocks general availability. #2748, which adds QuantityTierCategory, is the related change. The issue is assigned to ijurica, with a due date of 9 December 2026 for the TF2 discussion. There are no comments yet, so no view has been recorded on whether spend-based tiers would block general availability. The issue remains open, and nothing has happened beyond its setup.",
    "gists": {
     "o2889": "Set out a task to summarize tiered pricing support in the SKU Price dataset, list gaps including spend-based tiers, and decide in TF2 whether any gap blocks general availability."
-   },
-   "written_by": [
-    "claude-haiku-5-5"
-   ],
-   "style": 2
-  },
-  {
-   "number": 1226,
-   "kind": "issue",
-   "title": "[FR] Review the use of \"provider\" vs \"data generator\"",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/1226",
-   "state": "open",
-   "labels": [
-    "feature"
-   ],
-   "author": "shawnalpay",
-   "opened": "2025-07-28",
-   "last": "2026-11-20T14:15:22Z",
-   "earlier": 2,
-   "objects": [],
-   "files_matched": false,
-   "refs": [
-    {
-     "n": 1055,
-     "title": "[FR] Clarify roles of Provider, Publisher, and Invoice Issuer"
-    },
-    {
-     "n": 1073,
-     "title": "[FR] Expose host cloud provider leveraged by SaaS provider"
-    },
-    {
-     "n": 2884,
-     "title": null
-    }
-   ],
-   "basis": [
-    "c7041766911"
-   ],
-   "events": [
-    {
-     "id": "c7041766911",
-     "kind": "comment",
-     "author": "rileyjenk",
-     "at": "2026-11-20T14:15:22Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/1226#issuecomment-7041766911",
-     "excerpt": "This is duplicate and will be considered as part of"
-    }
-   ],
-   "summary": "Issue #1226 asks for a review of how the specification uses \"provider\" and \"data generator\", which are often used interchangeably although they differ: a provider offers a service, while a data generator produces FOCUS-conformant data. It follows from #1055 and #1073, and the author suggests more specific terms, such as Service Provider or Host Provider. ijurica floated renaming Data Generator to Data Provider, though the description warns this may add confusion. Only the FinOps Foundation requested it, and the maintainer assessment treats it as an internal refinement. The only recent activity is rileyjenk's comment on 20 November 2026 calling it a duplicate to be considered under #2884, so the terminology question appears to be moving there. Nobody has discussed the wording itself in the last two weeks, and the issue remains open.",
-   "gists": {
-    "c7041766911": "rileyjenk says this is a duplicate and will be considered as part of #2884 instead of being handled separately."
-   },
-   "written_by": [
-    "claude-haiku-5-5"
-   ],
-   "style": 2
-  },
-  {
-   "number": 2886,
-   "kind": "pr",
-   "title": "AI 2847 reply to Irena's editorial proposal",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2886",
-   "state": "draft",
-   "labels": [],
-   "author": "jpradocueva",
-   "opened": "2026-11-20",
-   "last": "2026-11-20T13:05:56Z",
-   "earlier": 0,
-   "objects": [
-    "column:CostAndUsage.BilledCost"
-   ],
-   "files_matched": false,
-   "refs": [
-    {
-     "n": 2848,
-     "title": "AI #2847: Restructure the Editorial Guidelines and align the AGENTS.md grouping"
-    }
-   ],
-   "basis": [
-    "o2886"
-   ],
-   "events": [
-    {
-     "id": "o2886",
-     "kind": "opened",
-     "author": "jpradocueva",
-     "at": "2026-11-20T13:05:56Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2886",
-     "excerpt": "Summary Review of the Editorial Guidelines Restructuring, Step 1 (supportingcontent/guidelines/contributors/editorial-guidelines-restructuring-step-1.md), stacked on PR 2848. This PR adds HTML review comments only. None…"
-    },
-    {
-     "id": "s7040290176",
-     "kind": "status",
-     "at": "2026-11-20T13:06:25Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2886#issuecomment-7040290176",
-     "lines": [
-      "Initialized PR Approvals: 0",
-      "Initialized PR Change Requests: 0"
-     ]
-    }
-   ],
-   "summary": "jpradocueva has opened a draft review of step 1 of the editorial guidelines restructuring, stacked on #2848. It changes no rule wording. Instead it adds HTML comments the editor can accept, adapt or drop, each tied to a rule ID and its recorded verdict. Many rules are marked as in agreement, while others have gaps, duplicates or conflicts with suggested alternative wording. Some assumptions are only raised as open questions. The author asks the group for decisions, including whether to link to the specification file or keep a full example, and whether rule IDs are published. The A-16 verdict is corrected to approve after the rule was reversed, and a pilot dataset is proposed before follow-up work is sized. The PR has no approvals, change requests or replies yet, so there is no visible reaction so far.",
-   "gists": {
-    "o2886": "Opened the draft review adding HTML comments to the step-1 guidelines without changing rule wording, with findings, decisions, a corrected A-16 verdict and a pilot proposal."
    },
    "written_by": [
     "claude-haiku-5-5"

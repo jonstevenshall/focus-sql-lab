@@ -1,7 +1,52 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-12-04T11:43:40Z",
+ "generated_at": "2026-12-05T01:58:18Z",
  "days": [
+  {
+   "id": "2026-12-05",
+   "from": "2026-12-04T11:43:40Z",
+   "to": "2026-12-05T01:58:18Z",
+   "counts": {
+    "items": 1,
+    "threads": 1,
+    "people": 1,
+    "opened": 0,
+    "merged": 0,
+    "closed": 0
+   },
+   "threads": [
+    {
+     "n": 2871,
+     "kind": "pr",
+     "title": "FR #2521: Add context-window pricing properties to SKU Price Details",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "ijurica"
+     ],
+     "objects": [
+      "column:CostAndUsage.SkuPriceDetails",
+      "dataset:SkuPrice",
+      "column:CostAndUsage.SkuId",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.SkuPriceId",
+      "column:CostAndUsage.SkuMeter"
+     ],
+     "change": null,
+     "opened": false
+    }
+   ],
+   "cost": 0.00126,
+   "runs": 1,
+   "text": "ijurica argued on #2871 (Add context-window pricing properties to SKU Price Details) that context-window tiers, as a technical characteristic of processing, should be different SKUs rather than SKU Prices. In an inline comment on ai_context_window_pricing_examples.md, ijurica asked jerrysr99, finops-DaveMoreau, flanakin, rileyjenk and Matt-Cowsert for feedback, especially on the description of context-window tiering in section 1. The question bears on #2872, which adds the SKU Price columns and depends on how the tiers are modelled. The thread is waiting on replies from the named reviewers.",
+   "written_by": "claude-haiku-5-5",
+   "titles": {
+    "2871": "FR #2521: Add context-window pricing properties to SKU Price Details",
+    "2872": "FR #2521: Add context-window pricing columns to SKU Price (stacked on the properties PR)"
+   }
+  },
   {
    "id": "2026-12-04",
    "from": "2026-12-02T15:43:28Z",
