@@ -1,8 +1,8 @@
 {
  "spec": {
   "repo": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec",
-  "ref": "87fcbc8",
-  "date": "2026-11-19"
+  "ref": "8c28b69",
+  "date": "2026-12-04"
  },
  "datasets": [
   {
@@ -11,7 +11,8 @@
    "description": "Describes the cost and usage incurred through using or purchasing a service provider's resources or services.",
    "relationships_text": [
     "The Cost and Usage dataset can be joined to the Contract Commitment dataset through the use of the Contract Commitment ID.",
-    "* In the Cost and Usage dataset, Contract Commitment ID is a property within a JSON object array provided in Contract Applied column.\n* In the Contract Commitment dataset, Contract Commitment ID is a column."
+    "* In the Cost and Usage dataset, Contract Commitment ID is a property within a JSON object array provided in Contract Applied column.\n* In the Contract Commitment dataset, Contract Commitment ID is a column.",
+    "The Cost and Usage dataset can also be joined to the Billing Period, Invoice Detail, and SKU Price datasets. Each of those datasets describes the join in its own Relationships section."
    ],
    "preview": false,
    "introduced": "0.5",
@@ -20,517 +21,517 @@
     {
      "depth": -1,
      "md": "CostAndUsage MUST adhere to the following requirements:",
-     "line": 96
+     "line": 102
     },
     {
      "depth": 0,
      "md": "CostAndUsage column presence MUST adhere to the following requirements:",
-     "line": 98
-    },
-    {
-     "depth": 1,
-     "md": "CostAndUsage SHOULD include [AllocatedMethodDetails](#datamodel.costandusage.allocatedmethoddetails) when the [*operating model*](#glossary:operating-model) [includes split cost allocation](#operatingmodelconditions.includessplitcostallocation).",
-     "line": 99
-    },
-    {
-     "depth": 1,
-     "md": "CostAndUsage MUST include [AllocatedMethodId](#datamodel.costandusage.allocatedmethodid) when the *operating model* includes split cost allocation.",
-     "line": 100
-    },
-    {
-     "depth": 1,
-     "md": "CostAndUsage MUST include [AllocatedResourceId](#datamodel.costandusage.allocatedresourceid) when the *operating model* includes split cost allocation.",
-     "line": 101
-    },
-    {
-     "depth": 1,
-     "md": "CostAndUsage MUST include [AllocatedResourceName](#datamodel.costandusage.allocatedresourcename) when the *operating model* includes split cost allocation.",
-     "line": 102
-    },
-    {
-     "depth": 1,
-     "md": "CostAndUsage MUST include [AllocatedServiceName](#datamodel.costandusage.allocatedservicename) when the *operating model* includes split cost allocation.",
-     "line": 103
-    },
-    {
-     "depth": 1,
-     "md": "CostAndUsage MUST include [AllocatedTags](#datamodel.costandusage.allocatedtags) when the *operating model* includes split cost allocation.",
      "line": 104
     },
     {
      "depth": 1,
-     "md": "CostAndUsage SHOULD include [AvailabilityZone](#datamodel.costandusage.availabilityzone) when the *operating model* [includes availability zones](#operatingmodelconditions.includesavailabilityzones).",
+     "md": "CostAndUsage SHOULD include [AllocatedMethodDetails](#datamodel.costandusage.allocatedmethoddetails) when the [*operating model*](#glossary:operating-model) [includes split cost allocation](#operatingmodelconditions.includessplitcostallocation).",
      "line": 105
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [BilledCost](#datamodel.costandusage.billedcost).",
+     "md": "CostAndUsage MUST include [AllocatedMethodId](#datamodel.costandusage.allocatedmethodid) when the *operating model* includes split cost allocation.",
      "line": 106
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [BillingAccountId](#datamodel.costandusage.billingaccountid).",
+     "md": "CostAndUsage MUST include [AllocatedResourceId](#datamodel.costandusage.allocatedresourceid) when the *operating model* includes split cost allocation.",
      "line": 107
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [BillingAccountName](#datamodel.costandusage.billingaccountname).",
+     "md": "CostAndUsage MUST include [AllocatedResourceName](#datamodel.costandusage.allocatedresourcename) when the *operating model* includes split cost allocation.",
      "line": 108
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [BillingAccountType](#datamodel.costandusage.billingaccounttype) when the *operating model* [includes multiple billing account types](#operatingmodelconditions.includesmultiplebillingaccounttypes).",
+     "md": "CostAndUsage MUST include [AllocatedServiceName](#datamodel.costandusage.allocatedservicename) when the *operating model* includes split cost allocation.",
      "line": 109
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [BillingCurrency](#datamodel.costandusage.billingcurrency).",
+     "md": "CostAndUsage MUST include [AllocatedTags](#datamodel.costandusage.allocatedtags) when the *operating model* includes split cost allocation.",
      "line": 110
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [BillingPeriodEnd](#datamodel.costandusage.billingperiodend).",
+     "md": "CostAndUsage SHOULD include [AvailabilityZone](#datamodel.costandusage.availabilityzone) when the *operating model* [includes availability zones](#operatingmodelconditions.includesavailabilityzones).",
      "line": 111
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [BillingPeriodStart](#datamodel.costandusage.billingperiodstart).",
+     "md": "CostAndUsage MUST include [BilledCost](#datamodel.costandusage.billedcost).",
      "line": 112
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [CapacityReservationId](#datamodel.costandusage.capacityreservationid) when the *operating model* [includes capacity reservations](#operatingmodelconditions.includescapacityreservations).",
+     "md": "CostAndUsage MUST include [BillingAccountId](#datamodel.costandusage.billingaccountid).",
      "line": 113
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [CapacityReservationStatus](#datamodel.costandusage.capacityreservationstatus) when the *operating model* includes capacity reservations.",
+     "md": "CostAndUsage MUST include [BillingAccountName](#datamodel.costandusage.billingaccountname).",
      "line": 114
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [ChargeCategory](#datamodel.costandusage.chargecategory).",
+     "md": "CostAndUsage MUST include [BillingAccountType](#datamodel.costandusage.billingaccounttype) when the *operating model* [includes multiple billing account types](#operatingmodelconditions.includesmultiplebillingaccounttypes).",
      "line": 115
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [ChargeClass](#datamodel.costandusage.chargeclass).",
+     "md": "CostAndUsage MUST include [BillingCurrency](#datamodel.costandusage.billingcurrency).",
      "line": 116
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [ChargeDescription](#datamodel.costandusage.chargedescription).",
+     "md": "CostAndUsage MUST include [BillingPeriodEnd](#datamodel.costandusage.billingperiodend).",
      "line": 117
     },
     {
      "depth": 1,
-     "md": "CostAndUsage SHOULD include [ChargeFrequency](#datamodel.costandusage.chargefrequency).",
+     "md": "CostAndUsage MUST include [BillingPeriodStart](#datamodel.costandusage.billingperiodstart).",
      "line": 118
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [ChargePeriodEnd](#datamodel.costandusage.chargeperiodend).",
+     "md": "CostAndUsage MUST include [CapacityReservationId](#datamodel.costandusage.capacityreservationid) when the *operating model* [includes capacity reservations](#operatingmodelconditions.includescapacityreservations).",
      "line": 119
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [ChargePeriodStart](#datamodel.costandusage.chargeperiodstart).",
+     "md": "CostAndUsage MUST include [CapacityReservationStatus](#datamodel.costandusage.capacityreservationstatus) when the *operating model* includes capacity reservations.",
      "line": 120
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [CommitmentDiscountCategory](#datamodel.costandusage.commitmentdiscountcategory) when the *operating model* [includes commitment discounts](#operatingmodelconditions.includescommitmentdiscounts).",
+     "md": "CostAndUsage MUST include [ChargeCategory](#datamodel.costandusage.chargecategory).",
      "line": 121
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [CommitmentDiscountId](#datamodel.costandusage.commitmentdiscountid) when the *operating model* includes commitment discounts.",
+     "md": "CostAndUsage MUST include [ChargeClass](#datamodel.costandusage.chargeclass).",
      "line": 122
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [CommitmentDiscountName](#datamodel.costandusage.commitmentdiscountname) when the *operating model* includes commitment discounts.",
+     "md": "CostAndUsage MUST include [ChargeDescription](#datamodel.costandusage.chargedescription).",
      "line": 123
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [CommitmentDiscountQuantity](#datamodel.costandusage.commitmentdiscountquantity) when the *operating model* includes commitment discounts.",
+     "md": "CostAndUsage SHOULD include [ChargeFrequency](#datamodel.costandusage.chargefrequency).",
      "line": 124
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [CommitmentDiscountStatus](#datamodel.costandusage.commitmentdiscountstatus) when the *operating model* includes commitment discounts.",
+     "md": "CostAndUsage MUST include [ChargePeriodEnd](#datamodel.costandusage.chargeperiodend).",
      "line": 125
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [CommitmentDiscountType](#datamodel.costandusage.commitmentdiscounttype) when the *operating model* includes commitment discounts.",
+     "md": "CostAndUsage MUST include [ChargePeriodStart](#datamodel.costandusage.chargeperiodstart).",
      "line": 126
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [CommitmentDiscountUnit](#datamodel.costandusage.commitmentdiscountunit) when the *operating model* includes commitment discounts.",
+     "md": "CostAndUsage MUST include [CommitmentDiscountCategory](#datamodel.costandusage.commitmentdiscountcategory) when the *operating model* [includes commitment discounts](#operatingmodelconditions.includescommitmentdiscounts).",
      "line": 127
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [CommitmentProgramEligibilityDetails](#datamodel.costandusage.commitmentprogrameligibilitydetails) when the *operating model* [includes commitment programs](#operatingmodelconditions.includescommitmentprograms).",
+     "md": "CostAndUsage MUST include [CommitmentDiscountId](#datamodel.costandusage.commitmentdiscountid) when the *operating model* includes commitment discounts.",
      "line": 128
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [ConsumedQuantity](#datamodel.costandusage.consumedquantity) when the *operating model* [includes usage measurement](#operatingmodelconditions.includesusagemeasurement).",
+     "md": "CostAndUsage MUST include [CommitmentDiscountName](#datamodel.costandusage.commitmentdiscountname) when the *operating model* includes commitment discounts.",
      "line": 129
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [ConsumedUnit](#datamodel.costandusage.consumedunit) when the *operating model* includes usage measurement.",
+     "md": "CostAndUsage MUST include [CommitmentDiscountQuantity](#datamodel.costandusage.commitmentdiscountquantity) when the *operating model* includes commitment discounts.",
      "line": 130
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [ContractApplied](#datamodel.costandusage.contractapplied) when the *operating model* [includes contract commitments](#operatingmodelconditions.includescontractcommitments).",
+     "md": "CostAndUsage MUST include [CommitmentDiscountStatus](#datamodel.costandusage.commitmentdiscountstatus) when the *operating model* includes commitment discounts.",
      "line": 131
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [ContractedCost](#datamodel.costandusage.contractedcost).",
+     "md": "CostAndUsage MUST include [CommitmentDiscountType](#datamodel.costandusage.commitmentdiscounttype) when the *operating model* includes commitment discounts.",
      "line": 132
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [ContractedUnitPrice](#datamodel.costandusage.contractedunitprice) when the *operating model* [includes unit pricing](#operatingmodelconditions.includesunitpricing).",
+     "md": "CostAndUsage MUST include [CommitmentDiscountUnit](#datamodel.costandusage.commitmentdiscountunit) when the *operating model* includes commitment discounts.",
      "line": 133
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [CredentialId](#datamodel.costandusage.credentialid) when the *operating model* [includes requester attribution](#operatingmodelconditions.includesrequesterattribution).",
+     "md": "CostAndUsage MUST include [CommitmentProgramEligibilityDetails](#datamodel.costandusage.commitmentprogrameligibilitydetails) when the *operating model* [includes commitment programs](#operatingmodelconditions.includescommitmentprograms).",
      "line": 134
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [EffectiveCost](#datamodel.costandusage.effectivecost).",
+     "md": "CostAndUsage MUST include [ConsumedQuantity](#datamodel.costandusage.consumedquantity) when the *operating model* [includes usage measurement](#operatingmodelconditions.includesusagemeasurement).",
      "line": 135
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [HostProviderName](#datamodel.costandusage.hostprovidername).",
+     "md": "CostAndUsage MUST include [ConsumedUnit](#datamodel.costandusage.consumedunit) when the *operating model* includes usage measurement.",
      "line": 136
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [InvoiceDetailId](#datamodel.costandusage.invoicedetailid) when the *operating model* [includes payable invoices](#operatingmodelconditions.includespayableinvoices).",
+     "md": "CostAndUsage MUST include [ContractApplied](#datamodel.costandusage.contractapplied) when the *operating model* [includes contract commitments](#operatingmodelconditions.includescontractcommitments).",
      "line": 137
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [InvoiceId](#datamodel.costandusage.invoiceid) when the *operating model* includes payable invoices.",
+     "md": "CostAndUsage MUST include [ContractedCost](#datamodel.costandusage.contractedcost).",
      "line": 138
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [InvoiceIssuerName](#datamodel.costandusage.invoiceissuername).",
+     "md": "CostAndUsage MUST include [ContractedUnitPrice](#datamodel.costandusage.contractedunitprice) when the *operating model* [includes unit pricing](#operatingmodelconditions.includesunitpricing).",
      "line": 139
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [ListCost](#datamodel.costandusage.listcost).",
+     "md": "CostAndUsage MUST include [CredentialId](#datamodel.costandusage.credentialid) when the *operating model* [includes requester attribution](#operatingmodelconditions.includesrequesterattribution).",
      "line": 140
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [ListUnitPrice](#datamodel.costandusage.listunitprice) when the *operating model* includes unit pricing.",
+     "md": "CostAndUsage MUST include [EffectiveCost](#datamodel.costandusage.effectivecost).",
      "line": 141
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [PricingCategory](#datamodel.costandusage.pricingcategory) when the *operating model* [includes multiple pricing categories](#operatingmodelconditions.includesmultiplepricingcategories).",
+     "md": "CostAndUsage MUST include [HostProviderName](#datamodel.costandusage.hostprovidername).",
      "line": 142
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [PricingCurrency](#datamodel.costandusage.pricingcurrency) when the *operating model* [includes pricing and billing currency differences](#operatingmodelconditions.includespricing-billingcurrencydifferences).",
+     "md": "CostAndUsage MUST include [InvoiceDetailId](#datamodel.costandusage.invoicedetailid) when the *operating model* [includes payable invoices](#operatingmodelconditions.includespayableinvoices).",
      "line": 143
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST adhere to the following [PricingCurrencyContractedUnitPrice](#datamodel.costandusage.pricingcurrencycontractedunitprice) requirements:",
+     "md": "CostAndUsage MUST include [InvoiceId](#datamodel.costandusage.invoiceid) when the *operating model* includes payable invoices.",
      "line": 144
     },
     {
-     "depth": 2,
-     "md": "CostAndUsage MUST include PricingCurrencyContractedUnitPrice when the *operating model* [includes consumption currency](#operatingmodelconditions.includesconsumptioncurrency) and includes unit pricing.",
+     "depth": 1,
+     "md": "CostAndUsage MUST include [InvoiceIssuerName](#datamodel.costandusage.invoiceissuername).",
      "line": 145
     },
     {
-     "depth": 2,
-     "md": "CostAndUsage SHOULD include PricingCurrencyContractedUnitPrice when the *operating model* includes pricing and billing currency differences and includes unit pricing.",
+     "depth": 1,
+     "md": "CostAndUsage MUST include [ListCost](#datamodel.costandusage.listcost).",
      "line": 146
     },
     {
-     "depth": 2,
-     "md": "CostAndUsage MAY include PricingCurrencyContractedUnitPrice in all other cases.",
+     "depth": 1,
+     "md": "CostAndUsage MUST include [ListUnitPrice](#datamodel.costandusage.listunitprice) when the *operating model* includes unit pricing.",
      "line": 147
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST adhere to the following [PricingCurrencyEffectiveCost](#datamodel.costandusage.pricingcurrencyeffectivecost) requirements:",
+     "md": "CostAndUsage MUST include [PricingCategory](#datamodel.costandusage.pricingcategory) when the *operating model* [includes multiple pricing categories](#operatingmodelconditions.includesmultiplepricingcategories).",
      "line": 148
     },
     {
-     "depth": 2,
-     "md": "CostAndUsage MUST include PricingCurrencyEffectiveCost when the *operating model* includes consumption currency.",
+     "depth": 1,
+     "md": "CostAndUsage MUST include [PricingCurrency](#datamodel.costandusage.pricingcurrency) when the *operating model* [includes pricing and billing currency differences](#operatingmodelconditions.includespricingandbillingcurrencydifferences).",
      "line": 149
     },
     {
-     "depth": 2,
-     "md": "CostAndUsage SHOULD include PricingCurrencyEffectiveCost when the *operating model* includes pricing and billing currency differences.",
+     "depth": 1,
+     "md": "CostAndUsage MUST adhere to the following [PricingCurrencyContractedUnitPrice](#datamodel.costandusage.pricingcurrencycontractedunitprice) requirements:",
      "line": 150
     },
     {
      "depth": 2,
-     "md": "CostAndUsage MAY include PricingCurrencyEffectiveCost in all other cases.",
+     "md": "CostAndUsage MUST include PricingCurrencyContractedUnitPrice when the *operating model* [includes consumption currency](#operatingmodelconditions.includesconsumptioncurrency) and includes unit pricing.",
      "line": 151
     },
     {
-     "depth": 1,
-     "md": "CostAndUsage MUST adhere to the following [PricingCurrencyListUnitPrice](#datamodel.costandusage.pricingcurrencylistunitprice) requirements:",
+     "depth": 2,
+     "md": "CostAndUsage SHOULD include PricingCurrencyContractedUnitPrice when the *operating model* includes pricing and billing currency differences and includes unit pricing.",
      "line": 152
     },
     {
      "depth": 2,
-     "md": "CostAndUsage MUST include PricingCurrencyListUnitPrice when the *operating model* includes consumption currency and includes unit pricing.",
+     "md": "CostAndUsage MAY include PricingCurrencyContractedUnitPrice in all other cases.",
      "line": 153
     },
     {
-     "depth": 2,
-     "md": "CostAndUsage SHOULD include PricingCurrencyListUnitPrice when the *operating model* includes pricing and billing currency differences and includes unit pricing.",
+     "depth": 1,
+     "md": "CostAndUsage MUST adhere to the following [PricingCurrencyEffectiveCost](#datamodel.costandusage.pricingcurrencyeffectivecost) requirements:",
      "line": 154
     },
     {
      "depth": 2,
-     "md": "CostAndUsage MAY include PricingCurrencyListUnitPrice in all other cases.",
+     "md": "CostAndUsage MUST include PricingCurrencyEffectiveCost when the *operating model* includes consumption currency.",
      "line": 155
     },
     {
-     "depth": 1,
-     "md": "CostAndUsage MUST include [PricingQuantity](#datamodel.costandusage.pricingquantity).",
+     "depth": 2,
+     "md": "CostAndUsage SHOULD include PricingCurrencyEffectiveCost when the *operating model* includes pricing and billing currency differences.",
      "line": 156
     },
     {
-     "depth": 1,
-     "md": "CostAndUsage MUST include [PricingUnit](#datamodel.costandusage.pricingunit).",
+     "depth": 2,
+     "md": "CostAndUsage MAY include PricingCurrencyEffectiveCost in all other cases.",
      "line": 157
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [PrincipalId](#datamodel.costandusage.principalid) when the *operating model* includes requester attribution.",
+     "md": "CostAndUsage MUST adhere to the following [PricingCurrencyListUnitPrice](#datamodel.costandusage.pricingcurrencylistunitprice) requirements:",
      "line": 158
     },
     {
-     "depth": 1,
-     "md": "CostAndUsage MUST include [RegionId](#datamodel.costandusage.regionid) when the *operating model* [includes regions](#operatingmodelconditions.includesregions).",
+     "depth": 2,
+     "md": "CostAndUsage MUST include PricingCurrencyListUnitPrice when the *operating model* includes consumption currency and includes unit pricing.",
      "line": 159
     },
     {
-     "depth": 1,
-     "md": "CostAndUsage MUST include [RegionName](#datamodel.costandusage.regionname) when the *operating model* includes regions.",
+     "depth": 2,
+     "md": "CostAndUsage SHOULD include PricingCurrencyListUnitPrice when the *operating model* includes pricing and billing currency differences and includes unit pricing.",
      "line": 160
     },
     {
-     "depth": 1,
-     "md": "CostAndUsage MUST include [RequesterDetails](#datamodel.costandusage.requesterdetails) when the *operating model* includes requester attribution.",
+     "depth": 2,
+     "md": "CostAndUsage MAY include PricingCurrencyListUnitPrice in all other cases.",
      "line": 161
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [ResourceId](#datamodel.costandusage.resourceid) when the *operating model* [includes provisioned resources](#operatingmodelconditions.includesprovisionedresources).",
+     "md": "CostAndUsage MUST include [PricingQuantity](#datamodel.costandusage.pricingquantity).",
      "line": 162
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [ResourceName](#datamodel.costandusage.resourcename) when the *operating model* includes provisioned resources.",
+     "md": "CostAndUsage MUST include [PricingUnit](#datamodel.costandusage.pricingunit).",
      "line": 163
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [ResourceType](#datamodel.costandusage.resourcetype) when the *operating model* includes provisioned resources and [includes resource type assignment](#operatingmodelconditions.includesresourcetypeassignment).",
+     "md": "CostAndUsage MUST include [PrincipalId](#datamodel.costandusage.principalid) when the *operating model* includes requester attribution.",
      "line": 164
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [ServiceCategory](#datamodel.costandusage.servicecategory).",
+     "md": "CostAndUsage MUST include [RegionId](#datamodel.costandusage.regionid) when the *operating model* [includes regions](#operatingmodelconditions.includesregions).",
      "line": 165
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [ServiceName](#datamodel.costandusage.servicename).",
+     "md": "CostAndUsage MUST include [RegionName](#datamodel.costandusage.regionname) when the *operating model* includes regions.",
      "line": 166
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [ServiceProviderName](#datamodel.costandusage.serviceprovidername).",
+     "md": "CostAndUsage MUST include [RequesterDetails](#datamodel.costandusage.requesterdetails) when the *operating model* includes requester attribution.",
      "line": 167
     },
     {
      "depth": 1,
-     "md": "CostAndUsage SHOULD include [ServiceSubcategory](#datamodel.costandusage.servicesubcategory).",
+     "md": "CostAndUsage MUST include [ResourceId](#datamodel.costandusage.resourceid) when the *operating model* [includes provisioned resources](#operatingmodelconditions.includesprovisionedresources).",
      "line": 168
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [SkuId](#datamodel.costandusage.skuid) when the *operating model* includes unit pricing.",
+     "md": "CostAndUsage MUST include [ResourceName](#datamodel.costandusage.resourcename) when the *operating model* includes provisioned resources.",
      "line": 169
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [SkuMeter](#datamodel.costandusage.skumeter) when the *operating model* includes unit pricing.",
+     "md": "CostAndUsage MUST include [ResourceType](#datamodel.costandusage.resourcetype) when the *operating model* includes provisioned resources and [includes resource type assignment](#operatingmodelconditions.includesresourcetypeassignment).",
      "line": 170
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [SkuPriceDetails](#datamodel.costandusage.skupricedetails) when the *operating model* includes unit pricing.",
+     "md": "CostAndUsage MUST include [ServiceCategory](#datamodel.costandusage.servicecategory).",
      "line": 171
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [SkuPriceId](#datamodel.costandusage.skupriceid) when the *operating model* includes unit pricing.",
+     "md": "CostAndUsage MUST include [ServiceName](#datamodel.costandusage.servicename).",
      "line": 172
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [SubAccountId](#datamodel.costandusage.subaccountid) when the *operating model* [includes sub accounts](#operatingmodelconditions.includessubaccounts).",
+     "md": "CostAndUsage MUST include [ServiceProviderName](#datamodel.costandusage.serviceprovidername).",
      "line": 173
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [SubAccountName](#datamodel.costandusage.subaccountname) when the *operating model* includes sub accounts.",
+     "md": "CostAndUsage SHOULD include [ServiceSubcategory](#datamodel.costandusage.servicesubcategory).",
      "line": 174
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [SubAccountType](#datamodel.costandusage.subaccounttype) when the *operating model* [includes multiple sub account types](#operatingmodelconditions.includesmultiplesubaccounttypes).",
+     "md": "CostAndUsage MUST include [SkuId](#datamodel.costandusage.skuid) when the *operating model* includes unit pricing.",
      "line": 175
     },
     {
      "depth": 1,
-     "md": "CostAndUsage MUST include [Tags](#datamodel.costandusage.tags) when the *operating model* [includes tags](#operatingmodelconditions.includestags).",
+     "md": "CostAndUsage MUST include [SkuMeter](#datamodel.costandusage.skumeter) when the *operating model* includes unit pricing.",
      "line": 176
     },
     {
      "depth": 1,
-     "md": "CostAndUsage SHOULD include [*custom columns*](#glossary:custom-column) needed to identify all applied discounts when [*FOCUS columns*](#glossary:FOCUS-column) are not sufficient.",
+     "md": "CostAndUsage MUST include [SkuPriceDetails](#datamodel.costandusage.skupricedetails) when the *operating model* includes unit pricing.",
      "line": 177
     },
     {
-     "depth": 0,
-     "md": "CostAndUsage MUST conform to [CorrectionHandling](#attributes.correctionhandling) requirements.",
+     "depth": 1,
+     "md": "CostAndUsage MUST include [SkuPriceId](#datamodel.costandusage.skupriceid) when the *operating model* includes unit pricing.",
      "line": 178
     },
     {
-     "depth": 0,
-     "md": "CostAndUsage MUST conform to [DatasetCompleteness](#attributes.datasetcompleteness) requirements.",
+     "depth": 1,
+     "md": "CostAndUsage MUST include [SubAccountId](#datamodel.costandusage.subaccountid) when the *operating model* [includes sub accounts](#operatingmodelconditions.includessubaccounts).",
      "line": 179
     },
     {
-     "depth": 0,
-     "md": "CostAndUsage MUST conform to [DatasetConfiguration](#attributes.datasetconfiguration) requirements.",
+     "depth": 1,
+     "md": "CostAndUsage MUST include [SubAccountName](#datamodel.costandusage.subaccountname) when the *operating model* includes sub accounts.",
      "line": 180
     },
     {
-     "depth": 0,
-     "md": "CostAndUsage MUST conform to [DeliveryHandling](#attributes.deliveryhandling) requirements.",
+     "depth": 1,
+     "md": "CostAndUsage MUST include [SubAccountType](#datamodel.costandusage.subaccounttype) when the *operating model* [includes multiple sub account types](#operatingmodelconditions.includesmultiplesubaccounttypes).",
      "line": 181
     },
     {
-     "depth": 0,
-     "md": "CostAndUsage MUST include [*charges*](#glossary:charge) representing unused portions of a [*commitment*](#glossary:commitment) when the *commitment* is not fully utilized.",
+     "depth": 1,
+     "md": "CostAndUsage MUST include [Tags](#datamodel.costandusage.tags) when the *operating model* [includes tags](#operatingmodelconditions.includestags).",
      "line": 182
     },
     {
-     "depth": 0,
-     "md": "CostAndUsage MUST include separate *charges* representing discounted and non-discounted portions when a discount applies to only a portion of the originally incurred *charge*.",
+     "depth": 1,
+     "md": "CostAndUsage SHOULD include [*custom columns*](#glossary:custom-column) needed to identify all applied discounts when [*FOCUS columns*](#glossary:FOCUS-column) are not sufficient.",
      "line": 183
     },
     {
      "depth": 0,
-     "md": "When the *operating model* includes split cost allocation, CostAndUsage MUST adhere to the following requirements:",
+     "md": "CostAndUsage MUST conform to [CorrectionHandling](#attributes.correctionhandling) requirements.",
      "line": 184
     },
     {
-     "depth": 1,
-     "md": "CostAndUsage MUST have its split cost allocation method documented and accessible to practitioners.",
+     "depth": 0,
+     "md": "CostAndUsage MUST conform to [DatasetCompleteness](#attributes.datasetcompleteness) requirements.",
      "line": 185
     },
     {
-     "depth": 1,
-     "md": "CostAndUsage SHOULD offer split cost allocation on an opt-in basis.",
+     "depth": 0,
+     "md": "CostAndUsage MUST conform to [DatasetConfiguration](#attributes.datasetconfiguration) requirements.",
      "line": 186
     },
     {
-     "depth": 1,
-     "md": "CostAndUsage MAY contain records for concepts not related to resource usage, when it aligns with the documented split cost allocation method.",
+     "depth": 0,
+     "md": "CostAndUsage MUST conform to [DeliveryHandling](#attributes.deliveryhandling) requirements.",
      "line": 187
     },
     {
-     "depth": 1,
-     "md": "CostAndUsage MAY contain records for unused or unallocated usage from the [*origin charge*](#glossary:origin-charge) as separate [*allocated charges*](#glossary:allocated-charge), when it aligns with the documented split cost allocation method.",
+     "depth": 0,
+     "md": "CostAndUsage MUST include [*charges*](#glossary:charge) representing unused portions of a [*commitment*](#glossary:commitment) when the *commitment* is not fully utilized.",
      "line": 188
     },
     {
-     "depth": 1,
-     "md": "CostAndUsage MAY contain *allocated charges* with apportioned costs for unused or unallocated usage, when it aligns with the documented split cost allocation method.",
+     "depth": 0,
+     "md": "CostAndUsage MUST include separate *charges* representing discounted and non-discounted portions when a discount applies to only a portion of the originally incurred *charge*.",
      "line": 189
     },
     {
      "depth": 0,
-     "md": "CostAndUsage SHOULD reflect all applied discounts in *charges* they pertain to.",
+     "md": "When the *operating model* includes split cost allocation, CostAndUsage MUST adhere to the following requirements:",
      "line": 190
     },
     {
-     "depth": 0,
-     "md": "CostAndUsage SHOULD NOT represent applied discounts as separate negating or offsetting *charges*.",
+     "depth": 1,
+     "md": "CostAndUsage MUST have its split cost allocation method documented and accessible to practitioners.",
      "line": 191
     },
     {
-     "depth": 0,
-     "md": "CostAndUsage *FOCUS columns* MUST conform to [DataGeneratorCalculatedSplitCostAllocationHandling](#attributes.datagenerator-calculatedsplitcostallocationhandling) requirements when the *operating model* includes split cost allocation.",
+     "depth": 1,
+     "md": "CostAndUsage SHOULD offer split cost allocation on an opt-in basis.",
      "line": 192
     },
     {
-     "depth": 0,
-     "md": "CostAndUsage *FOCUS columns* MUST conform to [FocusColumnHandling](#attributes.focuscolumnhandling) requirements.",
+     "depth": 1,
+     "md": "CostAndUsage MAY contain records for concepts not related to resource usage, when it aligns with the documented split cost allocation method.",
      "line": 193
     },
     {
-     "depth": 0,
-     "md": "CostAndUsage *FOCUS columns* MUST conform to [NullHandling](#attributes.nullhandling) requirements.",
+     "depth": 1,
+     "md": "CostAndUsage MAY contain records for unused or unallocated usage from the [*origin charge*](#glossary:origin-charge) as separate [*allocated charges*](#glossary:allocated-charge), when it aligns with the documented split cost allocation method.",
      "line": 194
     },
     {
-     "depth": 0,
-     "md": "CostAndUsage *custom columns* MUST conform to [CustomColumnHandling](#attributes.customcolumnhandling) requirements.",
+     "depth": 1,
+     "md": "CostAndUsage MAY contain *allocated charges* with apportioned costs for unused or unallocated usage, when it aligns with the documented split cost allocation method.",
      "line": 195
     },
     {
      "depth": 0,
-     "md": "When the *operating model* includes requester attribution, CostAndUsage documentation MUST adhere to the following requirements:",
+     "md": "CostAndUsage SHOULD reflect all applied discounts in *charges* they pertain to.",
      "line": 196
+    },
+    {
+     "depth": 0,
+     "md": "CostAndUsage SHOULD NOT represent applied discounts as separate negating or offsetting *charges*.",
+     "line": 197
+    },
+    {
+     "depth": 0,
+     "md": "CostAndUsage *FOCUS columns* MUST conform to [DataGeneratorCalculatedSplitCostAllocationHandling](#attributes.datagenerator-calculatedsplitcostallocationhandling) requirements when the *operating model* includes split cost allocation.",
+     "line": 198
+    },
+    {
+     "depth": 0,
+     "md": "CostAndUsage *FOCUS columns* MUST conform to [FocusColumnHandling](#attributes.focuscolumnhandling) requirements.",
+     "line": 199
+    },
+    {
+     "depth": 0,
+     "md": "CostAndUsage *FOCUS columns* MUST conform to [NullHandling](#attributes.nullhandling) requirements.",
+     "line": 200
+    },
+    {
+     "depth": 0,
+     "md": "CostAndUsage *custom columns* MUST conform to [CustomColumnHandling](#attributes.customcolumnhandling) requirements.",
+     "line": 201
+    },
+    {
+     "depth": 0,
+     "md": "When the *operating model* includes requester attribution, CostAndUsage documentation MUST adhere to the following requirements:",
+     "line": 202
     },
     {
      "depth": 1,
      "md": "CostAndUsage documentation MUST include the use cases in which CredentialId is not null.",
-     "line": 197
+     "line": 203
     },
     {
      "depth": 1,
      "md": "CostAndUsage documentation MUST include the use cases in which PrincipalId is not null.",
-     "line": 198
+     "line": 204
     },
     {
      "depth": 1,
      "md": "CostAndUsage documentation MUST include the use cases in which RequesterDetails is not null.",
-     "line": 199
+     "line": 205
     }
    ],
    "columns": [
@@ -2848,12 +2849,12 @@
       },
       {
        "depth": 1,
-       "md": "HostProviderName MAY be NULL when the associated [ServiceName](#datamodel.costandusage.servicename) does not involve deployment on any underlying infrastructure (e.g., professional services, software licenses).",
+       "md": "HostProviderName MAY be null when the associated [ServiceName](#datamodel.costandusage.servicename) does not involve deployment on any underlying infrastructure (e.g., professional services, software licenses).",
        "line": 14
       },
       {
        "depth": 1,
-       "md": "HostProviderName MAY be NULL when the information about the entity providing the underlying infrastructure cannot be uniquely determined (e.g., when the [ChargeCategory](#datamodel.costandusage.chargecategory) is \"Tax\" or \"Adjustment\").",
+       "md": "HostProviderName MAY be null when the information about the entity providing the underlying infrastructure cannot be uniquely determined (e.g., when the [ChargeCategory](#datamodel.costandusage.chargecategory) is \"Tax\" or \"Adjustment\").",
        "line": 15
       },
       {
@@ -2939,7 +2940,7 @@
       },
       {
        "depth": 0,
-       "md": "InvoiceDetailId MUST uniquely identify a specific record within a given [InvoiceId](#datamodel.invoicedetail.invoiceid).",
+       "md": "InvoiceDetailId MUST uniquely identify a specific record within a given [InvoiceId](#datamodel.costandusage.invoiceid).",
        "line": 15
       }
      ],
@@ -3330,7 +3331,7 @@
      "allows_nulls": "False",
      "data_type": "String",
      "value_format": "Currency Format",
-     "conditions": "Includes Pricing-Billing Currency Differences",
+     "conditions": "Includes Pricing and Billing Currency Differences",
      "introduced": "1.2",
      "source": "specification/datasets/cost_and_usage/columns/pricingcurrency.md",
      "requirements": [
@@ -7500,6 +7501,98 @@
      "allowed_values": []
     },
     {
+     "id": "BillingPeriodEnd",
+     "name": "Billing Period End",
+     "description": "The exclusive end bound of a billing period.",
+     "column_type": "Dimension",
+     "feature_level": "Mandatory",
+     "allows_nulls": "False",
+     "data_type": "Date/Time",
+     "value_format": "Date/Time Format",
+     "conditions": "Not applicable",
+     "introduced": "1.4",
+     "source": "specification/datasets/invoice_detail/columns/billingperiodend.md",
+     "requirements": [
+      {
+       "depth": -1,
+       "md": "BillingPeriodEnd MUST adhere to the following requirements:",
+       "line": 7
+      },
+      {
+       "depth": 0,
+       "md": "BillingPeriodEnd MUST be of type Date/Time.",
+       "line": 9
+      },
+      {
+       "depth": 0,
+       "md": "BillingPeriodEnd MUST conform to [DateTimeFormat](#attributes.date/timeformat) requirements.",
+       "line": 10
+      },
+      {
+       "depth": 0,
+       "md": "BillingPeriodEnd MUST NOT be null.",
+       "line": 11
+      },
+      {
+       "depth": 0,
+       "md": "BillingPeriodEnd MUST be the *exclusive end bound* of the *billing period*.",
+       "line": 12
+      },
+      {
+       "depth": 0,
+       "md": "BillingPeriodEnd for a given [InvoiceId](#datamodel.invoicedetail.invoiceid) and [InvoiceIssuerName](#datamodel.invoicedetail.invoiceissuername) MUST match [CostAndUsage.BillingPeriodEnd](#datamodel.costandusage.billingperiodend) for the same [CostAndUsage.InvoiceId](#datamodel.costandusage.invoiceid) and [CostAndUsage.InvoiceIssuerName](#datamodel.costandusage.invoiceissuername).",
+       "line": 13
+      }
+     ],
+     "allowed_values": []
+    },
+    {
+     "id": "BillingPeriodStart",
+     "name": "Billing Period Start",
+     "description": "The inclusive start bound of a billing period.",
+     "column_type": "Dimension",
+     "feature_level": "Mandatory",
+     "allows_nulls": "False",
+     "data_type": "Date/Time",
+     "value_format": "Date/Time Format",
+     "conditions": "Not applicable",
+     "introduced": "1.4",
+     "source": "specification/datasets/invoice_detail/columns/billingperiodstart.md",
+     "requirements": [
+      {
+       "depth": -1,
+       "md": "BillingPeriodStart MUST adhere to the following requirements:",
+       "line": 7
+      },
+      {
+       "depth": 0,
+       "md": "BillingPeriodStart MUST be of type Date/Time.",
+       "line": 9
+      },
+      {
+       "depth": 0,
+       "md": "BillingPeriodStart MUST conform to [DateTimeFormat](#attributes.date/timeformat) requirements.",
+       "line": 10
+      },
+      {
+       "depth": 0,
+       "md": "BillingPeriodStart MUST NOT be null.",
+       "line": 11
+      },
+      {
+       "depth": 0,
+       "md": "BillingPeriodStart MUST be the *inclusive start bound* of the *billing period*.",
+       "line": 12
+      },
+      {
+       "depth": 0,
+       "md": "BillingPeriodStart for a given [InvoiceId](#datamodel.invoicedetail.invoiceid) and [InvoiceIssuerName](#datamodel.invoicedetail.invoiceissuername) MUST match [CostAndUsage.BillingPeriodStart](#datamodel.costandusage.billingperiodstart) for the same [CostAndUsage.InvoiceId](#datamodel.costandusage.invoiceid) and [CostAndUsage.InvoiceIssuerName](#datamodel.costandusage.invoiceissuername).",
+       "line": 13
+      }
+     ],
+     "allowed_values": []
+    },
+    {
      "id": "ChargeCategory",
      "name": "Charge Category",
      "description": "Represents the highest-level classification of a charge based on the nature of how it is billed.",
@@ -7599,98 +7692,6 @@
        "Positive or negative charges the service provider applies that do not fall into other category values."
       ]
      ]
-    },
-    {
-     "id": "BillingPeriodEnd",
-     "name": "Billing Period End",
-     "description": "The exclusive end bound of a billing period.",
-     "column_type": "Dimension",
-     "feature_level": "Mandatory",
-     "allows_nulls": "False",
-     "data_type": "Date/Time",
-     "value_format": "Date/Time Format",
-     "conditions": "Not applicable",
-     "introduced": "1.4",
-     "source": "specification/datasets/invoice_detail/columns/billingperiodend.md",
-     "requirements": [
-      {
-       "depth": -1,
-       "md": "BillingPeriodEnd MUST adhere to the following requirements:",
-       "line": 7
-      },
-      {
-       "depth": 0,
-       "md": "BillingPeriodEnd MUST be of type Date/Time.",
-       "line": 9
-      },
-      {
-       "depth": 0,
-       "md": "BillingPeriodEnd MUST conform to [DateTimeFormat](#attributes.date/timeformat) requirements.",
-       "line": 10
-      },
-      {
-       "depth": 0,
-       "md": "BillingPeriodEnd MUST NOT be null.",
-       "line": 11
-      },
-      {
-       "depth": 0,
-       "md": "BillingPeriodEnd MUST be the *exclusive end bound* of the *billing period*.",
-       "line": 12
-      },
-      {
-       "depth": 0,
-       "md": "BillingPeriodEnd for a given [InvoiceId](#datamodel.invoicedetail.invoiceid) and [InvoiceIssuerName](#datamodel.invoicedetail.invoiceissuername) MUST match [CostAndUsage.BillingPeriodEnd](#datamodel.costandusage.billingperiodend) for the same [CostAndUsage.InvoiceId](#datamodel.costandusage.invoiceid) and [CostAndUsage.InvoiceIssuerName](#datamodel.costandusage.invoiceissuername).",
-       "line": 13
-      }
-     ],
-     "allowed_values": []
-    },
-    {
-     "id": "BillingPeriodStart",
-     "name": "Billing Period Start",
-     "description": "The inclusive start bound of a billing period.",
-     "column_type": "Dimension",
-     "feature_level": "Mandatory",
-     "allows_nulls": "False",
-     "data_type": "Date/Time",
-     "value_format": "Date/Time Format",
-     "conditions": "Not applicable",
-     "introduced": "1.4",
-     "source": "specification/datasets/invoice_detail/columns/billingperiodstart.md",
-     "requirements": [
-      {
-       "depth": -1,
-       "md": "BillingPeriodStart MUST adhere to the following requirements:",
-       "line": 7
-      },
-      {
-       "depth": 0,
-       "md": "BillingPeriodStart MUST be of type Date/Time.",
-       "line": 9
-      },
-      {
-       "depth": 0,
-       "md": "BillingPeriodStart MUST conform to [DateTimeFormat](#attributes.date/timeformat) requirements.",
-       "line": 10
-      },
-      {
-       "depth": 0,
-       "md": "BillingPeriodStart MUST NOT be null.",
-       "line": 11
-      },
-      {
-       "depth": 0,
-       "md": "BillingPeriodStart MUST be the *inclusive start bound* of the *billing period*.",
-       "line": 12
-      },
-      {
-       "depth": 0,
-       "md": "BillingPeriodStart for a given [InvoiceId](#datamodel.invoicedetail.invoiceid) and [InvoiceIssuerName](#datamodel.invoicedetail.invoiceissuername) MUST match [CostAndUsage.BillingPeriodStart](#datamodel.costandusage.billingperiodstart) for the same [CostAndUsage.InvoiceId](#datamodel.costandusage.invoiceid) and [CostAndUsage.InvoiceIssuerName](#datamodel.costandusage.invoiceissuername).",
-       "line": 13
-      }
-     ],
-     "allowed_values": []
     },
     {
      "id": "InvoiceDetailCreated",
@@ -8478,7 +8479,8 @@
    "description": "Describes the terms of contracts agreed between a service provider and a customer.",
    "relationships_text": [
     "The Contract Commitment dataset can be joined to the Cost and Usage dataset through the use of Contract Commitment ID.",
-    "* In the Contract Commitment dataset, Contract Commitment ID is a column.\n* In the Cost and Usage dataset, Contract Commitment ID is a property within a JSON object array provided in Contract Applied column."
+    "* In the Contract Commitment dataset, Contract Commitment ID is a column.\n* In the Cost and Usage dataset, Contract Commitment ID is a property within a JSON object array provided in Contract Applied column.",
+    "The Contract Commitment dataset can also optionally be joined to the SKU Price dataset through Contract ID, which relates a specific contracted price to its contract."
    ],
    "preview": false,
    "introduced": "1.3",
@@ -8487,197 +8489,197 @@
     {
      "depth": -1,
      "md": "ContractCommitment MUST adhere to the following requirements:",
-     "line": 53
+     "line": 56
     },
     {
      "depth": 0,
      "md": "ContractCommitment column presence MUST adhere to the following requirements:",
-     "line": 55
-    },
-    {
-     "depth": 1,
-     "md": "ContractCommitment MUST include [BillingCurrency](#datamodel.contractcommitment.billingcurrency).",
-     "line": 56
-    },
-    {
-     "depth": 1,
-     "md": "ContractCommitment MUST include [ContractCommitmentApplicability](#datamodel.contractcommitment.contractcommitmentapplicability).",
-     "line": 57
-    },
-    {
-     "depth": 1,
-     "md": "ContractCommitment MUST include [ContractCommitmentBenefitCategory](#datamodel.contractcommitment.contractcommitmentbenefitcategory).",
      "line": 58
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [ContractCommitmentCategory](#datamodel.contractcommitment.contractcommitmentcategory).",
+     "md": "ContractCommitment MUST include [BillingCurrency](#datamodel.contractcommitment.billingcurrency).",
      "line": 59
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [ContractCommitmentCost](#datamodel.contractcommitment.contractcommitmentcost).",
+     "md": "ContractCommitment MUST include [ContractCommitmentApplicability](#datamodel.contractcommitment.contractcommitmentapplicability).",
      "line": 60
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [ContractCommitmentCreated](#datamodel.contractcommitment.contractcommitmentcreated).",
+     "md": "ContractCommitment MUST include [ContractCommitmentBenefitCategory](#datamodel.contractcommitment.contractcommitmentbenefitcategory).",
      "line": 61
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [ContractCommitmentDescription](#datamodel.contractcommitment.contractcommitmentdescription).",
+     "md": "ContractCommitment MUST include [ContractCommitmentCategory](#datamodel.contractcommitment.contractcommitmentcategory).",
      "line": 62
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [ContractCommitmentDiscountPercentage](#datamodel.contractcommitment.contractcommitmentdiscountpercentage).",
+     "md": "ContractCommitment MUST include [ContractCommitmentCost](#datamodel.contractcommitment.contractcommitmentcost).",
      "line": 63
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [ContractCommitmentDurationType](#datamodel.contractcommitment.contractcommitmentdurationtype).",
+     "md": "ContractCommitment MUST include [ContractCommitmentCreated](#datamodel.contractcommitment.contractcommitmentcreated).",
      "line": 64
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [ContractCommitmentFulfillmentInterval](#datamodel.contractcommitment.contractcommitmentfulfillmentinterval).",
+     "md": "ContractCommitment MUST include [ContractCommitmentDescription](#datamodel.contractcommitment.contractcommitmentdescription).",
      "line": 65
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [ContractCommitmentId](#datamodel.contractcommitment.contractcommitmentid).",
+     "md": "ContractCommitment MUST include [ContractCommitmentDiscountPercentage](#datamodel.contractcommitment.contractcommitmentdiscountpercentage).",
      "line": 66
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [ContractCommitmentLastUpdated](#datamodel.contractcommitment.contractcommitmentlastupdated).",
+     "md": "ContractCommitment MUST include [ContractCommitmentDurationType](#datamodel.contractcommitment.contractcommitmentdurationtype).",
      "line": 67
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [ContractCommitmentLifecycleStatus](#datamodel.contractcommitment.contractcommitmentlifecyclestatus).",
+     "md": "ContractCommitment MUST include [ContractCommitmentFulfillmentInterval](#datamodel.contractcommitment.contractcommitmentfulfillmentinterval).",
      "line": 68
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [ContractCommitmentModel](#datamodel.contractcommitment.contractcommitmentmodel).",
+     "md": "ContractCommitment MUST include [ContractCommitmentId](#datamodel.contractcommitment.contractcommitmentid).",
      "line": 69
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [ContractCommitmentOfferCategory](#datamodel.contractcommitment.contractcommitmentoffercategory).",
+     "md": "ContractCommitment MUST include [ContractCommitmentLastUpdated](#datamodel.contractcommitment.contractcommitmentlastupdated).",
      "line": 70
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [ContractCommitmentPaymentInterval](#datamodel.contractcommitment.contractcommitmentpaymentinterval).",
+     "md": "ContractCommitment MUST include [ContractCommitmentLifecycleStatus](#datamodel.contractcommitment.contractcommitmentlifecyclestatus).",
      "line": 71
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [ContractCommitmentPaymentModel](#datamodel.contractcommitment.contractcommitmentpaymentmodel).",
+     "md": "ContractCommitment MUST include [ContractCommitmentModel](#datamodel.contractcommitment.contractcommitmentmodel).",
      "line": 72
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [ContractCommitmentPaymentUpfrontPercentage](#datamodel.contractcommitment.contractcommitmentpaymentupfrontpercentage) when the [*operating model*](#glossary:operating-model) [includes partial upfront payments](#operatingmodelconditions.includespartialupfrontpayments).",
+     "md": "ContractCommitment MUST include [ContractCommitmentOfferCategory](#datamodel.contractcommitment.contractcommitmentoffercategory).",
      "line": 73
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [ContractCommitmentPeriodEnd](#datamodel.contractcommitment.contractcommitmentperiodend).",
+     "md": "ContractCommitment MUST include [ContractCommitmentPaymentInterval](#datamodel.contractcommitment.contractcommitmentpaymentinterval).",
      "line": 74
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [ContractCommitmentPeriodStart](#datamodel.contractcommitment.contractcommitmentperiodstart).",
+     "md": "ContractCommitment MUST include [ContractCommitmentPaymentModel](#datamodel.contractcommitment.contractcommitmentpaymentmodel).",
      "line": 75
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [ContractCommitmentQuantity](#datamodel.contractcommitment.contractcommitmentquantity).",
+     "md": "ContractCommitment MUST include [ContractCommitmentPaymentUpfrontPercentage](#datamodel.contractcommitment.contractcommitmentpaymentupfrontpercentage) when the [*operating model*](#glossary:operating-model) [includes partial upfront payments](#operatingmodelconditions.includespartialupfrontpayments).",
      "line": 76
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [ContractCommitmentType](#datamodel.contractcommitment.contractcommitmenttype).",
+     "md": "ContractCommitment MUST include [ContractCommitmentPeriodEnd](#datamodel.contractcommitment.contractcommitmentperiodend).",
      "line": 77
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [ContractCommitmentUnit](#datamodel.contractcommitment.contractcommitmentunit).",
+     "md": "ContractCommitment MUST include [ContractCommitmentPeriodStart](#datamodel.contractcommitment.contractcommitmentperiodstart).",
      "line": 78
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [ContractId](#datamodel.contractcommitment.contractid).",
+     "md": "ContractCommitment MUST include [ContractCommitmentQuantity](#datamodel.contractcommitment.contractcommitmentquantity).",
      "line": 79
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [ContractPeriodEnd](#datamodel.contractcommitment.contractperiodend).",
+     "md": "ContractCommitment MUST include [ContractCommitmentType](#datamodel.contractcommitment.contractcommitmenttype).",
      "line": 80
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [ContractPeriodStart](#datamodel.contractcommitment.contractperiodstart).",
+     "md": "ContractCommitment MUST include [ContractCommitmentUnit](#datamodel.contractcommitment.contractcommitmentunit).",
      "line": 81
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [InvoiceIssuerName](#datamodel.contractcommitment.invoiceissuername).",
+     "md": "ContractCommitment MUST include [ContractId](#datamodel.contractcommitment.contractid).",
      "line": 82
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [PricingCurrency](#datamodel.contractcommitment.pricingcurrency) when the *operating model* [includes pricing and billing currency differences](#operatingmodelconditions.includespricing-billingcurrencydifferences).",
+     "md": "ContractCommitment MUST include [ContractPeriodEnd](#datamodel.contractcommitment.contractperiodend).",
      "line": 83
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [PricingCurrencyContractCommitmentCost](#datamodel.contractcommitment.pricingcurrencycontractcommitmentcost) when the *operating model* includes pricing and billing currency differences.",
+     "md": "ContractCommitment MUST include [ContractPeriodStart](#datamodel.contractcommitment.contractperiodstart).",
      "line": 84
     },
     {
      "depth": 1,
-     "md": "ContractCommitment MUST include [ServiceProviderName](#datamodel.contractcommitment.serviceprovidername).",
+     "md": "ContractCommitment MUST include [InvoiceIssuerName](#datamodel.contractcommitment.invoiceissuername).",
      "line": 85
     },
     {
-     "depth": 0,
-     "md": "ContractCommitment MUST conform to [CorrectionHandling](#attributes.correctionhandling) requirements.",
+     "depth": 1,
+     "md": "ContractCommitment MUST include [PricingCurrency](#datamodel.contractcommitment.pricingcurrency) when the *operating model* [includes pricing and billing currency differences](#operatingmodelconditions.includespricingandbillingcurrencydifferences).",
      "line": 86
     },
     {
-     "depth": 0,
-     "md": "ContractCommitment MUST conform to [DatasetCompleteness](#attributes.datasetcompleteness) requirements.",
+     "depth": 1,
+     "md": "ContractCommitment MUST include [PricingCurrencyContractCommitmentCost](#datamodel.contractcommitment.pricingcurrencycontractcommitmentcost) when the *operating model* includes pricing and billing currency differences.",
      "line": 87
     },
     {
-     "depth": 0,
-     "md": "ContractCommitment MUST conform to [DatasetConfiguration](#attributes.datasetconfiguration) requirements.",
+     "depth": 1,
+     "md": "ContractCommitment MUST include [ServiceProviderName](#datamodel.contractcommitment.serviceprovidername).",
      "line": 88
     },
     {
      "depth": 0,
-     "md": "ContractCommitment MUST conform to [DeliveryHandling](#attributes.deliveryhandling) requirements.",
+     "md": "ContractCommitment MUST conform to [CorrectionHandling](#attributes.correctionhandling) requirements.",
      "line": 89
     },
     {
      "depth": 0,
-     "md": "ContractCommitment [*FOCUS columns*](#glossary:FOCUS-column) MUST conform to [FocusColumnHandling](#attributes.focuscolumnhandling) requirements.",
+     "md": "ContractCommitment MUST conform to [DatasetCompleteness](#attributes.datasetcompleteness) requirements.",
      "line": 90
     },
     {
      "depth": 0,
-     "md": "ContractCommitment *FOCUS columns* MUST conform to [NullHandling](#attributes.nullhandling) requirements.",
+     "md": "ContractCommitment MUST conform to [DatasetConfiguration](#attributes.datasetconfiguration) requirements.",
      "line": 91
     },
     {
      "depth": 0,
-     "md": "ContractCommitment [*custom columns*](#glossary:custom-column) MUST conform to [CustomColumnHandling](#attributes.customcolumnhandling) requirements.",
+     "md": "ContractCommitment MUST conform to [DeliveryHandling](#attributes.deliveryhandling) requirements.",
      "line": 92
+    },
+    {
+     "depth": 0,
+     "md": "ContractCommitment [*FOCUS columns*](#glossary:FOCUS-column) MUST conform to [FocusColumnHandling](#attributes.focuscolumnhandling) requirements.",
+     "line": 93
+    },
+    {
+     "depth": 0,
+     "md": "ContractCommitment *FOCUS columns* MUST conform to [NullHandling](#attributes.nullhandling) requirements.",
+     "line": 94
+    },
+    {
+     "depth": 0,
+     "md": "ContractCommitment [*custom columns*](#glossary:custom-column) MUST conform to [CustomColumnHandling](#attributes.customcolumnhandling) requirements.",
+     "line": 95
     }
    ],
    "columns": [
@@ -10170,7 +10172,7 @@
      "allows_nulls": "False",
      "data_type": "String",
      "value_format": "Currency Format",
-     "conditions": "Includes Pricing-Billing Currency Differences",
+     "conditions": "Includes Pricing and Billing Currency Differences",
      "introduced": "1.4",
      "source": "specification/datasets/contract_commitment/columns/pricingcurrency.md",
      "requirements": [
@@ -10231,7 +10233,7 @@
      "allows_nulls": "True",
      "data_type": "Decimal",
      "value_format": "Numeric Format",
-     "conditions": "Includes Pricing-Billing Currency Differences",
+     "conditions": "Includes Pricing and Billing Currency Differences",
      "introduced": "1.4",
      "source": "specification/datasets/contract_commitment/columns/pricingcurrencycontractcommitmentcost.md",
      "requirements": [
@@ -12915,9 +12917,9 @@
   },
   {
    "id": "IncludesPricingBillingCurrencyDifferences",
-   "name": "Includes Pricing-Billing Currency Differences",
-   "anchor": "includespricing-billingcurrencydifferences",
-   "description": "The Includes Pricing-Billing Currency Differences operating model condition represents a verifiable state indicating whether the operating model includes pricing and billing in different currencies.",
+   "name": "Includes Pricing and Billing Currency Differences",
+   "anchor": "includespricingandbillingcurrencydifferences",
+   "description": "The Includes Pricing and Billing Currency Differences operating model condition represents a verifiable state indicating whether the operating model includes pricing and billing in different currencies.",
    "introduced": "1.5",
    "source": "specification/operating_model_conditions/includespricingbillingcurrencydifferences.md",
    "requirements": [
@@ -13990,7 +13992,7 @@
    "id": "split-cost-allocation-field-mapping",
    "kind": "appendix",
    "name": "Examples: Split Cost Allocation Field Mapping",
-   "description": "DataGeneratorCalculatedSplitCostAllocationHandling  defines the requirements for split cost allocation, but does not show how a data generator gets there from its own native dataset. This is a non-obvious step for data generators whose native dataset artifact uses a column-augmentation format \u2014 a single row carrying per-consumer allocation detail in extension columns, rather than a separate row per consumer. Without a worked example, data generators using this format have had to reverse-engineer the transformation independently. This section closes that gap with a worked example showing how such a native dataset artifact transforms into FOCUS allocated charge rows. It shows the resulting origin charge and allocated charge rows, including the Allocated* columns used in this scenario, and verifies that summable metrics reconcile across the split.",
+   "description": "DataGeneratorCalculatedSplitCostAllocationHandling defines the requirements for split cost allocation, but does not show how a data generator gets there from its own native dataset. This is a non-obvious step for data generators whose native dataset artifact uses a column-augmentation format - a single row carrying per-consumer allocation detail in extension columns, rather than a separate row per consumer. Without a worked example, data generators using this format have had to reverse-engineer the transformation independently. This section closes that gap with a worked example showing how such a native dataset artifact transforms into FOCUS allocated charge rows. It shows the allocated charge rows that the origin charge splits into, including the Allocated* columns used in this scenario, and verifies that summable metrics reconcile across the split.",
    "source": "specification/appendix/split_cost_allocation_field_mapping.md",
    "files": [
     "specification/appendix/split_cost_allocation_field_mapping.md"
@@ -14280,7 +14282,7 @@
     },
     {
      "depth": 0,
-     "md": "Schema collection object MUST be added to the collection whenever the structure of the [*dataset instance artifacts*](#glossary:dataset-instance-artifact) changes (including, but not limited to, additions or removals of columns, modifications to any ColumnDefinition, or updates to the FOCUSVersion or DataGeneratorVersion).",
+     "md": "Schema collection object MUST be added to the collection when the structure of the [*dataset instance artifacts*](#glossary:dataset-instance-artifact) changes (including, but not limited to, additions or removals of columns, modifications to any ColumnDefinition, or updates to the FocusVersion or DataGeneratorVersion).",
      "line": 15
     },
     {
@@ -14454,6 +14456,7 @@
   "appendix.examples:commitmentdiscounts.latticescaleresourcereservation-noupfront-100%utilization": "commitment-discounts",
   "appendix.examples:commitmentprogrameligibilitydetails": "commitment-program-eligibility-details-examples",
   "appendix.examples:contractcommitments": "contract-commitments",
+  "appendix.examples:correctionhandling": "correction-handling-examples",
   "appendix.examples:correctionhandling.correctionstoclosedbillingperiod": "correction-handling-examples",
   "appendix.examples:correctionhandling.correctionstoopenbillingperiod.currentopen-periodcorrectionscenarios": "correction-handling-examples",
   "appendix.examples:correctionhandling.correctionstoopenbillingperiod.previousopen-periodcorrectionscenarios": "correction-handling-examples",
@@ -14468,12 +14471,16 @@
   "appendix.examples:metadata": "metadata-examples",
   "appendix.examples:metadata.addingnewcolumns": "metadata-examples",
   "appendix.examples:metadata.changingcolumnmetadata": "metadata-examples",
+  "appendix.examples:metadata.datachangedbydatageneratorusingdatageneratorversion": "metadata-examples",
   "appendix.examples:metadata.datageneratormetadata": "metadata-examples",
   "appendix.examples:metadata.datageneratormetadataerrorcorrection": "metadata-examples",
+  "appendix.examples:metadata.datasetinstancemetadata": "metadata-examples",
   "appendix.examples:metadata.focusversionchanged": "metadata-examples",
+  "appendix.examples:metadata.recencymetadata": "metadata-examples",
   "appendix.examples:metadata.recencymetadataupdatenontimeseries": "metadata-examples",
   "appendix.examples:metadata.recencymetadataupdatetimeseries": "metadata-examples",
   "appendix.examples:metadata.removingcolumns": "metadata-examples",
+  "appendix.examples:metadata.schemametadata": "metadata-examples",
   "appendix.examples:metadata.schemametadatatofocusdatareference": "metadata-examples",
   "appendix.examples:participatingentityidentification": "participating-entity-identification",
   "appendix.examples:requesterattribution": "requester-attribution",
@@ -14499,6 +14506,7 @@
   "metadata.schema.columndefinition": "schema",
   "metadata.schema.columndefinition.columnname": "schema",
   "metadata.schema.datageneratorversion": "schema",
+  "metadata.schema.datasetinstanceid": "schema",
   "metadata.schema.focusversion": "schema",
   "metadata.schema.schemaid": "schema",
   "schemas.contractcommitment.contractcommitmentapplicabilityobjectschema": "datasets-contract-commitment-contractcommitmentapplicabilityobjectschema",
@@ -14553,13 +14561,13 @@
    "term": "Block Pricing",
    "definition": "A pricing approach where the cost of a particular resource or service is determined based on predefined quantities or tiers of usage. In these scenarios, the Pricing Unit and the corresponding Pricing Quantity can be different from the Consumed Unit and Consumed Quantity."
   },
-  "cash-based-accounting": {
-   "term": "Cash-Based Accounting",
-   "definition": "An accounting method used in technology cost management to record costs in the period when charges are invoiced. This approach aligns expenses with billing cycles, independent of when resources are utilized, services are delivered, or entitlements are available for or actually consumed (including unused or expired entitlements)."
-  },
   "capacity-reservation": {
    "term": "Capacity Reservation",
    "definition": "A capacity reservation is an agreement that secures a dedicated amount of resources or services for a specified period. This ensures the reserved capacity is always available and accessible, even if it's not fully utilized. Customers are typically charged for the reserved capacity, regardless of actual consumption."
+  },
+  "cash-based-accounting": {
+   "term": "Cash-Based Accounting",
+   "definition": "An accounting method used in technology cost management to record costs in the period when charges are invoiced. This approach aligns expenses with billing cycles, independent of when resources are utilized, services are delivered, or entitlements are available for or actually consumed (including unused or expired entitlements)."
   },
   "charge": {
    "term": "Charge",
@@ -14662,7 +14670,7 @@
    "definition": "A tag with one tag value chosen from a set of possible tag values after being processed by a set of service-provider-defined or user-defined rules."
   },
   "finops-cost-and-usage-specification": {
-   "term": "FinOps Cost and Usage Specification (FOCUS)",
+   "term": "FinOps Open Cost and Usage Specification (FOCUS)",
    "definition": "An open-source specification that defines requirements for billing data."
   },
   "FOCUS-column": {
@@ -14797,10 +14805,6 @@
    "term": "Prompt Cache",
    "definition": "A storage mechanism that allows a generative AI workload to reuse previously processed input content across requests to an AI model. Service providers may meter cache reads, cache writes, and cache retention differently."
   },
-  "service-provider": {
-   "term": "Service Provider",
-   "definition": "An entity that provides the resources or services available for usage or purchase."
-  },
   "refund": {
    "term": "Refund",
    "definition": "A return of funds that have previously been charged."
@@ -14820,6 +14824,10 @@
   "service": {
    "term": "Service",
    "definition": "An offering that can be purchased from a service provider, and can include many types of usage or other charges; e.g., a cloud database service may include compute, storage, and networking charges."
+  },
+  "service-provider": {
+   "term": "Service Provider",
+   "definition": "An entity that provides the resources or services available for usage or purchase."
   },
   "sku": {
    "term": "SKU",

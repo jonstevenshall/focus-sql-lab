@@ -1159,7 +1159,7 @@
   "title": "Get Total Effective Cost by Allocated Service Name",
   "intro": "",
   "source": "specification/supported_features/data_generator_calculated_split_cost_allocation.md",
-  "sql": "SELECT\n  AllocatedServiceName,\n  SUM(EffectiveCost) AS TotalEffectiveCost\nFROM CostAndUsage\nWHERE ChargeCategory='Usage'\n  AND ChargePeriodStart >= ? AND ChargePeriodEnd <= ?\n  AND AllocatedMethodId IS NOT NULL\n  AND AllocatedServiceName IS NOT NULL\nGROUP BY\n  AllocatedServiceName",
+  "sql": "SELECT\n  AllocatedServiceName,\n  SUM(EffectiveCost) AS TotalEffectiveCost\nFROM CostAndUsage\nWHERE ChargeCategory='Usage'\n  AND ChargePeriodStart >= ? AND ChargePeriodEnd <= ?\n  AND AllocatedMethodId IS NOT NULL\n  AND AllocatedResourceId IS NOT NULL\nGROUP BY\n  AllocatedServiceName",
   "params": [
    {
     "value": "2000-01-01 00:00:00",
@@ -1177,11 +1177,11 @@
    },
    "pr7": {
     "ok": true,
-    "rows": 0
+    "rows": 1
    },
    "pr5": {
     "ok": true,
-    "rows": 0
+    "rows": 1
    },
    "examples": {
     "ok": true,

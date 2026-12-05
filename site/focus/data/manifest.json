@@ -1413,7 +1413,7 @@
   "cau_examples": {
    "file": "cau_examples.parquet",
    "rows": 493,
-   "bytes": 35948,
+   "bytes": 35850,
    "description": "FOCUS 1.5 worked-example Cost and Usage rows from the specification (AI tokens, prompt caching, commitments, SaaS). Each scenario is separate: filter by x_ExampleFile before summing.",
    "columns": [
     {
@@ -1938,7 +1938,7 @@
   "cc_examples": {
    "file": "cc_examples.parquet",
    "rows": 9,
-   "bytes": 7610,
+   "bytes": 7639,
    "description": "FOCUS 1.5 Contract Commitment worked examples from the specification.",
    "columns": [
     {

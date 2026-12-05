@@ -1,12 +1,12 @@
 {
  "spec": {
   "repo": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec",
-  "ref": "87fcbc8",
-  "date": "2026-11-19"
+  "ref": "8c28b69",
+  "date": "2026-12-04"
  },
- "refreshed_at": "2026-12-03T19:47:28Z",
+ "refreshed_at": "2026-12-05T01:09:57Z",
  "summaries_written": {
-  "pages": "2026-12-03",
-  "threads": "2026-12-03"
+  "pages": "2026-12-05",
+  "threads": "2026-12-05"
  }
 }
