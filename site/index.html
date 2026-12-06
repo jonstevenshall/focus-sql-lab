@@ -135,6 +135,8 @@
   [hidden] { display: none !important; }
   .apptabs { display: inline-flex; gap: 2px; background: var(--bg); border-radius: 8px; padding: 2px; max-width: 100%; overflow-x: auto; }
   .apptabs button { flex: none; white-space: nowrap; }
+  .apptabs button[data-new]::after { content: 'New'; margin: 0 -6px 0 4px; padding: 1px 4px; border-radius: 999px; background: var(--accent);
+    color: var(--accent-fg); font-size: 9px; font-weight: 600; vertical-align: 1px; } /* drawn here, not in the label the search box reads */
   .apptabs button { border: 0; background: transparent; padding: 5px 12px; border-radius: 6px; color: var(--muted); }
   .apptabs button[aria-pressed="true"] { background: var(--panel); color: var(--fg); font-weight: 600;
     box-shadow: 0 0 0 1px var(--line); }
@@ -690,7 +692,7 @@
     <button data-tab="ai" aria-pressed="false">AI tokens</button>
     <button data-tab="daily" aria-pressed="false">Daily summary</button>
     <button data-tab="recent" aria-pressed="false">Most recent updates</button>
-    <button data-tab="workflows" aria-pressed="false">Workflows</button>
+    <button data-tab="workflows" data-new="2026-12-21" aria-pressed="false">Workflows</button>
     <button data-tab="mcp" aria-pressed="false">MCP server</button>
   </nav>
   <div class="site-search" role="search">
@@ -2963,43 +2965,47 @@ function renderWorkflows() {
   return (workflowsP ??= (async () => {
     const w = await fetch('workflows.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
     if (!w) { workflowsP = null; $('workflows-body').innerHTML = '<p class="hint">Could not load the workflows.</p>'; return; }
-    const gh = (path, text, more = '') => `<a href="https://github.com/${SPEC_REPO}/${path}" target="_blank" rel="noopener"${more}>${text} ↗</a>`;
-    const words = (s) => escapeHtml(s).replace(/`([^`]+)`/g, '<code>$1</code>');
-    const card = (x) => {
+    const gh = (path, text, more = '', repo = SPEC_REPO) => `<a href="https://github.com/${repo}/${path}" target="_blank" rel="noopener"${more}>${text} ↗</a>`;
+    // `code`, and [text](target). A target is an address on this page (#...), a web address, or a path in FOCUS_Spec at
+    // the same commit as the line links, with a / at the end for a folder.
+    const words = (s) => escapeHtml(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => (u.startsWith('#') ? `<a href="${u}">${t}</a>`
+      : `<a href="${u.startsWith('https:') ? u : `https://github.com/${SPEC_REPO}/${u.endsWith('/') ? 'tree' : 'blob'}/${w.commit}/${u}`
+      }" target="_blank" rel="noopener">${t}</a>`)).replace(/`([^`]+)`/g, '<code>$1</code>');
+    const card = (x) => { // x.repo: a file in another repository, at x.commit. No x.file: not run from a file anyone can read
+      const path = x.repo ? x.file : `.github/workflows/${x.file}`, main = x.repo ? 'main' : 'working_draft';
       const item = (i) => {
         const [a, b] = i.l || [];
-        const lines = !a ? '' : ' ' + gh(`blob/${w.commit}/.github/workflows/${x.file}#L${a}${b > a ? `-L${b}` : ''}`, `L${a}${b > a ? `–${b}` : ''}`,
-          ` class="wf-l" aria-label="${b > a ? `Lines ${a} to ${b}` : `Line ${a}`} of ${x.file} on GitHub"`);
+        const lines = !a ? '' : ' ' + gh(`blob/${x.commit || w.commit}/${path}#L${a}${b > a ? `-L${b}` : ''}`, `L${a}${b > a ? `–${b}` : ''}`,
+          ` class="wf-l" aria-label="${b > a ? `Lines ${a} to ${b}` : `Line ${a}`} of ${x.file} on GitHub"`, x.repo);
         return `<li>${i.if ? `<b>${words(i.if)}:</b> ` : ''}${words(i.t)}${lines}${i.b ? `<ul>${i.b.map(item).join('')}</ul>` : ''}</li>`;
       };
       return `<article class="wf" id="wf-${x.id}"><div class="wf-top"><h3>${escapeHtml(x.name)}</h3>${
-        gh(`blob/working_draft/.github/workflows/${x.file}`, x.file)}${gh(`actions/workflows/${x.file}`, 'Runs')}${
-        gh(`commits/working_draft/.github/workflows/${x.file}`, 'History')}</div>
-        <p>${words(x.does)}</p>
-        <h4>Runs when</h4><ul>${x.when.map(item).join('')}</ul>
-        <h4>Steps</h4><ol>${x.steps.map(item).join('')}</ol>${x.note ? `<p class="hint">${words(x.note)}</p>` : ''}${
-        x.link ? `<p><a href="${escapeHtml(x.link.u)}" target="_blank" rel="noopener">${escapeHtml(x.link.t)} ↗</a></p>` : ''}</article>`;
+        !x.file ? '' : gh(`blob/${main}/${path}`, x.file, '', x.repo) + (x.repo ? '' : gh(`actions/workflows/${x.file}`, 'Runs'))
+          + gh(`commits/${main}/${path}`, 'History', '', x.repo)}</div>
+        <p>${words(x.does)}</p>${x.when ? `<h4>Runs when</h4><ul>${x.when.map(item).join('')}</ul>` : ''}${
+        x.steps ? `<h4>Steps</h4><ol>${x.steps.map(item).join('')}</ol>` : ''}${
+        x.list ? `<ul>${x.list.map(item).join('')}</ul>` : ''}${x.note ? `<p class="hint">${words(x.note)}</p>` : ''}</article>`;
     };
     const read = new Date(`${w.read_on}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     $('workflows-body').innerHTML = `<p class="wf-about">${words(w.about)}</p>
       <p class="wf-src">The descriptions are the lab's, written by an AI model from the files at commit ${
         gh(`tree/${w.commit}/.github/workflows`, w.commit.slice(0, 7))}, read on ${read}. Each L number opens those lines on GitHub. <span id="wf-now"></span></p>
-      ${w.groups.map((g) => `<h2>${escapeHtml(g.title)}</h2>${g.workflows.map(card).join('')}`).join('')}<p class="wf-src">${words(w.also)}</p>`;
+      ${w.groups.map((g) => `<h2>${escapeHtml(g.title)}</h2>${g.workflows.map(card).join('')}`).join('')}`;
     workflowsNow(w);
   })());
 }
 // Whether the files on GitHub still match what the cards describe: the folder's listing gives each file's hash.
 async function workflowsNow(w) {
-  const all = w.groups.flatMap((g) => g.workflows);
+  const all = w.groups.flatMap((g) => g.workflows).filter((x) => x.blob);
   const now = await fetch(`https://api.github.com/repos/${SPEC_REPO}/contents/.github/workflows?ref=working_draft`)
     .then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  if (!now) { $('wf-now').textContent = 'GitHub could not be asked whether the files have changed since.'; return; }
+  if (!now) { $('wf-now').textContent = 'GitHub could not be asked whether the workflow files have changed since.'; return; }
   const sha = new Map(now.map((f) => [f.name, f.sha]));
   const list = (label, files) => (files.length ? `${label}: ${files.join(', ')}. ` : '');
   const text = list('Changed since, so the card may be out of date', all.filter((x) => sha.has(x.file) && sha.get(x.file) !== x.blob).map((x) => x.file))
     + list('Removed since', all.filter((x) => !sha.has(x.file)).map((x) => x.file))
     + list('Added since, with no card yet', now.filter((f) => /\.ya?ml$/.test(f.name) && !all.some((x) => x.file === f.name)).map((f) => f.name));
-  $('wf-now').textContent = text || 'The files on GitHub have not changed since.';
+  $('wf-now').textContent = text || `The ${all.length} workflow files have not changed since.`;
 }
 async function openWorkflow(id) {
   if (tab !== 'workflows') showTab('workflows', true);
@@ -4209,6 +4215,7 @@ document.addEventListener('keydown', (e) => {
 window.addEventListener('resize', () => { if (!$('ss-results').hidden) openResults(); });
 
 document.querySelectorAll('.apptabs button').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+document.querySelectorAll('.apptabs [data-new]').forEach((b) => { if (new Date() >= new Date(b.dataset.new)) delete b.dataset.new; }); // a New badge, until its date
 $('about-open').addEventListener('click', () => $('about').showModal());
 $('about').querySelector('.about-close').addEventListener('click', () => $('about').close());
 $('about').addEventListener('click', (e) => { if (e.target === $('about')) $('about').close(); }); // click outside to close

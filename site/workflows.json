@@ -1,8 +1,7 @@
 {
- "about": "FOCUS_Spec has 10 GitHub Actions workflows. Five look after the working group's project board and issue threads, two check pull requests, and three build the specification. The \"Review Bot\" lines on Most recent updates come from two of them: Sync PR Review Counts counts each pull request's approvals and change requests, and Log Project Field Change posts the comment when a count changes.",
+ "about": "FOCUS_Spec has 10 GitHub Actions workflows. Five look after the working group's [project board](https://github.com/orgs/FinOps-Open-Cost-and-Usage-Spec/projects/5) and issue threads, two check pull requests, and three build the specification. The \"Review Bot\" lines on [Most recent updates](#recent) come from two of them: [Sync PR Review Counts](#workflows/track-pr-reviews) counts each pull request's approvals and change requests, and [Log Project Field Change](#workflows/track-project-changes) posts the comment when a count changes. Other automation runs outside those files: a webhook, Slack posts, the board's own rules, a CLA check and Copilot. It is described after them, followed by the changes proposed in open pull requests.",
  "commit": "8c28b695910620e662456815cb4b35d34036d6fb",
  "read_on": "2026-12-07",
- "also": "GitHub also lists Copilot code review, the Copilot cloud agent and the dependency graph as active in this repository. GitHub runs those itself, so they have no file here.",
  "groups": [
   {
    "title": "Project board and issue threads",
@@ -10,59 +9,68 @@
     {
      "id": "initialize-issue", "file": "initialize-issue.yml", "blob": "223865c41a78700d41b7b89d07f8ac92ee8c582c",
      "name": "Initialize Project Fields",
-     "does": "Fills in a new issue's fields on the project board.",
+     "does": "Fills in a new issue's fields on the [project board](https://github.com/orgs/FinOps-Open-Cost-and-Usage-Spec/projects/5).",
      "when": [{"t": "An issue is opened", "l": [2, 4]}],
      "steps": [
-      {"t": "Look for the issue on the board, up to three times, five seconds apart.", "l": [50, 57], "b": [
+      {"t": "Look for the issue on the board, up to three times, five seconds apart. ([The board's own rules](#workflows/board) put it there.)", "l": [50, 57], "b": [
        {"if": "Not there", "t": "the run fails.", "l": [59, 59]}]},
       {"t": "Set its fields.", "b": [
-       {"if": "Its type is Action Item", "t": "set AI Status (AI is short for action item) to Open, then wait six seconds so the next change joins the same comment.", "l": [69, 81]},
+       {"if": "Its type is [Action Item](.github/ISSUE_TEMPLATE/action-item.yml)", "t": "set AI Status (AI is short for action item) to Open, then wait six seconds so the next change joins the same [Project Update comment](#workflows/track-project-changes).", "l": [69, 81]},
        {"if": "Its parent issue has a Task Force", "t": "copy that Task Force.", "l": [83, 91]}]}
      ]
     },
     {
      "id": "track-pr-reviews", "file": "track-pr-reviews.yml", "blob": "92a695283c1de0deca554e4366e0004b7e678b09",
      "name": "Sync PR Review Counts",
-     "does": "Copies each pull request's number of approvals and change requests onto the board.",
+     "does": "Copies each pull request's number of approvals and change requests onto the [project board](https://github.com/orgs/FinOps-Open-Cost-and-Usage-Spec/projects/5).",
      "when": [
       {"t": "A pull request is opened or reopened", "l": [6, 9]},
       {"t": "A review is submitted or dismissed, unless it only comments", "l": [10, 27]},
-      {"t": "Every four hours, for all open pull requests", "l": [4, 5]},
-      {"t": "Started by hand, for one pull request or all open ones", "l": [14, 18]}
+      {"t": "Every four hours", "l": [4, 5]},
+      {"t": "Started by hand", "l": [14, 18]}
      ],
      "steps": [
+      {"t": "Choose the pull requests.", "b": [
+       {"if": "A pull request or review started the run, or a number was typed in", "t": "that one.", "l": [42, 49]},
+       {"if": "Otherwise", "t": "all open ones.", "l": [45, 46]}]},
       {"t": "Take each reviewer's latest review, leaving out those that only comment, and count the approvals and change requests.", "l": [78, 88]},
       {"t": "Update the board.", "b": [
        {"if": "The pull request isn't on it", "t": "add it.", "l": [118, 127]},
        {"if": "Either count is blank or has changed", "t": "write both counts.", "l": [129, 140]}]},
-      {"t": "Send each count that was blank or has changed to Log Project Field Change, under the name Review Bot.", "l": [142, 172]}
+      {"t": "Send each count that was blank or has changed to [Log Project Field Change](#workflows/track-project-changes), under the name Review Bot.", "l": [142, 172]}
      ]
     },
     {
      "id": "track-pr-threads", "file": "track-pr-threads.yml", "blob": "82cfb4582cbd3b9227baf997d3509ee2e8d8f814",
      "name": "Sync PR Open Thread Counts",
-     "does": "Copies each pull request's number of unresolved review threads onto the board.",
+     "does": "Copies each pull request's number of unresolved review threads onto the [project board](https://github.com/orgs/FinOps-Open-Cost-and-Usage-Spec/projects/5).",
      "when": [
       {"t": "An inline review comment is added or deleted", "l": [8, 12]},
       {"t": "A pull request is opened or reopened", "l": [14, 18]},
-      {"t": "Every four hours, for all open pull requests, to catch threads resolved without a comment", "l": [4, 6]},
-      {"t": "Started by hand, for one pull request or all open ones", "l": [20, 25]}
+      {"t": "Every four hours, to catch threads resolved without a comment", "l": [4, 6]},
+      {"t": "Started by hand", "l": [20, 25]},
+      {"t": "Runs for the same pull request go one at a time", "l": [39, 44]}
      ],
      "steps": [
       {"t": "Wait five seconds if a review comment started the run, so GitHub's data has caught up.", "l": [50, 53]},
-      {"t": "Count the pull request's unresolved threads.", "l": [97, 117]},
+      {"t": "Find the board's PR Open Threads field.", "l": [65, 77], "b": [
+       {"if": "Not there", "t": "the run fails.", "l": [79, 82]}]},
+      {"t": "Choose the pull requests.", "b": [
+       {"if": "A pull request or comment started the run, or a number was typed in", "t": "that one.", "l": [84, 87]},
+       {"if": "Otherwise", "t": "all open ones.", "l": [88, 91]}]},
+      {"t": "Count each one's unresolved threads.", "l": [97, 117]},
       {"t": "Add the pull request to the board if it isn't there, and write the count.", "l": [126, 145]}
      ],
-     "note": "No comment is posted: Log Project Field Change skips this field."
+     "note": "No comment is posted: [Log Project Field Change](#workflows/track-project-changes) skips this field."
     },
     {
      "id": "track-project-changes", "file": "track-project-changes.yml", "blob": "beb6a4f8f4c2908b1465be373cb0368b364f08e1",
      "name": "Log Project Field Change",
-     "does": "Posts a \"Project Update\" comment on an issue or pull request when one of its board fields changes.",
-     "when": [{"t": "It is sent a `project_field_updated` event, by Sync PR Review Counts or by a webhook. The file says the webhook is kept in a separate Vercel repository until GitHub supports field changes as a trigger", "l": [1, 7]}],
+     "does": "Posts a \"Project Update\" comment on an issue or pull request when one of its [board](https://github.com/orgs/FinOps-Open-Cost-and-Usage-Spec/projects/5) fields changes.",
+     "when": [{"t": "It is sent a `project_field_updated` event, by [Sync PR Review Counts](#workflows/track-pr-reviews) or by the [board change webhook](#workflows/webhook). The file says the webhook is there until GitHub supports field changes as a trigger", "l": [1, 7]}],
      "steps": [
       {"t": "Check which field changed.", "b": [
-       {"if": "PR Open Threads", "t": "stop, with no comment.", "l": [25, 29]}]},
+       {"if": "[PR Open Threads](#workflows/track-pr-threads)", "t": "stop, with no comment.", "l": [25, 29]}]},
       {"t": "Write one line about the change.", "b": [
        {"if": "The field was cleared", "t": "say so.", "l": [69, 72]},
        {"if": "The value is the same as before", "t": "stop, with no comment.", "l": [74, 77]},
@@ -80,7 +88,7 @@
      "when": [{"t": "A comment is posted or edited", "l": [3, 6]}],
      "steps": [
       {"t": "Check the comment.", "b": [
-       {"if": "It starts with \"## Status Update\" and is on an issue", "t": "pin it, as the focus-automation account.", "l": [12, 32]},
+       {"if": "It starts with \"## Status Update\" and is on an issue", "t": "pin it, as the [focus-automation](https://github.com/focus-automation) account.", "l": [12, 32]},
        {"if": "Otherwise", "t": "do nothing."}]}
      ]
     }
@@ -92,7 +100,7 @@
     {
      "id": "cleanup-context", "file": "cleanup-context.yml", "blob": "cddbb5eea947b506ee00ff3f78e6664370b8e900",
      "name": "PR Readiness",
-     "does": "Checks that a pull request's AI working folder has been deleted.",
+     "does": "Checks that a pull request's AI working folder has been deleted, as the [AI usage guidelines](guidelines/contributors/ai-usage-guidelines.md#working-file-lifecycle) require.",
      "when": [{"t": "A pull request is opened, reopened or pushed to", "l": [3, 5]}],
      "steps": [
       {"t": "Take the branch's name, without anything up to its last slash.", "l": [16, 32]},
@@ -104,27 +112,26 @@
     {
      "id": "rm_extraction", "file": "rm_extraction.yml", "blob": "da7e2a360f8d80065ce26dc76731a8f8099710c4",
      "name": "Requirements Model",
-     "does": "Generates the Requirements Model (the machine-readable rules) from the specification text in a pull request, audits it, and labels the pull request with the results.",
+     "does": "Generates the [Requirements Model](specification/requirements_model/README.md) (the machine-readable rules) from the specification text in a pull request, audits it, and labels the pull request with the results.",
      "when": [
-      {"t": "A pull request that changes `specification/` or this workflow is opened, reopened or pushed to", "l": [34, 39]},
+      {"t": "A pull request that changes [specification/](specification/) or this workflow is opened, reopened or pushed to", "l": [34, 39]},
       {"t": "Not for pull requests from forks", "l": [61, 61]},
       {"t": "A new push cancels a run still in progress", "l": [41, 44]}
      ],
      "steps": [
-      {"t": "Check the Markdown and extract the model, using the working group's FOCUS_RM_Extraction tool.", "l": [63, 79], "b": [
+      {"t": "[Check the Markdown](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_RM_Extraction/blob/f2064d916bbcf3a52f3e54a3cce2af6919a59377/src/validate_markdown.js) and [extract the model](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_RM_Extraction/blob/f2064d916bbcf3a52f3e54a3cce2af6919a59377/src/extract_rm.js), using the working group's [FOCUS_RM_Extraction](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_RM_Extraction) tool.", "l": [63, 79], "b": [
        {"if": "Either fails", "t": "the check fails and the audits are skipped.", "l": [70, 72]}]},
       {"t": "Run three audits. None of them can fail the check.", "b": [
-       {"if": "Model tests", "t": "run the specification's own tests on the extracted model.", "l": [101, 133]},
-       {"if": "Verify", "t": "audit the extraction, with a warning for each field left at its default.", "l": [135, 144]},
-       {"if": "Diff", "t": "compare the model with the latest published one.", "l": [146, 155]}]},
+       {"if": "Model tests", "t": "run [the specification's own tests](specification/requirements_model/tests/) on the extracted model, through [build_json.py](specification/requirements_model/build_json.py). The workflow copies both to a temporary folder with the extracted model, because they only look in their own `releases` folder.", "l": [89, 133]},
+       {"if": "Verify", "t": "[audit the extraction](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_RM_Extraction/blob/f2064d916bbcf3a52f3e54a3cce2af6919a59377/src/verify.js), with a warning for each field left at its default.", "l": [135, 144]},
+       {"if": "Diff", "t": "[compare the model](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_RM_Extraction/blob/f2064d916bbcf3a52f3e54a3cce2af6919a59377/src/diff_model.js) with the [latest published one, 1.5](specification/requirements_model/releases/1.5/).", "l": [146, 155]}]},
       {"t": "Add the labels the pull request has earned, and remove any it no longer earns.", "l": [207, 223], "b": [
-       {"if": "RM extracted", "t": "the extraction, model tests and verify all passed.", "l": [188, 190]},
-       {"if": "RM curated", "t": "verify passed with no warnings.", "l": [191, 192]},
-       {"if": "RM match", "t": "diff found no differences in content.", "l": [193, 197]}]},
-      {"t": "Attach the generated model to the run.", "l": [233, 239]}
+       {"if": "[RM extracted](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues?q=is%3Apr+label%3A%22RM+extracted%22)", "t": "the extraction, model tests and verify all passed.", "l": [188, 190]},
+       {"if": "[RM curated](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues?q=is%3Apr+label%3A%22RM+curated%22)", "t": "verify passed with no warnings.", "l": [191, 192]},
+       {"if": "[RM match](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues?q=is%3Apr+label%3A%22RM+match%22)", "t": "diff found no differences in content.", "l": [193, 197]}]},
+      {"t": "Show the three results on the run's page, and attach the generated model.", "l": [225, 239]}
      ],
-     "note": "No pull request had any of the three labels on 7 December 2026.",
-     "link": {"t": "FOCUS_RM_Extraction", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_RM_Extraction"}
+     "note": "No pull request had any of the three labels on 7 December 2026."
     }
    ]
   },
@@ -134,28 +141,29 @@
     {
      "id": "working_draft", "file": "working_draft.yml", "blob": "8161cead42949bac01c25bf389024bce0fc50cc6",
      "name": "generate_draft_spec",
-     "does": "Builds the specification on each working branch, and publishes the latest working draft.",
+     "does": "Builds the specification on each working branch, and publishes the [Latest Working Draft](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/releases/tag/latest-draft).",
      "when": [{"t": "A push to any branch except `main` and `candidate_recommendation`", "l": [2, 6]}],
      "steps": [
-      {"t": "Build the specification as Markdown, HTML and PDF, in the working draft style, and test it.", "l": [31, 35]},
-      {"t": "Test and build the Requirements Model JSON.", "l": [37, 42]},
+      {"t": "Install the build tools: make, zip, wkhtmltopdf and the [Python requirements](requirements.txt).", "l": [22, 29]},
+      {"t": "Run the [Makefile](specification/Makefile). It lints the Markdown (with two [custom rules](custom_linter_rules/)), builds the specification as Markdown, HTML and PDF in the [working draft style](specification/styles/working_draft.css), and runs [its tests](specification/tests/).", "l": [31, 35]},
+      {"t": "[Test](specification/requirements_model/tests/) and build the Requirements Model JSON, with [build_json.py](specification/requirements_model/build_json.py).", "l": [37, 42]},
       {"t": "Attach the results to the run.", "b": [
        {"if": "A step failed", "t": "only `spec.md`.", "l": [44, 49]},
        {"if": "Otherwise", "t": "the Markdown, HTML, PDF and JSON.", "l": [51, 61]}]},
       {"t": "Publish the draft.", "b": [
-       {"if": "The branch is `working_draft`", "t": "replace the files on the Latest Working Draft pre-release, including a zip of the HTML with its images and styles.", "l": [63, 85]},
+       {"if": "The branch is `working_draft`", "t": "replace the files on the [Latest Working Draft](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/releases/tag/latest-draft) pre-release, including a zip of the HTML with its images and styles.", "l": [63, 85]},
        {"if": "Any other branch", "t": "nothing is published.", "l": [73, 73]}]}
-     ],
-     "link": {"t": "Latest Working Draft", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/releases/tag/latest-draft"}
+     ]
     },
     {
      "id": "candidate_release", "file": "candidate_release.yml", "blob": "e075ffd9563612c7c505395784def2516e3a8582",
      "name": "generate_candidate_release_spec",
      "does": "Builds the candidate release of the specification.",
-     "when": [{"t": "A push to `candidate_recommendation`", "l": [2, 5]}],
+     "when": [{"t": "A push to [candidate_recommendation](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/tree/candidate_recommendation)", "l": [2, 5]}],
      "steps": [
-      {"t": "Build the specification as Markdown, HTML and PDF, in the candidate release style, and test it.", "l": [24, 28]},
-      {"t": "Test and build the Requirements Model JSON.", "l": [29, 34]},
+      {"t": "Install the build tools: make, wkhtmltopdf and the [Python requirements](requirements.txt).", "l": [16, 23]},
+      {"t": "Run the [Makefile](specification/Makefile), as for the [working draft](#workflows/working_draft), in the [candidate release style](specification/styles/candidate_release.css).", "l": [24, 28]},
+      {"t": "[Test](specification/requirements_model/tests/) and build the Requirements Model JSON, with [build_json.py](specification/requirements_model/build_json.py).", "l": [29, 34]},
       {"t": "Attach the results to the run. Nothing is published as a release.", "b": [
        {"if": "A step failed", "t": "only `spec.md`.", "l": [35, 40]},
        {"if": "Otherwise", "t": "the HTML, PDF and JSON.", "l": [41, 50]}]}
@@ -165,13 +173,101 @@
      "id": "main", "file": "main.yml", "blob": "651214c6dbf9894e12e7d2903206edbf316523ec",
      "name": "generate_publication_spec",
      "does": "Builds the published version of the specification.",
-     "when": [{"t": "A push to `main`", "l": [2, 5]}],
+     "when": [{"t": "A push to [main](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/tree/main)", "l": [2, 5]}],
      "steps": [
-      {"t": "Build the specification as Markdown, HTML and PDF, in the publication style, and test it.", "l": [24, 28]},
-      {"t": "Test and build the Requirements Model JSON.", "l": [29, 34]},
+      {"t": "Install the build tools: make, wkhtmltopdf and the [Python requirements](requirements.txt).", "l": [16, 23]},
+      {"t": "Run the [Makefile](specification/Makefile), as for the [working draft](#workflows/working_draft), in the [publication style](specification/styles/main.css).", "l": [24, 28]},
+      {"t": "[Test](specification/requirements_model/tests/) and build the Requirements Model JSON, with [build_json.py](specification/requirements_model/build_json.py).", "l": [29, 34]},
       {"t": "Attach the results to the run. Nothing is published as a release.", "b": [
        {"if": "A step failed", "t": "only `spec.md`.", "l": [35, 40]},
        {"if": "Otherwise", "t": "the HTML, PDF and JSON.", "l": [41, 50]}]}
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Outside the workflow files",
+   "workflows": [
+    {
+     "id": "webhook", "file": "api/webhook.js", "repo": "FinOps-Open-Cost-and-Usage-Spec/vercel", "commit": "15ac71044065d6ac2121d9b2ef9ba7bb87b1fed3",
+     "name": "Board change webhook",
+     "does": "Tells [Log Project Field Change](#workflows/track-project-changes) when a field changes on the [project board](https://github.com/orgs/FinOps-Open-Cost-and-Usage-Spec/projects/5). It runs on Vercel, from the working group's [vercel](https://github.com/FinOps-Open-Cost-and-Usage-Spec/vercel) repository.",
+     "when": [{"t": "GitHub reports that an item on the board was edited", "l": [14, 20]}],
+     "steps": [
+      {"t": "Check GitHub's signature on the message.", "l": [4, 12], "b": [
+       {"if": "No match", "t": "refuse it.", "l": [10, 12]}]},
+      {"t": "Check which field changed.", "b": [
+       {"if": "One of 17 listed fields, such as Status, Title, Labels, Assignees or Milestone", "t": "stop.", "l": [25, 48]},
+       {"if": "Any other", "t": "send the field, its old and new values and who changed it to FOCUS_Spec, as a `project_field_updated` event.", "l": [50, 89]}]}
+     ]
+    },
+    {
+     "id": "slack-post", "file": "api/slack-post.js", "repo": "FinOps-Open-Cost-and-Usage-Spec/vercel", "commit": "15ac71044065d6ac2121d9b2ef9ba7bb87b1fed3",
+     "name": "Slack post for Member review",
+     "does": "Posts to Slack when a pull request is ready for Member review. It is in the same [vercel](https://github.com/FinOps-Open-Cost-and-Usage-Spec/vercel) repository.",
+     "when": [{"t": "GitHub reports that an item on a board was edited", "l": [24, 34]}],
+     "steps": [
+      {"t": "Check GitHub's signature on the message, and refuse it if it doesn't match.", "l": [12, 22]},
+      {"t": "Check the change.", "b": [
+       {"if": "A pull request's Status became PR Member Review", "t": "carry on.", "l": [36, 54]},
+       {"if": "Anything else", "t": "stop.", "l": [36, 54]}]},
+      {"t": "Look up the pull request, and count how many are in Member review and Task Force review.", "l": [56, 114], "b": [
+       {"if": "It isn't on the [FOCUS WG board](https://github.com/orgs/FinOps-Open-Cost-and-Usage-Spec/projects/5)", "t": "stop.", "l": [107, 109]}]},
+      {"t": "Post its number, title and author to Slack, with the two counts.", "l": [116, 160]}
+     ],
+     "note": "The code is public, but whether it is switched on can't be seen from outside."
+    },
+    {
+     "id": "board", "name": "The project board's own rules",
+     "does": "GitHub's project automation puts new issues and pull requests on the [board](https://github.com/orgs/FinOps-Open-Cost-and-Usage-Spec/projects/5) and gives them a Status within a few seconds, and changes a pull request's Status when it is merged. It shows in each thread's timeline as `github-project-automation`. The rules are kept in the board's settings, which aren't public."
+    },
+    {
+     "id": "easycla", "name": "EasyCLA",
+     "does": "The Linux Foundation's check that a pull request's contributors are covered by a contributor licence agreement. It reports a status on every pull request. The steps to get covered are in the [EasyCLA repository](https://github.com/FinOps-Open-Cost-and-Usage-Spec/EasyCLA)."
+    },
+    {
+     "id": "copilot", "name": "GitHub Copilot",
+     "does": "Runs on GitHub's side, with no workflow file. It follows [AGENTS.md](AGENTS.md), through a link at [copilot-instructions.md](.github/copilot-instructions.md).",
+     "list": [
+      {"if": "Code review", "t": "reviews a pull request when someone asks it to. It has reviewed 18, from August 2025 to November 2026, most recently [#2826](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2826). ([Runs](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/actions/workflows/agents/copilot-pull-request-reviewer))"},
+      {"if": "Cloud agent", "t": "writes code in a pull request. It has opened three, all closed without merging ([#1801](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/1801), [#2143](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2143), [#2176](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2176)), and answered a comment on [#2354](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2354). ([Runs](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/actions/workflows/copilot-swe-agent/copilot))"},
+      {"if": "Prompts", "t": "[feature](.github/prompts/feature.prompt.md) and [pr-update](.github/prompts/pr-update.prompt.md) are commands a contributor runs in their own editor. Both point to shared instructions in [.ai/commands](.ai/commands/)."}
+     ],
+     "note": "Counts as of 7 December 2026. Gemini Code Assist also summarised and reviewed pull requests, from April to July 2026. Its comments in August say Google had retired the version in use. Its [settings](.gemini/config.yaml) are still in the repository."
+    },
+    {
+     "id": "settings", "name": "Files GitHub acts on",
+     "does": "These aren't workflows, but GitHub does something automatically because of them.",
+     "list": [
+      {"if": "Issue forms", "t": "each [form](.github/ISSUE_TEMPLATE/) starts the title with a prefix such as [FR] or [AI], and most also set labels, a type or who the issue is assigned to."},
+      {"if": "Code owners", "t": "[CODEOWNERS](.github/CODEOWNERS) names the admins team as the owner of every file, so GitHub asks that team to review pull requests."},
+      {"if": "Dependency graph", "t": "GitHub lists the Python packages in the requirements files. It last [ran](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/actions/workflows/dependabot/update-graph) in July 2026."}
+     ]
+    },
+    {
+     "id": "other-repos", "name": "The working group's other repositories",
+     "does": "Four others have runs of their own.",
+     "list": [
+      {"if": "[FOCUS_RM_Extraction](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_RM_Extraction/actions)", "t": "tests and releases the extraction tool."},
+      {"if": "[focus-otel-semconv](https://github.com/FinOps-Open-Cost-and-Usage-Spec/focus-otel-semconv/actions)", "t": "a CLA checkbox and a Weaver registry check."},
+      {"if": "[focus_requirements_model_analyzer](https://github.com/FinOps-Open-Cost-and-Usage-Spec/focus_requirements_model_analyzer/actions)", "t": "publishes its website with GitHub Pages."},
+      {"if": "[test](https://github.com/FinOps-Open-Cost-and-Usage-Spec/test/actions)", "t": "copies of the five board and issue workflows."}
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Proposed in open pull requests",
+   "workflows": [
+    {
+     "id": "proposed", "name": "Changes not merged yet",
+     "does": "Open pull requests that add or change workflow files, as of 7 December 2026.",
+     "list": [
+      {"if": "[#2810](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2810)", "t": "adds a workflow that sets a pull request's Status on the board to PR In Draft or PR Open, from whether it is a draft."},
+      {"if": "[#2813](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2813)", "t": "adds a workflow that shows each pull request's linked issues on the board."},
+      {"if": "[#2759](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2759)", "t": "shows the draft build's lint errors on the pull request's changed lines, and tests a new lint rule."},
+      {"if": "[#2787](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2787)", "t": "renames `rm_extraction.yml` to `rm-extraction.yml`, and updates paths for the repository's naming conventions."},
+      {"if": "[#2907](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2907) and [#2815](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2815)", "t": "add `spec.md` to what the candidate and publication builds attach."}
      ]
     }
    ]

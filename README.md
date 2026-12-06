@@ -54,10 +54,13 @@ server tab's question box, which has a small service of its own (see below).
   changed files, and the column and dataset names in the text). Each of those parts lists its recent threads in turn.
   Anything older links out to the thread on GitHub.
 - **Workflows** (also at `#workflows`): what FOCUS_Spec's GitHub Actions workflows do, in plain words: when each one
-  runs, its steps and its branches, with a link from each step to its lines on GitHub. It is written by hand in
+  runs, its steps and its branches, with a link from each step to its lines on GitHub and links in the text to the files
+  it uses. After them come the automation outside the workflow files (the board webhook, Slack posts, the board's own
+  rules, EasyCLA, Copilot) and the workflow changes proposed in open pull requests. It is written by hand in
   `site/workflows.json` from one commit, which the links are pinned to. When the tab opens, the page asks GitHub's API
-  for the folder's file hashes and names any workflow changed, added or removed since. `#workflows/<file name without
-  .yml>` opens a card.
+  for the folder's file hashes and names any workflow changed, added or removed since; the other sections are as of
+  their date. `#workflows/<file name without .yml>` opens a card. A `data-new` date on a tab's button shows a New badge
+  until then.
 - **MCP server** (also at `#mcp`): try the FinOps Foundation's FOCUS MCP server
   (`https://focus.finops.org/wp-json/focus/v1/mcp`) from the browser. The tab connects when it opens, lists the server's
   tools, builds a form from each tool's inputs, shows the exact JSON-RPC request, and shows the reply with its HTTP

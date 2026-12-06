@@ -255,9 +255,9 @@ for r in recent:
         b=r.get("summary") or "", x=" ".join([*r.get("labels", []), *[obj_label(o) for o in r.get("objects", [])]]))
 
 for w in workflows:
-    parts = [p for s in w["steps"] for p in [s, *s.get("b", [])]]
-    add("wf", f"#workflows/{w['id']}", i=w["file"], t=w["name"], s="GitHub Actions workflow",
-        b=" ".join([w["does"], *(p["t"] for p in w["when"]), *(f"{p['if']}: {p['t']}" if p.get("if") else p["t"] for p in parts)]).replace("`", ""))
+    parts = [*w.get("when", []), *(p for q in [*w.get("steps", []), *w.get("list", [])] for p in [q, *q.get("b", [])])]
+    add("wf", f"#workflows/{w['id']}", i=w.get("file", ""), t=w["name"], s="GitHub Actions workflow" if w.get("blob") else "GitHub automation",
+        b=plain(" ".join([w["does"], *(f"{p['if']}: {p['t']}" if p.get("if") else p["t"] for p in parts), w.get("note", "")])))
 
 OUT.write_text(json.dumps({"about": "The site search index, built by tools/build_search.py from the other files in this folder.",
                            "items": items}, separators=(",", ":"), ensure_ascii=False))
