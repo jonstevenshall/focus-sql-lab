@@ -54,7 +54,7 @@ server tab's question box, which has a small service of its own (see below).
   changed files, and the column and dataset names in the text). Each of those parts lists its recent threads in turn.
   Anything older links out to the thread on GitHub.
 - **Workflows** (also at `#workflows`): what FOCUS_Spec's GitHub Actions workflows do, in plain words: when each one
-  runs, its steps and its branches, with a link from each step to its lines on GitHub and links in the text to the files
+  runs, its steps and its branches, in a row that opens, with a link from each step to its lines on GitHub and links in the text to the files
   it uses. After them come the automation outside the workflow files (the board webhook, Slack posts, the board's own
   rules, EasyCLA, Copilot) and the workflow changes proposed in open pull requests. It is written by hand in
   `site/workflows.json` from one commit, which the links are pinned to. When the tab opens, the page asks GitHub's API

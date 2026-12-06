@@ -255,6 +255,8 @@ for r in recent:
         b=r.get("summary") or "", x=" ".join([*r.get("labels", []), *[obj_label(o) for o in r.get("objects", [])]]))
 
 for w in workflows:
+    if not w.get("id"):  # a link to a pull request or another repository
+        continue
     parts = [*w.get("when", []), *(p for q in [*w.get("steps", []), *w.get("list", [])] for p in [q, *q.get("b", [])])]
     add("wf", f"#workflows/{w['id']}", i=w.get("file", ""), t=w["name"], s="GitHub Actions workflow" if w.get("blob") else "GitHub automation",
         b=plain(" ".join([w["does"], *(f"{p['if']}: {p['t']}" if p.get("if") else p["t"] for p in parts), w.get("note", "")])))

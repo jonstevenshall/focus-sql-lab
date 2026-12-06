@@ -425,24 +425,43 @@
   .dy-threads .tag.ch-merged, .dy-threads .tag.ch-completed { color: var(--ok); border-color: var(--ok); }
   .dy-threads .who { color: var(--muted); font-size: 12px; }
   .dy-threads .tree li { padding: 0; border-top: 0; } /* a failed day's items under each thread */
-  /* Workflows: a card for each of FOCUS_Spec's GitHub Actions workflows, with its triggers, steps and branches */
-  #workflows-body { max-width: 860px; }
-  .wf-about { margin: 0 0 8px; font-size: 14px; line-height: 1.6; max-width: 80ch; }
-  .wf-src { margin: 0 0 8px; color: var(--muted); font-size: 13px; line-height: 1.5; max-width: 90ch; }
-  #workflows h2 { font-size: 15px; margin: 22px 0 8px; }
-  #workflows a { color: var(--accent); }
-  #workflows code { font-family: var(--mono); font-size: 12.5px; }
-  .wf { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: 0 0 10px; font-size: 13.5px;
-    line-height: 1.5; scroll-margin-top: 12px; overflow-wrap: anywhere; }
-  .wf.flash { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .wf-top { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; font-size: 12.5px; }
-  .wf-top h3 { margin: 0; font-size: 15px; }
-  .wf p { margin: 4px 0 0; }
-  .wf h4 { margin: 10px 0 2px; font-size: 12px; color: var(--muted); font-weight: 600; }
-  .wf ul, .wf ol { margin: 0; padding-left: 20px; }
-  .wf li { margin: 3px 0; }
-  #workflows a.wf-l { color: var(--muted); font-size: 11.5px; white-space: nowrap; }
-  #workflows a.wf-l:hover { color: var(--accent); }
+  /* Workflows: a list per group. A row gives the name and what it does; one with steps opens, its parts lined up under the same two columns */
+  #workflows-body { max-width: 940px; }
+  .wf-about { margin: 0 0 6px; font-size: 14px; line-height: 1.6; max-width: 84ch; }
+  .wf-src { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: space-between; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+  .wf-src button { border: 1px solid var(--line); background: transparent; color: var(--fg); border-radius: 14px; padding: 3px 12px; font-size: 12.5px; }
+  #workflows h2 { font-size: 15px; margin: 22px 0 8px; text-transform: none; letter-spacing: 0; color: var(--fg); }
+  #workflows h2 small { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+  #workflows a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+  #workflows a:hover { color: var(--accent); text-decoration-color: currentColor; }
+  #workflows code { font-family: var(--mono); font-size: 12px; }
+  .wf-list { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere; }
+  .wf + .wf { border-top: 1px solid var(--line); }
+  .wf { scroll-margin-top: 12px; }
+  .wf.flash { outline: 2px solid var(--accent); outline-offset: -1px; border-radius: 10px; }
+  .wf-row { display: grid; grid-template-columns: 250px minmax(0, 1fr) 12px; gap: 2px 16px; padding: 9px 16px; list-style: none; }
+  .wf-row::-webkit-details-marker { display: none; }
+  .wf-row b { font-weight: 600; }
+  summary.wf-row { cursor: pointer; border-radius: 10px; }
+  summary.wf-row:hover b { color: var(--accent); }
+  .wf-row svg { width: 12px; height: 12px; margin-top: 4px; color: var(--muted); transition: transform 0.15s; }
+  .wf[open] > .wf-row svg { transform: rotate(180deg); }
+  .wf-body { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 10px 16px; margin: 2px 16px 0; padding: 10px 0 14px; border-top: 1px dashed var(--line); }
+  .wf-body h3 { margin: 0; font-size: 12.5px; line-height: 20px; font-weight: 400; color: var(--muted); }
+  .wf-body ul, .wf-body ol { margin: 0; padding: 0; list-style: none; }
+  .wf-body ol { padding-left: 20px; list-style: decimal; }
+  .wf-body li + li, .wf-body li > ul { margin-top: 5px; }
+  .wf-body li > ul { padding-left: 12px; border-left: 2px solid var(--line); } /* a step's branches */
+  .wf-i { display: flex; justify-content: space-between; gap: 16px; }
+  #workflows a.wf-l { flex: none; color: var(--muted); font-size: 11.5px; line-height: 20px; font-variant-numeric: tabular-nums; text-decoration: none; }
+  #workflows a.wf-l:hover { color: var(--accent); text-decoration: underline; }
+  .wf-links { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+  @media (max-width: 720px) {
+    .wf-row { grid-template-columns: minmax(0, 1fr) 12px; padding: 9px 12px; }
+    .wf-row > span { grid-column: 1; grid-row: 2; }
+    .wf-body { grid-template-columns: minmax(0, 1fr); gap: 2px; margin: 2px 12px 0; }
+    .wf-body > :not(h3) + h3 { margin-top: 8px; }
+  }
   #recent-back { margin: 0 0 10px; position: sticky; top: 8px; z-index: 5; width: fit-content; }
   #recent:has(#recent-back:not([hidden])) .rc { scroll-margin-top: 52px; } /* the card opened clears the button */
   #recent-back button { border: 1px solid var(--accent); background: var(--panel); color: var(--fg); border-radius: 14px; padding: 4px 12px;
@@ -2971,26 +2990,33 @@ function renderWorkflows() {
     const words = (s) => escapeHtml(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => (u.startsWith('#') ? `<a href="${u}">${t}</a>`
       : `<a href="${u.startsWith('https:') ? u : `https://github.com/${SPEC_REPO}/${u.endsWith('/') ? 'tree' : 'blob'}/${w.commit}/${u}`
       }" target="_blank" rel="noopener">${t}</a>`)).replace(/`([^`]+)`/g, '<code>$1</code>');
-    const card = (x) => { // x.repo: a file in another repository, at x.commit. No x.file: not run from a file anyone can read
+    // A row is a link (x.u), or opens to its parts. x.repo: its file is in another repository, at x.commit.
+    const row = (x) => {
+      const id = x.id ? ` id="wf-${x.id}"` : '';
+      if (x.u) return `<div class="wf"${id}><div class="wf-row"><b>${words(`[${x.name}](${x.u})`)}</b><span>${words(x.does)}</span></div></div>`;
       const path = x.repo ? x.file : `.github/workflows/${x.file}`, main = x.repo ? 'main' : 'working_draft';
       const item = (i) => {
         const [a, b] = i.l || [];
-        const lines = !a ? '' : ' ' + gh(`blob/${x.commit || w.commit}/${path}#L${a}${b > a ? `-L${b}` : ''}`, `L${a}${b > a ? `–${b}` : ''}`,
-          ` class="wf-l" aria-label="${b > a ? `Lines ${a} to ${b}` : `Line ${a}`} of ${x.file} on GitHub"`, x.repo);
-        return `<li>${i.if ? `<b>${words(i.if)}:</b> ` : ''}${words(i.t)}${lines}${i.b ? `<ul>${i.b.map(item).join('')}</ul>` : ''}</li>`;
+        const lines = !a ? '' : `<a class="wf-l" href="https://github.com/${x.repo || SPEC_REPO}/blob/${x.commit || w.commit}/${path}#L${a}${b > a ? `-L${b}` : ''}"
+          target="_blank" rel="noopener" aria-label="${b > a ? `Lines ${a} to ${b}` : `Line ${a}`} of ${x.file} on GitHub">L${a}${b > a ? `–${b}` : ''}</a>`;
+        return `<li><div class="wf-i"><span>${i.if ? `<b>${words(i.if)}:</b> ` : ''}${words(i.t)}</span>${lines}</div>${i.b ? `<ul>${i.b.map(item).join('')}</ul>` : ''}</li>`;
       };
-      return `<article class="wf" id="wf-${x.id}"><div class="wf-top"><h3>${escapeHtml(x.name)}</h3>${
-        !x.file ? '' : gh(`blob/${main}/${path}`, x.file, '', x.repo) + (x.repo ? '' : gh(`actions/workflows/${x.file}`, 'Runs'))
-          + gh(`commits/${main}/${path}`, 'History', '', x.repo)}</div>
-        <p>${words(x.does)}</p>${x.when ? `<h4>Runs when</h4><ul>${x.when.map(item).join('')}</ul>` : ''}${
-        x.steps ? `<h4>Steps</h4><ol>${x.steps.map(item).join('')}</ol>` : ''}${
-        x.list ? `<ul>${x.list.map(item).join('')}</ul>` : ''}${x.note ? `<p class="hint">${words(x.note)}</p>` : ''}</article>`;
+      const part = (label, html) => (html ? `<h3>${label}</h3><div>${html}</div>` : '');
+      return `<details class="wf"${id}><summary class="wf-row"><b>${escapeHtml(x.name)}</b><span>${words(x.does)}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path
+        d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="wf-body">${
+        part('Runs when', x.when && `<ul>${x.when.map(item).join('')}</ul>`)}${part('Steps', x.steps && `<ol>${x.steps.map(item).join('')}</ol>`)}${
+        part('What it does', x.list && `<ul>${x.list.map(item).join('')}</ul>`)}${part('Note', x.note && words(x.note))}${
+        part('On GitHub', x.file && `<div class="wf-links">${gh(`blob/${main}/${path}`, x.file, '', x.repo)}${x.repo ? '' : gh(`actions/workflows/${x.file}`, 'Runs')}${
+          gh(`commits/${main}/${path}`, 'History', '', x.repo)}</div>`)}</div></details>`;
     };
     const read = new Date(`${w.read_on}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-    $('workflows-body').innerHTML = `<p class="wf-about">${words(w.about)}</p>
-      <p class="wf-src">The descriptions are the lab's, written by an AI model from the files at commit ${
-        gh(`tree/${w.commit}/.github/workflows`, w.commit.slice(0, 7))}, read on ${read}. Each L number opens those lines on GitHub. <span id="wf-now"></span></p>
-      ${w.groups.map((g) => `<h2>${escapeHtml(g.title)}</h2>${g.workflows.map(card).join('')}`).join('')}`;
+    $('workflows-body').innerHTML = `<p class="wf-about">${words(w.about)} Open a row for its steps. Each L number opens those lines on GitHub.</p>
+      <div class="wf-src"><span>Written by an AI model from commit ${gh(`tree/${w.commit}/.github/workflows`, w.commit.slice(0, 7))} on ${read}. <span id="wf-now"></span></span>
+        <button type="button" id="wf-all">Open all</button></div>
+      ${w.groups.map((g) => `<h2>${escapeHtml(g.title)}${g.sub ? ` <small>${escapeHtml(g.sub)}</small>` : ''}</h2><div class="wf-list">${g.workflows.map(row).join('')}</div>`).join('')}`;
+    const rows = [...document.querySelectorAll('#workflows details.wf')], label = () => { $('wf-all').textContent = rows.every((d) => d.open) ? 'Close all' : 'Open all'; };
+    $('wf-all').addEventListener('click', () => { const open = !rows.every((d) => d.open); rows.forEach((d) => { d.open = open; }); label(); });
+    rows.forEach((d) => d.addEventListener('toggle', label));
     workflowsNow(w);
   })());
 }
