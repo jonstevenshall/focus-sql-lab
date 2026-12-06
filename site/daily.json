@@ -1,7 +1,90 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-12-05T01:58:18Z",
+ "generated_at": "2026-12-06T01:05:43Z",
  "days": [
+  {
+   "id": "2026-12-06",
+   "from": "2026-12-05T01:58:18Z",
+   "to": "2026-12-06T01:05:43Z",
+   "counts": {
+    "items": 4,
+    "threads": 3,
+    "people": 1,
+    "opened": 1,
+    "merged": 0,
+    "closed": 0
+   },
+   "threads": [
+    {
+     "n": 2826,
+     "kind": "pr",
+     "title": "Period and Update Date Filtering for DatasetConfiguration",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 0,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "attribute:DatasetConfiguration",
+      "column:SkuPrice.SkuPriceLastUpdated",
+      "dataset:SkuPrice",
+      "column:SkuPrice.SkuPriceEffectiveStart",
+      "dataset:CostAndUsage",
+      "column:SkuPrice.SkuPriceEffectiveEnd"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2909,
+     "kind": "issue",
+     "title": "[FR] Promote row key to an attribute or dedicated column in each dataset",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 0,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2780,
+     "kind": "pr",
+     "title": "AI #2698: Drop Version Updated from supported features",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 1,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "column:CostAndUsage.ContractApplied",
+      "column:CostAndUsage.InvoiceId",
+      "column:CostAndUsage.InvoiceDetailId",
+      "column:SkuPrice.ContractId",
+      "column:ContractCommitment.ContractCommitmentId",
+      "column:CostAndUsage.PricingCurrency"
+     ],
+     "change": null,
+     "opened": false
+    }
+   ],
+   "cost": 0.00346,
+   "runs": 1,
+   "text": "flanakin reported on 5 December that 10 of 11 review threads on #2826 (Period and Update Date Filtering for DatasetConfiguration) are implemented. The SkuPriceEffectiveStart row key question has moved to a row key completeness discussion. In an inline comment on skupricelastupdated.md, flanakin also reports a new requirement that SkuPriceLastUpdated must not change when only the representation of a column value differs, such as number formatting. A change to any column value, descriptive ones included, still changes it.\n\nflanakin opened #2909 (Promote row key to an attribute or dedicated column in each dataset) on 6 December, raising it from the 2 December TF2 discussion of #2826. It asks for the row key to be a dataset-level attribute or a dedicated column, so practitioners and tools can find it in one place. Nothing has been recorded on it since it opened.\n\nflanakin also approved #2780 (Drop Version Updated from supported features) on 5 December, bringing its approvals to one. The approval carries no written comment, and no other reviews are recorded.",
+   "written_by": "claude-haiku-5-5",
+   "titles": {
+    "2780": "AI #2698: Drop Version Updated from supported features",
+    "2826": "Period and Update Date Filtering for DatasetConfiguration",
+    "2909": "[FR] Promote row key to an attribute or dedicated column in each dataset"
+   }
+  },
   {
    "id": "2026-12-05",
    "from": "2026-12-04T11:43:40Z",
