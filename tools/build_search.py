@@ -8,7 +8,7 @@ API key, and it changes only when they do:
 Reads focus/model.json (datasets, columns, joins, attributes, conditions, appendix, metadata and schema topics, and
 every requirement line), object-summaries.json, focus/spec-queries.json, practice-queries.json, focus/history.json
 with thread-summaries.json, focus/data/manifest.json (the Sample data tables), quiz.json (titles and questions, not
-hints or answers), focus/ai-tokens.json, evidence.json, daily.json, recent.json and, if it exists, open-requests.json.
+hints or answers), focus/ai-tokens.json, evidence.json, daily.json, recent.json, workflows.json and, if it exists, open-requests.json.
 
 Each thing is listed once, under the tab it lives on: the page groups results by the tab their address opens. A pull
 request or issue discussed in the last two weeks is listed as its card on Most recent updates, not again from the History.
@@ -41,6 +41,7 @@ said = load("thread-summaries.json", {"summaries": {}})["summaries"]
 evidence = load("evidence.json", {"items": []})["items"]
 recent = load("recent.json", {"threads": []})["threads"]
 daily = load("daily.json", {"days": []})["days"]
+workflows = [w for g in load("workflows.json", {"groups": []})["groups"] for w in g["workflows"]]
 queries = load("practice-queries.json", []) + load("focus/spec-queries.json", [])
 open_req = load("open-requests.json")  # written by tools/open_requests.py, once that is in place
 
@@ -252,6 +253,11 @@ for r in recent:
     add("recent", f"#recent/{r['number']}", i=r["number"], t=r["title"],
         s=" · ".join(["Pull request" if r["kind"] == "pr" else "Issue", r["state"], f"last activity {r['last'][:10]}", r["author"]]),
         b=r.get("summary") or "", x=" ".join([*r.get("labels", []), *[obj_label(o) for o in r.get("objects", [])]]))
+
+for w in workflows:
+    parts = [p for s in w["steps"] for p in [s, *s.get("b", [])]]
+    add("wf", f"#workflows/{w['id']}", i=w["file"], t=w["name"], s="GitHub Actions workflow",
+        b=" ".join([w["does"], *(p["t"] for p in w["when"]), *(f"{p['if']}: {p['t']}" if p.get("if") else p["t"] for p in parts)]).replace("`", ""))
 
 OUT.write_text(json.dumps({"about": "The site search index, built by tools/build_search.py from the other files in this folder.",
                            "items": items}, separators=(",", ":"), ensure_ascii=False))

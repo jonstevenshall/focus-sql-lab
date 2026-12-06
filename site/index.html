@@ -140,7 +140,7 @@
     box-shadow: 0 0 0 1px var(--line); }
 
   /* Data model view */
-  #model, #evidence, #ai, #daily, #recent, #mcp { padding: 14px 16px 32px; }
+  #model, #evidence, #ai, #daily, #recent, #workflows, #mcp { padding: 14px 16px 32px; }
   #ai-body { max-width: 1000px; }
   #ai .ai-intro { margin: 0 0 12px; color: var(--muted); font-size: 13px; max-width: 80ch; line-height: 1.5; }
   #ai .detail { min-height: 0; margin-bottom: 12px; line-height: 1.5; }
@@ -423,6 +423,24 @@
   .dy-threads .tag.ch-merged, .dy-threads .tag.ch-completed { color: var(--ok); border-color: var(--ok); }
   .dy-threads .who { color: var(--muted); font-size: 12px; }
   .dy-threads .tree li { padding: 0; border-top: 0; } /* a failed day's items under each thread */
+  /* Workflows: a card for each of FOCUS_Spec's GitHub Actions workflows, with its triggers, steps and branches */
+  #workflows-body { max-width: 860px; }
+  .wf-about { margin: 0 0 8px; font-size: 14px; line-height: 1.6; max-width: 80ch; }
+  .wf-src { margin: 0 0 8px; color: var(--muted); font-size: 13px; line-height: 1.5; max-width: 90ch; }
+  #workflows h2 { font-size: 15px; margin: 22px 0 8px; }
+  #workflows a { color: var(--accent); }
+  #workflows code { font-family: var(--mono); font-size: 12.5px; }
+  .wf { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: 0 0 10px; font-size: 13.5px;
+    line-height: 1.5; scroll-margin-top: 12px; overflow-wrap: anywhere; }
+  .wf.flash { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .wf-top { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; font-size: 12.5px; }
+  .wf-top h3 { margin: 0; font-size: 15px; }
+  .wf p { margin: 4px 0 0; }
+  .wf h4 { margin: 10px 0 2px; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .wf ul, .wf ol { margin: 0; padding-left: 20px; }
+  .wf li { margin: 3px 0; }
+  #workflows a.wf-l { color: var(--muted); font-size: 11.5px; white-space: nowrap; }
+  #workflows a.wf-l:hover { color: var(--accent); }
   #recent-back { margin: 0 0 10px; position: sticky; top: 8px; z-index: 5; width: fit-content; }
   #recent:has(#recent-back:not([hidden])) .rc { scroll-margin-top: 52px; } /* the card opened clears the button */
   #recent-back button { border: 1px solid var(--accent); background: var(--panel); color: var(--fg); border-radius: 14px; padding: 4px 12px;
@@ -672,6 +690,7 @@
     <button data-tab="ai" aria-pressed="false">AI tokens</button>
     <button data-tab="daily" aria-pressed="false">Daily summary</button>
     <button data-tab="recent" aria-pressed="false">Most recent updates</button>
+    <button data-tab="workflows" aria-pressed="false">Workflows</button>
     <button data-tab="mcp" aria-pressed="false">MCP server</button>
   </nav>
   <div class="site-search" role="search">
@@ -721,7 +740,7 @@
     <li>Everything runs in your browser. There's no sign-in and nothing is stored. The MCP server tab sends its
       requests from your browser to the FinOps Foundation's server at focus.finops.org. Its question box sends your
       question, with the conversation so far, to the lab's server, which asks Claude Haiku 5.5 (Anthropic) to answer it;
-      questions aren't stored.</li>
+      questions aren't stored. The Workflows tab asks GitHub whether the workflow files have changed.</li>
     <li>It's built from public material: the FOCUS specification and its GitHub history, and the FinOps Foundation's
       sample data. It isn't affiliated with the FinOps Foundation.</li>
     <li>The plain-English summaries were written with AI from those sources. The specification's own text and links
@@ -859,6 +878,7 @@
   </div>
   <div id="recent-list"><p class="hint">Loading…</p></div>
 </section>
+<section id="workflows" hidden><div id="workflows-body"><p class="hint">Loading…</p></div></section>
 <section id="mcp" hidden><div id="mcp-body">
   <p class="mcp-intro">The FinOps Foundation runs an MCP server that lets AI assistants look up FOCUS content on
     focus.finops.org: the specification, its columns, example queries, use cases, providers and the documentation. It
@@ -1566,9 +1586,10 @@ const SHORT = { 'cau-sku': 'SKU Price ID', 'cau-cc': 'Commitment ID', 'cau-inv':
 //   #thread/<number>       its Recent card if it was discussed in the last two weeks, or else the panel whose History
 //                          or open requests list it (from the search index)
 //   #i-<evidence id>       a private interpretation, over the Evidence tab
+//   #workflows/<file name without .yml>   that workflow's card
 //   #mcp/<tool name>       that tool of the FOCUS MCP server, ready to send
 // The page opens on the tab its address names, or on the Data model.
-const TABS = ['model', 'ref', 'data', 'query', 'quiz', 'evidence', 'ai', 'daily', 'recent', 'mcp'];
+const TABS = ['model', 'ref', 'data', 'query', 'quiz', 'evidence', 'ai', 'daily', 'recent', 'workflows', 'mcp'];
 const unhash = (h) => { try { return decodeURIComponent(h.slice(1)); } catch { return h.slice(1); } }; // a stray % is not an error
 function hashTab(h) {
   if (!h || h === '#') return 'model';
@@ -1628,6 +1649,7 @@ function showTab(t, keepAddress = false) { // keepAddress: the caller is opening
   $('quiz').hidden = t !== 'quiz';
   $('daily').hidden = t !== 'daily';
   $('recent').hidden = t !== 'recent';
+  $('workflows').hidden = t !== 'workflows';
   $('mcp').hidden = t !== 'mcp';
   if (t !== 'recent') recentFrom = null; // the way back to a daily summary lasts only until another tab is chosen
   // Each tab has an address, so it can be bookmarked. One that already names this tab is left alone: it may name
@@ -1641,6 +1663,7 @@ function showTab(t, keepAddress = false) { // keepAddress: the caller is opening
   if (t === 'quiz') renderQuiz();
   if (t === 'daily') renderDaily();
   if (t === 'recent') renderRecent();
+  if (t === 'workflows') renderWorkflows();
   if (t === 'mcp') renderMcp();
 }
 
@@ -2932,6 +2955,59 @@ async function openDay(id) {
   setTimeout(() => el.classList.remove('flash'), 1600);
 }
 
+// ---- Workflows: FOCUS_Spec's GitHub Actions workflows in plain words (site/workflows.json, written by hand) -----------
+// Each step links to its lines in the file at the commit it was written from, so the line numbers stay right.
+const SPEC_REPO = 'FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec';
+let workflowsP = null;
+function renderWorkflows() {
+  return (workflowsP ??= (async () => {
+    const w = await fetch('workflows.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    if (!w) { workflowsP = null; $('workflows-body').innerHTML = '<p class="hint">Could not load the workflows.</p>'; return; }
+    const gh = (path, text, more = '') => `<a href="https://github.com/${SPEC_REPO}/${path}" target="_blank" rel="noopener"${more}>${text} ↗</a>`;
+    const words = (s) => escapeHtml(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+    const card = (x) => {
+      const item = (i) => {
+        const [a, b] = i.l || [];
+        const lines = !a ? '' : ' ' + gh(`blob/${w.commit}/.github/workflows/${x.file}#L${a}${b > a ? `-L${b}` : ''}`, `L${a}${b > a ? `–${b}` : ''}`,
+          ` class="wf-l" aria-label="${b > a ? `Lines ${a} to ${b}` : `Line ${a}`} of ${x.file} on GitHub"`);
+        return `<li>${i.if ? `<b>${words(i.if)}:</b> ` : ''}${words(i.t)}${lines}${i.b ? `<ul>${i.b.map(item).join('')}</ul>` : ''}</li>`;
+      };
+      return `<article class="wf" id="wf-${x.id}"><div class="wf-top"><h3>${escapeHtml(x.name)}</h3>${
+        gh(`blob/working_draft/.github/workflows/${x.file}`, x.file)}${gh(`actions/workflows/${x.file}`, 'Runs')}${
+        gh(`commits/working_draft/.github/workflows/${x.file}`, 'History')}</div>
+        <p>${words(x.does)}</p>
+        <h4>Runs when</h4><ul>${x.when.map(item).join('')}</ul>
+        <h4>Steps</h4><ol>${x.steps.map(item).join('')}</ol>${x.note ? `<p class="hint">${words(x.note)}</p>` : ''}${
+        x.link ? `<p><a href="${escapeHtml(x.link.u)}" target="_blank" rel="noopener">${escapeHtml(x.link.t)} ↗</a></p>` : ''}</article>`;
+    };
+    const read = new Date(`${w.read_on}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    $('workflows-body').innerHTML = `<p class="wf-about">${words(w.about)}</p>
+      <p class="wf-src">The descriptions are the lab's, written by an AI model from the files at commit ${
+        gh(`tree/${w.commit}/.github/workflows`, w.commit.slice(0, 7))}, read on ${read}. Each L number opens those lines on GitHub. <span id="wf-now"></span></p>
+      ${w.groups.map((g) => `<h2>${escapeHtml(g.title)}</h2>${g.workflows.map(card).join('')}`).join('')}<p class="wf-src">${words(w.also)}</p>`;
+    workflowsNow(w);
+  })());
+}
+// Whether the files on GitHub still match what the cards describe: the folder's listing gives each file's hash.
+async function workflowsNow(w) {
+  const all = w.groups.flatMap((g) => g.workflows);
+  const now = await fetch(`https://api.github.com/repos/${SPEC_REPO}/contents/.github/workflows?ref=working_draft`)
+    .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  if (!now) { $('wf-now').textContent = 'GitHub could not be asked whether the files have changed since.'; return; }
+  const sha = new Map(now.map((f) => [f.name, f.sha]));
+  const list = (label, files) => (files.length ? `${label}: ${files.join(', ')}. ` : '');
+  const text = list('Changed since, so the card may be out of date', all.filter((x) => sha.has(x.file) && sha.get(x.file) !== x.blob).map((x) => x.file))
+    + list('Removed since', all.filter((x) => !sha.has(x.file)).map((x) => x.file))
+    + list('Added since, with no card yet', now.filter((f) => /\.ya?ml$/.test(f.name) && !all.some((x) => x.file === f.name)).map((f) => f.name));
+  $('wf-now').textContent = text || 'The files on GitHub have not changed since.';
+}
+async function openWorkflow(id) {
+  if (tab !== 'workflows') showTab('workflows', true);
+  await renderWorkflows();
+  const el = $(`wf-${id}`);
+  if (el) flash(el, 'start');
+}
+
 // ---- Update log (site/update-log.json): every rebuild and batch of AI-written text, with escalations and cost --------
 const MODEL_NAME = { 'claude-haiku-5-5': 'Claude Haiku 5.5', 'claude-sonnet-5-5': 'Claude Sonnet 5.5' };
 const modelName = (m) => MODEL_NAME[m] || m;
@@ -3782,6 +3858,7 @@ async function route(h = location.hash) {
   if (head === 'evidence' && parts[0]) return focusEvidence(parts[0]);
   if (head === 'recent' && parts[0]) return jumpRecent(Number(parts[0]));
   if (head === 'daily' && parts[0]) return openDay(parts[0]);
+  if (head === 'workflows' && parts[0]) return openWorkflow(parts[0]);
   if (head === 'mcp') return openMcp(parts[0]);
   if (head === 'model' || head === 'ref') return openPanel(head, parts, h);
   if ((head === 'data' || head === 'quiz' || head === 'ai') && parts[0]) return openOnTab(head, parts[0], h);

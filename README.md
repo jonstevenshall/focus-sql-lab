@@ -53,6 +53,11 @@ server tab's question box, which has a small service of its own (see below).
   repository's automation posted, and links to the parts of the data model the thread touches (from a pull request's
   changed files, and the column and dataset names in the text). Each of those parts lists its recent threads in turn.
   Anything older links out to the thread on GitHub.
+- **Workflows** (also at `#workflows`): what FOCUS_Spec's GitHub Actions workflows do, in plain words: when each one
+  runs, its steps and its branches, with a link from each step to its lines on GitHub. It is written by hand in
+  `site/workflows.json` from one commit, which the links are pinned to. When the tab opens, the page asks GitHub's API
+  for the folder's file hashes and names any workflow changed, added or removed since. `#workflows/<file name without
+  .yml>` opens a card.
 - **MCP server** (also at `#mcp`): try the FinOps Foundation's FOCUS MCP server
   (`https://focus.finops.org/wp-json/focus/v1/mcp`) from the browser. The tab connects when it opens, lists the server's
   tools, builds a form from each tool's inputs, shows the exact JSON-RPC request, and shows the reply with its HTTP
@@ -70,8 +75,8 @@ server tab's question box, which has a small service of its own (see below).
 - **Search:** a box in the page header, on every tab (Ctrl-K, or Cmd-K on a Mac, goes to it). It searches what every
   tab shows: the columns, datasets, joins and requirement lines, the conditions, attributes and supporting material,
   the pull requests and issues in the history and open requests, the sample tables, the example queries, the quiz
-  questions (not their hints or answers), the evidence, the AI tokens tab, the daily summaries and the threads on
-  Most recent updates. Results are grouped
+  questions (not their hints or answers), the evidence, the AI tokens tab, the daily summaries, the threads on
+  Most recent updates and the workflows. Results are grouped
   by the tab each one opens on, in the tab bar's order and under its label, with a count; the Data model and Reference
   groups are split by kind. A row of chips above them (All, then one per tab with results, with its count) shows one
   tab at a time; it stays chosen while you refine the words and goes back to All when the search is closed or emptied.
@@ -174,6 +179,7 @@ site/
   recent.json                 the last two weeks of FOCUS_Spec discussion, rebuilt daily by tools/recent.py
   open-requests.json          the open FOCUS_Spec issues and pull requests behind each dataset and column, rebuilt daily
   update-log.json             every rebuild and batch of AI-written text: what it did, escalations and cost
+  workflows.json              what FOCUS_Spec's GitHub Actions workflows do, step by step, written by hand from one commit
   version.json                the lab's own version, 0.<commits that changed the lab>, shown in the footer (tools/stamp_version.sh)
   focus/                      FOCUS-derived, rebuilt by the tools; not edited by hand
     data/*.parquet            sample data and the specification's worked examples

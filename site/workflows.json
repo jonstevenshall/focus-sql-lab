@@ -1,0 +1,180 @@
+{
+ "about": "FOCUS_Spec has 10 GitHub Actions workflows. Five look after the working group's project board and issue threads, two check pull requests, and three build the specification. The \"Review Bot\" lines on Most recent updates come from two of them: Sync PR Review Counts counts each pull request's approvals and change requests, and Log Project Field Change posts the comment when a count changes.",
+ "commit": "8c28b695910620e662456815cb4b35d34036d6fb",
+ "read_on": "2026-12-07",
+ "also": "GitHub also lists Copilot code review, the Copilot cloud agent and the dependency graph as active in this repository. GitHub runs those itself, so they have no file here.",
+ "groups": [
+  {
+   "title": "Project board and issue threads",
+   "workflows": [
+    {
+     "id": "initialize-issue", "file": "initialize-issue.yml", "blob": "223865c41a78700d41b7b89d07f8ac92ee8c582c",
+     "name": "Initialize Project Fields",
+     "does": "Fills in a new issue's fields on the project board.",
+     "when": [{"t": "An issue is opened", "l": [2, 4]}],
+     "steps": [
+      {"t": "Look for the issue on the board, up to three times, five seconds apart.", "l": [50, 57], "b": [
+       {"if": "Not there", "t": "the run fails.", "l": [59, 59]}]},
+      {"t": "Set its fields.", "b": [
+       {"if": "Its type is Action Item", "t": "set AI Status (AI is short for action item) to Open, then wait six seconds so the next change joins the same comment.", "l": [69, 81]},
+       {"if": "Its parent issue has a Task Force", "t": "copy that Task Force.", "l": [83, 91]}]}
+     ]
+    },
+    {
+     "id": "track-pr-reviews", "file": "track-pr-reviews.yml", "blob": "92a695283c1de0deca554e4366e0004b7e678b09",
+     "name": "Sync PR Review Counts",
+     "does": "Copies each pull request's number of approvals and change requests onto the board.",
+     "when": [
+      {"t": "A pull request is opened or reopened", "l": [6, 9]},
+      {"t": "A review is submitted or dismissed, unless it only comments", "l": [10, 27]},
+      {"t": "Every four hours, for all open pull requests", "l": [4, 5]},
+      {"t": "Started by hand, for one pull request or all open ones", "l": [14, 18]}
+     ],
+     "steps": [
+      {"t": "Take each reviewer's latest review, leaving out those that only comment, and count the approvals and change requests.", "l": [78, 88]},
+      {"t": "Update the board.", "b": [
+       {"if": "The pull request isn't on it", "t": "add it.", "l": [118, 127]},
+       {"if": "Either count is blank or has changed", "t": "write both counts.", "l": [129, 140]}]},
+      {"t": "Send each count that was blank or has changed to Log Project Field Change, under the name Review Bot.", "l": [142, 172]}
+     ]
+    },
+    {
+     "id": "track-pr-threads", "file": "track-pr-threads.yml", "blob": "82cfb4582cbd3b9227baf997d3509ee2e8d8f814",
+     "name": "Sync PR Open Thread Counts",
+     "does": "Copies each pull request's number of unresolved review threads onto the board.",
+     "when": [
+      {"t": "An inline review comment is added or deleted", "l": [8, 12]},
+      {"t": "A pull request is opened or reopened", "l": [14, 18]},
+      {"t": "Every four hours, for all open pull requests, to catch threads resolved without a comment", "l": [4, 6]},
+      {"t": "Started by hand, for one pull request or all open ones", "l": [20, 25]}
+     ],
+     "steps": [
+      {"t": "Wait five seconds if a review comment started the run, so GitHub's data has caught up.", "l": [50, 53]},
+      {"t": "Count the pull request's unresolved threads.", "l": [97, 117]},
+      {"t": "Add the pull request to the board if it isn't there, and write the count.", "l": [126, 145]}
+     ],
+     "note": "No comment is posted: Log Project Field Change skips this field."
+    },
+    {
+     "id": "track-project-changes", "file": "track-project-changes.yml", "blob": "beb6a4f8f4c2908b1465be373cb0368b364f08e1",
+     "name": "Log Project Field Change",
+     "does": "Posts a \"Project Update\" comment on an issue or pull request when one of its board fields changes.",
+     "when": [{"t": "It is sent a `project_field_updated` event, by Sync PR Review Counts or by a webhook. The file says the webhook is kept in a separate Vercel repository until GitHub supports field changes as a trigger", "l": [1, 7]}],
+     "steps": [
+      {"t": "Check which field changed.", "b": [
+       {"if": "PR Open Threads", "t": "stop, with no comment.", "l": [25, 29]}]},
+      {"t": "Write one line about the change.", "b": [
+       {"if": "The field was cleared", "t": "say so.", "l": [69, 72]},
+       {"if": "The value is the same as before", "t": "stop, with no comment.", "l": [74, 77]},
+       {"if": "The issue or pull request is under a minute old", "t": "\"Initialized\", the field and its value.", "l": [79, 81]},
+       {"if": "Otherwise", "t": "who updated the field, its old value if it had one, and its new value.", "l": [82, 89]}]},
+      {"t": "Post the line.", "b": [
+       {"if": "The bot commented there in the last five minutes", "t": "add the line to that comment.", "l": [102, 111]},
+       {"if": "Otherwise", "t": "post a new comment.", "l": [112, 115]}]}
+     ]
+    },
+    {
+     "id": "pin-comment", "file": "pin-comment.yml", "blob": "46a2e0010f97869e3c4bf8f79dfbfa97b29155eb",
+     "name": "Auto-Pin Status Update",
+     "does": "Pins status updates on issues.",
+     "when": [{"t": "A comment is posted or edited", "l": [3, 6]}],
+     "steps": [
+      {"t": "Check the comment.", "b": [
+       {"if": "It starts with \"## Status Update\" and is on an issue", "t": "pin it, as the focus-automation account.", "l": [12, 32]},
+       {"if": "Otherwise", "t": "do nothing."}]}
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Pull request checks",
+   "workflows": [
+    {
+     "id": "cleanup-context", "file": "cleanup-context.yml", "blob": "cddbb5eea947b506ee00ff3f78e6664370b8e900",
+     "name": "PR Readiness",
+     "does": "Checks that a pull request's AI working folder has been deleted.",
+     "when": [{"t": "A pull request is opened, reopened or pushed to", "l": [3, 5]}],
+     "steps": [
+      {"t": "Take the branch's name, without anything up to its last slash.", "l": [16, 32]},
+      {"t": "Look for the folder `.ai/work/<branch name>`.", "l": [34, 51], "b": [
+       {"if": "Found", "t": "the check fails, and says to delete the folder after the final approval.", "l": [55, 68]},
+       {"if": "Not found", "t": "the check passes.", "l": [69, 71]}]}
+     ]
+    },
+    {
+     "id": "rm_extraction", "file": "rm_extraction.yml", "blob": "da7e2a360f8d80065ce26dc76731a8f8099710c4",
+     "name": "Requirements Model",
+     "does": "Generates the Requirements Model (the machine-readable rules) from the specification text in a pull request, audits it, and labels the pull request with the results.",
+     "when": [
+      {"t": "A pull request that changes `specification/` or this workflow is opened, reopened or pushed to", "l": [34, 39]},
+      {"t": "Not for pull requests from forks", "l": [61, 61]},
+      {"t": "A new push cancels a run still in progress", "l": [41, 44]}
+     ],
+     "steps": [
+      {"t": "Check the Markdown and extract the model, using the working group's FOCUS_RM_Extraction tool.", "l": [63, 79], "b": [
+       {"if": "Either fails", "t": "the check fails and the audits are skipped.", "l": [70, 72]}]},
+      {"t": "Run three audits. None of them can fail the check.", "b": [
+       {"if": "Model tests", "t": "run the specification's own tests on the extracted model.", "l": [101, 133]},
+       {"if": "Verify", "t": "audit the extraction, with a warning for each field left at its default.", "l": [135, 144]},
+       {"if": "Diff", "t": "compare the model with the latest published one.", "l": [146, 155]}]},
+      {"t": "Add the labels the pull request has earned, and remove any it no longer earns.", "l": [207, 223], "b": [
+       {"if": "RM extracted", "t": "the extraction, model tests and verify all passed.", "l": [188, 190]},
+       {"if": "RM curated", "t": "verify passed with no warnings.", "l": [191, 192]},
+       {"if": "RM match", "t": "diff found no differences in content.", "l": [193, 197]}]},
+      {"t": "Attach the generated model to the run.", "l": [233, 239]}
+     ],
+     "note": "No pull request had any of the three labels on 7 December 2026.",
+     "link": {"t": "FOCUS_RM_Extraction", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_RM_Extraction"}
+    }
+   ]
+  },
+  {
+   "title": "Specification builds",
+   "workflows": [
+    {
+     "id": "working_draft", "file": "working_draft.yml", "blob": "8161cead42949bac01c25bf389024bce0fc50cc6",
+     "name": "generate_draft_spec",
+     "does": "Builds the specification on each working branch, and publishes the latest working draft.",
+     "when": [{"t": "A push to any branch except `main` and `candidate_recommendation`", "l": [2, 6]}],
+     "steps": [
+      {"t": "Build the specification as Markdown, HTML and PDF, in the working draft style, and test it.", "l": [31, 35]},
+      {"t": "Test and build the Requirements Model JSON.", "l": [37, 42]},
+      {"t": "Attach the results to the run.", "b": [
+       {"if": "A step failed", "t": "only `spec.md`.", "l": [44, 49]},
+       {"if": "Otherwise", "t": "the Markdown, HTML, PDF and JSON.", "l": [51, 61]}]},
+      {"t": "Publish the draft.", "b": [
+       {"if": "The branch is `working_draft`", "t": "replace the files on the Latest Working Draft pre-release, including a zip of the HTML with its images and styles.", "l": [63, 85]},
+       {"if": "Any other branch", "t": "nothing is published.", "l": [73, 73]}]}
+     ],
+     "link": {"t": "Latest Working Draft", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/releases/tag/latest-draft"}
+    },
+    {
+     "id": "candidate_release", "file": "candidate_release.yml", "blob": "e075ffd9563612c7c505395784def2516e3a8582",
+     "name": "generate_candidate_release_spec",
+     "does": "Builds the candidate release of the specification.",
+     "when": [{"t": "A push to `candidate_recommendation`", "l": [2, 5]}],
+     "steps": [
+      {"t": "Build the specification as Markdown, HTML and PDF, in the candidate release style, and test it.", "l": [24, 28]},
+      {"t": "Test and build the Requirements Model JSON.", "l": [29, 34]},
+      {"t": "Attach the results to the run. Nothing is published as a release.", "b": [
+       {"if": "A step failed", "t": "only `spec.md`.", "l": [35, 40]},
+       {"if": "Otherwise", "t": "the HTML, PDF and JSON.", "l": [41, 50]}]}
+     ]
+    },
+    {
+     "id": "main", "file": "main.yml", "blob": "651214c6dbf9894e12e7d2903206edbf316523ec",
+     "name": "generate_publication_spec",
+     "does": "Builds the published version of the specification.",
+     "when": [{"t": "A push to `main`", "l": [2, 5]}],
+     "steps": [
+      {"t": "Build the specification as Markdown, HTML and PDF, in the publication style, and test it.", "l": [24, 28]},
+      {"t": "Test and build the Requirements Model JSON.", "l": [29, 34]},
+      {"t": "Attach the results to the run. Nothing is published as a release.", "b": [
+       {"if": "A step failed", "t": "only `spec.md`.", "l": [35, 40]},
+       {"if": "Otherwise", "t": "the HTML, PDF and JSON.", "l": [41, 50]}]}
+     ]
+    }
+   ]
+  }
+ ]
+}

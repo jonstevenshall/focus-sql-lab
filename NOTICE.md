@@ -32,6 +32,8 @@ Everything outside `site/focus/`:
   lab to the datasets and columns they concern: titles, links, authors, dates, kinds, milestones and how each was
   matched, and a summary of each thread written by an AI model (or reused from `site/thread-summaries.json` or
   `site/recent.json`). They paraphrase those discussions and name participants by their GitHub usernames.
+- `site/workflows.json`: descriptions of FOCUS_Spec's GitHub Actions workflows, written by an AI model from the workflow
+  files at `working_draft` @ `8c28b69`. They paraphrase the files.
 - `site/update-log.json`: the record of each rebuild and each batch of AI-written text, with counts and costs.
 - `tools/practice.json`: the practice queries, which are built into `site/practice-queries.json`
 - `tools/*.py`: the build scripts
@@ -42,7 +44,7 @@ Licences for this original material:
 - **Code** (`site/index.html`, `site/lab-setup.sql`, `tools/`, `Dockerfile`, `nginx.conf`): the
   [Apache License 2.0](LICENSE).
 - **Writing and curated content** (`site/object-summaries.json`, `site/thread-summaries.json`, `site/open-requests.json`,
-  `site/column-notes.json`, `site/evidence.json`, `tools/practice.json`, `findings/`, `README.md`, `BACKLOG.md`,
+  `site/column-notes.json`, `site/evidence.json`, `site/workflows.json`, `tools/practice.json`, `findings/`, `README.md`, `BACKLOG.md`,
   `NOTICE.md`): [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
   Short quotations from FOCUS_Spec issues inside `site/evidence.json` remain their authors' and are quoted with
   links to their source.
