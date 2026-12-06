@@ -1129,13 +1129,29 @@ function showWait() {
   $('status').textContent = `${loading.step} (waiting ${s} s${which})`;
 }
 
+// A dropped connection shouldn't stop the lab: what fails is tried again after 1, 3 and 8 seconds, then the error shows.
+async function retry(attempt) {
+  for (const wait of [1, 3, 8]) {
+    try { return await attempt(); } catch (err) {
+      if (err.final) throw err;
+      console.warn(`Trying again in ${wait} s:`, err);
+      $('status').textContent = `${loading.step} (connection problem, trying again)`;
+      await new Promise((r) => setTimeout(r, wait * 1000));
+    }
+  }
+  return attempt();
+}
+
 async function download(url, as) {
   const name = url.split('/').pop();
   loading.files.add(name);
   try {
-    const r = await fetch(url);
-    if (!r.ok) throw new Error(`Could not load ${url} (${r.status})`);
-    return await r[as]();
+    return await retry(async () => {
+      const r = await fetch(url);
+      // A missing file won't appear by asking again; a server error (during a deploy, say) may pass.
+      if (!r.ok) throw Object.assign(new Error(`Could not load ${url} (${r.status})`), { final: r.status < 500 });
+      return r[as]();
+    });
   } finally {
     loading.files.delete(name);
   }
@@ -1147,8 +1163,13 @@ async function init() {
   setStatus(`Starting DuckDB (${new URL(bundle.mainModule).host})…`);
   const workerUrl = URL.createObjectURL(
     new Blob([`importScripts("${bundle.mainWorker}");`], { type: 'text/javascript' }));
-  db = new duckdb.AsyncDuckDB(new duckdb.ConsoleLogger(duckdb.LogLevel.WARNING), new Worker(workerUrl));
-  await db.instantiate(bundle.mainModule, bundle.pthreadWorker);
+  await retry(async () => { // each try gets a new worker
+    const worker = new Worker(workerUrl);
+    db = new duckdb.AsyncDuckDB(new duckdb.ConsoleLogger(duckdb.LogLevel.WARNING), worker);
+    // If the worker's own script can't be downloaded, DuckDB never answers, so listen for that here.
+    const broken = new Promise((_, fail) => worker.addEventListener('error', () => fail(new Error("DuckDB's worker could not be loaded"))));
+    try { await Promise.race([db.instantiate(bundle.mainModule, bundle.pthreadWorker), broken]); } catch (err) { worker.terminate(); throw err; }
+  });
   URL.revokeObjectURL(workerUrl);
   conn = await db.connect();
 
@@ -1175,7 +1196,7 @@ async function init() {
   // DuckDB-WASM fetches its Parquet and JSON extensions from its extension server the first time they're used.
   // Parquet is loaded here as its own step; DuckDB would otherwise load it inside the first CREATE TABLE.
   setStatus("Loading DuckDB's Parquet extension (extensions.duckdb.org)…");
-  await conn.query('LOAD parquet');
+  await retry(() => conn.query('LOAD parquet'));
   for (let i = 0; i < names.length; i++) {
     setStatus(`Loading tables into DuckDB: ${i + 1} of ${names.length}`);
     const { file } = manifest.tables[names[i]];
