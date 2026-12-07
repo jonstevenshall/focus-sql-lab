@@ -1,7 +1,51 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-12-06T01:05:43Z",
+ "generated_at": "2026-12-07T01:23:42Z",
  "days": [
+  {
+   "id": "2026-12-07",
+   "from": "2026-12-06T01:05:43Z",
+   "to": "2026-12-07T01:23:42Z",
+   "counts": {
+    "items": 1,
+    "threads": 1,
+    "people": 1,
+    "opened": 0,
+    "merged": 0,
+    "closed": 0
+   },
+   "threads": [
+    {
+     "n": 2871,
+     "kind": "pr",
+     "title": "FR #2521: Add context-window pricing properties to SKU Price Details",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "jerrysr99"
+     ],
+     "objects": [
+      "column:CostAndUsage.SkuPriceDetails",
+      "dataset:SkuPrice",
+      "column:CostAndUsage.SkuId",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.SkuPriceId",
+      "column:CostAndUsage.SkuMeter"
+     ],
+     "change": null,
+     "opened": false
+    }
+   ],
+   "cost": 0.00148,
+   "runs": 1,
+   "text": "jerrysr99 agreed on #2871 (Add context-window pricing properties to SKU Price Details) that ContextWindow should be a SKU property. In an inline comment on ai_context_window_pricing_examples.md, they argued that a context-window tier is set by the size of each individual request, not by consumption accumulated over the billing period, so it describes the service rather than usage.\n\nThey also asked whether the Glossary change belongs in this pull request. That question is waiting on a reply.",
+   "written_by": "claude-haiku-5-5",
+   "titles": {
+    "2871": "FR #2521: Add context-window pricing properties to SKU Price Details"
+   }
+  },
   {
    "id": "2026-12-06",
    "from": "2026-12-05T01:58:18Z",
