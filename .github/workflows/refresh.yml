@@ -94,6 +94,7 @@ jobs:
 
       # A scheduled run has no inputs: it writes up to 40 summaries with Claude Haiku 5.5 at high effort.
       - name: Write summaries for what changed
+        id: summaries
         if: ${{ github.event_name == 'schedule' || inputs.summaries }}
         env:
           GH_TOKEN: ${{ github.token }}
@@ -111,6 +112,7 @@ jobs:
       # The Workflows tab: has anything it describes changed on GitHub? The facts are updated by the script; an AI model is
       # called only to rewrite a row whose file changed, about US$0.01 each with Haiku. If it fails, the rest is still published.
       - name: Check the Workflows tab
+        id: workflows
         if: ${{ github.event_name == 'schedule' || inputs.summaries || inputs.workflows_redo }}
         continue-on-error: true
         timeout-minutes: 10
@@ -129,6 +131,15 @@ jobs:
       - name: Rebuild the search index
         continue-on-error: true
         run: python -I tools/build_search.py site
+
+      # The daily audit (site/audit.json): a line for each part of the lab, with what changed and what it cost. No AI calls.
+      - name: Write the daily audit
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STEPS: ${{ toJSON(steps) }}
+        run: python -I tools/audit.py refresh site .spec
 
       - name: List what changed
         run: |

@@ -46,6 +46,7 @@ jobs:
       - run: pip install anthropic
 
       - name: Summarise the last two weeks
+        id: recent
         env:
           GH_TOKEN: ${{ github.token }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -59,6 +60,7 @@ jobs:
       # a second Haiku call fact-checks, Sonnet 5.5 is the fallback. If this step fails, the rest is still published, and
       # the next run covers the days it missed.
       - name: Write the daily summary
+        id: daily
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -67,6 +69,7 @@ jobs:
 
       # If this step fails, the Recent tab above is still published, and the open requests keep yesterday's file.
       - name: Match open requests to the data model and summarise them
+        id: open
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -98,11 +101,20 @@ jobs:
           python -I tools/build_search.py site
           git add site/search.json
 
+      # The daily audit (site/audit.json): a line for each part of the lab, with what changed and what it cost. No AI calls.
+      - name: Write the daily audit
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STEPS: ${{ toJSON(steps) }}
+        run: python -I tools/audit.py daily site
+
       # A scheduled run has no inputs, so it always publishes.
       - name: Commit and push, if anything changed
         if: ${{ github.event_name == 'schedule' || inputs.publish }}
         run: |
-          git add site/recent.json site/open-requests.json site/update-log.json $(ls site/daily.json 2>/dev/null)
+          git add site/recent.json site/open-requests.json site/update-log.json $(ls site/daily.json site/audit.json 2>/dev/null)
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

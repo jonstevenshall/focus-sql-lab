@@ -317,6 +317,18 @@
   #log .log-d { margin-top: 2px; color: var(--fg); }
   #log .log-note { margin-top: 2px; font-size: 12px; color: var(--muted); }
   #log .tag { margin-left: 0; }
+  #log h3 { margin: 16px 0 6px; font-size: 14px; }
+  .au { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 0 0 8px; font-size: 13px; }
+  .au > summary { cursor: pointer; }
+  .au > summary span { color: var(--muted); font-size: 12.5px; }
+  #log .au table { width: 100%; min-width: 0; margin: 8px 0 0; font-size: 12.5px; }
+  #log .au th, #log .au td { position: static; white-space: normal; max-width: none; padding: 6px 10px 6px 0; background: none; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  #log .au td > div { color: var(--muted); line-height: 1.45; }
+  #log .au .num { text-align: right; white-space: nowrap; padding-right: 0; font-variant-numeric: tabular-nums; }
+  #log .au .tag { white-space: nowrap; }
+  #log .au .au-updated { color: var(--ok); border-color: var(--ok); }
+  #log .au .au-flag, #log .au .au-failed { color: var(--accent); border-color: var(--accent); }
+  #log .au tfoot td { font-weight: 600; border-bottom: 0; }
   #log .tag.esc { border-color: var(--warn-line); background: var(--warn-bg); color: var(--fg); }
   #log .log-work { margin-top: 4px; font-size: 12.5px; }
   #log .log-work > summary { cursor: pointer; color: var(--accent); }
@@ -3172,10 +3184,22 @@ function logWorking(r) {
   return `<details class="log-work"><summary>Show the working</summary>${html}</details>`;
 }
 
+// The daily audit (site/audit.json, from tools/audit.py): every part of the lab, what the day's runs found and what each cost.
+const AUDIT = [['flag', 'To look at'], ['failed', 'Failed'], ['updated', 'Updated'], ['same', 'No change']];
+function auditDay(d, open) {
+  const n = (r) => d.checks.filter((c) => c.result === r).length, cost = d.checks.reduce((t, c) => t + (c.cost || 0), 0);
+  const day = new Date(`${d.day}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  return `<details class="au"${open ? ' open' : ''}><summary><b>${day}</b> <span>${d.checks.length} checks: ${
+    AUDIT.filter(([r]) => n(r)).map(([r, label]) => `${n(r)} ${label.toLowerCase()}`).join(', ')} · ${usd4(cost)}</span></summary>
+    <table><thead><tr><th>Check</th><th>Result</th><th class="num">AI cost</th></tr></thead><tbody>${AUDIT.map(([r, label]) =>
+    d.checks.filter((c) => c.result === r).map((c) => `<tr><td><b>${escapeHtml(c.name)}</b><div>${(c.id.startsWith('sample') ? escapeHtml : linkRefs)(c.detail || '')}</div></td><td><span class="tag au-${r}">${label}</span></td><td class="num">${
+      c.cost ? usd4(c.cost) : '–'}</td></tr>`).join('')).join('')}</tbody><tfoot><tr><td colspan="2">Total</td><td class="num">${usd4(cost)}</td></tr></tfoot></table></details>`;
+}
+
 async function openLog() {
   const box = $('log-body');
   $('log').showModal();
-  const d = await fetch('update-log.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const [d, audit] = await Promise.all(['update-log.json', 'audit.json'].map((f) => fetch(f, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)));
   if (!d) { box.innerHTML = '<p class="hint">Could not load the update log.</p>'; return; }
   const ai = d.runs.filter((r) => r.attempted !== undefined && r.fallback);
   const attempted = ai.reduce((n, r) => n + r.attempted, 0), escalated = ai.reduce((n, r) => n + r.escalated, 0);
@@ -3188,6 +3212,7 @@ async function openLog() {
         : `escalated to ${modelName('claude-sonnet-5-5')}: no runs since the fallback was added`}</div>
       <div><b>${d.runs.length}</b>runs logged</div>
     </div>
+    ${audit && audit.days.length ? `<h3>Daily audit</h3>${audit.days.map((x, i) => auditDay(x, !i)).join('')}<h3>Every run</h3>` : ''}
     <ol>${d.runs.map(logEntry).join('')}</ol>`;
 }
 

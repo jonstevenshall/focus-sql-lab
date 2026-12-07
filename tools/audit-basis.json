@@ -1,0 +1,43 @@
+{
+ "release": {
+  "latest": "v1.5",
+  "ahead": false
+ },
+ "datasets": [
+  "billing_period",
+  "contract_commitment",
+  "cost_and_usage",
+  "invoice_detail",
+  "sku_price"
+ ],
+ "joins": {
+  "Cost and Usage": "46f9cfdeb200",
+  "SKU Price": "c8c07b96f163",
+  "Invoice Detail": "f70edc5c5177",
+  "Contract Commitment": "0b3cba1afcae",
+  "Billing Period": "0673e6e62556",
+  "paymentcurrencyinvoicedetailid.md": "9450e9c256f3",
+  "referenceinvoiceid.md": "23b95aea03c5"
+ },
+ "sample-main": {
+  "commit": "adbdd17a132984d6e8583c149c236d2199c3f5bc",
+  "folders": [
+   "FOCUS-1.0"
+  ]
+ },
+ "sample-pr7": {
+  "state": "open",
+  "commit": "99917010b27f7c0ca3586f8e0daab7e1c8103dac"
+ },
+ "sample-pr5": {
+  "state": "open",
+  "commit": "4fe60d96737ea06c64851f3a0b2bcd675125b980"
+ },
+ "sample-new": {
+  "8": "829e8758ee0d2ae721bb276d8a06f20f033849b4",
+  "6": "e14921a3ba8d5f75a7b899d878e372999482ba9a"
+ },
+ "notes": "2026-11-13",
+ "evidence": "2026-11-18",
+ "ai-gaps": "2026-11-23"
+}

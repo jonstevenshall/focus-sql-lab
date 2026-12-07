@@ -1,6 +1,41 @@
 {
  "runs": [
   {
+   "at": "2026-12-07T02:14:32Z",
+   "task": "workflows",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "reviewer": "claude-haiku-5-5",
+   "attempted": 1,
+   "first_pass": 1,
+   "escalated": 0,
+   "escalated_passed": 0,
+   "failed": 0,
+   "escalated_pct": 0.0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 27635,
+     "output": 7857,
+     "cost": 0.0067,
+     "price": [
+      0.1,
+      0.5
+     ]
+    }
+   },
+   "cost": 0.0067,
+   "estimate": {
+    "input": 15407,
+    "output": 2073,
+    "cost": 0.0026
+   },
+   "escalations": [],
+   "trigger": "workflow_dispatch",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/47733951753",
+   "note": "A trial of the daily check, on one row."
+  },
+  {
    "at": "2026-12-07T01:27:16Z",
    "task": "open-requests",
    "model": "claude-haiku-5-5",

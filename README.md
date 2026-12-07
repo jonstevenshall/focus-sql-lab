@@ -182,6 +182,7 @@ site/
   open-requests.json          the open FOCUS_Spec issues and pull requests behind each dataset and column, rebuilt daily
   update-log.json             every rebuild and batch of AI-written text: what it did, escalations and cost
   workflows.json              what FOCUS_Spec's GitHub Actions workflows do, step by step, kept up to date by tools/workflows.py
+  audit.json                  the daily audit: what each day's runs checked, updated and cost (tools/audit.py)
   version.json                the lab's own version, 0.<commits that changed the lab>, shown in the footer (tools/stamp_version.sh)
   focus/                      FOCUS-derived, rebuilt by the tools; not edited by hand
     data/*.parquet            sample data and the specification's worked examples
@@ -356,6 +357,20 @@ automation's own entries ("Review Bot", "initialized"). If the step fails, the r
 GH_TOKEN=... python -I tools/daily.py site                                     # dry run: the period, its threads, the cost
 GH_TOKEN=... python -I tools/daily.py site --show                              # print the material the model is given
 GH_TOKEN=... ANTHROPIC_API_KEY=... python -I tools/daily.py site --write --effort high [--backfill 13] [--redo] [--rewrite 2026-11-19,2026-11-17]
+```
+
+### Daily audit
+
+[tools/audit.py](tools/audit.py) runs at the end of both daily workflows and writes `site/audit.json`, which the update log
+shows: a line for every part of the lab, with what was updated, what was checked and unchanged, what failed, what it cost in
+AI calls, and what needs a person to look at. The last kind covers the parts that aren't changed automatically: the FOCUS
+version, the list of datasets, the joins, the versions of the sample data (and new proposals in FOCUS-Sample-Data), the
+join-key notes, the evidence and the AI tokens explanations. Each is compared with what was last reviewed
+(`tools/audit-basis.json`) and stays flagged until it is accepted. It makes no AI calls.
+
+```
+GH_TOKEN=... python -I tools/audit.py refresh site <FOCUS_Spec clone> --accept sample-pr7,joins    # reviewed: stop flagging
+GH_TOKEN=... python -I tools/audit.py daily site --accept evidence
 ```
 
 ### Workflows tab, daily

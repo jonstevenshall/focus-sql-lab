@@ -193,7 +193,7 @@
        "t": "[Check the Markdown](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_RM_Extraction/blob/f2064d916bbcf3a52f3e54a3cce2af6919a59377/src/validate_markdown.js) and [extract the Requirements Model](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_RM_Extraction/blob/f2064d916bbcf3a52f3e54a3cce2af6919a59377/src/extract_rm.js), using the working group's [FOCUS_RM_Extraction](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_RM_Extraction) tool.",
        "l": [63, 79],
        "b": [
-        {"if": "Either fails", "t": "the check fails and the audits are skipped.", "l": [70, 72]}
+        {"if": "Either fails", "t": "the check fails, the audits are skipped, and the label step still runs to strip any labels an earlier push left on the pull request.", "l": [70, 72]}
        ]
       },
       {
