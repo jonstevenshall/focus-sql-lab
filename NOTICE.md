@@ -33,7 +33,7 @@ Everything outside `site/focus/`:
   matched, and a summary of each thread written by an AI model (or reused from `site/thread-summaries.json` or
   `site/recent.json`). They paraphrase those discussions and name participants by their GitHub usernames.
 - `site/workflows.json`: descriptions of FOCUS_Spec's GitHub Actions workflows, written by an AI model from the workflow
-  files at `working_draft` @ `8c28b69`. They paraphrase the files.
+  files, first at `working_draft` @ `8c28b69` and again when a file changes. They paraphrase the files.
 - `site/update-log.json`: the record of each rebuild and each batch of AI-written text, with counts and costs.
 - `tools/practice.json`: the practice queries, which are built into `site/practice-queries.json`
 - `tools/*.py`: the build scripts

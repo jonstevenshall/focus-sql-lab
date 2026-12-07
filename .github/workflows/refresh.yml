@@ -31,6 +31,10 @@ on:
         description: "Write only these summaries, due or not: page keys or thread numbers, comma-separated (blank: whatever is due)"
         type: string
         default: ""
+      workflows_redo:
+        description: "Rewrite these rows of the Workflows tab, changed or not: ids such as rm_extraction, comma-separated (calls the Claude API)"
+        type: string
+        default: ""
       publish:
         description: "Push the result to main. Untick for a trial run: it rebuilds, lists what changed and keeps the rebuilt files, with any summaries it wrote, for download. It pushes nothing"
         type: boolean
@@ -103,6 +107,22 @@ jobs:
           args=(--write --limit "$LIMIT" --model "$MODEL" --only "$ONLY")
           if [ "$EFFORT" != default ]; then args+=(--effort "$EFFORT"); fi
           python -I tools/summarise.py .spec site "${args[@]}"
+
+      # The Workflows tab: has anything it describes changed on GitHub? The facts are updated by the script; an AI model is
+      # called only to rewrite a row whose file changed, about US$0.01 each with Haiku. If it fails, the rest is still published.
+      - name: Check the Workflows tab
+        if: ${{ github.event_name == 'schedule' || inputs.summaries || inputs.workflows_redo }}
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          REDO: ${{ inputs.workflows_redo }}
+        run: |
+          pip install -q anthropic
+          args=(--write --model claude-haiku-5-5 --effort high)
+          if [ -n "$REDO" ]; then args+=(--redo "$REDO"); fi
+          python -I tools/workflows.py .spec site "${args[@]}"
 
       # refresh.sh built it; again here so it has any summaries written above. No network or API calls. If it fails,
       # the rest is still published and the site keeps the previous index.

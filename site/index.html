@@ -430,6 +430,8 @@
   .wf-about { margin: 0 0 6px; font-size: 14px; line-height: 1.6; max-width: 84ch; }
   .wf-src { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: space-between; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
   .wf-src button { border: 1px solid var(--line); background: transparent; color: var(--fg); border-radius: 14px; padding: 3px 12px; font-size: 12.5px; }
+  .wf-flag { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-size: 11.5px; }
+  .wf-flag.on { border-color: var(--ok); color: var(--ok); }
   #workflows h2 { font-size: 15px; margin: 22px 0 8px; text-transform: none; letter-spacing: 0; color: var(--fg); }
   #workflows h2 small { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 6px; }
   #workflows a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
@@ -705,13 +707,13 @@
     <button data-tab="model" aria-pressed="true">Data model</button>
     <button data-tab="ref" aria-pressed="false">Reference</button>
     <button data-tab="data" aria-pressed="false">Sample data</button>
+    <button data-tab="workflows" data-new="2026-12-21" aria-pressed="false">Workflows</button>
     <button data-tab="query" aria-pressed="false">Query</button>
     <button data-tab="quiz" aria-pressed="false">Quiz</button>
     <button data-tab="evidence" aria-pressed="false">Evidence</button>
     <button data-tab="ai" aria-pressed="false">AI tokens</button>
     <button data-tab="daily" aria-pressed="false">Daily summary</button>
     <button data-tab="recent" aria-pressed="false">Most recent updates</button>
-    <button data-tab="workflows" data-new="2026-12-21" aria-pressed="false">Workflows</button>
     <button data-tab="mcp" aria-pressed="false">MCP server</button>
   </nav>
   <div class="site-search" role="search">
@@ -1631,7 +1633,7 @@ const SHORT = { 'cau-sku': 'SKU Price ID', 'cau-cc': 'Commitment ID', 'cau-inv':
 //   #workflows/<file name without .yml>   that workflow's card
 //   #mcp/<tool name>       that tool of the FOCUS MCP server, ready to send
 // The page opens on the tab its address names, or on the Data model.
-const TABS = ['model', 'ref', 'data', 'query', 'quiz', 'evidence', 'ai', 'daily', 'recent', 'workflows', 'mcp'];
+const TABS = ['model', 'ref', 'data', 'workflows', 'query', 'quiz', 'evidence', 'ai', 'daily', 'recent', 'mcp'];
 const unhash = (h) => { try { return decodeURIComponent(h.slice(1)); } catch { return h.slice(1); } }; // a stray % is not an error
 function hashTab(h) {
   if (!h || h === '#') return 'model';
@@ -2997,7 +2999,7 @@ async function openDay(id) {
   setTimeout(() => el.classList.remove('flash'), 1600);
 }
 
-// ---- Workflows: FOCUS_Spec's GitHub Actions workflows in plain words (site/workflows.json, written by hand) -----------
+// ---- Workflows: FOCUS_Spec's GitHub Actions workflows in plain words (site/workflows.json, kept up to date by tools/workflows.py) ---
 // Each step links to its lines in the file at the commit it was written from, so the line numbers stay right.
 const SPEC_REPO = 'FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec';
 let workflowsP = null;
@@ -3008,51 +3010,59 @@ function renderWorkflows() {
     const gh = (path, text, more = '', repo = SPEC_REPO) => `<a href="https://github.com/${repo}/${path}" target="_blank" rel="noopener"${more}>${text} ↗</a>`;
     // `code`, and [text](target). A target is an address on this page (#...), a web address, or a path in FOCUS_Spec at
     // the same commit as the line links, with a / at the end for a folder.
-    const words = (s) => escapeHtml(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => (u.startsWith('#') ? `<a href="${u}">${t}</a>`
-      : `<a href="${u.startsWith('https:') ? u : `https://github.com/${SPEC_REPO}/${u.endsWith('/') ? 'tree' : 'blob'}/${w.commit}/${u}`
+    const words = (s, commit = w.commit) => escapeHtml(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => (u.startsWith('#') ? `<a href="${u}">${t}</a>`
+      : `<a href="${u.startsWith('https:') ? u : `https://github.com/${SPEC_REPO}/${u.endsWith('/') ? 'tree' : 'blob'}/${commit}/${u}`
       }" target="_blank" rel="noopener">${t}</a>`)).replace(/`([^`]+)`/g, '<code>$1</code>');
-    // A row is a link (x.u), or opens to its parts. x.repo: its file is in another repository, at x.commit.
+    // A row is a link (x.u), or opens to its parts. x.repo: its file is in another repository, at x.commit. A row rewritten since
+    // the first version has its own commit and date; one that couldn't be rewritten for a change (x.failed_blob) says so.
     const row = (x) => {
-      const id = x.id ? ` id="wf-${x.id}"` : '';
-      if (x.u) return `<div class="wf"${id}><div class="wf-row"><b>${words(`[${x.name}](${x.u})`)}</b><span>${words(x.does)}</span></div></div>`;
+      const id = x.id ? ` id="wf-${x.id}"` : '', old = x.failed_blob ? ' <span class="tag" title="Its file has changed since this was written">Out of date</span>' : '';
+      if (x.u) return `<div class="wf"${id}><div class="wf-row"><b>${words(`[${x.name}](${x.u})`)}</b><span>${words(x.does)}${old}</span></div></div>`;
+      const say = (s) => words(s, x.repo ? w.commit : x.commit || w.commit);
       const path = x.repo ? x.file : `.github/workflows/${x.file}`, main = x.repo ? 'main' : 'working_draft';
       const item = (i) => {
         const [a, b] = i.l || [];
         const lines = !a ? '' : `<a class="wf-l" href="https://github.com/${x.repo || SPEC_REPO}/blob/${x.commit || w.commit}/${path}#L${a}${b > a ? `-L${b}` : ''}"
           target="_blank" rel="noopener" aria-label="${b > a ? `Lines ${a} to ${b}` : `Line ${a}`} of ${x.file} on GitHub">L${a}${b > a ? `–${b}` : ''}</a>`;
-        return `<li><div class="wf-i"><span>${i.if ? `<b>${words(i.if)}:</b> ` : ''}${words(i.t)}</span>${lines}</div>${i.b ? `<ul>${i.b.map(item).join('')}</ul>` : ''}</li>`;
+        return `<li><div class="wf-i"><span>${i.if ? `<b>${say(i.if)}:</b> ` : ''}${say(i.t)}</span>${lines}</div>${i.b ? `<ul>${i.b.map(item).join('')}</ul>` : ''}</li>`;
       };
       const part = (label, html) => (html ? `<h3>${label}</h3><div>${html}</div>` : '');
-      return `<details class="wf"${id}><summary class="wf-row"><b>${escapeHtml(x.name)}</b><span>${words(x.does)}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path
+      return `<details class="wf"${id}><summary class="wf-row"><b>${escapeHtml(x.name)}</b><span>${say(x.does)}${old}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path
         d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="wf-body">${
         part('Runs when', x.when && `<ul>${x.when.map(item).join('')}</ul>`)}${part('Steps', x.steps && `<ol>${x.steps.map(item).join('')}</ol>`)}${
-        part('What it does', x.list && `<ul>${x.list.map(item).join('')}</ul>`)}${part('Note', x.note && words(x.note))}${
+        part('What it does', x.list && `<ul>${x.list.map(item).join('')}</ul>`)}${part('Note', say([x.note, x.fact].filter(Boolean).join(' ')))}${
         part('On GitHub', x.file && `<div class="wf-links">${gh(`blob/${main}/${path}`, x.file, '', x.repo)}${x.repo ? '' : gh(`actions/workflows/${x.file}`, 'Runs')}${
-          gh(`commits/${main}/${path}`, 'History', '', x.repo)}</div>`)}</div></details>`;
+          gh(`commits/${main}/${path}`, 'History', '', x.repo)}${x.read_on ? `<span class="hint">Rewritten ${shortDate(x.read_on)}</span>` : ''}</div>`)}</div></details>`;
     };
+    // When tools/workflows.py last checked GitHub, whether it updated anything, and the last time it did.
+    const k = w.check, when = (at) => new Date(at).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    const checked = !k ? '' : `Last checked <time datetime="${escapeHtml(k.at)}">${when(k.at)}</time> <span class="wf-flag${k.updated.length ? ' on' : ''}">${
+      k.updated.length ? `Updated: ${escapeHtml(k.updated.join(', '))}` : k.missed.length ? 'Partly checked' : 'No changes'}</span>${!k.updated.length && k.last_update
+      ? ` Last update ${shortDate(k.last_update.at)}: ${escapeHtml(k.last_update.what.join(', '))}.` : ''}${k.missed.length ? ` Couldn't check: ${escapeHtml(k.missed.join(', '))}.` : ''} `;
     const read = new Date(`${w.read_on}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     $('workflows-body').innerHTML = `<p class="wf-about">${words(w.about)} Open a row for its steps. Each L number opens those lines on GitHub.</p>
-      <div class="wf-src"><span>Written by an AI model from commit ${gh(`tree/${w.commit}/.github/workflows`, w.commit.slice(0, 7))} on ${read}. <span id="wf-now"></span></span>
+      <div class="wf-src"><span class="wf-check">${checked}<span id="wf-now"></span></span>
         <button type="button" id="wf-all">Open all</button></div>
-      ${w.groups.map((g) => `<h2>${escapeHtml(g.title)}${g.sub ? ` <small>${escapeHtml(g.sub)}</small>` : ''}</h2><div class="wf-list">${g.workflows.map(row).join('')}</div>`).join('')}`;
+      ${w.groups.map((g) => `<h2>${escapeHtml(g.title)}${g.sub ? ` <small>${escapeHtml(g.sub)}</small>` : ''}</h2><div class="wf-list">${g.workflows.map(row).join('')}</div>`).join('')}
+      <p class="hint">Written by an AI model, first from commit ${gh(`tree/${w.commit}/.github/workflows`, w.commit.slice(0, 7))} on ${read}. Checked against GitHub every day; a row is rewritten only when its file changes.</p>`;
     const rows = [...document.querySelectorAll('#workflows details.wf')], label = () => { $('wf-all').textContent = rows.every((d) => d.open) ? 'Close all' : 'Open all'; };
     $('wf-all').addEventListener('click', () => { const open = !rows.every((d) => d.open); rows.forEach((d) => { d.open = open; }); label(); });
     rows.forEach((d) => d.addEventListener('toggle', label));
     workflowsNow(w);
   })());
 }
-// Whether the files on GitHub still match what the cards describe: the folder's listing gives each file's hash.
+// Workflow files changed since the daily check: the folder's listing on GitHub gives each file's hash.
 async function workflowsNow(w) {
-  const all = w.groups.flatMap((g) => g.workflows).filter((x) => x.blob);
+  const all = w.groups.flatMap((g) => g.workflows).filter((x) => x.blob && x.file && !x.repo);
   const now = await fetch(`https://api.github.com/repos/${SPEC_REPO}/contents/.github/workflows?ref=working_draft`)
     .then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  if (!now) { $('wf-now').textContent = 'GitHub could not be asked whether the workflow files have changed since.'; return; }
+  if (!now) return;
   const sha = new Map(now.map((f) => [f.name, f.sha]));
   const list = (label, files) => (files.length ? `${label}: ${files.join(', ')}. ` : '');
-  const text = list('Changed since, so the card may be out of date', all.filter((x) => sha.has(x.file) && sha.get(x.file) !== x.blob).map((x) => x.file))
+  const text = list('Changed on GitHub since', all.filter((x) => sha.has(x.file) && sha.get(x.file) !== x.blob).map((x) => x.file))
     + list('Removed since', all.filter((x) => !sha.has(x.file)).map((x) => x.file))
-    + list('Added since, with no card yet', now.filter((f) => /\.ya?ml$/.test(f.name) && !all.some((x) => x.file === f.name)).map((f) => f.name));
-  $('wf-now').textContent = text || `The ${all.length} workflow files have not changed since.`;
+    + list('Added since', now.filter((f) => /\.ya?ml$/.test(f.name) && !all.some((x) => x.file === f.name)).map((f) => f.name));
+  $('wf-now').textContent = text;
 }
 async function openWorkflow(id) {
   if (tab !== 'workflows') showTab('workflows', true);
@@ -3066,7 +3076,7 @@ const MODEL_NAME = { 'claude-haiku-5-5': 'Claude Haiku 5.5', 'claude-sonnet-5-5'
 const modelName = (m) => MODEL_NAME[m] || m;
 const usd = (n) => `US$${(n || 0).toFixed(n && n < 0.1 ? 4 : 2)}`;
 const LOG_TASK = { rebuild: 'Rebuilt from the specification', summaries: 'Spec page and thread summaries', recent: 'Most recent updates', daily: 'Daily summary',
-  'open-requests': 'Open request summaries' };
+  'open-requests': 'Open request summaries', workflows: 'Workflows tab' };
 
 function logEntry(r) {
   const when = new Date(r.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
@@ -3081,6 +3091,8 @@ function logEntry(r) {
       ? `${plural(r.days, 'day')}, covering ${plural(r.threads, 'thread')} and ${r.items} comments, reviews and new threads; ${
         r.attempted === 1 ? '1 summary' : `${r.attempted} summaries`} to write. Each that passed the checks was fact-checked by ${
         modelName(r.reviewer)}.`
+      : r.task === 'workflows'
+      ? `${plural(r.attempted, 'row')} to write, for files that changed. Each that passed the checks was fact-checked by ${modelName(r.reviewer)}.`
       : r.task === 'recent'
       ? `${plural(r.threads, 'thread')} in the window, ${r.kept} unchanged; ${r.attempted} summarised.`
       : r.task === 'open-requests'

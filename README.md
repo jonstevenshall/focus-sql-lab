@@ -30,6 +30,13 @@ server tab's question box, which has a small service of its own (see below).
   files are pinned to, and its tables. Clicking a table shows its row and column counts, links to the files it was
   read from, and its first 50 rows, with the columns the lab added underlined. The same tables are also available as
   a sortable list.
+- **Workflows** (also at `#workflows`): what FOCUS_Spec's GitHub Actions workflows do, in plain words. Each has a row that
+  opens to when it runs, its steps and its branches, with a link from each to its lines on GitHub and links in the text to
+  the files it uses. After them come the automation outside the workflow files (the board webhook, Slack posts, the
+  board's own rules, EasyCLA, Copilot), the workflow changes proposed in open pull requests, and the working group's other
+  repositories. The top of the tab says when it was last checked against GitHub and what that check updated; when the tab
+  opens, the page also asks GitHub's API whether a workflow file has changed since. `#workflows/<id>` opens a row.
+  A `data-new` date on a tab's button shows a New badge until then.
 - **AI tokens:** how FOCUS 1.5 records charges for using AI models: the columns, and the model and token properties
   inside SkuPriceDetails, quoted from the specification; the worked examples and the four token queries; the threads
   that shaped it, with their conversations; and where the specification stops today, with the open requests behind
@@ -53,14 +60,6 @@ server tab's question box, which has a small service of its own (see below).
   repository's automation posted, and links to the parts of the data model the thread touches (from a pull request's
   changed files, and the column and dataset names in the text). Each of those parts lists its recent threads in turn.
   Anything older links out to the thread on GitHub.
-- **Workflows** (also at `#workflows`): what FOCUS_Spec's GitHub Actions workflows do, in plain words: when each one
-  runs, its steps and its branches, in a row that opens, with a link from each step to its lines on GitHub and links in the text to the files
-  it uses. After them come the automation outside the workflow files (the board webhook, Slack posts, the board's own
-  rules, EasyCLA, Copilot) and the workflow changes proposed in open pull requests. It is written by hand in
-  `site/workflows.json` from one commit, which the links are pinned to. When the tab opens, the page asks GitHub's API
-  for the folder's file hashes and names any workflow changed, added or removed since; the other sections are as of
-  their date. `#workflows/<file name without .yml>` opens a card. A `data-new` date on a tab's button shows a New badge
-  until then.
 - **MCP server** (also at `#mcp`): try the FinOps Foundation's FOCUS MCP server
   (`https://focus.finops.org/wp-json/focus/v1/mcp`) from the browser. The tab connects when it opens, lists the server's
   tools, builds a form from each tool's inputs, shows the exact JSON-RPC request, and shows the reply with its HTTP
@@ -182,7 +181,7 @@ site/
   recent.json                 the last two weeks of FOCUS_Spec discussion, rebuilt daily by tools/recent.py
   open-requests.json          the open FOCUS_Spec issues and pull requests behind each dataset and column, rebuilt daily
   update-log.json             every rebuild and batch of AI-written text: what it did, escalations and cost
-  workflows.json              what FOCUS_Spec's GitHub Actions workflows do, step by step, written by hand from one commit
+  workflows.json              what FOCUS_Spec's GitHub Actions workflows do, step by step, kept up to date by tools/workflows.py
   version.json                the lab's own version, 0.<commits that changed the lab>, shown in the footer (tools/stamp_version.sh)
   focus/                      FOCUS-derived, rebuilt by the tools; not edited by hand
     data/*.parquet            sample data and the specification's worked examples
@@ -357,6 +356,20 @@ automation's own entries ("Review Bot", "initialized"). If the step fails, the r
 GH_TOKEN=... python -I tools/daily.py site                                     # dry run: the period, its threads, the cost
 GH_TOKEN=... python -I tools/daily.py site --show                              # print the material the model is given
 GH_TOKEN=... ANTHROPIC_API_KEY=... python -I tools/daily.py site --write --effort high [--backfill 13] [--redo] [--rewrite 2026-11-19,2026-11-17]
+```
+
+### Workflows tab, daily
+
+[tools/workflows.py](tools/workflows.py) runs in the daily refresh and checks everything the Workflows tab describes against
+GitHub: the workflow files, the board webhook and Slack code, the issue forms and code owners (by Git hash), and facts such
+as Copilot's review counts and the open pull requests that change workflows. The script updates the facts itself. Only a row
+whose file changed, or a new workflow file, goes to Claude Haiku 5.5 (then Sonnet 5.5 if it fails twice), with the old and new
+file. Every line number and link in the result is checked, then a second call fact-checks it against the file. A row that
+fails keeps its old text and links and is marked "Out of date". With nothing changed there are no API calls. To try a change
+to the brief, start the refresh workflow by hand with a row's id in "Rewrite these rows" and "publish" unticked.
+
+```
+GH_TOKEN=... python -I tools/workflows.py <FOCUS_Spec clone> site    # dry run: what changed, and the estimated cost
 ```
 
 ### Open requests, daily
