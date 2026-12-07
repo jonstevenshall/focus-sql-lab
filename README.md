@@ -9,7 +9,8 @@ server tab's question box, which has a small service of its own (see below).
 - **Query:** run the specification's 66 example queries exactly as published, or the lab's 11 practice queries.
   62 of the 66 run in DuckDB as published; the page explains why the other 4 don't.
 - **Response explorer:** pivot and chart any query result by any column, using Perspective (FINOS).
-- **Data model:** the five FOCUS 1.5 datasets with lines between the key columns of every documented join. Click a
+- **Data model:** the five FOCUS 1.5 datasets with lines between the key columns of every documented join. "Coming in
+  1.6" shows what the next version's draft has changed, and the open pull requests for it. Click a
   join to see the spec's wording, the lab's join SQL and how well the keys match in the chosen data source. Click a
   dataset, column or attribute to see a plain-language summary, the spec's definition, its requirements exactly as
   written (each line marked with the pull request that last changed it), and a profile of its values. Attributes,
@@ -229,8 +230,8 @@ switched on.
 
 ## Rebuild
 
-You need Python with `duckdb==1.5.4` (see `tools/requirements.txt`), a clone of `FOCUS_Spec` (branch
-`working_draft`), and a raw data folder holding `focus_sample_100000.csv.gz` from FOCUS-Sample-Data, plus `pr7-1.3/`
+You need Python with `duckdb==1.5.4` (see `tools/requirements.txt`), a clone of `FOCUS_Spec` checked out at the release
+the lab shows (`git -C <clone> checkout --detach "$(python -I tools/versions.py <clone>)"`), and a raw data folder holding `focus_sample_100000.csv.gz` from FOCUS-Sample-Data, plus `pr7-1.3/`
 and `pr5-1.4/` with the CSV files from each pull request's `FOCUS-1.3/` and `FOCUS-1.4/` folder at the commits listed
 in [NOTICE.md](NOTICE.md).
 
@@ -257,8 +258,8 @@ GH_TOKEN=<GitHub token> python -I tools/extract_ai.py <FOCUS_Spec clone> site
 
 ### Refreshing on GitHub
 
-The workflow [.github/workflows/refresh.yml](.github/workflows/refresh.yml) does the same on GitHub, against the latest
-`working_draft`. It runs every day at 18:30 UTC, and can be started by hand: Actions, then "Refresh from FOCUS_Spec",
+The workflow [.github/workflows/refresh.yml](.github/workflows/refresh.yml) does the same on GitHub, against the
+release in [tools/release.json](tools/release.json). It runs every day at 18:30 UTC, and can be started by hand: Actions, then "Refresh from FOCUS_Spec",
 then "Run workflow". It downloads the sample data at the pinned commits, rebuilds, writes the summaries that are due
 (below), and pushes to `main` only if something changed, which redeploys the site. So the definitions, each one's
 history, and the status of every pull request and issue in it are at most a day old. The page header shows when the site was last updated by any run (a refresh or the daily
@@ -274,6 +275,26 @@ before publishing.
 The history doesn't use `git log --follow`, because its answer depends on the git version: git 2.56, on GitHub's
 runners, walks branching history differently from 2.50. Instead, each file's earlier names come from the renames git
 finds in each commit, and `git log` lists the commits that changed any of them.
+
+### The released version, and the next one
+
+The definitions, the specification's queries and its worked examples come from a FOCUS release, named in
+[tools/release.json](tools/release.json). [tools/versions.py](tools/versions.py) finds the newest `working_draft` commit
+whose `specification/` folder is identical to the release's tag. The history of pull requests merged since then for the
+next version is kept apart, and pull requests, issues and discussions follow GitHub as before.
+
+[tools/next_version.py](tools/next_version.py) writes `site/focus/next.json`, for the Data model tab's "Coming in" view:
+what the next version's draft has changed since the release, and the open pull requests for it. It makes no AI calls. To
+see how a pull request would look once merged, commit it to a local branch and pass `--draft <branch>`.
+
+```bash
+GH_TOKEN=<GitHub token> python -I tools/next_version.py <FOCUS_Spec clone with full history> site
+```
+
+When FOCUS releases a new version, the daily audit flags it. To move the lab: change `tools/release.json`, `SPEC_URL` and
+the "1.5" wording in `site/index.html`; add any new dataset to `DATASETS` in `extract_model.py` and `build_data.py`, and
+any new appendix page to `TOPICS`; check the joins (`RELS`) against the specification's Relationships sections; rebuild;
+then run the audit with `--accept datasets,joins`.
 
 ### AI summaries
 

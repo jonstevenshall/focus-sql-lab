@@ -6,7 +6,7 @@
     GH_TOKEN=... python -I tools/open_requests.py <site dir> --write --no-ai         write without calling the API
         [--force]                                   write even though the counts fell sharply since the last run
 
-Reads <site dir>/focus/model.json, focus/history.json (each definition file's earlier names), thread-summaries.json,
+Reads <site dir>/focus/model.json, focus/history.json (each definition file's other names), thread-summaries.json,
 recent.json and tools/summary-basis.json; reads and writes <site dir>/open-requests.json. The daily workflow
 (.github/workflows/daily.yml) runs it after recent.py.
 
@@ -64,7 +64,8 @@ alias = defaultdict(set)  # a file's name now or earlier -> the definition files
 for path in list(by_file):
     for name in [path, *history.get("names", {}).get(path, [])]:
         alias[name].add(path)
-COLUMN_DIRS = {d["source"].rsplit("/", 1)[0] + "/columns/": d["id"] for d in model["datasets"]}
+COLUMN_DIRS = {name.rsplit("/", 1)[0] + "/columns/": d["id"] for d in model["datasets"]
+               for name in [d["source"], *history.get("names", {}).get(d["source"], [])] if "/datasets/" in name and name.count("/") > 2}
 datasets_of = defaultdict(list)  # a column ID -> the datasets that have it, in the model's order (Cost and Usage first)
 for d in model["datasets"]:
     for c in d["columns"]:

@@ -1727,211 +1727,211 @@
    "files": [
     {
      "name": "ai_model_billing/cached_tokens_via_csp_marketplace.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/ai_model_billing/cached_tokens_via_csp_marketplace.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/ai_model_billing/cached_tokens_via_csp_marketplace.csv"
     },
     {
      "name": "ai_model_billing/csp_served_third_party_model.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/ai_model_billing/csp_served_third_party_model.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/ai_model_billing/csp_served_third_party_model.csv"
     },
     {
      "name": "ai_model_billing/drawdown_via_prepayment_ai_model_api.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/ai_model_billing/drawdown_via_prepayment_ai_model_api.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/ai_model_billing/drawdown_via_prepayment_ai_model_api.csv"
     },
     {
      "name": "ai_model_billing/multi_model_invoice_via_csp_marketplace.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/ai_model_billing/multi_model_invoice_via_csp_marketplace.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/ai_model_billing/multi_model_invoice_via_csp_marketplace.csv"
     },
     {
      "name": "ai_model_billing/multi_model_usage.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/ai_model_billing/multi_model_usage.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/ai_model_billing/multi_model_usage.csv"
     },
     {
      "name": "ai_model_billing/per_token_ai_model_api.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/ai_model_billing/per_token_ai_model_api.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/ai_model_billing/per_token_ai_model_api.csv"
     },
     {
      "name": "ai_model_identity/ai_model_identity_a.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/ai_model_identity/ai_model_identity_a.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/ai_model_identity/ai_model_identity_a.csv"
     },
     {
      "name": "ai_model_identity/ai_model_identity_b.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/ai_model_identity/ai_model_identity_b.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/ai_model_identity/ai_model_identity_b.csv"
     },
     {
      "name": "ai_prompt_caching/ai_prompt_caching_a.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/ai_prompt_caching/ai_prompt_caching_a.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/ai_prompt_caching/ai_prompt_caching_a.csv"
     },
     {
      "name": "ai_prompt_caching/ai_prompt_caching_b.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/ai_prompt_caching/ai_prompt_caching_b.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/ai_prompt_caching/ai_prompt_caching_b.csv"
     },
     {
      "name": "commitment_discount_flexibility/one_hundred_percent_utilization_with_commitment_discount_flexibility_with_1_resource.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/commitment_discount_flexibility/one_hundred_percent_utilization_with_commitment_discount_flexibility_with_1_resource.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/commitment_discount_flexibility/one_hundred_percent_utilization_with_commitment_discount_flexibility_with_1_resource.csv"
     },
     {
      "name": "commitment_discount_flexibility/one_hundred_percent_utilization_with_commitment_discount_flexibility_with_2_resources.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/commitment_discount_flexibility/one_hundred_percent_utilization_with_commitment_discount_flexibility_with_2_resources.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/commitment_discount_flexibility/one_hundred_percent_utilization_with_commitment_discount_flexibility_with_2_resources.csv"
     },
     {
      "name": "commitment_discount_flexibility/one_hundred_percent_utilization_without_commitment_discount_flexibility.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/commitment_discount_flexibility/one_hundred_percent_utilization_without_commitment_discount_flexibility.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/commitment_discount_flexibility/one_hundred_percent_utilization_without_commitment_discount_flexibility.csv"
     },
     {
      "name": "commitment_discount_flexibility/zero_percent_utilization_without_commitment_discount_flexibility.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/commitment_discount_flexibility/zero_percent_utilization_without_commitment_discount_flexibility.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/commitment_discount_flexibility/zero_percent_utilization_without_commitment_discount_flexibility.csv"
     },
     {
      "name": "commitment_discount_scenarios/aura_web_flexible_spend_plan_all_upfront_0pct.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/commitment_discount_scenarios/aura_web_flexible_spend_plan_all_upfront_0pct.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/commitment_discount_scenarios/aura_web_flexible_spend_plan_all_upfront_0pct.csv"
     },
     {
      "name": "commitment_discount_scenarios/aura_web_flexible_spend_plan_all_upfront_100pct.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/commitment_discount_scenarios/aura_web_flexible_spend_plan_all_upfront_100pct.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/commitment_discount_scenarios/aura_web_flexible_spend_plan_all_upfront_100pct.csv"
     },
     {
      "name": "commitment_discount_scenarios/aura_web_flexible_spend_plan_all_upfront_50pct.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/commitment_discount_scenarios/aura_web_flexible_spend_plan_all_upfront_50pct.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/commitment_discount_scenarios/aura_web_flexible_spend_plan_all_upfront_50pct.csv"
     },
     {
      "name": "commitment_discount_scenarios/aura_web_flexible_spend_plan_all_upfront_75pct.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/commitment_discount_scenarios/aura_web_flexible_spend_plan_all_upfront_75pct.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/commitment_discount_scenarios/aura_web_flexible_spend_plan_all_upfront_75pct.csv"
     },
     {
      "name": "commitment_discount_scenarios/aura_web_flexible_spend_plan_all_upfront_overage.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/commitment_discount_scenarios/aura_web_flexible_spend_plan_all_upfront_overage.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/commitment_discount_scenarios/aura_web_flexible_spend_plan_all_upfront_overage.csv"
     },
     {
      "name": "commitment_discount_scenarios/aura_web_flexible_spend_plan_no_upfront_100pct.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/commitment_discount_scenarios/aura_web_flexible_spend_plan_no_upfront_100pct.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/commitment_discount_scenarios/aura_web_flexible_spend_plan_no_upfront_100pct.csv"
     },
     {
      "name": "commitment_discount_scenarios/aura_web_flexible_spend_plan_partial_upfront_100pct.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/commitment_discount_scenarios/aura_web_flexible_spend_plan_partial_upfront_100pct.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/commitment_discount_scenarios/aura_web_flexible_spend_plan_partial_upfront_100pct.csv"
     },
     {
      "name": "commitment_discount_scenarios/aura_web_resource_reservation_all_upfront_100pct.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/commitment_discount_scenarios/aura_web_resource_reservation_all_upfront_100pct.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/commitment_discount_scenarios/aura_web_resource_reservation_all_upfront_100pct.csv"
     },
     {
      "name": "commitment_discount_scenarios/aura_web_resource_reservation_partial_upfront_100pct.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/commitment_discount_scenarios/aura_web_resource_reservation_partial_upfront_100pct.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/commitment_discount_scenarios/aura_web_resource_reservation_partial_upfront_100pct.csv"
     },
     {
      "name": "commitment_discount_scenarios/crestnode_flexible_spend_plan_all_upfront_100pct.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/commitment_discount_scenarios/crestnode_flexible_spend_plan_all_upfront_100pct.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/commitment_discount_scenarios/crestnode_flexible_spend_plan_all_upfront_100pct.csv"
     },
     {
      "name": "commitment_discount_scenarios/crestnode_resource_reservation_all_upfront_100pct.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/commitment_discount_scenarios/crestnode_resource_reservation_all_upfront_100pct.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/commitment_discount_scenarios/crestnode_resource_reservation_all_upfront_100pct.csv"
     },
     {
      "name": "commitment_discount_scenarios/crestnode_resource_reservation_no_upfront_100pct.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/commitment_discount_scenarios/crestnode_resource_reservation_no_upfront_100pct.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/commitment_discount_scenarios/crestnode_resource_reservation_no_upfront_100pct.csv"
     },
     {
      "name": "commitment_discount_scenarios/latticescale_dynamic_compute_commitment_no_upfront_100pct.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/commitment_discount_scenarios/latticescale_dynamic_compute_commitment_no_upfront_100pct.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/commitment_discount_scenarios/latticescale_dynamic_compute_commitment_no_upfront_100pct.csv"
     },
     {
      "name": "commitment_discount_scenarios/latticescale_resource_reservation_no_upfront_100pct.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/commitment_discount_scenarios/latticescale_resource_reservation_no_upfront_100pct.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/commitment_discount_scenarios/latticescale_resource_reservation_no_upfront_100pct.csv"
     },
     {
      "name": "commitment_eligibility/coverage_rate_eligibility_adjusted.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/commitment_eligibility/coverage_rate_eligibility_adjusted.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/commitment_eligibility/coverage_rate_eligibility_adjusted.csv"
     },
     {
      "name": "commitment_eligibility/uncovered_eligible_spend_by_program_type.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/commitment_eligibility/uncovered_eligible_spend_by_program_type.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/commitment_eligibility/uncovered_eligible_spend_by_program_type.csv"
     },
     {
      "name": "saas_examples/annual_commitment_billed_monthly_a.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/saas_examples/annual_commitment_billed_monthly_a.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/saas_examples/annual_commitment_billed_monthly_a.csv"
     },
     {
      "name": "saas_examples/consumption_currency_pricing_model_a1.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/saas_examples/consumption_currency_pricing_model_a1.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/saas_examples/consumption_currency_pricing_model_a1.csv"
     },
     {
      "name": "saas_examples/consumption_currency_pricing_model_a2.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/saas_examples/consumption_currency_pricing_model_a2.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/saas_examples/consumption_currency_pricing_model_a2.csv"
     },
     {
      "name": "saas_examples/consumption_currency_pricing_model_b1.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/saas_examples/consumption_currency_pricing_model_b1.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/saas_examples/consumption_currency_pricing_model_b1.csv"
     },
     {
      "name": "saas_examples/consumption_currency_pricing_model_b2.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/saas_examples/consumption_currency_pricing_model_b2.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/saas_examples/consumption_currency_pricing_model_b2.csv"
     },
     {
      "name": "saas_examples/consumption_currency_pricing_model_b3.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/saas_examples/consumption_currency_pricing_model_b3.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/saas_examples/consumption_currency_pricing_model_b3.csv"
     },
     {
      "name": "saas_examples/consumption_currency_pricing_model_c.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/saas_examples/consumption_currency_pricing_model_c.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/saas_examples/consumption_currency_pricing_model_c.csv"
     },
     {
      "name": "saas_examples/credit_based_consumption_a.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/saas_examples/credit_based_consumption_a.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/saas_examples/credit_based_consumption_a.csv"
     },
     {
      "name": "saas_examples/flat_rate_saas_licensing_a.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/saas_examples/flat_rate_saas_licensing_a.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/saas_examples/flat_rate_saas_licensing_a.csv"
     },
     {
      "name": "saas_examples/host_based_saas_monitoring_a.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/saas_examples/host_based_saas_monitoring_a.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/saas_examples/host_based_saas_monitoring_a.csv"
     },
     {
      "name": "saas_examples/multi_unit_paas_database_a.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/saas_examples/multi_unit_paas_database_a.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/saas_examples/multi_unit_paas_database_a.csv"
     },
     {
      "name": "saas_examples/seat_based_saas_annual_a.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/saas_examples/seat_based_saas_annual_a.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/saas_examples/seat_based_saas_annual_a.csv"
     },
     {
      "name": "saas_examples/simple_agreements/simple_saas_agreements_a1.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/saas_examples/simple_agreements/simple_saas_agreements_a1.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/saas_examples/simple_agreements/simple_saas_agreements_a1.csv"
     },
     {
      "name": "saas_examples/simple_agreements/simple_saas_agreements_a2.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/saas_examples/simple_agreements/simple_saas_agreements_a2.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/saas_examples/simple_agreements/simple_saas_agreements_a2.csv"
     },
     {
      "name": "saas_examples/simple_agreements/simple_saas_agreements_a3.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/saas_examples/simple_agreements/simple_saas_agreements_a3.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/saas_examples/simple_agreements/simple_saas_agreements_a3.csv"
     },
     {
      "name": "saas_examples/simple_agreements/simple_saas_agreements_b.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/saas_examples/simple_agreements/simple_saas_agreements_b.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/saas_examples/simple_agreements/simple_saas_agreements_b.csv"
     },
     {
      "name": "saas_examples/simple_agreements/simple_saas_agreements_c.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/saas_examples/simple_agreements/simple_saas_agreements_c.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/saas_examples/simple_agreements/simple_saas_agreements_c.csv"
     },
     {
      "name": "saas_examples/spend_agreements/saas_spend_agreements_a1.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/saas_examples/spend_agreements/saas_spend_agreements_a1.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/saas_examples/spend_agreements/saas_spend_agreements_a1.csv"
     },
     {
      "name": "saas_examples/spend_agreements/saas_spend_agreements_a2.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/saas_examples/spend_agreements/saas_spend_agreements_a2.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/saas_examples/spend_agreements/saas_spend_agreements_a2.csv"
     },
     {
      "name": "saas_examples/spend_agreements/saas_spend_agreements_b1.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/saas_examples/spend_agreements/saas_spend_agreements_b1.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/saas_examples/spend_agreements/saas_spend_agreements_b1.csv"
     },
     {
      "name": "saas_examples/spend_agreements/saas_spend_agreements_b2.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/saas_examples/spend_agreements/saas_spend_agreements_b2.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/saas_examples/spend_agreements/saas_spend_agreements_b2.csv"
     },
     {
      "name": "saas_examples/tiered_pricing_committed_minimum_a.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/saas_examples/tiered_pricing_committed_minimum_a.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/saas_examples/tiered_pricing_committed_minimum_a.csv"
     }
    ]
   },
@@ -2074,15 +2074,15 @@
    "files": [
     {
      "name": "contract_commitments/contract_commitment_scenario_1.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/contract_commitments/contract_commitment_scenario_1.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/contract_commitments/contract_commitment_scenario_1.csv"
     },
     {
      "name": "contract_commitments/contract_commitment_scenario_2.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/contract_commitments/contract_commitment_scenario_2.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/contract_commitments/contract_commitment_scenario_2.csv"
     },
     {
      "name": "contract_commitments/contract_commitment_scenario_3.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/contract_commitments/contract_commitment_scenario_3.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/contract_commitments/contract_commitment_scenario_3.csv"
     }
    ]
   },
@@ -2193,15 +2193,15 @@
    "files": [
     {
      "name": "invoice_detail/invoice_detail_scenario_1.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/invoice_detail/invoice_detail_scenario_1.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/invoice_detail/invoice_detail_scenario_1.csv"
     },
     {
      "name": "invoice_detail/invoice_detail_scenario_2.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/invoice_detail/invoice_detail_scenario_2.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/invoice_detail/invoice_detail_scenario_2.csv"
     },
     {
      "name": "invoice_detail/invoice_detail_scenario_3.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/invoice_detail/invoice_detail_scenario_3.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/invoice_detail/invoice_detail_scenario_3.csv"
     }
    ]
   },
@@ -2316,43 +2316,43 @@
    "files": [
     {
      "name": "sku_price_examples/aura_web_rate_card_full.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/sku_price_examples/aura_web_rate_card_full.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/sku_price_examples/aura_web_rate_card_full.csv"
     },
     {
      "name": "sku_price_examples/sku_price_boundaries.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/sku_price_examples/sku_price_boundaries.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/sku_price_examples/sku_price_boundaries.csv"
     },
     {
      "name": "sku_price_examples/sku_price_commitment_purchases.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/sku_price_examples/sku_price_commitment_purchases.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/sku_price_examples/sku_price_commitment_purchases.csv"
     },
     {
      "name": "sku_price_examples/sku_price_committed_usage_alongside_purchases.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/sku_price_examples/sku_price_committed_usage_alongside_purchases.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/sku_price_examples/sku_price_committed_usage_alongside_purchases.csv"
     },
     {
      "name": "sku_price_examples/sku_price_consumable_currency.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/sku_price_examples/sku_price_consumable_currency.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/sku_price_examples/sku_price_consumable_currency.csv"
     },
     {
      "name": "sku_price_examples/sku_price_effectivity.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/sku_price_examples/sku_price_effectivity.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/sku_price_examples/sku_price_effectivity.csv"
     },
     {
      "name": "sku_price_examples/sku_price_multi_currency.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/sku_price_examples/sku_price_multi_currency.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/sku_price_examples/sku_price_multi_currency.csv"
     },
     {
      "name": "sku_price_examples/sku_price_promotional.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/sku_price_examples/sku_price_promotional.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/sku_price_examples/sku_price_promotional.csv"
     },
     {
      "name": "sku_price_examples/sku_price_quantity_tiers.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/sku_price_examples/sku_price_quantity_tiers.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/sku_price_examples/sku_price_quantity_tiers.csv"
     },
     {
      "name": "sku_price_examples/sku_price_standard_and_negotiated.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/sku_price_examples/sku_price_standard_and_negotiated.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/sku_price_examples/sku_price_standard_and_negotiated.csv"
     }
    ]
   },
@@ -2707,167 +2707,167 @@
    "files": [
     {
      "name": "correction-handling-examples/closed-billing-period/scenario_1_partial_reallocation_delta.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/closed-billing-period/scenario_1_partial_reallocation_delta.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/closed-billing-period/scenario_1_partial_reallocation_delta.csv"
     },
     {
      "name": "correction-handling-examples/closed-billing-period/scenario_1_partial_reallocation_ledger.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/closed-billing-period/scenario_1_partial_reallocation_ledger.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/closed-billing-period/scenario_1_partial_reallocation_ledger.csv"
     },
     {
      "name": "correction-handling-examples/closed-billing-period/scenario_1_partial_reallocation_original.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/closed-billing-period/scenario_1_partial_reallocation_original.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/closed-billing-period/scenario_1_partial_reallocation_original.csv"
     },
     {
      "name": "correction-handling-examples/closed-billing-period/scenario_2_late_arriving_usage_delta.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/closed-billing-period/scenario_2_late_arriving_usage_delta.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/closed-billing-period/scenario_2_late_arriving_usage_delta.csv"
     },
     {
      "name": "correction-handling-examples/closed-billing-period/scenario_2_late_arriving_usage_ledger.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/closed-billing-period/scenario_2_late_arriving_usage_ledger.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/closed-billing-period/scenario_2_late_arriving_usage_ledger.csv"
     },
     {
      "name": "correction-handling-examples/closed-billing-period/scenario_3_itemized_cost_only_delta.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/closed-billing-period/scenario_3_itemized_cost_only_delta.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/closed-billing-period/scenario_3_itemized_cost_only_delta.csv"
     },
     {
      "name": "correction-handling-examples/closed-billing-period/scenario_3_itemized_cost_only_ledger.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/closed-billing-period/scenario_3_itemized_cost_only_ledger.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/closed-billing-period/scenario_3_itemized_cost_only_ledger.csv"
     },
     {
      "name": "correction-handling-examples/closed-billing-period/scenario_3_itemized_cost_only_original.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/closed-billing-period/scenario_3_itemized_cost_only_original.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/closed-billing-period/scenario_3_itemized_cost_only_original.csv"
     },
     {
      "name": "correction-handling-examples/closed-billing-period/scenario_4_bulk_cost_only_delta.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/closed-billing-period/scenario_4_bulk_cost_only_delta.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/closed-billing-period/scenario_4_bulk_cost_only_delta.csv"
     },
     {
      "name": "correction-handling-examples/closed-billing-period/scenario_4_bulk_cost_only_ledger.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/closed-billing-period/scenario_4_bulk_cost_only_ledger.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/closed-billing-period/scenario_4_bulk_cost_only_ledger.csv"
     },
     {
      "name": "correction-handling-examples/closed-billing-period/scenario_4_bulk_cost_only_original.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/closed-billing-period/scenario_4_bulk_cost_only_original.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/closed-billing-period/scenario_4_bulk_cost_only_original.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-current/scenario_1_partial_reallocation_delta.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-current/scenario_1_partial_reallocation_delta.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-current/scenario_1_partial_reallocation_delta.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-current/scenario_1_partial_reallocation_ledger.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-current/scenario_1_partial_reallocation_ledger.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-current/scenario_1_partial_reallocation_ledger.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-current/scenario_1_partial_reallocation_original.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-current/scenario_1_partial_reallocation_original.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-current/scenario_1_partial_reallocation_original.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-current/scenario_1_partial_reallocation_replacement.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-current/scenario_1_partial_reallocation_replacement.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-current/scenario_1_partial_reallocation_replacement.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-current/scenario_2_late_arriving_usage_delta.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-current/scenario_2_late_arriving_usage_delta.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-current/scenario_2_late_arriving_usage_delta.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-current/scenario_2_late_arriving_usage_ledger.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-current/scenario_2_late_arriving_usage_ledger.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-current/scenario_2_late_arriving_usage_ledger.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-current/scenario_2_late_arriving_usage_replacement.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-current/scenario_2_late_arriving_usage_replacement.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-current/scenario_2_late_arriving_usage_replacement.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-current/scenario_3_itemized_cost_only_delta.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-current/scenario_3_itemized_cost_only_delta.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-current/scenario_3_itemized_cost_only_delta.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-current/scenario_3_itemized_cost_only_ledger.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-current/scenario_3_itemized_cost_only_ledger.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-current/scenario_3_itemized_cost_only_ledger.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-current/scenario_3_itemized_cost_only_original.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-current/scenario_3_itemized_cost_only_original.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-current/scenario_3_itemized_cost_only_original.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-current/scenario_3_itemized_cost_only_replacement.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-current/scenario_3_itemized_cost_only_replacement.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-current/scenario_3_itemized_cost_only_replacement.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-current/scenario_4_bulk_cost_only_delta.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-current/scenario_4_bulk_cost_only_delta.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-current/scenario_4_bulk_cost_only_delta.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-current/scenario_4_bulk_cost_only_ledger.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-current/scenario_4_bulk_cost_only_ledger.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-current/scenario_4_bulk_cost_only_ledger.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-current/scenario_4_bulk_cost_only_original.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-current/scenario_4_bulk_cost_only_original.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-current/scenario_4_bulk_cost_only_original.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-current/scenario_4_bulk_cost_only_replacement.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-current/scenario_4_bulk_cost_only_replacement.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-current/scenario_4_bulk_cost_only_replacement.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-previous/scenario_1_partial_reallocation_delta.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-previous/scenario_1_partial_reallocation_delta.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-previous/scenario_1_partial_reallocation_delta.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-previous/scenario_1_partial_reallocation_ledger.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-previous/scenario_1_partial_reallocation_ledger.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-previous/scenario_1_partial_reallocation_ledger.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-previous/scenario_1_partial_reallocation_original.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-previous/scenario_1_partial_reallocation_original.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-previous/scenario_1_partial_reallocation_original.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-previous/scenario_1_partial_reallocation_replacement.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-previous/scenario_1_partial_reallocation_replacement.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-previous/scenario_1_partial_reallocation_replacement.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-previous/scenario_2_late_arriving_usage_delta.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-previous/scenario_2_late_arriving_usage_delta.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-previous/scenario_2_late_arriving_usage_delta.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-previous/scenario_2_late_arriving_usage_ledger.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-previous/scenario_2_late_arriving_usage_ledger.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-previous/scenario_2_late_arriving_usage_ledger.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-previous/scenario_2_late_arriving_usage_replacement.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-previous/scenario_2_late_arriving_usage_replacement.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-previous/scenario_2_late_arriving_usage_replacement.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-previous/scenario_3_itemized_cost_only_delta.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-previous/scenario_3_itemized_cost_only_delta.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-previous/scenario_3_itemized_cost_only_delta.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-previous/scenario_3_itemized_cost_only_ledger.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-previous/scenario_3_itemized_cost_only_ledger.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-previous/scenario_3_itemized_cost_only_ledger.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-previous/scenario_3_itemized_cost_only_original.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-previous/scenario_3_itemized_cost_only_original.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-previous/scenario_3_itemized_cost_only_original.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-previous/scenario_3_itemized_cost_only_replacement.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-previous/scenario_3_itemized_cost_only_replacement.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-previous/scenario_3_itemized_cost_only_replacement.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-previous/scenario_4_bulk_cost_only_delta.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-previous/scenario_4_bulk_cost_only_delta.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-previous/scenario_4_bulk_cost_only_delta.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-previous/scenario_4_bulk_cost_only_ledger.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-previous/scenario_4_bulk_cost_only_ledger.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-previous/scenario_4_bulk_cost_only_ledger.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-previous/scenario_4_bulk_cost_only_original.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-previous/scenario_4_bulk_cost_only_original.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-previous/scenario_4_bulk_cost_only_original.csv"
     },
     {
      "name": "correction-handling-examples/open-billing-period-previous/scenario_4_bulk_cost_only_replacement.csv",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/correction-handling-examples/open-billing-period-previous/scenario_4_bulk_cost_only_replacement.csv"
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/specification/data/correction-handling-examples/open-billing-period-previous/scenario_4_bulk_cost_only_replacement.csv"
     }
    ]
   }
@@ -2919,7 +2919,7 @@
    "short": "the spec 1.5 examples",
    "status": "spec",
    "about": "The specification's own worked examples. Each file is its own scenario, so filter by x_ExampleFile. The spec has no Billing Period examples.",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/tree/working_draft/specification/data",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/tree/v1.5/specification/data",
    "tables": {
     "CostAndUsage": "cau_examples",
     "ContractCommitment": "cc_examples",

@@ -27,6 +27,7 @@ import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))  # python -I leaves the script's folder off the path
 from common import REPO, gh_all, is_bot  # noqa: E402
+from versions import RELEASE  # noqa: E402
 
 RUN, SITE, ARGS = sys.argv[1], pathlib.Path(sys.argv[2]), sys.argv[3:]
 opt = lambda name, default=None: ARGS[ARGS.index(name) + 1] if name in ARGS else default  # noqa: E731
@@ -147,15 +148,31 @@ if RUN == "refresh":
     @check("release", "FOCUS version the lab shows")
     def _():
         latest = api(f"repos/{REPO}/releases/latest")["tag_name"]
-        reviewed = BASIS["release"]["latest"]
-        subprocess.run(["git", "-C", SPEC, "fetch", "-q", "--depth", "1", "origin", "tag", reviewed], capture_output=True)
-        ahead = git(SPEC, "diff", "--name-only", reviewed, "HEAD", "--", "specification/datasets", "specification/attributes",
-                    "specification/operating_model_conditions", "specification/metadata", "specification/appendix").split()
-        value = {"latest": latest, "ahead": bool(ahead)}
-        result, detail = flagged("release", value, lambda a, b: (
-            f"FOCUS released {b['latest']}; the lab is labelled {a['latest']}. " if a["latest"] != b["latest"] else "")
-            + (f"The working draft the lab follows differs from {reviewed} in {count(len(ahead), 'definition file')}, so the {reviewed} label may be wrong." if b["ahead"] else ""))
-        return result, detail or f"The working draft matches the {latest} release."
+        mine, tag = model["spec"]["ref"], RELEASE["tag"]
+        if git(SPEC, "rev-parse", f"{mine}:specification") != git(SPEC, "rev-parse", f"{tag}:specification"):
+            return "flag", f"The lab was built from {mine}, which isn't the same as the {tag} release."
+        if latest != tag:
+            return "flag", f"FOCUS released {latest}; the lab still shows {tag}. README.md says how to move it."
+        return "same", f"{RELEASE['version']} is the latest release, and the lab is built from it ({mine})."
+
+    @check("next", "Coming in the next version")
+    def _():
+        a, b = before("focus/next.json") or {}, now("focus/next.json") or {}
+        if not b or a.get("checked_at") == b["checked_at"]:
+            return "failed", "The check didn't run."
+        if not b["draft"]:
+            return "same", "FOCUS hasn't started the next version."
+        if not a:
+            return "updated", f"{b['draft']['version']}: first check. {count(len(b['changes']), 'definition')} changed so far, {count(len(b['proposed']), 'open pull request')}."
+        version, numbers = b["draft"]["version"], lambda d, k: {p["number"] for p in d.get(k, [])}
+        parts = [f"{w}: {some(f'#{n}' for n in sorted(x, reverse=True))}" for w, x in (
+            ("merged", numbers(b, "merged") - numbers(a, "merged")), ("newly proposed", numbers(b, "proposed") - numbers(a, "proposed")),
+            ("no longer open", numbers(a, "proposed") - numbers(b, "proposed"))) if x]
+        if a.get("changes") != b["changes"]:
+            parts.insert(0, f"{count(len(b['changes']), 'definition')} now {'differs' if len(b['changes']) == 1 else 'differ'} from {b['release']}")
+        told = "; ".join(parts)
+        return ("updated", f"{version}: {told}.") if parts else (
+            "same", f"{version}: {count(len(b['changes']), 'definition')} changed so far, {count(len(b['proposed']), 'open pull request')}.")
 
     @check("datasets", "List of datasets")
     def _():

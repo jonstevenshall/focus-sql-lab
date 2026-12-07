@@ -1,5 +1,6 @@
-# Refresh the site from the latest FOCUS_Spec working draft: the definitions, each one's History (the pull requests that
-# changed it, merged or not, with their current status) and the summaries of what changed. It runs every day, writing
+# Refresh the site from FOCUS_Spec: the released version's definitions (tools/release.json says which), each one's History
+# (the pull requests that changed it, merged or not, with their current status), what is coming in the next version, and
+# the summaries of what changed. It runs every day, writing
 # up to 40 summaries with Claude Haiku 5.5 at high effort (it calls the Claude API, which costs money), and can be
 # started by hand (Actions > Refresh from FOCUS_Spec > Run workflow). It pushes to main only if something changed.
 name: Refresh from FOCUS_Spec
@@ -56,7 +57,7 @@ jobs:
         with:
           ref: main
 
-      - name: Check out FOCUS_Spec working_draft, with full history
+      - name: Check out FOCUS_Spec, with full history
         uses: actions/checkout@v4
         with:
           repository: FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec
@@ -69,6 +70,10 @@ jobs:
           python-version: "3.12"
 
       - run: pip install -r tools/requirements.txt
+
+      # The definitions come from the release; the Workflows tab and "Coming in" still read the branches.
+      - name: Move to the released version
+        run: git -C .spec checkout -q --detach "$(python -I tools/versions.py .spec)"
 
       # The sample data is pinned to the commits NOTICE.md lists, so only the specification side changes.
       - name: Download the sample data
@@ -163,6 +168,6 @@ jobs:
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh from FOCUS_Spec working_draft @ $(git -C .spec rev-parse --short=7 HEAD)"
+          git commit -m "Refresh from FOCUS_Spec $(git -C .spec rev-parse --short=7 HEAD)"
           git pull --rebase  # in case main moved during the run
           git push

@@ -23,6 +23,9 @@ from urllib.parse import quote
 
 import duckdb
 
+sys.path.insert(0, str(pathlib.Path(__file__).parent))  # python -I leaves the script's folder off the path
+from versions import RELEASE  # noqa: E402
+
 SPEC = pathlib.Path(sys.argv[1])
 RAW = pathlib.Path(sys.argv[2])
 OUT = pathlib.Path(sys.argv[3])
@@ -268,13 +271,13 @@ manifest["sources"] = {
     "examples": {"abbr": "1.5 examples", "label": "Spec 1.5 worked examples", "short": "the spec 1.5 examples", "status": "spec",
                  "about": "The specification's own worked examples. Each file is its own scenario, so filter by "
                           "x_ExampleFile. The spec has no Billing Period examples.",
-                 "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/tree/working_draft/specification/data",
+                 "url": f"https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/tree/{RELEASE['tag']}/specification/data",
                  "tables": {"CostAndUsage": "cau_examples", "ContractCommitment": "cc_examples",
                             "InvoiceDetail": "inv_examples", "SkuPrice": "sku_examples"}},
 }
 # The source each table belongs to. CorrectionExamples sits behind no dataset name, but it is spec worked-example data.
 TABLE_SOURCE = {t: k for k, src in manifest["sources"].items() for t in src["tables"].values()} | {"CorrectionExamples": "examples"}
-SPEC_DATA_URL = "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/specification/data/"
+SPEC_DATA_URL = f"https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/{RELEASE['tag']}/specification/data/"
 
 
 def file_link(table, name):

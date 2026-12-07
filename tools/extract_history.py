@@ -9,7 +9,8 @@ names come from the renames git finds in each commit. This doesn't use git log -
 git version: git 2.56 changed how it walks branching history, and it can also cross from a copied file into the
 original's history. A file copied from another one (a column added to a second dataset, say) starts where it was
 created. The specification merges pull requests as single commits whose subject ends "(#N)", which names the pull
-request. GitHub's API supplies each
+request. The history stops at <commit>, the release the lab shows; pull requests merged since for the next version
+(versions.py) are kept apart, under "next". GitHub's API supplies each
 pull request's title, author, discussion counts and description, and the same for the issue its title names
 (as in "FR #982: ..."). Each summary is an excerpt of the pull request's own description, or of its issue's where the
 pull request has none. Nothing is written by the lab: the excerpts are cut at a sentence end, with Markdown link and
@@ -24,6 +25,9 @@ import re
 import subprocess
 import sys
 import urllib.request
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent))  # python -I leaves the script's folder off the path
+from versions import pull_requests, since  # noqa: E402
 
 REPO, COMMIT, SITE = pathlib.Path(sys.argv[1]), sys.argv[2], pathlib.Path(sys.argv[3])
 CACHE = pathlib.Path(sys.argv[4]) if len(sys.argv) > 4 else None
@@ -62,6 +66,26 @@ def names_of(path):
     return seen
 
 
+# ---- Work since the release: a definition's later names, and the pull requests merged for the next version ----------
+work = since(REPO, COMMIT)
+later = {}
+for line in git("log", "-M", "-l0", "--diff-filter=R", "--name-status", "--format=", *work["range"]).splitlines() if work["range"] else []:
+    status, *names = line.split("\t")
+    if status.startswith("R") and len(names) == 2:
+        later.setdefault(names[0], set()).add(names[1])
+next_pr = pull_requests(REPO, work["range"])
+
+
+def every_name(path):
+    """A file's earlier names, its own, and any the draft of the next version has given it."""
+    seen, todo = set(names_of(path)), [path]
+    while todo:
+        new = later.get(todo.pop(), set()) - seen
+        seen |= new
+        todo += new
+    return seen
+
+
 # ---- Which pull requests changed each file -------------------------------------------------------------------
 # --full-history keeps commits on branches whose changes a merge didn't keep, as git log --follow did.
 files = {}
@@ -83,8 +107,18 @@ for path in paths:
         a, d = prs.get(n, (0, 0))
         prs[n] = (a + (int(added) if added.isdigit() else 0), d + (int(deleted) if deleted.isdigit() else 0))
     files[path] = {"prs": [[n, a, d] for n, (a, d) in prs.items()], "unlinked": unlinked}
+    coming, n = {}, None
+    for line in git("log", "--full-history", "--no-merges", "-M", "-l0", "--numstat", "--format=@%H", *work["range"], "--",
+                    *sorted(every_name(path))).splitlines() if next_pr else []:
+        if line.startswith("@"):
+            n = next_pr.get(line[1:])
+        elif line.strip() and n:
+            a, d = (int(x) if x.isdigit() else 0 for x in line.split("\t")[:2])
+            coming[n] = (coming.get(n, (0, 0))[0] + a, coming.get(n, (0, 0))[1] + d)
+    if coming:
+        files[path]["next"] = [[n, a, d] for n, (a, d) in coming.items()]
 
-numbers = sorted({n for f in files.values() for n, _, _ in f["prs"]})
+numbers = sorted({n for f in files.values() for n, _, _ in f["prs"] + f.get("next", [])})
 print(f"{len(paths)} files, {len(numbers)} pull requests")
 
 # ---- Pull request and issue details from GitHub ------------------------------------------------------------
@@ -198,7 +232,7 @@ for n in numbers:
 # names (columns used to live in specification/columns/, for example), so every earlier name counts.
 aliases = {}
 for path in paths:
-    for name in names_of(path):
+    for name in every_name(path):
         aliases.setdefault(name, set()).add(path)
 
 UNMERGED = """pullRequests(states: [OPEN, CLOSED], first: 50{after}) {{ pageInfo {{ hasNextPage endCursor }}
@@ -278,16 +312,19 @@ for n in out_issues:
 
 # ---- Supporting topics (appendix, metadata, schemas) span several pages: merge their pages' histories ---------
 for t in model.get("topics", []):
-    merged, unmerged, unlinked = {}, {}, 0
+    merged, unmerged, coming, unlinked = {}, {}, {}, 0
     for f in t["files"]:
         for n, a, d in files[f]["prs"]:
             x = merged.get(n, (0, 0)); merged[n] = (x[0] + a, x[1] + d)
         for n, a, d in files[f].get("unmerged", []):
             x = unmerged.get(n, (0, 0)); unmerged[n] = (x[0] + a, x[1] + d)
+        for n, a, d in files[f].get("next", []):
+            x = coming.get(n, (0, 0)); coming[n] = (x[0] + a, x[1] + d)
         unlinked += files[f]["unlinked"]
     folder = t["source"].rsplit("/", 1)[0] if len(t["files"]) > 1 else t["source"]
     files["topic:" + t["id"]] = {"prs": [[n, a, d] for n, (a, d) in merged.items()],
                                  "unmerged": [[n, a, d] for n, (a, d) in unmerged.items()], "unlinked": unlinked,
+                                 **({"next": [[n, a, d] for n, (a, d) in coming.items()]} if coming else {}),
                                  "label": folder.rsplit("/", 1)[-1], "link": folder}
 
 # ---- Which pull request last changed each requirement line (git blame) ------------------------------------------
@@ -310,11 +347,11 @@ print(f"blamed {sum(len(b) for b in lines.values())} requirement lines to {len(b
       f"{sum(1 for b in lines.values() for n in b.values() if not n)} lines to commits naming no pull request; "
       f"not in the history: {sorted(blamed_prs - set(out_prs))[:5]}")
 
-# Each definition file's earlier names, for tools/open_requests.py, which matches open pull requests by the files they
+# Each definition file's other names, for tools/open_requests.py, which matches open pull requests by the files they
 # change and has no FOCUS_Spec clone to look them up in.
-names = {path: sorted(names_of(path) - {path}) for path in paths if len(names_of(path)) > 1}
+names = {path: sorted(every_name(path) - {path}) for path in paths if len(every_name(path)) > 1}
 history = {"spec": {"repo": f"https://github.com/{OWNER}/{NAME}", "commit": git("rev-parse", COMMIT).strip()},
-           "wide": WIDE, "status_checked": datetime.date.today().isoformat(),
+           "wide": WIDE, "next": work["draft"] and work["draft"]["version"], "status_checked": datetime.date.today().isoformat(),
            "prs": out_prs, "issues": out_issues, "files": files, "lines": lines, "names": names}
 (SITE / "focus" / "history.json").write_text(json.dumps(history, separators=(",", ":")))
 

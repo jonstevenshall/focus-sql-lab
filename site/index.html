@@ -438,17 +438,17 @@
   .dy-threads .who { color: var(--muted); font-size: 12px; }
   .dy-threads .tree li { padding: 0; border-top: 0; } /* a failed day's items under each thread */
   /* Workflows: a list per group. A row gives the name and what it does; one with steps opens, its parts lined up under the same two columns */
-  #workflows-body { max-width: 940px; }
+  #workflows-body, #model-next { max-width: 940px; }
   .wf-about { margin: 0 0 6px; font-size: 14px; line-height: 1.6; max-width: 84ch; }
   .wf-src { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: space-between; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
   .wf-src button { border: 1px solid var(--line); background: transparent; color: var(--fg); border-radius: 14px; padding: 3px 12px; font-size: 12.5px; }
   .wf-flag { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-size: 11.5px; }
   .wf-flag.on { border-color: var(--ok); color: var(--ok); }
-  #workflows h2 { font-size: 15px; margin: 22px 0 8px; text-transform: none; letter-spacing: 0; color: var(--fg); }
-  #workflows h2 small { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 6px; }
-  #workflows a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
-  #workflows a:hover { color: var(--accent); text-decoration-color: currentColor; }
-  #workflows code { font-family: var(--mono); font-size: 12px; }
+  :is(#workflows, #model-next) h2 { font-size: 15px; margin: 22px 0 8px; text-transform: none; letter-spacing: 0; color: var(--fg); }
+  :is(#workflows, #model-next) h2 small { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+  :is(#workflows, #model-next) a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+  :is(#workflows, #model-next) a:hover { color: var(--accent); text-decoration-color: currentColor; }
+  :is(#workflows, #model-next) code { font-family: var(--mono); font-size: 12px; }
   .wf-list { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere; }
   .wf + .wf { border-top: 1px solid var(--line); }
   .wf { scroll-margin-top: 12px; }
@@ -476,6 +476,16 @@
     .wf-body { grid-template-columns: minmax(0, 1fr); gap: 2px; margin: 2px 12px 0; }
     .wf-body > :not(h3) + h3 { margin-top: 8px; }
   }
+  /* Coming in the next version: the same rows, with what would change on the left */
+  #model-view { margin: 0 0 12px; }
+  .nx-none { margin: 0 0 8px; font-size: 14px; line-height: 1.6; max-width: 84ch; }
+  .nx-what { display: flex; flex-direction: column; align-items: flex-start; font-weight: 600; }
+  .nx-what small { font-size: 12px; font-weight: 400; color: var(--muted); }
+  .nx-diff { margin: 0 0 4px; padding-left: 10px; border-left: 3px solid var(--line); white-space: pre-wrap; }
+  .nx-diff.add { border-color: var(--ok); }
+  .nx-diff.del { border-color: var(--muted); text-decoration: line-through; color: var(--muted); }
+  .nx-more > summary { cursor: pointer; font-size: 15px; font-weight: 600; margin: 22px 0 8px; }
+  .nx-more > summary small { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 6px; }
   #recent-back { margin: 0 0 10px; position: sticky; top: 8px; z-index: 5; width: fit-content; }
   #recent:has(#recent-back:not([hidden])) .rc { scroll-margin-top: 52px; } /* the card opened clears the button */
   #recent-back button { border: 1px solid var(--accent); background: var(--panel); color: var(--fg); border-radius: 14px; padding: 4px 12px;
@@ -758,7 +768,7 @@
     asked for each change.</p>
   <h3>What you can do here</h3>
   <ul>
-    <li><b>Data model.</b> Explore the FOCUS datasets and how they join. Click any dataset, column, rule or condition
+    <li><b>Data model.</b> Explore the FOCUS datasets and how they join, or switch to what is coming in the next version. Click any dataset, column, rule or condition
       for a plain-English explanation, the specification's own wording, its requirements exactly as written, and its
       history: the pull requests that shaped it, what was argued, how each conversation ended, and what was never merged.</li>
     <li><b>Query.</b> Run the specification's own example queries, exactly as published, against real sample data,
@@ -846,6 +856,9 @@
   </main>
 </div>
 <section id="model" hidden>
+  <div class="view-switch" id="model-view" role="group" aria-label="FOCUS version" hidden></div>
+  <div id="model-next" hidden><p class="hint">Loading…</p></div>
+  <div id="model-now">
   <div class="model-head">
     <p>The FOCUS 1.5 data model: five datasets and the joins the specification documents. Lines connect key columns,
       and dashed lines are optional keys. Click a line, a table name or a column.</p>
@@ -858,6 +871,7 @@
     <div class="detail" id="model-detail"><p class="hint">Click a line, a table name or a column to see its definition
       from the specification and how it looks in the loaded data. Conditions, attributes and the supporting material
       are in the Reference tab.</p></div>
+  </div>
   </div>
 </section>
 <section id="ref" hidden>
@@ -928,7 +942,7 @@
       <button type="submit" class="primary" id="ask-send">Send</button>
     </form>
     <p class="hint ask-note">Claude Haiku 5.5, an AI model, answers using the server's tools, so answers cover the FOCUS
-      releases published on focus.finops.org; the lab's other tabs follow the 1.5 working draft. A follow-up question sees
+      releases published on focus.finops.org; the lab's other tabs show the 1.5 release. A follow-up question sees
       the conversation so far. Your questions go to the lab's server and to Anthropic, and aren't stored. Check an answer
       against the lookups under it. Enter sends; Shift-Enter starts a new line.</p>
   </div>
@@ -1001,7 +1015,7 @@
 import * as duckdb from 'https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.33.1-dev57.0/+esm';
 
 const $ = (id) => document.getElementById(id);
-const SPEC_URL = 'https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/working_draft/';
+const SPEC_URL = 'https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/blob/v1.5/'; // the release in tools/release.json
 const SHOW_ROWS = 1000;
 const srcShort = () => manifest.sources[$('dataset').value].short;
 const SrcShort = () => srcShort().charAt(0).toUpperCase() + srcShort().slice(1); // to start a sentence
@@ -1637,6 +1651,7 @@ const SHORT = { 'cau-sku': 'SKU Price ID', 'cau-cc': 'Commitment ID', 'cau-inv':
 //   #model/CostAndUsage, #model/CostAndUsage/BilledCost (or #model/BilledCost), #model/join/cau-sku   the Data model's panel
 //   #ref/CorrectionHandling, #ref/<condition ID>, #ref/<topic id>     the same panel, beside the Reference list
 //     (either can end in /line-<n>: that requirement line of the page, outlined)
+//   #model/next, #model/next/<number>     what is coming in the next version, and one of its pull requests
 //   #query/<example id>, #evidence/<evidence id>, #daily/<day: 2026-11-22>, #recent/<number>
 //   #data/<table>, #quiz/<question id>, #ai/<part of the AI tokens tab: how, a SkuPriceDetails key, or a gap's id>
 //   #thread/<number>       its Recent card if it was discussed in the last two weeks, or else the panel whose History
@@ -3096,7 +3111,7 @@ function logEntry(r) {
   const byModel = Object.entries(r.spend || {}).map(([m, s]) => `${modelName(m)} ${usd(s.cost)}`).join(', ');
   let what = '';
   if (r.task === 'rebuild') {
-    what = `From the FOCUS_Spec working draft at <a href="https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/commit/${
+    what = `From FOCUS_Spec at <a href="https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/commit/${
       escapeHtml(r.spec || '')}" target="_blank" rel="noopener">${escapeHtml(r.spec || '')}</a>${r.spec_date ? ` (${shortDate(r.spec_date)})` : ''}.`;
   } else {
     const items = r.task === 'daily'
@@ -3265,7 +3280,125 @@ function colRow(ds, c, isKey, labWhy = '') {
     `<span class="t">${escapeHtml((c.data_type || '').toLowerCase())} · ${level}</span></div>`;
 }
 
+// ---- Coming in the next version (site/focus/next.json, built daily by tools/next_version.py) ---------------------------
+// The Data model tab shows the released version, or this: what the next version's draft has changed, and the open pull
+// requests for it. Their summaries come from the files other tabs use.
+let nextP = null, modelView = 'now';
+const loadNext = () => (nextP ??= fetch('focus/next.json').then((r) => (r.ok ? r.json() : null)).catch(() => null));
+loadNext().then((x) => {
+  if (!x || !x.draft) return;
+  $('model-view').innerHTML = [['now', `FOCUS ${x.release}`], ['next', `Coming in ${x.draft.version}`]].map(([v, label]) =>
+    `<button type="button" data-view="${v}" aria-pressed="${v === modelView}">${escapeHtml(label)}</button>`).join('');
+  $('model-view').hidden = false;
+});
+$('model-view').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-view]');
+  if (b) { setModelView(b.dataset.view); setAddress(addressOf('model')); }
+});
+function setModelView(v) {
+  modelView = v;
+  $('model-now').hidden = v === 'next';
+  $('model-next').hidden = v !== 'next';
+  $('model-view').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v)));
+  if (v === 'next') return renderNext();
+  renderModel();
+}
+async function openNext(n) {
+  if (tab !== 'model') showTab('model', true);
+  await setModelView('next');
+  setAddress(n ? `#model/next/${n}` : '#model/next');
+  const el = n && $(`nx-${n}`);
+  if (el) { el.open = true; flash(el, 'start'); }
+}
+
+const NX_CHANGE = { new: 'New', changed: 'Changed', removed: 'Removed' };
+const NX_GROUPS = { new: 'New datasets', rules: 'Attributes and conditions', support: 'Examples and supporting pages', wide: 'Across the specification',
+  process: 'Guidelines, build and project admin' };
+let nextDone = null;
+function renderNext() {
+  return (nextDone ??= (async () => {
+    const [x, open, recent, sums] = await Promise.all([loadNext(), loadOpen(), loadRecent(), loadSummaries()]);
+    const box = $('model-next');
+    if (!x || !x.draft) { nextDone = null; box.innerHTML = '<p class="hint">Could not load what is coming next.</p>'; return; }
+    const v = escapeHtml(x.draft.version), was = escapeHtml(x.release), repo = `https://github.com/${SPEC_REPO}`;
+    const gh = (path, text) => `<a href="${repo}/${path}" target="_blank" rel="noopener">${text} ↗</a>`;
+    const pr = (n) => gh(`pull/${n}`, `#${n}`);
+    const long = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    const chevron = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const part = (label, html) => (html ? `<h3>${label}</h3><div>${html}</div>` : '');
+    const row = (id, what, say, body) => `<details class="wf"${id ? ` id="${id}"` : ''}><summary class="wf-row"><div class="nx-what">${what}</div><span>${say}</span>${chevron}</summary><div class="wf-body">${body}</div></details>`;
+    const split = (key) => { const [kind, rest] = key.split(':'), [ds, col] = rest.split('.'); return { kind, ds, id: col || ds }; };
+    const dsName = (id) => escapeHtml(x.datasets[id] || id);
+    // "AI #2364: Add `SkuMeter`…": AI and FR are FOCUS's action items and feature requests. The issue is given when the row opens.
+    const title = (t) => escapeHtml(t.replace(/^(\[\w+\]\s*)?((AI|FR|Maintenance)\s*#?\d+:?\s*)?/i, '').trim() || t).replace(/`([^`]+)`/g, '$1');
+    const issueOf = (t) => (t.match(/^(?:\[\w+\]\s*)?(?:AI|FR|Maintenance)\s*#?(\d+)/i) || [])[1];
+    const list = (names, n = 3) => names.slice(0, n).join(', ') + (names.length > n ? ` and ${names.length - n} more` : '');
+    const inModel = (key) => { if (!model) return true; const k = split(key), d = model.datasets.find((y) => y.id === k.ds);
+      return k.kind === 'column' ? d && d.columns.some((c) => c.id === k.id) : k.kind === 'dataset' ? !!d : [...model.attributes, ...model.conditions].some((a) => a.id === k.id); };
+    const panel = (key) => { const k = split(key), name = escapeHtml(k.kind === 'dataset' ? `${x.datasets[k.id] || k.id} dataset` : k.id);
+      return inModel(key) ? `<a href="#${k.kind === 'column' ? `model/${k.ds}/${k.id}` : k.kind === 'dataset' ? `model/${k.id}` : `ref/${k.id}`}">${name}</a>` : name; };
+
+    // What the draft has changed. A new dataset's columns are listed in its own row.
+    const fresh = new Set(x.changes.filter((c) => c.change === 'new' && c.key.startsWith('dataset:')).map((c) => split(c.key).id));
+    const diff = (rows, how) => (rows || []).map((t) => `<div class="nx-diff ${how}">${escapeHtml(t)}</div>`).join('');
+    const changed = x.changes.filter((c) => !(c.key.startsWith('column:') && fresh.has(split(c.key).ds))).map((c) => {
+      const k = split(c.key), cols = fresh.has(k.id) && k.kind === 'dataset' ? x.changes.filter((y) => y.key.startsWith(`column:${k.id}.`)) : [];
+      const where = k.kind === 'column' ? `column in ${dsName(k.ds)}` : k.kind === 'condition' ? 'operating model condition' : k.kind;
+      const parts = ['Requirements', 'Allowed values', 'Relationships'].filter((l) => (c.added || {})[l] || (c.removed || {})[l]);
+      const say = c.change === 'new' ? escapeHtml(c.description || '') : c.change === 'removed' ? `In ${was}, not in the draft.`
+        : c.reworded ? 'Its explanation is reworded; the rules are the same.' : `Changed: ${[...c.fields.map(([f]) => f.toLowerCase()), ...parts.map((l) => l.toLowerCase())].join(', ')}.`;
+      return row('', `${escapeHtml(k.kind === 'dataset' ? c.name : k.id)}<small>${NX_CHANGE[c.change]}${c.preview ? ' preview' : ''} ${where}</small>`, say,
+        part('Details', (c.facts || []).map(escapeHtml).join(' · ')) + part(`Columns (${cols.length})`, cols.map((y) => `<b>${escapeHtml(split(y.key).id)}</b>: ${escapeHtml(y.description || '')}`).join('<br>'))
+        + (c.fields || []).map(([f, a, b]) => part(escapeHtml(f), diff(a ? [a] : [], 'del') + diff(b ? [b] : [], 'add'))).join('')
+        + parts.map((l) => part(l, diff((c.removed || {})[l], 'del') + diff((c.added || {})[l], 'add'))).join('')
+        + part(`In ${was}`, c.change === 'new' ? '' : panel(c.key)) + part('Merged in', c.prs.map(pr).join(' ')) + part('On GitHub', c.change === 'removed' ? '' : gh(`blob/${x.draft.commit}/${c.source}`, c.source.split('/').pop())));
+    });
+    if (x.pages.length) changed.push(row('', `Supporting pages<small>${plural(x.pages.length, 'page')}</small>`, `Examples, metadata, schemas and supported features: ${list(x.pages.map((y) => escapeHtml(y.title)))}.`,
+      part('Pages', `<ul>${x.pages.map((y) => `<li>${NX_CHANGE[y.change]}: ${y.change === 'removed' ? escapeHtml(y.title) : gh(`blob/${x.draft.commit}/${y.source}`, escapeHtml(y.title))} ${y.prs.map(pr).join(' ')}</li>`).join('')}</ul>`)));
+    const merged = x.merged.map((m) => `<li>${pr(m.number)} ${title(m.title)} <span class="hint">${shortDate(m.merged)} · ${escapeHtml(m.areas.join(', '))}</span></li>`).join('');
+
+    // What is proposed, by what it would change.
+    const said = (n) => ((open && open.threads[n]) || {}).summary || ((recent && recent.threads.find((t) => t.number === n)) || {}).summary || ((sums && sums.summaries) || {})[n];
+    const proposal = (p) => {
+      const adds = p.adds.map(([key, name]) => ({ ...split(key), name })), newDs = adds.find((a) => a.kind === 'dataset');
+      const cols = adds.filter((a) => a.kind === 'column'), rest = adds.filter((a) => a.kind !== 'column' && a !== newDs);
+      const touched = p.changes.filter((k) => !(adds.length && k.startsWith('dataset:'))), own = [...new Set(touched.filter((k) => !k.startsWith('dataset:')).map((k) => escapeHtml(split(k).id)))];
+      const what = newDs ? `${escapeHtml(newDs.name)}<small>New dataset, ${plural(cols.length, 'column')}</small>`
+        : cols.length ? `${list(cols.map((a) => escapeHtml(a.id)))}<small>New column${cols.length > 1 ? 's' : ''}</small>`
+        : rest.length ? `${list(rest.map((a) => escapeHtml(a.id)))}<small>New ${rest[0].kind}</small>`
+        : p.definitions ? `${plural(p.definitions, 'definition')}<small>Would change</small>`
+        : own.length ? `${list(own)}<small>Would change</small>` : touched.length ? `${dsName(split(touched[0]).id)}<small>Dataset page would change</small>`
+        : `${p.areas.length ? escapeHtml(list(p.areas).replace(/^[a-z]/, (c) => c.toUpperCase())) : 'Other files'}`;
+      const issue = issueOf(p.title), text = said(p.number);
+      return row(`nx-${p.number}`, what, `${title(p.title)} <span class="hint">#${p.number}</span>${p.draft ? ' <span class="tag">draft</span>' : ''}`,
+        part('The discussion', text ? linkRefs(text) : '<span class="hint">No summary yet.</span>')
+        + part('New columns', newDs ? cols.map((a) => escapeHtml(a.id)).join(', ') : '') + part('Would also add', newDs || cols.length ? rest.map((a) => `${escapeHtml(a.id)} (${a.kind})`).join(', ') : '')
+        + part(adds.length ? 'Would also change' : 'Would change', touched.map(panel).join(', '))
+        + part('Pull request', `<div class="wf-links">${pr(p.number)}<span>Opened ${long(p.opened)}${p.author ? ` by ${escapeHtml(p.author)}` : ''}, ${plural(p.files, 'file')}</span>${
+          issue ? `<span>For ${gh(`issues/${issue}`, `#${issue}`)}</span>` : ''}${p.on ? `<span>Built on ${pr(p.on)}</span>` : ''}</div>`));
+    };
+    const groups = ['new', ...Object.keys(x.datasets), 'rules', 'support', 'wide', 'process'].map((g) => {
+      const mine = x.proposed.filter((p) => p.group === g).sort((a, b) => (b.adds.length > 0) - (a.adds.length > 0) || b.number - a.number);
+      if (!mine.length) return '';
+      const label = NX_GROUPS[g] || dsName(g), rows = `<div class="wf-list">${mine.map(proposal).join('')}</div>`;
+      return g === 'process' ? `<details class="nx-more"><summary>${label}<small>${plural(mine.length, 'pull request')} that change${mine.length === 1 ? 's' : ''} no definition</small></summary>${rows}</details>`
+        : `<h2>${label}<small>${plural(mine.length, 'pull request')}</small></h2>${rows}`;
+    }).join('');
+    const m = x.milestone, at = new Date(x.checked_at).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    box.innerHTML = `<p class="wf-about">FOCUS ${was} is the released version. FOCUS ${v} is still being written${m && m.due ? `, and is due on ${long(m.due)}` : ''}. This compares its draft with ${was} every day,
+        and lists the open pull requests for it. Any of them can change or be dropped before the release.</p>
+      <div class="wf-src"><span>Last checked <time datetime="${escapeHtml(x.checked_at)}">${at}</time> · Draft: ${gh(`tree/${x.draft.commit}`, `${escapeHtml(x.draft.branch)} at ${x.draft.commit.slice(0, 7)}`)}${
+        m ? ` · <a href="${escapeHtml(m.url)}" target="_blank" rel="noopener">${escapeHtml(m.title)} milestone ↗</a>: ${m.open} open, ${m.closed} closed` : ''}</span></div>
+      <h2>Changed in the draft so far</h2>
+      ${changed.length ? `<div class="wf-list">${changed.join('')}</div>` : `<p class="nx-none">Nothing yet. The draft hasn't changed any dataset, column, rule or supporting page.</p>`}
+      ${merged ? `<details class="nx-more"${changed.length ? '' : ' open'}><summary style="font-size:13px;margin:8px 0 4px">${plural(x.merged.length, 'pull request')} merged into the draft</summary><ul style="margin:0;padding-left:20px;font-size:13.5px;line-height:1.6">${merged}</ul></details>` : ''}
+      <h2 style="margin-top:28px">Proposed<small>${plural(x.proposed.length, 'open pull request')}, by what ${x.proposed.length === 1 ? 'it' : 'each'} would change</small></h2>
+      <div class="nx-groups">${groups}</div>`;
+  })());
+}
+
 function renderModel() {
+  if (modelView === 'next') { renderNext(); return; }
   if (!model || !conn) return; // init() calls this again once the data is loaded
   if (!modelBuilt) buildModel();
   requestAnimationFrame(drawLines);
@@ -3306,7 +3439,7 @@ async function refreshModelData() {
 
 // Lines run from key column to key column. Tables in the same grid column get a bracket on their outer side.
 function drawLines() {
-  if (!modelBuilt || $('model').hidden) return;
+  if (!modelBuilt || $('model').hidden || $('model-now').hidden) return;
   const erd = $('erd'), svg = $('erd-lines'), labels = $('erd-labels');
   if (getComputedStyle(svg).display === 'none') return;
   const box = erd.getBoundingClientRect();
@@ -3403,6 +3536,7 @@ function onDetailClick(e) {
 function select(s, force = false) {
   const same = selection && JSON.stringify(selection) === JSON.stringify(s);
   selection = same && !force ? null : s;
+  if (tab === 'model' && modelView === 'next') setModelView('now');
   applySelection();
   renderDetail();
   if (detailOwner === tab && (tab === 'model' || tab === 'ref')) setAddress(addressOf(tab)); // not the quiz's panel
@@ -3516,6 +3650,7 @@ async function fillHistory(path, token, key = null) {
     .sort((x, y) => (x.state === 'open' ? 0 : 1) - (y.state === 'open' ? 0 : 1)
       || (y.closed || y.opened).localeCompare(x.closed || x.opened) || y.n - x.n);
   const unFocused = un.filter((p) => p.files <= h.wide), unWide = un.filter((p) => p.files > h.wide);
+  const coming = (f.next || []).map(([n, a, d]) => ({ n, a, d, ...h.prs[n] })).filter((p) => p.title).sort((x, y) => y.merged.localeCompare(x.merged) || y.n - x.n);
   const link = (url, text) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
   const issue = (i) => {
     const x = h.issues[i];
@@ -3532,6 +3667,8 @@ async function fillHistory(path, token, key = null) {
       specification's git history. The quoted text is an excerpt of the pull request's own description, or of its
       issue's. Where a pull request or issue had a discussion, a summary of it follows. Statuses are GitHub's, checked
       ${escapeHtml(h.status_checked || '')}.</p>
+    ${coming.length ? `<h4>Merged for ${escapeHtml(h.next)}, so not in the definition above</h4><ul class="history">${coming.map(item).join('')}</ul>
+      <p><a href="#model/next">What is coming in ${escapeHtml(h.next)}</a></p><h4>In ${escapeHtml(model.spec.release)}</h4>` : ''}
     <ul class="history">${focused.map(item).join('') || '<li class="hint">None that changed only a few files.</li>'}</ul>
     ${wide.length ? `<details><summary>${plural(wide.length, 'spec-wide change')}: pull requests that changed more than ${h.wide} files</summary>
       <ul class="history">${wide.map(item).join('')}</ul></details>` : ''}
@@ -3542,7 +3679,7 @@ async function fillHistory(path, token, key = null) {
       <ul class="history">${unFocused.map(item).join('') || '<li class="hint">None that changed only a few files.</li>'}</ul>
       ${unWide.length ? `<details><summary>${plural(unWide.length, 'spec-wide pull request')} that changed more than ${h.wide} files</summary>
         <ul class="history">${unWide.map(item).join('')}</ul></details>` : ''}` : ''}
-    <p>${link(`${h.spec.repo}/commits/working_draft/${f.link || path}`, `Every commit to ${escapeHtml(file)} on GitHub`)}${f.unlinked
+    <p>${link(`${h.spec.repo}/commits/${model.spec.tag}/${f.link || path}`, `Every commit to ${escapeHtml(file)} on GitHub`)}${f.unlinked
       ? ` (${plural(f.unlinked, 'commit')} there name${f.unlinked === 1 ? 's' : ''} no pull request, so ${f.unlinked === 1 ? 'it isn\'t' : 'they aren\'t'} listed here)` : ''}</p>`;
 }
 
@@ -3903,6 +4040,7 @@ function selFromPath([a, b]) {
   return null;
 }
 function addressOf(t) {
+  if (t === 'model' && modelView === 'next') return '#model/next';
   if ((t === 'model' || t === 'ref') && detailOwner === t) { const p = selPath(selection); if (p) return `#${t}/${p}`; }
   const ex = $('examples').value;
   if (t === 'query' && examples.some((e) => e.id === ex)) return `#query/${ex}`;
@@ -3942,7 +4080,7 @@ async function route(h = location.hash) {
   closeInterp(true);
   const parts = unhash(h).split('/').filter(Boolean);
   const head = parts.shift();
-  if (!head) { if (tab !== 'model') showTab('model'); return; } // Back to the page's plain address
+  if (!head) { if (modelView === 'next') setModelView('now'); if (tab !== 'model') showTab('model'); return; } // Back to the page's plain address
   if (head === 'thread' && parts[0]) return routeThread(parts[0]);
   if (!TABS.includes(head)) return;
   if (head === 'evidence' && parts[0]) return focusEvidence(parts[0]);
@@ -3960,6 +4098,8 @@ async function route(h = location.hash) {
   }
 }
 async function openPanel(t, parts, address, thread = null) {
+  if (t === 'model' && parts[0] === 'next') return openNext(parts[1]);
+  if (t === 'model' && modelView === 'next') setModelView('now');
   if (tab !== t) showTab(t, true);
   if (!parts.length) return;
   if (!model || !conn) { routeLater = address; return; }
@@ -4025,8 +4165,8 @@ async function focusEvidence(id) {
 // Results are grouped by the tab each one opens on, under the tab's label and in the tab bar's order; on the Data model
 // and Reference, by kind within that. Chips above them show one tab's results at a time.
 const SS_KIND = { ds: 'cols', col: 'cols', join: 'joins', attr: 'entries', cond: 'entries', topic: 'entries', req: 'req',
-  pr: 'thread', issue: 'thread' }; // any other kind is the only one on its tab
-const SS_KINDS = { cols: 'Columns and datasets', joins: 'Joins', entries: 'Conditions, attributes and supporting material',
+  pr: 'thread', issue: 'thread', next: 'next' }; // any other kind is the only one on its tab
+const SS_KINDS = { cols: 'Columns and datasets', next: 'Coming in the next version', joins: 'Joins', entries: 'Conditions, attributes and supporting material',
   req: 'Requirements', thread: 'Pull requests and issues' }; // in this order within a tab
 const SS_ORDER = { ds: 0, col: 1, join: 2, attr: 0, cond: 1, topic: 2 }; // on a tie: datasets before columns, and so on
 const SS_SHOW = 4, SS_SHOW_TAB = 20, SS_MAX = 100; // per kind: shown under All, shown when one tab is chosen, and at most
@@ -4404,11 +4544,11 @@ fetch('focus/refresh.json').then((r) => (r.ok ? r.json() : null)).then((f) => {
     hour: '2-digit', minute: '2-digit', timeZoneName: 'short' }) : '';
   if (when && !$('refreshed-at').dataset.fromLog) { // the update log, below, gives a fuller line when it loads
     const el = $('refreshed-at');
-    el.innerHTML = `<button class="log-open" type="button" title="Rebuilt from the FOCUS_Spec working draft at ${escapeHtml(f.spec.ref)} (${
+    el.innerHTML = `<button class="log-open" type="button" title="Rebuilt from the FOCUS ${escapeHtml(f.spec.release || '')} release at ${escapeHtml(f.spec.ref)} (${
       day(f.spec.date)}). Open the update log">Refreshed <time datetime="${escapeHtml(f.refreshed_at)}">${escapeHtml(when)}</time></button>`;
     el.hidden = false;
   }
-  $('refreshed').innerHTML = `<br>Built from the FOCUS_Spec working draft at <a href="${f.spec.repo}/commit/${f.spec.ref}" target="_blank" rel="noopener">${
+  $('refreshed').innerHTML = `<br>Built from the FOCUS ${escapeHtml(f.spec.release || '')} release, FOCUS_Spec at <a href="${f.spec.repo}/commit/${f.spec.ref}" target="_blank" rel="noopener">${
     escapeHtml(f.spec.ref)}</a> (${day(f.spec.date)})${when ? `, refreshed ${escapeHtml(when)}` : ''}. AI summaries last written ${
     day(s.pages)} (spec pages) and ${day(s.threads)} (GitHub threads).`;
 }).catch(() => {});

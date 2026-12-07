@@ -1,8 +1,4 @@
 {
- "release": {
-  "latest": "v1.5",
-  "ahead": false
- },
  "datasets": [
   "billing_period",
   "contract_commitment",

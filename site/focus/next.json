@@ -1,0 +1,997 @@
+{
+ "about": "What the draft of the next FOCUS version has changed since the release, and the open pull requests for it. Built by tools/next_version.py.",
+ "checked_at": "2026-12-07T09:23:56Z",
+ "release": "1.5",
+ "draft": {
+  "version": "1.6",
+  "branch": "working_draft_interim",
+  "commit": "b9d01be55405babed89e6ab0c9e39411403aed6a",
+  "date": "2026-11-19"
+ },
+ "datasets": {
+  "CostAndUsage": "Cost and Usage",
+  "SkuPrice": "SKU Price",
+  "InvoiceDetail": "Invoice Detail",
+  "ContractCommitment": "Contract Commitment",
+  "BillingPeriod": "Billing Period"
+ },
+ "milestone": {
+  "title": "v1.6",
+  "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/milestone/8",
+  "open": 86,
+  "closed": 15,
+  "due": "2027-03-25"
+ },
+ "changes": [],
+ "pages": [],
+ "merged": [
+  {
+   "number": 2823,
+   "title": "AI #2822: Add spec.md in builds",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2823",
+   "merged": "2026-11-19",
+   "files": 2,
+   "areas": [
+    "GitHub automation"
+   ]
+  },
+  {
+   "number": 2814,
+   "title": "[ADMIN] AI #2754: Change candidate release version to v1.6 & copyright to 2027",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2814",
+   "merged": "2026-11-03",
+   "files": 3,
+   "areas": [
+    "specification build"
+   ]
+  }
+ ],
+ "proposed": [
+  {
+   "number": 2907,
+   "title": "AI #2860: Add semantic tags and the entity registry to the specification build",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2907",
+   "draft": false,
+   "author": "finops-DaveMoreau",
+   "opened": "2026-11-30",
+   "milestone": null,
+   "files": 19,
+   "into": "2847-restructure-editorial-guidelines-and-agents-md",
+   "on": 2848,
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "GitHub automation",
+    "project guidelines",
+    "specification build",
+    "tools and settings"
+   ],
+   "group": "process"
+  },
+  {
+   "number": 2900,
+   "title": "AI #2460: Remove dependency loop from 1.5 Requirements Model",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2900",
+   "draft": false,
+   "author": "kk09v",
+   "opened": "2026-11-23",
+   "milestone": "v1.6",
+   "files": 12,
+   "into": "working_draft",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "requirements model"
+   ],
+   "group": "process"
+  },
+  {
+   "number": 2894,
+   "title": "Split Append delivery into Additive and Versioned Append",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2894",
+   "draft": true,
+   "author": "flanakin",
+   "opened": "2026-11-21",
+   "milestone": null,
+   "files": 8,
+   "into": "xe/sku-price-changed-since",
+   "on": 2826,
+   "adds": [],
+   "changes": [
+    "attribute:CorrectionHandling",
+    "attribute:DeliveryHandling",
+    "dataset:SkuPrice"
+   ],
+   "areas": [
+    "examples",
+    "glossary",
+    "supporting content"
+   ],
+   "group": "rules"
+  },
+  {
+   "number": 2886,
+   "title": "AI 2847 reply to Irena's editorial proposal",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2886",
+   "draft": true,
+   "author": "jpradocueva",
+   "opened": "2026-11-20",
+   "milestone": null,
+   "files": 4,
+   "into": "2847-restructure-editorial-guidelines-and-agents-md",
+   "on": 2848,
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "supporting content",
+    "tools and settings"
+   ],
+   "group": "process"
+  },
+  {
+   "number": 2873,
+   "title": "FR #2437: Add ProcessingTier as a SkuPriceDetails property",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2873",
+   "draft": false,
+   "author": "thecloudman",
+   "opened": "2026-11-15",
+   "milestone": "v1.6",
+   "files": 7,
+   "into": "working_draft_interim",
+   "adds": [],
+   "changes": [
+    "column:CostAndUsage.SkuPriceDetails"
+   ],
+   "areas": [
+    "example data",
+    "examples",
+    "supporting content"
+   ],
+   "group": "CostAndUsage"
+  },
+  {
+   "number": 2872,
+   "title": "FR #2521: Add context-window pricing columns to SKU Price (stacked on the properties PR)",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2872",
+   "draft": true,
+   "author": "jerrysr99",
+   "opened": "2026-11-14",
+   "milestone": null,
+   "files": 13,
+   "into": "2521-context-window-pricing-properties",
+   "on": 2871,
+   "adds": [
+    [
+     "column:SkuPrice.ContextWindowMaximum",
+     "Context Window Maximum"
+    ],
+    [
+     "column:SkuPrice.ContextWindowMinimum",
+     "Context Window Minimum"
+    ],
+    [
+     "condition:IncludesContextWindowPricing",
+     "Includes Context Window Pricing"
+    ]
+   ],
+   "changes": [
+    "column:SkuPrice.SkuPriceId",
+    "dataset:SkuPrice"
+   ],
+   "areas": [
+    "example data",
+    "examples",
+    "specification build"
+   ],
+   "group": "SkuPrice"
+  },
+  {
+   "number": 2871,
+   "title": "FR #2521: Add context-window pricing properties to SKU Price Details",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871",
+   "draft": false,
+   "author": "jerrysr99",
+   "opened": "2026-11-14",
+   "milestone": "v1.6",
+   "files": 7,
+   "into": "working_draft_interim",
+   "adds": [],
+   "changes": [
+    "column:CostAndUsage.SkuPriceDetails"
+   ],
+   "areas": [
+    "example data",
+    "examples",
+    "supporting content"
+   ],
+   "group": "CostAndUsage"
+  },
+  {
+   "number": 2868,
+   "title": "AI #2906: Add migration tooling for semantic tags",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868",
+   "draft": true,
+   "author": "finops-DaveMoreau",
+   "opened": "2026-11-13",
+   "milestone": null,
+   "files": 24,
+   "into": "2860-semantic-tag-build",
+   "on": 2907,
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "project guidelines",
+    "specification build",
+    "tools and settings"
+   ],
+   "group": "process"
+  },
+  {
+   "number": 2864,
+   "title": "AI #2849: Add 1.5 errata",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2864",
+   "draft": true,
+   "author": "Matt-Cowsert",
+   "opened": "2026-11-12",
+   "milestone": "v1.6",
+   "files": 1,
+   "into": "working_draft",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "project guidelines"
+   ],
+   "group": "process"
+  },
+  {
+   "number": 2859,
+   "title": "AI #2771: Separate Champion scope entry from PR approval",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2859",
+   "draft": false,
+   "author": "qquigley",
+   "opened": "2026-11-12",
+   "milestone": "v1.6",
+   "files": 1,
+   "into": "working_draft",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "project guidelines"
+   ],
+   "group": "process"
+  },
+  {
+   "number": 2848,
+   "title": "AI #2847: Restructure the Editorial Guidelines and align the AGENTS.md grouping",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2848",
+   "draft": false,
+   "author": "ijurica",
+   "opened": "2026-11-10",
+   "milestone": "v1.6",
+   "files": 5,
+   "into": "working_draft_interim",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "project guidelines",
+    "supporting content"
+   ],
+   "group": "process"
+  },
+  {
+   "number": 2845,
+   "title": "AI #2735: Align SKU Price record wording across the SKU Price dataset",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2845",
+   "draft": false,
+   "author": "finops-DaveMoreau",
+   "opened": "2026-11-10",
+   "milestone": "v1.6",
+   "files": 5,
+   "into": "working_draft_interim",
+   "adds": [],
+   "changes": [
+    "column:SkuPrice.SkuPriceCreated",
+    "column:SkuPrice.SkuPriceEligibility",
+    "column:SkuPrice.SkuPriceLastUpdated",
+    "dataset:SkuPrice"
+   ],
+   "areas": [
+    "examples"
+   ],
+   "group": "SkuPrice"
+  },
+  {
+   "number": 2843,
+   "title": "FR #2782: Define the preview lifecycle for whole datasets",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2843",
+   "draft": false,
+   "author": "Matt-Cowsert",
+   "opened": "2026-11-09",
+   "milestone": "v1.6",
+   "files": 1,
+   "into": "working_draft_interim",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "project guidelines"
+   ],
+   "group": "process"
+  },
+  {
+   "number": 2842,
+   "title": "AI #2841: Add 1.4 to 1.5 migration guide",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2842",
+   "draft": false,
+   "author": "Matt-Cowsert",
+   "opened": "2026-11-06",
+   "milestone": "v1.6",
+   "files": 1,
+   "into": "working_draft_interim",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "supporting content"
+   ],
+   "group": "process"
+  },
+  {
+   "number": 2828,
+   "title": "AI #2415: Simplify scoped detail to user-defined column rules",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2828",
+   "draft": true,
+   "author": "flanakin",
+   "opened": "2026-11-04",
+   "milestone": null,
+   "files": 4,
+   "into": "davidmoreau/issue-2415-granularity-and-opt-in",
+   "on": 2473,
+   "adds": [],
+   "changes": [
+    "attribute:DatasetConfiguration"
+   ],
+   "areas": [
+    "glossary",
+    "specification build",
+    "supporting content"
+   ],
+   "group": "rules"
+  },
+  {
+   "number": 2826,
+   "title": "Period and Update Date Filtering for DatasetConfiguration",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2826",
+   "draft": false,
+   "author": "flanakin",
+   "opened": "2026-11-04",
+   "milestone": "v1.6",
+   "files": 7,
+   "into": "working_draft",
+   "adds": [],
+   "changes": [
+    "attribute:DatasetConfiguration",
+    "column:SkuPrice.SkuPriceLastUpdated",
+    "dataset:SkuPrice"
+   ],
+   "areas": [
+    "glossary",
+    "project guidelines",
+    "supported features",
+    "supporting content"
+   ],
+   "group": "SkuPrice"
+  },
+  {
+   "number": 2819,
+   "title": "FR #2779: Tag entity references semantically across the specification",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2819",
+   "draft": true,
+   "author": "finops-DaveMoreau",
+   "opened": "2026-11-03",
+   "milestone": null,
+   "files": 362,
+   "into": "working_draft_interim",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "JSON schemas",
+    "examples",
+    "glossary",
+    "metadata",
+    "specification build",
+    "supported features",
+    "supporting content",
+    "tools and settings"
+   ],
+   "definitions": 196,
+   "group": "wide"
+  },
+  {
+   "number": 2815,
+   "title": "AI #2754 Merge working_draft_interim into working_draft",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2815",
+   "draft": true,
+   "author": "jpradocueva",
+   "opened": "2026-11-03",
+   "milestone": "v1.6",
+   "files": 5,
+   "into": "working_draft",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "GitHub automation",
+    "specification build"
+   ],
+   "group": "process"
+  },
+  {
+   "number": 2813,
+   "title": "[Maintenance] Show each pull request's linked issue on the project board",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2813",
+   "draft": true,
+   "author": "Matt-Cowsert",
+   "opened": "2026-11-02",
+   "milestone": "v1.6",
+   "files": 3,
+   "into": "working_draft_interim",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "GitHub automation"
+   ],
+   "group": "process"
+  },
+  {
+   "number": 2810,
+   "title": "[Maintenance] Set PR Status from the draft state, and link the board from CONTRIBUTING.md",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2810",
+   "draft": true,
+   "author": "Matt-Cowsert",
+   "opened": "2026-10-31",
+   "milestone": "v1.6",
+   "files": 3,
+   "into": "working_draft_interim",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "GitHub automation",
+    "project guidelines"
+   ],
+   "group": "process"
+  },
+  {
+   "number": 2787,
+   "title": "AI #1868: Apply repository naming conventions",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2787",
+   "draft": false,
+   "author": "flanakin",
+   "opened": "2026-10-23",
+   "milestone": "v1.5",
+   "files": 1197,
+   "into": "working_draft_interim",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "GitHub automation",
+    "JSON schemas",
+    "example data",
+    "examples",
+    "metadata",
+    "project guidelines",
+    "requirements model",
+    "specification build",
+    "supported features",
+    "supporting content",
+    "tools and settings"
+   ],
+   "definitions": 196,
+   "group": "wide"
+  },
+  {
+   "number": 2780,
+   "title": "AI #2698: Drop Version Updated from supported features",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2780",
+   "draft": false,
+   "author": "finops-DaveMoreau",
+   "opened": "2026-10-17",
+   "milestone": "v1.6",
+   "files": 5,
+   "into": "working_draft_interim",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "project guidelines",
+    "supported features"
+   ],
+   "group": "support"
+  },
+  {
+   "number": 2778,
+   "title": "AI #2572: Update the editorial guidelines for section heading naming and supported column coverage",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2778",
+   "draft": false,
+   "author": "Matt-Cowsert",
+   "opened": "2026-10-15",
+   "milestone": "v1.6",
+   "files": 1,
+   "into": "working_draft_interim",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "project guidelines"
+   ],
+   "group": "process"
+  },
+  {
+   "number": 2776,
+   "title": "Label Version Introduced with GA",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2776",
+   "draft": true,
+   "author": "flanakin",
+   "opened": "2026-10-15",
+   "milestone": "v1.6",
+   "files": 229,
+   "into": "working_draft_interim",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "metadata",
+    "specification build",
+    "supported features"
+   ],
+   "definitions": 170,
+   "group": "wide"
+  },
+  {
+   "number": 2770,
+   "title": "AI #2769: Define review artifact process",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2770",
+   "draft": false,
+   "author": "Matt-Cowsert",
+   "opened": "2026-10-14",
+   "milestone": "v1.6",
+   "files": 1,
+   "into": "working_draft",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "project guidelines"
+   ],
+   "group": "process"
+  },
+  {
+   "number": 2759,
+   "title": "Maintenance #2758: Add Display Name casing lint rule and automatic lint fixes",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2759",
+   "draft": true,
+   "author": "finops-DaveMoreau",
+   "opened": "2026-10-09",
+   "milestone": "v1.6",
+   "files": 24,
+   "into": "working_draft_interim",
+   "adds": [],
+   "changes": [
+    "column:ContractCommitment.BillingCurrency",
+    "column:CostAndUsage.AvailabilityZone",
+    "column:CostAndUsage.BillingCurrency",
+    "column:CostAndUsage.SubAccountName"
+   ],
+   "areas": [
+    "GitHub automation",
+    "project guidelines",
+    "specification build",
+    "tools and settings"
+   ],
+   "group": "CostAndUsage"
+  },
+  {
+   "number": 2753,
+   "title": "AI #2751: Adding CommitmentApplicability to the SKU Price dataset",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2753",
+   "draft": true,
+   "author": "ijurica",
+   "opened": "2026-10-08",
+   "milestone": "v1.6",
+   "files": 25,
+   "into": "working_draft_interim",
+   "adds": [
+    [
+     "column:SkuPrice.CommitmentApplicability",
+     "Commitment Applicability"
+    ]
+   ],
+   "changes": [
+    "column:SkuPrice.CommitmentDiscountCategory",
+    "column:SkuPrice.UnitPriceType",
+    "dataset:SkuPrice"
+   ],
+   "areas": [
+    "JSON schemas",
+    "example data",
+    "examples",
+    "specification build",
+    "supported features"
+   ],
+   "group": "SkuPrice"
+  },
+  {
+   "number": 2749,
+   "title": "AI #2364: Add `SkuMeter` to `SkuPrice` dataset",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2749",
+   "draft": false,
+   "author": "shawnalpay",
+   "opened": "2026-10-07",
+   "milestone": "v1.6",
+   "files": 3,
+   "into": "working_draft_interim",
+   "adds": [
+    [
+     "column:SkuPrice.SkuMeter",
+     "SKU Meter"
+    ]
+   ],
+   "changes": [
+    "dataset:SkuPrice"
+   ],
+   "areas": [
+    "specification build"
+   ],
+   "group": "SkuPrice"
+  },
+  {
+   "number": 2748,
+   "title": "AI #2364: Add `QuantityTierCategory` to `SkuPrice` dataset",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2748",
+   "draft": false,
+   "author": "shawnalpay",
+   "opened": "2026-10-07",
+   "milestone": "v1.6",
+   "files": 58,
+   "into": "working_draft_interim",
+   "adds": [
+    [
+     "column:SkuPrice.QuantityTierCategory",
+     "Quantity Tier Category"
+    ]
+   ],
+   "changes": [],
+   "areas": [
+    "JSON schemas",
+    "example data",
+    "examples",
+    "specification build",
+    "supporting content"
+   ],
+   "definitions": 27,
+   "group": "SkuPrice"
+  },
+  {
+   "number": 2723,
+   "title": "[Maintenance] Validate SQL block columns against the dataset each query reads",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2723",
+   "draft": false,
+   "author": "Matt-Cowsert",
+   "opened": "2026-09-28",
+   "milestone": "v1.6",
+   "files": 1,
+   "into": "working_draft_interim",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "specification build"
+   ],
+   "group": "process"
+  },
+  {
+   "number": 2713,
+   "title": "FR #2712: Clarify the charge period scope of AllocatedRatio",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2713",
+   "draft": true,
+   "author": "thecloudman",
+   "opened": "2026-09-22",
+   "milestone": "v1.6",
+   "files": 3,
+   "into": "working_draft_interim",
+   "adds": [],
+   "changes": [
+    "column:CostAndUsage.AllocatedMethodDetails"
+   ],
+   "areas": [
+    "examples",
+    "requirements model"
+   ],
+   "group": "CostAndUsage"
+  },
+  {
+   "number": 2662,
+   "title": "FR #1974: Update commitment discount examples to the FOCUS 1.3 schema",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2662",
+   "draft": false,
+   "author": "izadoraluizalabs",
+   "opened": "2026-08-29",
+   "milestone": "v1.6",
+   "files": 18,
+   "into": "working_draft_interim",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "example data"
+   ],
+   "group": "support"
+  },
+  {
+   "number": 2661,
+   "title": "FR #1974: Update SaaS examples to the FOCUS 1.3 schema",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2661",
+   "draft": false,
+   "author": "izadoraluizalabs",
+   "opened": "2026-08-29",
+   "milestone": "v1.6",
+   "files": 29,
+   "into": "working_draft_interim",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "example data",
+    "project guidelines"
+   ],
+   "group": "support"
+  },
+  {
+   "number": 2645,
+   "title": "Adding in examples of custom columns on sku price dataset",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2645",
+   "draft": false,
+   "author": "rileyjenk",
+   "opened": "2026-08-17",
+   "milestone": "v1.6",
+   "files": 57,
+   "into": "working_draft_interim",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "JSON schemas",
+    "example data",
+    "examples",
+    "glossary",
+    "specification build",
+    "supporting content"
+   ],
+   "definitions": 21,
+   "group": "wide"
+  },
+  {
+   "number": 2613,
+   "title": "FR #2414: Region scope as a SkuPriceDetails property",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2613",
+   "draft": false,
+   "author": "Matt-Cowsert",
+   "opened": "2026-08-10",
+   "milestone": "v1.6",
+   "files": 7,
+   "into": "working_draft_interim",
+   "adds": [],
+   "changes": [
+    "column:CostAndUsage.SkuPriceDetails"
+   ],
+   "areas": [
+    "example data",
+    "examples",
+    "supporting content"
+   ],
+   "group": "CostAndUsage"
+  },
+  {
+   "number": 2604,
+   "title": "FR #2335: Add the feature-level rubric for Mandatory and Conditional",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2604",
+   "draft": false,
+   "author": "Matt-Cowsert",
+   "opened": "2026-08-05",
+   "milestone": "v1.6",
+   "files": 3,
+   "into": "working_draft_interim",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "project guidelines",
+    "supporting content"
+   ],
+   "group": "process"
+  },
+  {
+   "number": 2583,
+   "title": "AI #2575: Add Recommendation supported feature, examples, and sample data (FR 975)",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2583",
+   "draft": false,
+   "author": "qquigley",
+   "opened": "2026-07-31",
+   "milestone": "v1.6",
+   "files": 8,
+   "into": "recommendation-dataset-fr975",
+   "on": 2444,
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "example data",
+    "examples",
+    "supported features"
+   ],
+   "group": "new"
+  },
+  {
+   "number": 2558,
+   "title": "FR #1974: add adjusted validation path for flexibility examples",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2558",
+   "draft": false,
+   "author": "izadoraluizalabs",
+   "opened": "2026-07-24",
+   "milestone": "v1.6",
+   "files": 7,
+   "into": "working_draft_interim",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "example data",
+    "project guidelines"
+   ],
+   "group": "support"
+  },
+  {
+   "number": 2473,
+   "title": "AI #2415: Add scoped detail configuration",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2473",
+   "draft": false,
+   "author": "finops-DaveMoreau",
+   "opened": "2026-06-17",
+   "milestone": "v1.6",
+   "files": 9,
+   "into": "working_draft_interim",
+   "adds": [],
+   "changes": [
+    "attribute:DatasetConfiguration"
+   ],
+   "areas": [
+    "glossary",
+    "specification build",
+    "supporting content",
+    "tools and settings"
+   ],
+   "group": "rules"
+  },
+  {
+   "number": 2444,
+   "title": "AI #2381: Add `Recommendation` dataset",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2444",
+   "draft": false,
+   "author": "qquigley",
+   "opened": "2026-06-05",
+   "milestone": "v1.6",
+   "files": 36,
+   "into": "working_draft_interim",
+   "adds": [
+    [
+     "column:Recommendation.BillingAccountId",
+     "Billing Account ID"
+    ],
+    [
+     "column:Recommendation.BillingAccountName",
+     "Billing Account Name"
+    ],
+    [
+     "column:Recommendation.EstimatedDeltaCost",
+     "Estimated Delta Cost"
+    ],
+    [
+     "column:Recommendation.EvaluationPeriodEnd",
+     "Evaluation Period End"
+    ],
+    [
+     "column:Recommendation.EvaluationPeriodStart",
+     "Evaluation Period Start"
+    ],
+    [
+     "column:Recommendation.ImplementationEffort",
+     "Implementation Effort"
+    ],
+    [
+     "column:Recommendation.ImplementationRisk",
+     "Implementation Risk"
+    ],
+    [
+     "column:Recommendation.RecommendationCategory",
+     "Recommendation Category"
+    ],
+    [
+     "column:Recommendation.RecommendationCreated",
+     "Recommendation Created"
+    ],
+    [
+     "column:Recommendation.RecommendationCurrency",
+     "Recommendation Currency"
+    ],
+    [
+     "column:Recommendation.RecommendationDescription",
+     "Recommendation Description"
+    ],
+    [
+     "column:Recommendation.RecommendationDetails",
+     "Recommendation Details"
+    ],
+    [
+     "column:Recommendation.RecommendationId",
+     "Recommendation ID"
+    ],
+    [
+     "column:Recommendation.RecommendationLastUpdated",
+     "Recommendation Last Updated"
+    ],
+    [
+     "column:Recommendation.RecommendationProviderName",
+     "Recommendation Provider Name"
+    ],
+    [
+     "column:Recommendation.RegionId",
+     "Region ID"
+    ],
+    [
+     "column:Recommendation.RegionName",
+     "Region Name"
+    ],
+    [
+     "column:Recommendation.ResourceId",
+     "Resource ID"
+    ],
+    [
+     "column:Recommendation.ResourceName",
+     "Resource Name"
+    ],
+    [
+     "column:Recommendation.ResourceType",
+     "Resource Type"
+    ],
+    [
+     "column:Recommendation.ServiceCategory",
+     "Service Category"
+    ],
+    [
+     "column:Recommendation.ServiceName",
+     "Service Name"
+    ],
+    [
+     "column:Recommendation.ServiceProviderName",
+     "Service Provider Name"
+    ],
+    [
+     "column:Recommendation.ServiceSubcategory",
+     "Service Subcategory"
+    ],
+    [
+     "column:Recommendation.SubAccountId",
+     "Sub Account ID"
+    ],
+    [
+     "column:Recommendation.SubAccountName",
+     "Sub Account Name"
+    ],
+    [
+     "dataset:Recommendation",
+     "Recommendation"
+    ],
+    [
+     "condition:IncludesEvaluationPeriods",
+     "Includes Evaluation Periods"
+    ],
+    [
+     "condition:IncludesRecommendations",
+     "Includes Recommendations"
+    ]
+   ],
+   "changes": [],
+   "areas": [
+    "specification build",
+    "supporting content"
+   ],
+   "group": "new"
+  }
+ ]
+}

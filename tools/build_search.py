@@ -8,7 +8,7 @@ API key, and it changes only when they do:
 Reads focus/model.json (datasets, columns, joins, attributes, conditions, appendix, metadata and schema topics, and
 every requirement line), object-summaries.json, focus/spec-queries.json, practice-queries.json, focus/history.json
 with thread-summaries.json, focus/data/manifest.json (the Sample data tables), quiz.json (titles and questions, not
-hints or answers), focus/ai-tokens.json, evidence.json, daily.json, recent.json, workflows.json and, if it exists, open-requests.json.
+hints or answers), focus/ai-tokens.json, evidence.json, daily.json, recent.json, workflows.json, focus/next.json and, if it exists, open-requests.json.
 
 Each thing is listed once, under the tab it lives on: the page groups results by the tab their address opens. A pull
 request or issue discussed in the last two weeks is listed as its card on Most recent updates, not again from the History.
@@ -119,6 +119,20 @@ for t in model.get("topics", []):
     add("topic", f"#{path}", i=t["id"], n=t["name"], s=TOPIC_KIND.get(t["kind"], t["kind"]),
         b=" ".join([t.get("description", ""), summaries.get(f"topic:{t['id']}", ""), *t.get("pages", [])]))
     req_lines(t, path, f"{t['name']} ({TOPIC_KIND.get(t['kind'], t['kind']).lower()})")
+
+# ---- what is coming in the next version: definitions its draft adds or changes, and those a pull request would add ---
+coming = load("focus/next.json") or {}
+if coming.get("draft"):
+    version = f"FOCUS {coming['draft']['version']}"
+    add("next", "#model/next", t=f"Coming in {version}", s="What its draft has changed, and the open pull requests for it")
+    for c in coming["changes"]:
+        kind, rest = c["key"].split(":")
+        add("next", "#model/next", i=rest.split(".")[-1], n=c["name"], b=c.get("description", ""), s=f"{c['change'].capitalize()} in the {version} draft · {kind}")
+    for p in coming["proposed"]:
+        for key, name in p["adds"]:
+            kind, rest = key.split(":")
+            add("next", f"#model/next/{p['number']}", i=rest.split(".")[-1], n=name, b=p["title"], x=str(p["number"]),
+                s=f"New {kind}" + (f" in {ds_name.get(rest.split('.')[0], rest.split('.')[0])}" if kind == "column" else "") + f", proposed for {version} in #{p['number']}")
 
 # ---- example queries ---------------------------------------------------------------------------------------------
 for q in queries:

@@ -4,7 +4,7 @@
     GH_TOKEN=... ANTHROPIC_API_KEY=... python -I tools/workflows.py <clone> <site dir> --write [--model M] [--effort E]
         --redo ID,ID   also rewrite these rows, changed or not (to try a change to the brief)
 
-Reads and writes <site dir>/workflows.json. The clone needs working_draft's full history.
+Reads and writes <site dir>/workflows.json. The clone needs origin/working_draft's full history.
 
 1. Files. Each row made from a file keeps its Git hash ("blob"). It is compared with the file now: the workflow files,
    the webhook and Slack code in the working group's vercel repository, the issue forms and CODEOWNERS.
@@ -85,7 +85,7 @@ def search(q):
     return api("search/issues?" + urllib.parse.urlencode({"q": f"repo:{REPO} is:pr {q}", "per_page": 100}))
 
 
-HEAD = git("rev-parse", "HEAD").strip()
+HEAD = git("rev-parse", "origin/working_draft").strip()  # the clone is checked out at the release; workflows run from here
 
 
 # ---- 1. files ---------------------------------------------------------------------------------------------------
