@@ -1,6 +1,220 @@
 {
  "runs": [
   {
+   "at": "2026-12-08T06:47:07Z",
+   "task": "open-requests",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "threads": 250,
+   "kept": 245,
+   "attempted": 5,
+   "first_pass": 4,
+   "escalated": 1,
+   "escalated_passed": 1,
+   "failed": 0,
+   "escalated_pct": 20.0,
+   "left": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 16547,
+     "output": 16872,
+     "cost": 0.0101,
+     "price": [
+      0.1,
+      0.5
+     ]
+    },
+    "claude-sonnet-5-5": {
+     "input": 2858,
+     "output": 153,
+     "cost": 0.0072,
+     "price": [
+      2.0,
+      10.0
+     ]
+    }
+   },
+   "cost": 0.0173,
+   "estimate": {
+    "input": 15988,
+    "output": 10405,
+    "cost": 0.0081
+   },
+   "escalations": [
+    {
+     "key": "2899",
+     "title": "[AI] Publish the FOCUS 1.5 use cases and SQL queries to the FOCUS website",
+     "result": "passed",
+     "tries": [
+      {
+       "model": "claude-haiku-5-5",
+       "try": 1,
+       "problems": [
+        "write dates as 29 October 2026, or as a month and year"
+       ],
+       "input": 2859,
+       "output": 4628,
+       "cost": 0.0026
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "try": 2,
+       "problems": [
+        "it has 81 words; the limit is 70"
+       ],
+       "input": 3078,
+       "output": 178,
+       "cost": 0.0004
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 1,
+       "problems": [],
+       "input": 2858,
+       "output": 153,
+       "cost": 0.00725
+      }
+     ],
+     "cost": 0.01025
+    }
+   ],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/48002834662"
+  },
+  {
+   "at": "2026-12-08T06:45:33Z",
+   "task": "daily",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "reviewer": "claude-haiku-5-5",
+   "days": 1,
+   "threads": 24,
+   "items": 54,
+   "attempted": 1,
+   "first_pass": 0,
+   "escalated": 1,
+   "escalated_passed": 0,
+   "failed": 1,
+   "escalated_pct": 100.0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 70547,
+     "output": 16049,
+     "cost": 0.0151,
+     "price": [
+      0.1,
+      0.5
+     ]
+    },
+    "claude-sonnet-5-5": {
+     "input": 47437,
+     "output": 2555,
+     "cost": 0.1204,
+     "price": [
+      2.0,
+      10.0
+     ]
+    }
+   },
+   "cost": 0.1355,
+   "estimate": {
+    "input": 60035,
+    "output": 4196,
+    "cost": 0.0184
+   },
+   "escalations": [
+    {
+     "key": "2026-12-08",
+     "title": "Daily summary for 8 December 2026",
+     "result": "failed",
+     "tries": [
+      {
+       "model": "claude-haiku-5-5",
+       "try": 1,
+       "input": 23054,
+       "output": 11112,
+       "cost": 0.00786,
+       "review": {
+        "model": "claude-haiku-5-5",
+        "input": 23056,
+        "output": 3528,
+        "cost": 0.00407
+       },
+       "problems": [
+        "fact check: \"thecloudman answered Matt-Cowsert's 7 December review on #2871 (Add context-window pricing properties to SKU Price Details) in seven numbered replies\": The seven-answer comment (c7497413176) is addressed to jerrysr99's summary (\"Thanks Jerry, this summary made it easy to catch up\") and answers his questions, not Matt-Cowsert's review (r6228879615). Matt-Cowsert's review concerns the unnamed-tier footnote, which only one of the answers touches. The comment is also one comment with seven numbered answers, not seven replies."
+       ]
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "try": 2,
+       "input": 24437,
+       "output": 1409,
+       "cost": 0.00315,
+       "problems": [
+        "it uses dramatic framing (\"clash\")"
+       ]
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 1,
+       "input": 23053,
+       "output": 1276,
+       "cost": 0.05887,
+       "problems": [
+        "it uses dramatic framing (\"clash\")"
+       ]
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 2,
+       "input": 24384,
+       "output": 1279,
+       "cost": 0.06156,
+       "problems": [
+        "a paragraph has 171 words; keep each paragraph under 170 words"
+       ]
+      }
+     ],
+     "cost": 0.13551
+    }
+   ],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/48002834662"
+  },
+  {
+   "at": "2026-12-08T06:44:12Z",
+   "task": "recent",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "threads": 57,
+   "kept": 22,
+   "attempted": 35,
+   "first_pass": 35,
+   "escalated": 0,
+   "escalated_passed": 0,
+   "failed": 0,
+   "escalated_pct": 0.0,
+   "partly": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 269194,
+     "output": 186643,
+     "cost": 0.1202,
+     "price": [
+      0.1,
+      0.5
+     ]
+    }
+   },
+   "cost": 0.1202,
+   "escalations": [],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/48002834662"
+  },
+  {
    "at": "2026-12-08T06:13:58Z",
    "task": "summaries",
    "model": "claude-haiku-5-5",
