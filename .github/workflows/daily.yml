@@ -57,8 +57,8 @@ jobs:
           python -I tools/recent.py site "${args[@]}"
 
       # A few paragraphs on what happened since the previous summary, from the recent.json just written: Haiku writes,
-      # a second Haiku call fact-checks, Sonnet 5.5 is the fallback. If this step fails, the rest is still published, and
-      # the next run covers the days it missed.
+      # a second Haiku call fact-checks, Sonnet 5.5 is the fallback, and its best draft is published if none passes. If
+      # this step fails, the rest is still published, and the next run covers the days it missed.
       - name: Write the daily summary
         id: daily
         continue-on-error: true

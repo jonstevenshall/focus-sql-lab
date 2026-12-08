@@ -357,8 +357,11 @@ other repositories, and to say what a thread is waiting on rather than forecast 
 fact-checked by a second call (Claude Haiku 5.5, high effort), which reports only errors of substance (the wrong person
 or outcome, background reported as new, a reading of the mood the items don't bear out, the main development missing),
 each quoting the summary; a finding whose quote isn't in the summary is dropped. A text that fails either gets one
-retry naming what failed, and one that fails twice goes to Claude Sonnet 5.5 for two more tries. A day that fails on
-both lists its threads with no summary and is tried again on the next run. The days before 22 November 2026 were
+retry naming what failed, and one that fails twice goes to Claude Sonnet 5.5 for two more tries. If those fail too, the
+better Sonnet draft is published: both are fact-checked, and the one with fewer errors of fact, then fewer problems of
+any kind, is used. Anything the fact check still questions in it is quoted in a note under the summary, and the update
+log gives every check it failed. Only a day with no complete Sonnet draft (the API was down, say) lists its threads with
+no summary, and is tried again on the next run. The days before 22 November 2026 were
 written afterwards, from the comments in `recent.json`; those have the thread's earlier gists as background instead of
 its two-week summary, which was written later and would give away what came next. For the same reason each thread there
 has its state at the end of that day (a pull request merged later is still open), and a thread opened after the day may

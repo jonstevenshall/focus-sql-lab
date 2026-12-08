@@ -117,9 +117,10 @@ def ai(task, step, nothing, what):
         return "failed", "The step stopped with an error; see the GitHub run.", cost
     if not tried:
         return "same", nothing, cost
-    up = sum(r.get("escalated", 0) for r in runs)
+    up, best = sum(r.get("escalated", 0) for r in runs), sum(r.get("best_drafts", 0) for r in runs)
     return ("failed" if failed == tried else "updated",
-            f"{count(tried - failed, what)} written" + (f", {failed} failed the checks" if failed else "") + (f", {up} passed to Sonnet" if up else "") + ".", cost)
+            f"{count(tried - failed, what)} written" + (f", {failed} failed the checks" if failed else "") + (f", {up} passed to Sonnet" if up else "")
+            + (f", {best} published as the best draft after failing the checks" if best else "") + ".", cost)
 
 
 def flagged(id_, value, detail):

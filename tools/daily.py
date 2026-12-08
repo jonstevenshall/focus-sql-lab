@@ -28,9 +28,10 @@ passes (common.problems), and those of a daily summary: every thread named by it
 in the material, a length that fits the day. A text that passes is then fact-checked against the material by a second
 call, which returns only errors of substance, each quoting the summary. A text that fails either gets one retry naming
 what failed; one that fails twice goes to Claude Sonnet 5.5 for two more tries. A thread title missing at a thread's
-first mention isn't a failure: the script adds it (add_titles). A day that fails on both is listed with its threads and
-no summary (the page shows each thread's items from recent.json instead), and is tried again on the next run while
-recent.json still covers it.
+first mention isn't a failure: the script adds it (add_titles). If Sonnet's tries fail too, the better of them is
+published (best_draft): the one with fewer errors of fact, then fewer problems of any kind. Only a day with no complete
+Sonnet draft (the API was down, say) is listed with its threads and no summary (the page shows each thread's items from
+recent.json instead), and is tried again on the next run while recent.json still covers it.
 """
 import datetime
 import json
@@ -338,7 +339,7 @@ Write it the way someone who follows the repository closely would tell a colleag
 - End with the smaller items in a sentence, without a label (for example "kk09v also approved #101 and #102, and #103 to #105 were closed as completed."). If there are none, stop after the last main thread rather than saying what didn't happen.
 - Mention every thread in the material by its number (#123) at least once, so the reader can open it. Don't mention a thread number that isn't in the material.
 - The first time you mention a thread, write its number followed by its title in brackets, exactly as the material gives it (for example "#1234 (Add the 1.6 changelog) has six approvals"); after that, the number alone. The title already says what the thread is, so build the sentence around it rather than restating it ("#1234 (Add the 1.6 changelog), the 1.6 changelog, has" says it twice). Titles don't count toward the length. Mention a thread that is only referred to by the day's threads when it matters to what happened, not to list it. Don't put a thread number itself in brackets, and use # only for thread numbers (write "rows 3 and 8", "line 43").
-- Write two to four short paragraphs, separated by a blank line. On a quiet day (one to three threads) a few sentences are enough; on a busy day aim for 250 to 350 words. 400 words is a hard limit, so on the busiest days give a minor thread a clause rather than a sentence, and leave the detail to the page.
+- Write two to four short paragraphs, none over 150 words, separated by a blank line. On a quiet day (one to three threads) a few sentences are enough; on a busy day aim for 250 to 350 words. 400 words is a hard limit, so on the busiest days give a minor thread a clause rather than a sentence, and leave the detail to the page.
 
 Rules:
 - Say only what the material shows. The day's items are under "New", each with its ID in brackets; a gist is a one-line summary of that item written earlier by an AI model, followed by the start of the item's own text. The background is context only: use it to explain why something matters, never report it as something that happened on this day.
@@ -351,7 +352,7 @@ Rules:
 - Name people only by their GitHub username exactly as shown, with the same capital and small letters even at the start of a sentence. The start of an item's text sometimes calls people by their real names: never repeat those, and never guess real names. Refer to people by username or with they/them, never he or she.
 - Don't describe the day itself ("since the last update", "in this period", "today", "yesterday"): the page gives the date. Give a date only where it matters, written as 22 November.
 - Refer to issues and pull requests as #123. No URLs, no Markdown, no headings, no labels such as "Smaller items:" or "Where things stand:", no lists, no emoji.
-- Keep the tone plain and matter-of-fact, as the working group would describe itself: no dramatic framing ("the real debate", "the crux", "a flurry", "battle", "clash") and no filler ("notably", "it is worth noting", "overall", "in summary", "remains open", "at the end of the day"). Say what a thread is waiting on, or nothing; don't close by saying it is still open. Leave out the automation's own entries (Review Bot, fields being initialised) except as an approval count or a due date.
+- Keep the tone plain and matter-of-fact, as the working group would describe itself: no dramatic framing ("the real debate", "the crux", "a flurry", "battle") and no filler ("notably", "it is worth noting", "overall", "in summary", "remains open", "at the end of the day"). Say what a thread is waiting on, or nothing; don't close by saying it is still open. Leave out the automation's own entries (Review Bot, fields being initialised) except as an approval count or a due date.
 - Paraphrase. Quote at most 10 words, word for word from an item's text, and only when the exact wording matters.
 - Don't write in the first person or address the reader.
 - Reply with the summary text only."""
@@ -373,7 +374,7 @@ REVIEW_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["
     "findings": {"type": "array", "items": {"type": "object", "additionalProperties": False, "required": ["quote", "problem"],
                                             "properties": {"quote": {"type": "string"}, "problem": {"type": "string"}}}}}}
 
-DRAMA = re.compile(r"\b(crux|battles?|clash(?:es|ed)?|showdown|heated|firestorm|flurry|drama(?:tic)?|bombshell|real debate)\b", re.I)
+DRAMA = re.compile(r"\b(crux|battles?|showdown|heated|firestorm|flurry|drama(?:tic)?|bombshell|real debate)\b", re.I)
 RELATIVE = re.compile(r"\b(today|yesterday|tomorrow|tonight)\b", re.I)
 FIRST_PERSON = re.compile(r"\b(?:I|[Ww]e|[Oo]ur|us)\b")
 SOURCES = re.compile(r"\b(the material|the background|gists?)\b", re.I)
@@ -494,8 +495,9 @@ def fact_check(text, src):
     return [f"fact check: \"{f['quote'].strip()}\": {f['problem'].strip()}" for f in real], cost
 
 
-def attempt(model_, settings, src, threads, tries, newest):
-    """One model's try at a day, with one retry naming what failed. Returns (text, problems)."""
+def attempt(model_, settings, src, threads, tries, newest, drafts):
+    """One model's try at a day, with one retry naming what failed. Returns (text, problems), and adds each complete
+    draft to drafts, with its entry in tries."""
     busy = len(threads) > 3 or sum(r["items"] for r in threads) > 8
     length = (f"aim for 250 to 350 words, and never more than {LIMIT}" if busy
               else f"a few sentences, as many as the day needs, and never more than {LIMIT} words")
@@ -517,6 +519,8 @@ def attempt(model_, settings, src, threads, tries, newest):
         entry["problems"] = found
         entry["cost"] = round(entry["cost"], 5)
         tries.append(entry)
+        if text and r.stop_reason == "end_turn":
+            drafts.append((text, entry))
         print(f"  {model_} try {n}: " + ("passed" if not found else "; ".join(found)[:400]))
         if not found or n == 2:
             return text, found
@@ -529,7 +533,26 @@ def attempt(model_, settings, src, threads, tries, newest):
                       + "." + cut + " Rewrite it so it passes, following the same rules. Reply with the summary text only."}]
 
 
-written = failed = first_pass = escalated = escalated_passed = 0
+# Problems that could mislead a reader or misname someone, rather than break the house style.
+FACTUAL = re.compile(r"(?:the )?fact check|the quote |it mentions #|it names |it uses he or she")
+
+
+def best_draft(drafts, src):
+    """The draft to publish when none passed: fewest errors of fact, then fewest problems, then the later one. A draft
+    that failed the other checks hasn't been fact-checked yet, so that is done here and added to its entry."""
+    for text, entry in drafts:
+        if "review" not in entry:
+            try:
+                found, entry["review"] = fact_check(text, src)
+            except Exception as e:  # publish without it rather than lose the day
+                found = [f"the fact check didn't run ({type(e).__name__})"]
+            entry["problems"] = entry["problems"] + found
+            print(f"  {entry['model']} try {entry['try']}, fact-checked: " + ("; ".join(found)[:400] or "no errors found"))
+    return min(drafts, key=lambda d: (sum(bool(FACTUAL.match(p)) for p in d[1]["problems"]), len(d[1]["problems"]), -d[1]["try"]),
+               default=None)
+
+
+written = failed = first_pass = escalated = escalated_passed = best_drafts = 0
 escalations = []
 new_days = []
 for frm, to, mode, threads, src in work:
@@ -550,15 +573,15 @@ for frm, to, mode, threads, src in work:
         new_days.append(day)
         continue
     print(f"{day['id']}: {len(threads)} threads")
-    tries, up = [], False
+    tries, drafts, up, best = [], [], False, None
     newest = newest_by(to) if mode == "earlier" else None
     try:
-        text, found = attempt(MODEL, SETTINGS, src, threads, tries, newest)
+        text, found = attempt(MODEL, SETTINGS, src, threads, tries, newest, drafts)
         writer = MODEL
         if found and FALLBACK:
             up = True
             print(f"  escalated to {FALLBACK}")
-            text, found = attempt(FALLBACK, FALLBACK_SETTINGS, src, threads, tries, newest)
+            text, found = attempt(FALLBACK, FALLBACK_SETTINGS, src, threads, tries, newest, drafts)
             writer = FALLBACK
     except anthropic.AuthenticationError:
         raise
@@ -566,23 +589,35 @@ for frm, to, mode, threads, src in work:
         text, found, writer = "", [f"error: {type(e).__name__}: {str(e)[:200]}"], None
         print(f"  {found[0]}")
         up = any(t["model"] != MODEL for t in tries)
+    if found:
+        best = best_draft([d for d in drafts if d[1]["model"] == (FALLBACK or MODEL)], src)
+        if best:
+            text, writer = best[0], best[1]["model"]
+            print(f"  published {writer}'s best draft, try {best[1]['try']}")
     # What writing this day cost, its fact checks included, added to any earlier run's cost for the same day.
     spent, runs = earlier_cost.get(day["id"], (0, 0))
     spent += sum(t["cost"] + (t["review"]["cost"] if t.get("review") else 0) for t in tries)
     day.update({"cost": round(spent, 5), "runs": runs + 1})
     if up:
-        item = escalated_item(day["id"], f"Daily summary for {long_date(to.astimezone(BRISBANE))}", tries, "passed" if not found else "failed")
+        item = escalated_item(day["id"], f"Daily summary for {long_date(to.astimezone(BRISBANE))}", tries, "passed" if not found else "best" if best else "failed")
+        if best:
+            item["published"] = best[1]["try"]
         item["cost"] = round(item["cost"] + sum(t["review"]["cost"] for t in tries if t.get("review")), 5)  # with the fact checks
         escalations.append(item)
     first_pass += not found and not up
     escalated += up
     escalated_passed += up and not found
-    if found:
+    if found and not best:
         failed += 1
         day.update({"text": None, "failed": True})
     else:
         written += 1
+        best_drafts += bool(best)
         day.update({"text": text, "written_by": writer, "titles": titles_for(text, threads)})
+        # What the fact check still questions in a best draft, by its own words: the page says so under the summary.
+        questioned = [m.group(1) for p in (best[1]["problems"] if best else []) if (m := re.match(r'fact check: "(.*?)": ', p, re.S))]
+        if questioned:
+            day["questioned"] = questioned
     new_days.append(day)
 
 days = sorted(new_days + days, key=lambda d: d["to"], reverse=True)[:KEEP_DAYS]
@@ -598,7 +633,8 @@ counts_ = escalation(attempted, first_pass, escalated, escalated_passed, failed)
 if attempted:
     log_run(SITE, {"task": "daily", "model": MODEL, "effort": SETTINGS["effort"], "fallback": FALLBACK, "reviewer": REVIEWER,
                    "days": len(work), "threads": sum(len(w[3]) for w in work), "items": sum(r["items"] for w in work for r in w[3]),
-                   **counts_, "spend": spend.report(), "cost": round(spend.cost(), 4),
+                   **counts_, "best_drafts": best_drafts, "spend": spend.report(), "cost": round(spend.cost(), 4),
                    "estimate": {k: est[k] for k in ("input", "output", "cost")}, "escalations": escalations})
 print(f"Wrote {OUT}: {len(days)} days. {written} written, {failed} failed; escalated {escalated} of {attempted} "
-      f"({counts_['escalated_pct']}%) to {FALLBACK or 'no fallback'}, {escalated_passed} of them passed. {spend.line()}")
+      f"({counts_['escalated_pct']}%) to {FALLBACK or 'no fallback'}, {escalated_passed} of them passed, "
+      f"{best_drafts} published as the best draft. {spend.line()}")

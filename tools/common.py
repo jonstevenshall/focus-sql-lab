@@ -88,7 +88,8 @@ def call_cost(model, usage):
 
 def escalated_item(key, title, tries, result):
     """The working for one item the first model failed twice, for the update log: each try's model, the checks' exact
-    findings (none on the try that passed), its tokens and cost; and the outcome (passed, partly or failed)."""
+    findings (none on the try that passed), its tokens and cost; and the outcome: passed, partly, failed, or best (the fallback's best
+    draft, published though it failed the checks)."""
     return {"key": str(key), "title": title, "result": result, "tries": tries,
             "cost": round(sum(t["cost"] for t in tries), 5)}
 

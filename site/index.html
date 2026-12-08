@@ -2980,6 +2980,7 @@ function dayCard(d, latest, inWindow, titles, panels, recent) {
   }).join('');
   const list = d.threads.length ? `<details class="dy-threads"${latest || items ? ' open' : ''}><summary>${
     d.threads.length === 1 ? 'The thread' : `The ${d.threads.length} threads`}, busiest first</summary><ul>${rows}</ul></details>` : '';
+  const doubt = d.questioned ? `<p class="dy-note">The fact check questioned ${d.questioned.map((q) => `“${escapeHtml(q)}”`).join(' and ')}. Check the thread before relying on it.</p>` : '';
   const note = d.background ? '<p class="dy-note">Written afterwards, with each thread\'s earlier comments as background.</p>' : '';
   return `<details class="dy" id="daily-${escapeHtml(d.id)}" data-day="${escapeHtml(d.id)}"${latest ? ' open' : ''}>
     <summary><div class="dy-top"><span class="dy-h">${escapeHtml(dayLabel(d))}</span>${latest ? '<span class="tag dy-latest">Latest</span>' : ''}
@@ -2989,7 +2990,7 @@ function dayCard(d, latest, inWindow, titles, panels, recent) {
       <div class="dy-meta">${escapeHtml(dayRange(d))} · ${escapeHtml(dayCounts(d.counts))}</div>
       ${dayCost(d)}
       ${first ?`<div class="dy-peek">${escapeHtml(first)}</div>` : ''}</summary>
-    ${body}${note}${list}</details>`;
+    ${body}${doubt}${note}${list}</details>`;
 }
 
 async function renderDaily() {
@@ -3128,8 +3129,9 @@ function logEntry(r) {
       : `${r.attempted === 1 ? '1 summary' : `${r.attempted} summaries`} due (${plural(r.pages, 'page')}, ${plural(r.threads, 'thread')}).`;
     const first = `${modelName(r.model)}${r.effort ? ` (${r.effort} effort)` : ''} wrote ${r.first_pass} that passed the checks first time.`;
     const esc = r.fallback ? ` ${r.escalated} (${r.escalated_pct}%) went to ${modelName(r.fallback)}, which passed ${r.escalated_passed}.` : '';
+    const best = r.best_drafts ? ` ${r.best_drafts} published as the best draft, though it failed the checks.` : '';
     const left = r.failed ? ` ${r.failed} ${r.task === 'recent' ? 'kept a plain excerpt for some parts' : r.task === 'daily' ? 'not written' : 'skipped'}.` : '';
-    what = `${items} ${first}${esc}${left} Cost ${usd(r.cost)}${byModel && Object.keys(r.spend).length > 1 ? ` (${byModel})` : ''} at list price.`;
+    what = `${items} ${first}${esc}${best}${left} Cost ${usd(r.cost)}${byModel && Object.keys(r.spend).length > 1 ? ` (${byModel})` : ''} at list price.`;
   }
   // How the run started (common.log_run records it). Older entries don't say: until the refresh was scheduled, its
   // rebuilds and spec summaries only ran when started by hand, and the Most recent updates tab's runs were daily.
@@ -3182,6 +3184,7 @@ function logWorking(r) {
         return `<div>${escapeHtml(modelName(m))}${said ? `, ${said}.` : ''}${passed}</div>`;
       }).join('');
       const outcome = { passed: '', partly: '<div>Written, with some parts still failing the checks.</div>',
+        best: `<div>Published the best draft from ${escapeHtml(modelName(x.tries[x.tries.length - 1].model))}, try ${x.published}, though it failed the checks.</div>`,
         failed: '<div>Not written: it failed the checks on both models.</div>' }[x.result] || '';
       const costed = x.tries.some((t) => t.cost !== undefined);
       const reviews = x.tries.filter((t) => t.review).map((t) => t.review); // a daily summary's fact checks
