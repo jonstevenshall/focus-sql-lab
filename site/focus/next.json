@@ -1,6 +1,6 @@
 {
  "about": "What the draft of the next FOCUS version has changed since the release, and the open pull requests for it. Built by tools/next_version.py.",
- "checked_at": "2026-12-07T09:23:56Z",
+ "checked_at": "2026-12-08T06:11:55Z",
  "release": "1.5",
  "draft": {
   "version": "1.6",
@@ -18,7 +18,7 @@
  "milestone": {
   "title": "v1.6",
   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/milestone/8",
-  "open": 86,
+  "open": 87,
   "closed": 15,
   "due": "2027-03-25"
  },
@@ -110,25 +110,6 @@
    "group": "rules"
   },
   {
-   "number": 2886,
-   "title": "AI 2847 reply to Irena's editorial proposal",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2886",
-   "draft": true,
-   "author": "jpradocueva",
-   "opened": "2026-11-20",
-   "milestone": null,
-   "files": 4,
-   "into": "2847-restructure-editorial-guidelines-and-agents-md",
-   "on": 2848,
-   "adds": [],
-   "changes": [],
-   "areas": [
-    "supporting content",
-    "tools and settings"
-   ],
-   "group": "process"
-  },
-  {
    "number": 2873,
    "title": "FR #2437: Add ProcessingTier as a SkuPriceDetails property",
    "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2873",
@@ -136,7 +117,7 @@
    "author": "thecloudman",
    "opened": "2026-11-15",
    "milestone": "v1.6",
-   "files": 7,
+   "files": 11,
    "into": "working_draft_interim",
    "adds": [],
    "changes": [
@@ -466,7 +447,7 @@
    "author": "flanakin",
    "opened": "2026-10-23",
    "milestone": "v1.5",
-   "files": 1197,
+   "files": 1217,
    "into": "working_draft_interim",
    "adds": [],
    "changes": [],
@@ -475,6 +456,7 @@
     "JSON schemas",
     "example data",
     "examples",
+    "glossary",
     "metadata",
     "project guidelines",
     "requirements model",

@@ -366,7 +366,7 @@
      "does": "Reviews pull requests and writes code, when someone asks it to.",
      "list": [
       {"if": "Instructions", "t": "[AGENTS.md](AGENTS.md), through a link at [copilot-instructions.md](.github/copilot-instructions.md). It has no workflow file."},
-      {"if": "Code review", "t": "comments on a pull request when someone asks it to, and never approves or blocks one. Asked 18 times from August 2025 to November 2026, it did 11 reviews. The others hit a quota or size limit. Its latest review is on [#2826](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2826). ([Runs](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/actions/workflows/agents/copilot-pull-request-reviewer))"},
+      {"if": "Code review", "t": "comments on a pull request when someone asks it to, and never approves or blocks one. Asked 19 times from August 2025 to December 2026, it did 12 reviews. The others hit a quota or size limit. Its latest review is on [#2915](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2915). ([Runs](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/actions/workflows/agents/copilot-pull-request-reviewer))"},
       {"if": "Cloud agent", "t": "writes code in a pull request. It has opened three, none of them merged (latest: [#1801](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/1801), [#2143](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2143), [#2176](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2176)). ([Runs](https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/actions/workflows/copilot-swe-agent/copilot))"},
       {"if": "Prompts", "t": "[feature](.github/prompts/feature.prompt.md) and [pr-update](.github/prompts/pr-update.prompt.md) are commands a contributor runs in their own editor. Both point to shared instructions in [.ai/commands](.ai/commands/)."}
      ],
@@ -388,7 +388,8 @@
     {"name": "#2759", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2759", "does": "Shows the draft build's lint errors on the pull request's changed lines, and tests a new lint rule.", "files": ["working_draft.yml"]},
     {"name": "#2787", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2787", "does": "Renames `rm_extraction.yml` to `rm-extraction.yml`, and updates paths for the repository's naming conventions.", "files": ["candidate_release.yml", "main.yml", "rm-extraction.yml", "working_draft.yml"]},
     {"name": "#2907", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2907", "does": "Adds `spec.md` to what the candidate and publication builds attach.", "files": ["candidate_release.yml", "main.yml"]},
-    {"name": "#2815", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2815", "does": "Makes the same change as #2907 to the two builds.", "files": ["candidate_release.yml", "main.yml"]}
+    {"name": "#2815", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2815", "does": "Makes the same change as #2907 to the two builds.", "files": ["candidate_release.yml", "main.yml"]},
+    {"name": "#2915", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2915", "does": "Apply repository naming conventions to conflict-free folders. Changes `candidate_release.yml`, `main.yml`, `rm-extraction.yml`, `working_draft.yml`.", "files": ["candidate_release.yml", "main.yml", "rm-extraction.yml", "working_draft.yml"]}
    ]
   },
   {
@@ -403,5 +404,5 @@
   }
  ],
  "untold": {},
- "check": {"at": "2026-12-07T02:09:35Z", "updated": ["GitHub Copilot"], "missed": [], "last_update": {"at": "2026-12-07T02:09:35Z", "what": ["GitHub Copilot"]}}
+ "check": {"at": "2026-12-08T06:13:58Z", "updated": ["GitHub Copilot", "#2915"], "missed": [], "last_update": {"at": "2026-12-08T06:13:58Z", "what": ["GitHub Copilot", "#2915"]}}
 }
