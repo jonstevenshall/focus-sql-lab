@@ -1,12 +1,12 @@
 {
  "spec": {
   "repo": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec",
-  "ref": "8c28b69",
-  "date": "2026-12-04",
+  "ref": "a586261",
+  "date": "2026-12-09",
   "release": "1.5",
   "tag": "v1.5"
  },
- "checked": "2026-12-08",
+ "checked": "2026-12-09",
  "how": [
   "A token charge is an ordinary Cost and Usage row. ServiceCategory is \"AI and Machine Learning\", ConsumedUnit is \"Tokens\" and ConsumedQuantity counts them. PricingQuantity and PricingUnit say how they were priced, which can be in blocks, such as per million tokens.",
   "Which model, and which kind of token, are recorded inside one JSON column, SkuPriceDetails, as FOCUS-defined properties. ModelDeveloper, ModelFamily, ModelId and ModelVersion describe the model. TokenDirection (input or output) and TokenCacheAction (uncached, cache read, cache write) describe the tokens. All six are new in the 1.5 candidate.",
@@ -485,7 +485,7 @@
    "reason": null,
    "opened": "2026-09-17",
    "closed": null,
-   "comments": 1
+   "comments": 2
   },
   "2728": {
    "n": 2728,
@@ -551,7 +551,7 @@
    "reason": null,
    "opened": "2026-11-14",
    "closed": null,
-   "comments": 16
+   "comments": 19
   },
   "2872": {
    "n": 2872,
@@ -606,7 +606,7 @@
    "reason": null,
    "opened": "2026-11-21",
    "closed": null,
-   "comments": 5
+   "comments": 6
   },
   "2895": {
    "n": 2895,

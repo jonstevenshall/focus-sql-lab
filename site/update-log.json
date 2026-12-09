@@ -1,6 +1,96 @@
 {
  "runs": [
   {
+   "at": "2026-12-09T03:54:19Z",
+   "task": "summaries",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "pages": 0,
+   "threads": 6,
+   "attempted": 6,
+   "first_pass": 5,
+   "escalated": 1,
+   "escalated_passed": 1,
+   "failed": 0,
+   "escalated_pct": 16.7,
+   "left": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 104192,
+     "output": 21040,
+     "cost": 0.0209,
+     "price": [
+      0.1,
+      0.5
+     ]
+    },
+    "claude-sonnet-5-5": {
+     "input": 18892,
+     "output": 255,
+     "cost": 0.0403,
+     "price": [
+      2.0,
+      10.0
+     ]
+    }
+   },
+   "cost": 0.0613,
+   "estimate": {
+    "input": 63689,
+    "output": 12488,
+    "cost": 0.0168
+   },
+   "escalations": [
+    {
+     "key": "2826",
+     "title": "Period and Update Date Filtering for DatasetConfiguration",
+     "result": "passed",
+     "tries": [
+      {
+       "model": "claude-haiku-5-5",
+       "try": 1,
+       "problems": [
+        "it writes the username flanakin as Flanakin; write it exactly as shown"
+       ],
+       "input": 18893,
+       "output": 1592,
+       "cost": 0.00269
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "try": 2,
+       "problems": [
+        "it has 132 words; the limit is 130"
+       ],
+       "input": 19260,
+       "output": 1050,
+       "cost": 0.00245
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 1,
+       "problems": [],
+       "input": 18892,
+       "output": 255,
+       "cost": 0.04033
+      }
+     ],
+     "cost": 0.04547
+    }
+   ],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/48223867319"
+  },
+  {
+   "at": "2026-12-09T03:52:26Z",
+   "task": "rebuild",
+   "spec": "a586261",
+   "spec_date": "2026-12-09",
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/48223867319"
+  },
+  {
    "at": "2026-12-08T06:47:07Z",
    "task": "open-requests",
    "model": "claude-haiku-5-5",

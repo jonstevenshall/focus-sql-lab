@@ -1,6 +1,6 @@
 {
  "about": "What the draft of the next FOCUS version has changed since the release, and the open pull requests for it. Built by tools/next_version.py.",
- "checked_at": "2026-12-08T06:11:55Z",
+ "checked_at": "2026-12-09T03:51:56Z",
  "release": "1.5",
  "draft": {
   "version": "1.6",
@@ -18,7 +18,7 @@
  "milestone": {
   "title": "v1.6",
   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/milestone/8",
-  "open": 87,
+  "open": 88,
   "closed": 15,
   "due": "2027-03-25"
  },
