@@ -1,7 +1,404 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-12-08T06:31:06Z",
+ "generated_at": "2026-12-09T04:14:01Z",
  "days": [
+  {
+   "id": "2026-12-09",
+   "from": "2026-12-08T06:31:06Z",
+   "to": "2026-12-09T04:14:01Z",
+   "counts": {
+    "items": 96,
+    "threads": 18,
+    "people": 6,
+    "opened": 4,
+    "merged": 1,
+    "closed": 2
+   },
+   "threads": [
+    {
+     "n": 2826,
+     "kind": "pr",
+     "title": "Period and Update Date Filtering for DatasetConfiguration",
+     "state": "open",
+     "items": 47,
+     "comments": 47,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert",
+      "flanakin"
+     ],
+     "objects": [
+      "attribute:DatasetConfiguration",
+      "column:SkuPrice.SkuPriceLastUpdated",
+      "dataset:SkuPrice",
+      "column:SkuPrice.SkuPriceEffectiveStart",
+      "dataset:CostAndUsage",
+      "column:SkuPrice.SkuPriceEffectiveEnd"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2848,
+     "kind": "pr",
+     "title": "AI #2847: Restructure the Editorial Guidelines and align the AGENTS.md grouping",
+     "state": "open",
+     "items": 19,
+     "comments": 19,
+     "statuses": 0,
+     "people": [
+      "ijurica",
+      "jpradocueva"
+     ],
+     "objects": [
+      "column:CostAndUsage.ChargeCategory",
+      "column:CostAndUsage.BilledCost",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.CommitmentDiscountId",
+      "column:SkuPrice.ContractId",
+      "column:CostAndUsage.SkuPriceDetails"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2843,
+     "kind": "pr",
+     "title": "FR #2782: Define the preview lifecycle for whole datasets",
+     "state": "open",
+     "items": 13,
+     "comments": 13,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "column:CostAndUsage.ChargeCategory",
+      "dataset:BillingPeriod",
+      "dataset:CostAndUsage"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2871,
+     "kind": "pr",
+     "title": "FR #2521: Add context-window pricing properties to SKU Price Details",
+     "state": "open",
+     "items": 6,
+     "comments": 6,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert",
+      "ijurica",
+      "jerrysr99"
+     ],
+     "objects": [
+      "column:CostAndUsage.SkuPriceDetails",
+      "dataset:SkuPrice",
+      "column:CostAndUsage.SkuId",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.SkuPriceId",
+      "column:CostAndUsage.SkuMeter"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2921,
+     "kind": "pr",
+     "title": "Sync main into working_draft (no content changes)",
+     "state": "merged",
+     "items": 3,
+     "comments": 2,
+     "statuses": 2,
+     "people": [
+      "Matt-Cowsert",
+      "mike-finopsorg"
+     ],
+     "objects": [],
+     "change": "merged",
+     "opened": true
+    },
+    {
+     "n": 2898,
+     "kind": "issue",
+     "title": "[AI] Publish the FOCUS 1.5 Data Model spreadsheet",
+     "state": "completed",
+     "items": 1,
+     "comments": 1,
+     "statuses": 1,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "dataset:BillingPeriod",
+      "dataset:CostAndUsage",
+      "attribute:UnitFormat",
+      "column:CostAndUsage.RequesterDetails",
+      "dataset:ContractCommitment"
+     ],
+     "change": "closed as completed",
+     "opened": false
+    },
+    {
+     "n": 2887,
+     "kind": "issue",
+     "title": "[AI] Clarify relationship between BillingAccountId and ContractId",
+     "state": "completed",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "column:SkuPrice.ContractId",
+      "dataset:ContractCommitment",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.ContractApplied",
+      "column:CostAndUsage.BillingAccountId"
+     ],
+     "change": "closed as completed",
+     "opened": false
+    },
+    {
+     "n": 2922,
+     "kind": "issue",
+     "title": "[AI] Create the FOCUS 1.6 Data Model spreadsheet",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 1,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "dataset:BillingPeriod",
+      "dataset:InvoiceDetail",
+      "column:InvoiceDetail.PaymentCurrency",
+      "attribute:CurrencyFormat",
+      "column:CostAndUsage.BillingCurrency"
+     ],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2920,
+     "kind": "issue",
+     "title": "[AI] Add a guideline on Cost and Usage requirements that reference other datasets",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 1,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "dataset:CostAndUsage",
+      "dataset:SkuPrice"
+     ],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2919,
+     "kind": "pr",
+     "title": "AI #2715, AI #2703: Align column file consistency",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 1,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "column:ContractCommitment.ContractCommitmentApplicability",
+      "column:CostAndUsage.AllocatedMethodDetails",
+      "column:CostAndUsage.CommitmentProgramEligibilityDetails",
+      "column:CostAndUsage.ContractApplied",
+      "column:CostAndUsage.RequesterDetails",
+      "column:SkuPrice.ChargeCategory"
+     ],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2907,
+     "kind": "pr",
+     "title": "AI #2860: Add semantic tags and the entity registry to the specification build",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "jpradocueva"
+     ],
+     "objects": [
+      "column:CostAndUsage.BilledCost"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2828,
+     "kind": "pr",
+     "title": "AI #2415: Simplify scoped detail to user-defined column rules",
+     "state": "draft",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "attribute:DatasetConfiguration"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2776,
+     "kind": "pr",
+     "title": "Label Version Introduced with GA",
+     "state": "draft",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "attribute:CorrectionHandling",
+      "attribute:CurrencyFormat",
+      "attribute:CustomColumnHandling",
+      "attribute:DataGeneratorCalculatedSplitCostAllocationHandling",
+      "attribute:DatasetCompleteness",
+      "attribute:DatasetConfiguration"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2918,
+     "kind": "issue",
+     "title": "[AI] Prepare Contract sample data",
+     "state": "open",
+     "items": 0,
+     "comments": 0,
+     "statuses": 2,
+     "people": [],
+     "objects": [
+      "column:SkuPrice.ContractId",
+      "dataset:CostAndUsage",
+      "dataset:ContractCommitment",
+      "column:CostAndUsage.BillingAccountId",
+      "column:ContractCommitment.ContractPeriodStart"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2917,
+     "kind": "issue",
+     "title": "[AI] Create a Contract dataset",
+     "state": "open",
+     "items": 0,
+     "comments": 0,
+     "statuses": 2,
+     "people": [],
+     "objects": [
+      "dataset:ContractCommitment",
+      "column:SkuPrice.ContractId",
+      "column:ContractCommitment.ContractPeriodStart"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2916,
+     "kind": "issue",
+     "title": "[AI] Define contract and add ContractId to Cost and Usage",
+     "state": "open",
+     "items": 0,
+     "comments": 0,
+     "statuses": 2,
+     "people": [],
+     "objects": [
+      "dataset:CostAndUsage",
+      "column:SkuPrice.ContractId",
+      "dataset:SkuPrice",
+      "dataset:ContractCommitment"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2910,
+     "kind": "issue",
+     "title": "[AI] Set the merge date and open-PR plan for the repository naming changes (#2787)",
+     "state": "open",
+     "items": 0,
+     "comments": 0,
+     "statuses": 1,
+     "people": [],
+     "objects": [],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2888,
+     "kind": "issue",
+     "title": "[AI] Finalize where SKU properties live for SKU Price general availability",
+     "state": "open",
+     "items": 0,
+     "comments": 0,
+     "statuses": 1,
+     "people": [],
+     "objects": [
+      "dataset:SkuPrice",
+      "column:CostAndUsage.SkuPriceDetails",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.SkuPriceId",
+      "column:CostAndUsage.SkuId",
+      "column:CostAndUsage.SkuMeter"
+     ],
+     "change": null,
+     "opened": false
+    }
+   ],
+   "cost": 0.01202,
+   "runs": 1,
+   "text": "#2921 (Sync main into working_draft (no content changes)) was merged after Matt-Cowsert approved it. mike-finopsorg merged it locally because linear-history protection blocked the button, and an admin pushed it. #2898 (Publish the FOCUS 1.5 Data Model spreadsheet) was closed as completed on 9 December. #2887 (Clarify relationship between BillingAccountId and ContractId) was closed as completed by flanakin, with its follow-ups #2916 (Define contract and add ContractId to Cost and Usage), #2917 (Create a Contract dataset) and #2918 (Prepare Contract sample data) now open under Task Force TF-Core 2, due in January 2027.\n\nflanakin pushed a large batch of changes to #2826 (Period and Update Date Filtering for DatasetConfiguration), applying most of Matt-Cowsert's suggestions. Matt-Cowsert's review still asks for targeted changes to the SKU Price delivery rules, mainly because a scheduled changes-only delivery could be marked Overwrite and lose unchanged prices. flanakin also clarified on #2776 (Label Version Introduced with GA) that pre-1.0 content is labeled Preview, and told reviewers on #2828 (Simplify scoped detail to user-defined column rules) that its supporting text now matches the summing rule, with no normative change.\n\nijurica committed part of an exemption list on #2848 (Restructure the Editorial Guidelines and align the AGENTS.md grouping) and asked whether it works; jpradocueva has not answered yet. Matt-Cowsert resolved most threads on #2843 (Define the preview lifecycle for whole datasets), and TF-1 agreed on 8 December that its wording was in good shape. On #2871 (Add context-window pricing properties to SKU Price Details), TF1 agreed to rename the property TokenContextWindow and drop its two inclusion rules. The revision waits on Task Force 2's discussion of #2888 (Finalize where SKU properties live for SKU Price general availability), whose due date flanakin moved to 16 December.\n\njpradocueva asked on #2907 (Add semantic tags and the entity registry to the specification build) for the resolver's linking gaps to be recorded in the README, and no reply from finops-DaveMoreau is visible yet. #2920 (Add a guideline on Cost and Usage requirements that reference other datasets) and #2922 (Create the FOCUS 1.6 Data Model spreadsheet) were both opened by Matt-Cowsert with no comments. flanakin opened #2919 (AI #2715, AI #2703: Align column file consistency) with no reviews yet, and Matt-Cowsert moved #2910 (Set the merge date and open-PR plan for the repository naming changes (#2787)) to 17 December.",
+   "written_by": "claude-haiku-5-5",
+   "titles": {
+    "2703": "[AI] Decide whether JSON columns keep the second link to their schema and apply it consistently",
+    "2715": "[AI] Align the casing of the Operating Model Conditions label in Content Constraints tables during the 1.5 consistency review",
+    "2776": "Label Version Introduced with GA",
+    "2787": "AI #1868: Apply repository naming conventions",
+    "2826": "Period and Update Date Filtering for DatasetConfiguration",
+    "2828": "AI #2415: Simplify scoped detail to user-defined column rules",
+    "2843": "FR #2782: Define the preview lifecycle for whole datasets",
+    "2848": "AI #2847: Restructure the Editorial Guidelines and align the AGENTS.md grouping",
+    "2871": "FR #2521: Add context-window pricing properties to SKU Price Details",
+    "2887": "[AI] Clarify relationship between BillingAccountId and ContractId",
+    "2888": "[AI] Finalize where SKU properties live for SKU Price general availability",
+    "2898": "[AI] Publish the FOCUS 1.5 Data Model spreadsheet",
+    "2907": "AI #2860: Add semantic tags and the entity registry to the specification build",
+    "2910": "[AI] Set the merge date and open-PR plan for the repository naming changes (#2787)",
+    "2916": "[AI] Define contract and add ContractId to Cost and Usage",
+    "2917": "[AI] Create a Contract dataset",
+    "2918": "[AI] Prepare Contract sample data",
+    "2919": "AI #2715, AI #2703: Align column file consistency",
+    "2920": "[AI] Add a guideline on Cost and Usage requirements that reference other datasets",
+    "2921": "Sync main into working_draft (no content changes)",
+    "2922": "[AI] Create the FOCUS 1.6 Data Model spreadsheet"
+   }
+  },
   {
    "id": "2026-12-08",
    "from": "2026-12-07T01:23:42Z",
@@ -70,11 +467,11 @@
       "jpradocueva"
      ],
      "objects": [
+      "column:CostAndUsage.ChargeCategory",
       "column:CostAndUsage.BilledCost",
       "dataset:CostAndUsage",
       "column:CostAndUsage.CommitmentDiscountId",
       "column:SkuPrice.ContractId",
-      "column:CostAndUsage.ChargeCategory",
       "column:CostAndUsage.SkuPriceDetails"
      ],
      "change": null,
@@ -196,9 +593,9 @@
      "objects": [
       "dataset:SkuPrice",
       "column:CostAndUsage.SkuPriceDetails",
-      "dataset:CostAndUsage",
       "column:CostAndUsage.SkuPriceId",
       "column:CostAndUsage.PricingUnit",
+      "dataset:CostAndUsage",
       "column:SkuPrice.QuantityTierMinimum"
      ],
      "change": null,
@@ -370,7 +767,9 @@
      "people": [
       "jpradocueva"
      ],
-     "objects": [],
+     "objects": [
+      "column:CostAndUsage.BilledCost"
+     ],
      "change": null,
      "opened": false
     },
@@ -502,10 +901,37 @@
      "opened": false
     }
    ],
-   "cost": 0.13551,
-   "runs": 1,
-   "text": null,
-   "failed": true
+   "background": "earlier items",
+   "cost": 0.14569,
+   "runs": 2,
+   "text": "#2901 (Open a feature request to improve the structure of SkuPriceDetails) closed as completed after ijurica opened it as #2914 (Align the definition structure of Key-Value Format columns with JSON Object Format columns). On #2871 (Add context-window pricing properties to SKU Price Details), Matt-Cowsert's review raises an unnamed tier and conflicting Solora prices, though Matt-Cowsert agreed the footnote 4 change closes one thread. thecloudman answered jerrysr99's questions. In #2873 (Add ProcessingTier as a SkuPriceDetails property), thecloudman proposed separate SKUs for request-chosen tiers and asked Task Force 2 to settle this on 9 December. Matt-Cowsert posted the 1 December status update on #2521 (Distinguish AI model costs by context window size), and ijurica said its structure question is tracked in #2914.\n\nflanakin opened #2916 (Define contract and add ContractId to Cost and Usage), #2917 (Create a Contract dataset) and #2918 (Prepare Contract sample data) on 8 December, recording TF2's 2 December agreement. A TF2 member accepted the Contract PR and will drive #2917, flanakin reported on #2887 (Clarify relationship between BillingAccountId and ContractId). ijurica moved #2890 (Finalize columns needed for a SKU Price primary key) to In Progress, due 16 December.\n\njpradocueva suggested several editorial fixes in #2848 (Restructure the Editorial Guidelines and align the AGENTS.md grouping) and asked finops-DaveMoreau in #2907 (Add semantic tags and the entity registry to the specification build) to list five resolver behaviours in the README. #2886 (AI 2847 reply to Irena's editorial proposal) was closed without merging on 8 December, its changes now in #2848. ijurica flagged that row 3 of the draft #2864 (Add 1.5 errata) combines two requirements, and opened #2912 (Remove \"MAY NOT\" requirement from AllocatedResourceId (spec and requirements model)) and #2913 (Correct Function classification of several requirements model rules). kk09v suggested rewording the MAY NOT bullet rather than deleting it. ijurica also suggested a dependency change in #2900 (Remove dependency loop from 1.5 Requirements Model).\n\nMatt-Cowsert reported three problems in #2911 (1.5 example SQL: range end tests, unnamed SUM columns, and AllocatedRatio precision), and jonstevenshall noted that ten decimal places still leave a three-way split short of 1. Matt-Cowsert also counted 24 example queries without currency scope in #2409 (Make currency scope explicit in SQL examples (document the single-currency assumption or group by BillingCurrency)). thecloudman opposed a new column in #2721 (Enable identifying pricing currency type from FOCUS data). flanakin opened a rename-only PR, #2915 (Apply repository naming conventions to conflict-free folders), while Matt-Cowsert proposed merging #2787 (Apply repository naming conventions) by 18 December in #2910 (Set the merge date and open-PR plan for the repository naming changes (#2787)). qquigley reported that #2787's naming link is broken. #2826 (Period and Update Date Filtering for DatasetConfiguration) has qquigley's question about future-dated prices.",
+   "written_by": "claude-haiku-5-5",
+   "titles": {
+    "2409": "[Feedback] Make currency scope explicit in SQL examples (document the single-currency assumption or group by BillingCurrency)",
+    "2521": "[FR] Distinguish AI model costs by context window size",
+    "2721": "[FR] Enable identifying pricing currency type from FOCUS data",
+    "2787": "AI #1868: Apply repository naming conventions",
+    "2826": "Period and Update Date Filtering for DatasetConfiguration",
+    "2848": "AI #2847: Restructure the Editorial Guidelines and align the AGENTS.md grouping",
+    "2864": "AI #2849: Add 1.5 errata",
+    "2871": "FR #2521: Add context-window pricing properties to SKU Price Details",
+    "2873": "FR #2437: Add ProcessingTier as a SkuPriceDetails property",
+    "2886": "AI 2847 reply to Irena's editorial proposal",
+    "2887": "[AI] Clarify relationship between BillingAccountId and ContractId",
+    "2890": "[AI] Finalize columns needed for a SKU Price primary key",
+    "2900": "AI #2460: Remove dependency loop from 1.5 Requirements Model",
+    "2901": "[AI] Open a feature request to improve the structure of SkuPriceDetails",
+    "2907": "AI #2860: Add semantic tags and the entity registry to the specification build",
+    "2910": "[AI] Set the merge date and open-PR plan for the repository naming changes (#2787)",
+    "2911": "[Feedback] 1.5 example SQL: range end tests, unnamed SUM columns, and AllocatedRatio precision",
+    "2912": "[Feedback] Remove \"MAY NOT\" requirement from AllocatedResourceId (spec and requirements model)",
+    "2913": "[Feedback] Correct Function classification of several requirements model rules",
+    "2914": "[FR] Align the definition structure of Key-Value Format columns with JSON Object Format columns",
+    "2915": "AI #1868: Apply repository naming conventions to conflict-free folders",
+    "2916": "[AI] Define contract and add ContractId to Cost and Usage",
+    "2917": "[AI] Create a Contract dataset",
+    "2918": "[AI] Prepare Contract sample data"
+   }
   },
   {
    "id": "2026-12-07",

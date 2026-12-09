@@ -1,6 +1,205 @@
 {
  "runs": [
   {
+   "at": "2026-12-09T04:29:02Z",
+   "task": "open-requests",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "threads": 251,
+   "kept": 232,
+   "attempted": 19,
+   "first_pass": 17,
+   "escalated": 2,
+   "escalated_passed": 1,
+   "failed": 1,
+   "escalated_pct": 10.5,
+   "left": 1,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 48161,
+     "output": 54222,
+     "cost": 0.0319,
+     "price": [
+      0.1,
+      0.5
+     ]
+    },
+    "claude-sonnet-5-5": {
+     "input": 4704,
+     "output": 461,
+     "cost": 0.014,
+     "price": [
+      2.0,
+      10.0
+     ]
+    }
+   },
+   "cost": 0.0459,
+   "estimate": {
+    "input": 52237,
+    "output": 39550,
+    "cost": 0.0297
+   },
+   "escalations": [
+    {
+     "key": "2892",
+     "title": "[AI] Assess Storage Size of Alternative SKU Price Models",
+     "result": "failed",
+     "tries": [
+      {
+       "model": "claude-haiku-5-5",
+       "try": 1,
+       "problems": [
+        "it writes the username flanakin as Flanakin; write it exactly as shown"
+       ],
+       "input": 811,
+       "output": 2783,
+       "cost": 0.00147
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "try": 2,
+       "problems": [
+        "it writes the username flanakin as Flanakin; write it exactly as shown"
+       ],
+       "input": 1020,
+       "output": 146,
+       "cost": 0.00017
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 1,
+       "problems": [
+        "it has 91 words; the limit is 70"
+       ],
+       "input": 810,
+       "output": 172,
+       "cost": 0.00334
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 2,
+       "problems": [
+        "it has 75 words; the limit is 70"
+       ],
+       "input": 1036,
+       "output": 148,
+       "cost": 0.00355
+      }
+     ],
+     "cost": 0.00853
+    },
+    {
+     "key": "2899",
+     "title": "[AI] Publish the FOCUS 1.5 use cases and SQL queries to the FOCUS website",
+     "result": "passed",
+     "tries": [
+      {
+       "model": "claude-haiku-5-5",
+       "try": 1,
+       "problems": [
+        "write dates as 29 October 2026, or as a month and year"
+       ],
+       "input": 2859,
+       "output": 1358,
+       "cost": 0.00096
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "try": 2,
+       "problems": [
+        "write dates as 29 October 2026, or as a month and year"
+       ],
+       "input": 3054,
+       "output": 144,
+       "cost": 0.00038
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 1,
+       "problems": [],
+       "input": 2858,
+       "output": 141,
+       "cost": 0.00713
+      }
+     ],
+     "cost": 0.00847
+    }
+   ],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/48226871407"
+  },
+  {
+   "at": "2026-12-09T04:24:52Z",
+   "task": "daily",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "reviewer": "claude-haiku-5-5",
+   "days": 2,
+   "threads": 42,
+   "items": 150,
+   "attempted": 2,
+   "first_pass": 2,
+   "escalated": 0,
+   "escalated_passed": 0,
+   "failed": 0,
+   "escalated_pct": 0.0,
+   "best_drafts": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 91311,
+     "output": 26136,
+     "cost": 0.0222,
+     "price": [
+      0.1,
+      0.5
+     ]
+    }
+   },
+   "cost": 0.0222,
+   "estimate": {
+    "input": 115988,
+    "output": 8398,
+    "cost": 0.0369
+   },
+   "escalations": [],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/48226871407"
+  },
+  {
+   "at": "2026-12-09T04:23:08Z",
+   "task": "recent",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "threads": 56,
+   "kept": 41,
+   "attempted": 15,
+   "first_pass": 15,
+   "escalated": 0,
+   "escalated_passed": 0,
+   "failed": 0,
+   "escalated_pct": 0.0,
+   "partly": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 213261,
+     "output": 135790,
+     "cost": 0.0892,
+     "price": [
+      0.1,
+      0.5
+     ]
+    }
+   },
+   "cost": 0.0892,
+   "escalations": [],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/48226871407"
+  },
+  {
    "at": "2026-12-09T03:54:19Z",
    "task": "summaries",
    "model": "claude-haiku-5-5",
