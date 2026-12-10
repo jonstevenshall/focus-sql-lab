@@ -1,7 +1,228 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-12-09T04:14:01Z",
+ "generated_at": "2026-12-10T08:28:27Z",
  "days": [
+  {
+   "id": "2026-12-10",
+   "from": "2026-12-09T04:14:01Z",
+   "to": "2026-12-10T08:28:27Z",
+   "counts": {
+    "items": 14,
+    "threads": 10,
+    "people": 4,
+    "opened": 2,
+    "merged": 0,
+    "closed": 1
+   },
+   "threads": [
+    {
+     "n": 2871,
+     "kind": "pr",
+     "title": "FR #2521: Add context-window pricing properties to SKU Price Details",
+     "state": "open",
+     "items": 4,
+     "comments": 4,
+     "statuses": 0,
+     "people": [
+      "jerrysr99"
+     ],
+     "objects": [
+      "column:CostAndUsage.SkuPriceDetails",
+      "dataset:SkuPrice",
+      "column:CostAndUsage.SkuId",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.SkuPriceId",
+      "column:CostAndUsage.SkuMeter"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2826,
+     "kind": "pr",
+     "title": "Period and Update Date Filtering for DatasetConfiguration",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 0,
+     "people": [
+      "ijurica"
+     ],
+     "objects": [
+      "attribute:DatasetConfiguration",
+      "column:SkuPrice.SkuPriceLastUpdated",
+      "dataset:SkuPrice",
+      "column:SkuPrice.SkuPriceEffectiveStart",
+      "dataset:CostAndUsage",
+      "column:SkuPrice.SkuPriceEffectiveEnd"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2763,
+     "kind": "issue",
+     "title": "[AI] Add FOCUS 1.4 and 1.5 support to the hosted FOCUS Validator",
+     "state": "completed",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "mike-finopsorg"
+     ],
+     "objects": [
+      "dataset:CostAndUsage",
+      "dataset:ContractCommitment",
+      "dataset:InvoiceDetail",
+      "dataset:BillingPeriod"
+     ],
+     "change": "closed as completed",
+     "opened": false
+    },
+    {
+     "n": 2924,
+     "kind": "issue",
+     "title": "[Feedback] Exempt null values from the allowed-values requirement in four nullable columns",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "column:CostAndUsage.CommitmentDiscountCategory",
+      "column:CostAndUsage.CommitmentDiscountStatus",
+      "column:SkuPrice.PurchasePaymentModel",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.CommitmentDiscountId",
+      "dataset:SkuPrice"
+     ],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2923,
+     "kind": "issue",
+     "title": "[FR] Clarify the TimeSectorEnd requirement on the next time sector",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 1,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2878,
+     "kind": "issue",
+     "title": "[AI]  Work on a FOCUS Mapper and Mapping Template Library",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 1,
+     "people": [
+      "mike-finopsorg"
+     ],
+     "objects": [],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2864,
+     "kind": "pr",
+     "title": "AI #2849: Add 1.5 errata",
+     "state": "draft",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "column:CostAndUsage.CommitmentDiscountStatus",
+      "column:CostAndUsage.CommitmentDiscountCategory",
+      "column:CostAndUsage.ChargeCategory",
+      "column:SkuPrice.ContractId",
+      "column:CostAndUsage.ServiceName",
+      "column:CostAndUsage.ServiceSubcategory"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2837,
+     "kind": "issue",
+     "title": "[Feedback] Correct the Payment Currency, Contract ID, and Time Sector End requirements",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "column:SkuPrice.ContractId",
+      "column:InvoiceDetail.PaymentCurrency",
+      "attribute:CurrencyFormat",
+      "column:CostAndUsage.BillingCurrency",
+      "attribute:StringHandling"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2754,
+     "kind": "issue",
+     "title": "[AI] Promote various branches to complete 1.5 release and prepare for 1.6 release",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 1,
+     "people": [
+      "mike-finopsorg"
+     ],
+     "objects": [],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2693,
+     "kind": "issue",
+     "title": "[AI] Update RM Extraction in GitHub to move action to use a fixed SHA vs mutable TAG",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 1,
+     "people": [
+      "mike-finopsorg"
+     ],
+     "objects": [],
+     "change": null,
+     "opened": false
+    }
+   ],
+   "cost": 0.01141,
+   "runs": 1,
+   "text": "jerrysr99 accepted Matt-Cowsert's suggestions on #2871 (Add context-window pricing properties to SKU Price Details), adopting the TokenContextWindow name and 'context-window tier' wording with Matt-Cowsert as co-author. jerrysr99 also accepted moving Scenario A to solora-reasoning-max 1.0 with all-new SKU IDs, to be made in the revision commit after the Task Force 2 outcome on the ID scheme. jerrysr99 asked Matt-Cowsert who will bring the evidence on how the spec handles a missing value, which Matt-Cowsert had asked for at Task Force 1 on 8 December.\n\nOn #2826 (Period and Update Date Filtering for DatasetConfiguration), ijurica reported that Append under UpdatedSince conflicts with DeliveryHandling's no-deduplication rule. Only the stacked #2894 (Split Append delivery into Additive and Versioned Append) resolves that, so ijurica asked flanakin to fold it in or state the dependency. ijurica also asked whether the period options and partitions are part of SKU Price's delivery scope. The thread is waiting on flanakin's reply.\n\nMatt-Cowsert dropped the TimeSectorEnd row from #2864 (Add 1.5 errata) and from #2837 (Correct the Payment Currency, Contract ID, and Time Sector End requirements), since capitalizing 'must' would add a requirement. The other two rows of #2837 remain in #2864. The TimeSectorEnd question moved to #2923 (Clarify the TimeSectorEnd requirement on the next time sector), which Matt-Cowsert opened on 9 December with a proposed split into an exclusive-end rule and a contiguity rule. Matt-Cowsert also opened #2924 (Exempt null values from the allowed-values requirement in four nullable columns), proposing a 'when the column is not null' condition on four columns that must be null in some rows. It has no comments yet.\n\nOn #2878 (Work on a FOCUS Mapper and Mapping Template Library), mike-finopsorg said the mapper is in staging with bugs fixed and is waiting on Shared Services to move it to an official URL and production, with a staff illness delaying the follow-up. On #2754 (Promote various branches to complete 1.5 release and prepare for 1.6 release), mike-finopsorg agreed with Matt-Cowsert to hold the final working_draft_interim merge until the errata work is done, and put the ticket On Hold. On #2693 (Update RM Extraction in GitHub to move action to use a fixed SHA vs mutable TAG), mike-finopsorg argued that pinning now would add work in the 1.6 cycle for very low risk, and moved the due date to 31 March 2027. mike-finopsorg also closed #2763 (Add FOCUS 1.4 and 1.5 support to the hosted FOCUS Validator) as completed, after package release 2.3.0 shipped with 1.4.0.1 support and full 1.5 support was left to the FOCUS errata.",
+   "written_by": "claude-haiku-5-5",
+   "titles": {
+    "2693": "[AI] Update RM Extraction in GitHub to move action to use a fixed SHA vs mutable TAG",
+    "2754": "[AI] Promote various branches to complete 1.5 release and prepare for 1.6 release",
+    "2763": "[AI] Add FOCUS 1.4 and 1.5 support to the hosted FOCUS Validator",
+    "2826": "Period and Update Date Filtering for DatasetConfiguration",
+    "2837": "[Feedback] Correct the Payment Currency, Contract ID, and Time Sector End requirements",
+    "2864": "AI #2849: Add 1.5 errata",
+    "2871": "FR #2521: Add context-window pricing properties to SKU Price Details",
+    "2878": "[AI]  Work on a FOCUS Mapper and Mapping Template Library",
+    "2894": "Split Append delivery into Additive and Versioned Append",
+    "2923": "[FR] Clarify the TimeSectorEnd requirement on the next time sector",
+    "2924": "[Feedback] Exempt null values from the allowed-values requirement in four nullable columns"
+   }
+  },
   {
    "id": "2026-12-09",
    "from": "2026-12-08T06:31:06Z",

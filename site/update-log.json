@@ -1,6 +1,173 @@
 {
  "runs": [
   {
+   "at": "2026-12-10T08:37:50Z",
+   "task": "open-requests",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "threads": 251,
+   "kept": 249,
+   "attempted": 2,
+   "first_pass": 2,
+   "escalated": 0,
+   "escalated_passed": 0,
+   "failed": 0,
+   "escalated_pct": 0.0,
+   "left": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 5999,
+     "output": 5717,
+     "cost": 0.0035,
+     "price": [
+      0.1,
+      0.5
+     ]
+    }
+   },
+   "cost": 0.0035,
+   "estimate": {
+    "input": 7612,
+    "output": 4165,
+    "cost": 0.0035
+   },
+   "escalations": [],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/48504897604"
+  },
+  {
+   "at": "2026-12-10T08:36:54Z",
+   "task": "daily",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "reviewer": "claude-haiku-5-5",
+   "days": 1,
+   "threads": 10,
+   "items": 14,
+   "attempted": 1,
+   "first_pass": 1,
+   "escalated": 0,
+   "escalated_passed": 0,
+   "failed": 0,
+   "escalated_pct": 0.0,
+   "best_drafts": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 40380,
+     "output": 14735,
+     "cost": 0.0114,
+     "price": [
+      0.1,
+      0.5
+     ]
+    }
+   },
+   "cost": 0.0114,
+   "estimate": {
+    "input": 25608,
+    "output": 4198,
+    "cost": 0.0095
+   },
+   "escalations": [],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/48504897604"
+  },
+  {
+   "at": "2026-12-10T08:35:55Z",
+   "task": "recent",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "threads": 62,
+   "kept": 48,
+   "attempted": 14,
+   "first_pass": 13,
+   "escalated": 1,
+   "escalated_passed": 1,
+   "failed": 0,
+   "escalated_pct": 7.1,
+   "partly": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 118210,
+     "output": 92909,
+     "cost": 0.0583,
+     "price": [
+      0.1,
+      0.5
+     ]
+    },
+    "claude-sonnet-5-5": {
+     "input": 42114,
+     "output": 6294,
+     "cost": 0.1472,
+     "price": [
+      2.0,
+      10.0
+     ]
+    }
+   },
+   "cost": 0.2054,
+   "escalations": [
+    {
+     "key": "2871",
+     "title": "FR #2521: Add context-window pricing properties to SKU Price Details",
+     "result": "passed",
+     "tries": [
+      {
+       "model": "claude-haiku-5-5",
+       "try": 1,
+       "problems": [
+        "the reply stopped early (max_tokens)"
+       ],
+       "input": 19433,
+       "output": 16000,
+       "cost": 0.00994
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "try": 2,
+       "problems": [
+        "gist i4769954726: it has 32 words; the limit is 30",
+        "gist i4831419656: it has 31 words; the limit is 30",
+        "gist i4831419723: it has 31 words; the limit is 30"
+       ],
+       "input": 20247,
+       "output": 11813,
+       "cost": 0.00793
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 1,
+       "problems": [
+        "gist i4756867942: it has 33 words; the limit is 30",
+        "gist i4831419656: it has 33 words; the limit is 30",
+        "gist c7497413176: it has 31 words; the limit is 30"
+       ],
+       "input": 19432,
+       "output": 3152,
+       "cost": 0.07038
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 2,
+       "problems": [
+        "gist i4756867942: it has 32 words; the limit is 30"
+       ],
+       "input": 22682,
+       "output": 3142,
+       "cost": 0.07678
+      }
+     ],
+     "cost": 0.16503
+    }
+   ],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/48504897604"
+  },
+  {
    "at": "2026-12-10T07:49:18Z",
    "task": "summaries",
    "model": "claude-haiku-5-5",
