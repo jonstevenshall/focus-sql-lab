@@ -1,5 +1,5 @@
 {
- "about": "Written by an AI model for this lab, from the GitHub issues and pull requests listed with each note. This is the lab's reading of those discussions, not FOCUS text: check a thread before quoting it. Covers the 11 columns the Data model draws as join keys.",
+ "about": "Written by an AI model for this lab, from the GitHub issues and pull requests listed with each note, and updated each day when they have new comments. This is the lab's reading of those discussions, not FOCUS text: check a thread before quoting it. Covers the 11 columns the Data model draws as join keys.",
  "written": "2026-11-11",
  "columns": {
   "ServiceProviderName": {
@@ -27,7 +27,8 @@
     1139,
     1888,
     1955
-   ]
+   ],
+   "read_to": "2026-12-11T17:00:00Z"
   },
   "SkuPriceId": {
    "sections": [
@@ -53,7 +54,8 @@
     314,
     530,
     676
-   ]
+   ],
+   "read_to": "2026-12-11T17:00:00Z"
   },
   "ContractApplied": {
    "sections": [
@@ -81,7 +83,8 @@
     2007,
     2016,
     2017
-   ]
+   ],
+   "read_to": "2026-12-11T17:00:00Z"
   },
   "ContractCommitmentId": {
    "sections": [
@@ -107,7 +110,8 @@
     1334,
     1350,
     2017
-   ]
+   ],
+   "read_to": "2026-12-11T17:00:00Z"
   },
   "ContractId": {
    "sections": [
@@ -127,7 +131,8 @@
    "threads": [
     976,
     1350
-   ]
+   ],
+   "read_to": "2026-12-11T17:00:00Z"
   },
   "InvoiceIssuerName": {
    "sections": [
@@ -156,7 +161,8 @@
     2087,
     2182,
     1966
-   ]
+   ],
+   "read_to": "2026-12-11T17:00:00Z"
   },
   "InvoiceId": {
    "sections": [
@@ -185,7 +191,8 @@
     1321,
     1900,
     2100
-   ]
+   ],
+   "read_to": "2026-12-11T17:00:00Z"
   },
   "InvoiceDetailId": {
    "sections": [
@@ -207,7 +214,8 @@
     1785,
     1900,
     2100
-   ]
+   ],
+   "read_to": "2026-12-11T17:00:00Z"
   },
   "PaymentCurrencyInvoiceDetailId": {
    "sections": [
@@ -227,7 +235,8 @@
    "threads": [
     1500,
     1900
-   ]
+   ],
+   "read_to": "2026-12-11T17:00:00Z"
   },
   "ReferenceInvoiceId": {
    "sections": [
@@ -247,7 +256,8 @@
    "threads": [
     1500,
     1900
-   ]
+   ],
+   "read_to": "2026-12-11T17:00:00Z"
   },
   "BillingPeriodStart": {
    "sections": [
@@ -268,7 +278,8 @@
     398,
     1500,
     1900
-   ]
+   ],
+   "read_to": "2026-12-11T17:00:00Z"
   }
  }
 }

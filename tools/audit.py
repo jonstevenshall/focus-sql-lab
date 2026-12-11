@@ -26,7 +26,7 @@ import sys
 import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))  # python -I leaves the script's folder off the path
-from common import REPO, gh_all, is_bot  # noqa: E402
+from common import REPO, curated_units, thread_activity  # noqa: E402
 from versions import RELEASE  # noqa: E402
 
 RUN, SITE, ARGS = sys.argv[1], pathlib.Path(sys.argv[2]), sys.argv[3:]
@@ -313,50 +313,55 @@ if RUN == "daily":
         moved = [f"{count(len(x), 'thread')} {w}" for x, w in ((b - a, "added"), (a - b, "closed or no longer matched")) if x]
         return ("updated" if moved and result == "same" else result), " ".join([detail, *([", ".join(moved).capitalize() + "."] if moved else [])]), cost
 
-    # Comments by people, and threads closed or merged, since the oldest review date, by thread number.
-    groups = {
-        "notes": ("Notes on the join-key columns", {n for c in now("column-notes.json")["columns"].values() for n in c["threads"]}),
-        "evidence": ("Evidence", {n for e in now("evidence.json")["items"] for n in e.get("threads") or []}),
-        "ai-gaps": ("AI tokens: where it stops", {n for g in now("focus/ai-tokens.json")["gaps"] for n in g["threads"]}),
-    }
+    # The curated parts, which tools/curate.py reads new activity into earlier in the run: what it changed, and what
+    # is still unread (a thread with a comment or closure after the part was last read) or failed.
+    units, ev_from, _ = curated_units(SITE, LAB / "tools", BASIS)
     activity, asked, error = {}, [], None
     try:
-        since = min(BASIS[k] for k in groups) + "T00:00:00Z"
-        for path, key in (("issues/comments", "issue_url"), ("pulls/comments", "pull_request_url")):
-            for c in gh_all(path, since=since):
-                if not is_bot(c["user"]):
-                    n = int(c[key].split("/")[-1])
-                    activity[n] = max(activity.get(n, ""), c["created_at"])
-        for i in gh_all("issues", state="all", since=since):
-            activity[i["number"]] = max(activity.get(i["number"], ""), i["closed_at"] or "")
-            if i["created_at"][:10] > BASIS["evidence"] and i["title"].startswith(("[FR]", "[Feedback]")):
-                asked.append(i["number"])
+        activity, asked = thread_activity(min([u["read_to"] for u in units] + [ev_from]))
     except Exception as e:
         error = e
+    curate = [r for r in new_runs if r["task"] == "curate"]
 
-    def threads_check(id_, threads):
+    def curated_check(part):
         def f():
             if error:
                 raise error
-            seen[id_] = when.date().isoformat()
-            d = datetime.date.fromisoformat(BASIS[id_])
-            since = f"{d.day} {d:%B}" + (f" {d.year}" if d.year != when.year else "")
-            new = sorted((n for n in threads if activity.get(n, "")[:10] > BASIS[id_]), reverse=True)
+            seen[part] = when.date().isoformat()
+            mine = [u for u in units if u["part"] == part]
+            did = {k: [x for r in curate for x in r["parts"].get(part, {}).get(k, [])] for k in ("read", "changed", "added", "failed")}
+            tried = {f["part"] for f in did["failed"]}  # reported below with why, so not again as unread
+            unread = {n for u in mine if u["label"] not in tried for n in u["threads"] if activity.get(n, "") > u["read_to"]}
+            if part == "evidence":
+                watched = {u["threads"][0] for u in mine}
+                unread |= {n for n, at in asked if at > ev_from and n not in watched and f"#{n}" not in tried}
+            unread = sorted(unread, reverse=True)
+            cost = sum(r["parts"].get(part, {}).get("cost", 0) for r in curate)
+            nums = lambda ns: some((f"#{n}" for n in ns), 8)  # noqa: E731
             told = []
-            if new:
-                told.append(f"{len(new)} of the {len(threads)} threads it cites {'has' if len(new) == 1 else 'have'} had comments or "
-                            f"closed since {since}, so its text may be out of date: {some((f'#{n}' for n in new), 8)}.")
-            if id_ == "evidence" and asked:
-                what = "feature request or feedback issue" if len(asked) == 1 else "feature requests and feedback issues"
-                told.append(f"{len(asked)} {what} opened since {since} {'hasn' if len(asked) == 1 else 'haven'}'t been read for new "
-                            f"evidence: {some((f'#{n}' for n in sorted(asked, reverse=True)), 8)}.")
+            if OUTCOMES.get("curate") == "failure":
+                told.append("The step that reads new activity stopped with an error; see the GitHub run.")
+            if did["read"]:
+                what = "the new issues and comments" if part == "evidence" else "the new comments"
+                done = [f"updated {some(did['changed'])}"] * bool(did["changed"]) + [f"added {count(len(did['added']), 'item')}"] * bool(did["added"])
+                told.append(f"Read {what} on {nums(did['read'])}: " + (" and ".join(done) if done else "nothing to change") + ".")
+            verb = "Couldn't add evidence from" if part == "evidence" else "Couldn't update"
+            if checks := [f["part"] for f in did["failed"] if f["why"] == "checks"]:
+                told.append(f"{verb} {some(checks)}: what was written failed the checks on both models, so "
+                            + ("nothing was added" if part == "evidence" else "the text is as it was") + " and the next run tries again.")
+            if errors := [f["part"] for f in did["failed"] if f["why"] == "error"]:
+                told.append(f"{verb} {some(errors)}: the call to the model failed, and the next run tries again.")
+            if unread:
+                told.append(f"Not read yet: {nums(unread)}.")
             if told:
-                return "flag", " ".join(told)
-            return "same", f"None of the {count(len(threads), 'thread')} it cites has had comments or closed since {since}."
+                return ("flag" if unread or did["failed"] or OUTCOMES.get("curate") == "failure"
+                        else "updated" if did["changed"] or did["added"] else "same"), " ".join(told), cost
+            last = datetime.date.fromisoformat(max(u["read_to"] for u in mine)[:10])
+            return "same", f"None of the {count(len({n for u in mine for n in u['threads']}), 'thread')} it cites has had comments or closed since it was last read on {last.day} {last:%B}.", cost
         return f
 
-    for id_, (name, threads) in groups.items():
-        check(id_, name)(threads_check(id_, threads))
+    for part, name in (("notes", "Notes on the join-key columns"), ("evidence", "Evidence"), ("ai-gaps", "AI tokens: where it stops")):
+        check(part, name)(curated_check(part))
 
 if ACCEPT:
     unknown = [a for a in ACCEPT if a not in seen]

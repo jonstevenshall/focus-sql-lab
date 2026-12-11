@@ -1,6 +1,6 @@
-"""Shared by summarise.py, recent.py and open_requests.py: the models they can use, the checks every AI-written text
+"""Shared by summarise.py, recent.py, open_requests.py, curate.py and audit.py: the models they can use, the checks every AI-written text
 must pass, writing a text with one retry and a fallback model, the summary brief for a whole thread, the parts of the
-data model by file and by name, and reading FOCUS_Spec from GitHub's REST and GraphQL APIs (GH_TOKEN)."""
+data model by file and by name, the curated parts and when each was last read, and reading FOCUS_Spec from GitHub's REST and GraphQL APIs (GH_TOKEN)."""
 import datetime
 import json
 import os
@@ -183,6 +183,57 @@ def cut(s, n=3000):
 
 def is_bot(user):
     return (user or {}).get("type") == "Bot" or (user or {}).get("login", "").endswith("[bot]")
+
+
+# ---- the curated parts: texts the lab wrote from GitHub threads, which tools/curate.py keeps up to date -------------
+ASKED = ("[FR]", "[Feedback]")  # the title prefixes of feature requests and feedback issues
+
+
+def curated_units(site, tools, basis):
+    """Each text the curated parts were written from, with the threads it cites and when it was last read against
+    GitHub (read_to, an ISO time): a gap in the AI tokens tab (tools/ai-gaps.json), a column's notes
+    (column-notes.json), and each thread Evidence cites or has read (evidence.json), so a request that gave no item
+    is read again when it gets comments. A part accepted by hand in
+    tools/audit-basis.json counts as read to the start of that day. Also returns when Evidence started reading new
+    feature requests and feedback issues, and which it has read (number -> read_to)."""
+    floor = lambda part: basis[part] + "T00:00:00Z"  # noqa: E731
+    gaps = json.loads((tools / "ai-gaps.json").read_text())["gaps"]
+    notes = json.loads((site / "column-notes.json").read_text())["columns"]
+    ev = json.loads((site / "evidence.json").read_text())
+    ev_from, ev_read = max(ev["read"]["from"], floor("evidence")), ev["read"]["threads"]
+    units = [{"part": "ai-gaps", "key": f"gap:{g['id']}", "label": f"\u201c{g['title']}\u201d", "threads": g["threads"],
+              "read_to": max(g.get("read_to", ""), floor("ai-gaps"))} for g in gaps if g["threads"]]
+    units += [{"part": "notes", "key": f"notes:{c}", "label": f"the {c} notes", "threads": v["threads"],
+               "read_to": max(v.get("read_to", ""), floor("notes"))} for c, v in notes.items()]
+    units += [{"part": "evidence", "key": f"evidence:{n}", "label": f"#{n}", "threads": [n],
+               "read_to": max(ev_read.get(str(n), ev_from), floor("evidence"))}
+              for n in sorted({n for i in ev["items"] for n in i.get("threads") or []} | {int(n) for n in ev_read})]
+    return units, ev_from, ev_read
+
+
+def thread_activity(since):
+    """After this time (ISO): by thread number, when a person last commented on it (a review comment included) or it
+    was closed; and the feature requests and feedback issues opened, as (number, opened at)."""
+    activity, asked = {}, []
+    for path, key in (("issues/comments", "issue_url"), ("pulls/comments", "pull_request_url")):
+        for c in gh_all(path, since=since):  # GitHub's since is by update time, so the creation time is checked too
+            if not is_bot(c["user"]) and c["created_at"] > since:
+                n = int(c[key].split("/")[-1])
+                activity[n] = max(activity.get(n, ""), c["created_at"])
+    for i in gh_all("issues", state="all", since=since):
+        if (i["closed_at"] or "") > since:
+            activity[i["number"]] = max(activity.get(i["number"], ""), i["closed_at"])
+        if i["created_at"] > since and "pull_request" not in i and i["title"].startswith(ASKED):
+            asked.append((i["number"], i["created_at"]))
+    return activity, asked
+
+
+def thread_record(i):
+    """A thread as the AI tokens tab lists it, from GitHub's issue record."""
+    pr = i.get("pull_request")
+    return {"n": i["number"], "title": i["title"], "url": i["html_url"], "kind": "pr" if pr else "issue",
+            "state": "merged" if pr and pr.get("merged_at") else i["state"], "reason": None if pr else i.get("state_reason"),
+            "opened": i["created_at"][:10], "closed": (i["closed_at"] or "")[:10] or None, "comments": i["comments"]}
 
 
 # ---- the parts of the data model, by file and by the words that name them -----------------------------------------

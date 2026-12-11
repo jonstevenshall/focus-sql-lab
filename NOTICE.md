@@ -17,7 +17,7 @@ Everything outside `site/focus/`:
   the FOCUS_Spec GitHub issues and pull requests each note lists. They paraphrase those discussions and name
   participants by their GitHub usernames.
 - `site/evidence.json`: evidence items curated by an AI model from FOCUS_Spec issues and the conversation
-  summaries; quotes are verbatim from the issue named, and organisations are named only as the issues name them.
+  summaries, and added to each day from new feature requests, feedback and comments; quotes are verbatim from the issue named, and organisations are named only as the issues name them.
 - `site/object-summaries.json`: plain-language summaries of the specification's dataset, column, attribute, appendix, metadata and schema pages,
   written by an AI model from each page at `working_draft` @ `e9cdcc7`. They paraphrase the specification.
 - `site/thread-summaries.json`: summaries of the conversation in the FOCUS_Spec issues and pull requests shown in the

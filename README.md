@@ -128,14 +128,18 @@ Everything the lab made is labelled on the page:
   prose, which the page quotes. The history's selection rules (which pull requests changed a file, and calling one that
   changed more than 15 files "spec-wide") are the lab's; its summaries are excerpts the lab cut, not text it wrote.
 - **Debate notes:** [site/column-notes.json](site/column-notes.json) holds notes on the 11 join-key columns, written
-  by an AI model from the GitHub threads each note lists. They are the lab's reading of those discussions.
+  by an AI model from the GitHub threads each note lists, and updated by the daily run when those threads have new
+  comments (see Curated parts, daily). They are the lab's reading of those discussions.
 - **Quiz:** the questions, hints, notes and model answers in [tools/quiz.json](tools/quiz.json), written in DuckDB SQL.
   `extract_sql.py` tests every model answer and writes `site/quiz.json`.
 - **AI tokens view:** the explanations in the AI tokens tab, and which threads it lists under each gap, are the lab's.
-  They live in [tools/extract_ai.py](tools/extract_ai.py). Specification text in the view is quoted as published, and
-  the script stops if a quoted sentence is no longer in the specification.
+  They live in [tools/extract_ai.py](tools/extract_ai.py), except the texts under Where it stops, which are in
+  [tools/ai-gaps.json](tools/ai-gaps.json) so the daily run can update them when their threads have new comments.
+  Specification text in the view is quoted as published, and the script stops if a quoted sentence is no longer in the
+  specification.
 - **Evidence:** [site/evidence.json](site/evidence.json), shown in the Evidence tab: pain points, who asked, how the working
   group found out, use cases and trade-offs, curated by an AI model from the FOCUS_Spec issues and conversation summaries.
+  The daily run reads new feature requests, feedback issues and comments on the cited threads, and adds items from them.
   Quotes are verbatim.
 - **Plain-language summaries:** [site/object-summaries.json](site/object-summaries.json) summarises each dataset,
   column, attribute, appendix, metadata and schema page of the specification, written by an AI model from that page.
@@ -320,7 +324,8 @@ off) for two more tries, and skipped if it fails those too; each summary records
 (`written_by`). The checks can't tell whether a summary is accurate. The daily run of the workflow writes up to 40 a
 day with Claude Haiku 5.5 at high effort, using the `ANTHROPIC_API_KEY` repository secret. Started by hand, it writes
 them only when its "summaries" box is ticked, up to the "limit" given, and offers the same model and "only" choices.
-The debate notes and evidence are curated and aren't refreshed.
+The debate notes, the evidence and the AI tokens tab's Where it stops are kept up to date by a separate daily step,
+below.
 
 ### Recent discussion, daily
 
@@ -388,9 +393,10 @@ GH_TOKEN=... ANTHROPIC_API_KEY=... python -I tools/daily.py site --write --effor
 [tools/audit.py](tools/audit.py) runs at the end of both daily workflows and writes `site/audit.json`, which the update log
 shows: a line for every part of the lab, with what was updated, what was checked and unchanged, what failed, what it cost in
 AI calls, and what needs a person to look at. The last kind covers the parts that aren't changed automatically: the FOCUS
-version, the list of datasets, the joins, the versions of the sample data (and new proposals in FOCUS-Sample-Data), the
-join-key notes, the evidence and the AI tokens explanations. Each is compared with what was last reviewed
-(`tools/audit-basis.json`) and stays flagged until it is accepted. It makes no AI calls.
+version, the list of datasets, the joins and the versions of the sample data (and new proposals in FOCUS-Sample-Data).
+Each is compared with what was last reviewed (`tools/audit-basis.json`) and stays flagged until it is accepted. For the
+join-key notes, the evidence and the AI tokens texts under Where it stops, it reports what the curate step read and
+changed, and flags threads with new activity it hasn't read and parts it couldn't update. It makes no AI calls.
 
 ```
 GH_TOKEN=... python -I tools/audit.py refresh site <FOCUS_Spec clone> --accept sample-pr7,joins    # reviewed: stop flagging
@@ -433,10 +439,39 @@ GH_TOKEN=... ANTHROPIC_API_KEY=... python -I tools/open_requests.py site --write
 GH_TOKEN=... python -I tools/open_requests.py site --write --no-ai          # write it without calling the API
 ```
 
+### Curated parts, daily
+
+[tools/curate.py](tools/curate.py) keeps three parts that an AI model wrote from GitHub threads up to date, in the
+same daily workflow, after the open requests: the texts under Where it stops in the AI tokens tab
+([tools/ai-gaps.json](tools/ai-gaps.json), copied into `site/focus/ai-tokens.json`), the notes on the join-key columns
+(`site/column-notes.json`), and Evidence (`site/evidence.json`). Each records when it was last read against GitHub
+(`read_to`). A gap or a column's notes is due when a thread it cites has a new comment, review or closure since then;
+Evidence is due for each thread it cites or has read that has, and for each feature request or feedback issue opened
+since it started reading them (`read.from`).
+
+For a gap or a column's notes, one call gets the text as it stands, the threads it cites and the new activity on them
+(the latest 40,000 characters), and either leaves the text alone or returns it with only what the activity changes.
+For a thread Evidence reads, it gets the thread (all of a new issue; the new comments on one already cited) and the
+items already recorded from it, and returns new items or none. The checks: the usual ones (as for the summaries), no
+people named in the AI tokens texts or the evidence (the join-key notes name participants by GitHub
+username, as they always have, and never by real name), only thread numbers from the material, a section at most 60 words longer than it was (120
+words for a short one, and never over 320), and for evidence a quote of 3 to 15 words found word for word in the thread, organisations only as
+the thread names them, and at most three items. A changed text or new items are then fact-checked against the material
+by a second call. A reply that fails gets one retry naming what failed; a part that fails twice goes to Claude Sonnet
+5.5 for two more tries, and if it fails those too it keeps its text and isn't marked as read, so the next run tries
+again and the daily audit flags it. Evidence items get their data model parts from the names in the statement, quote
+and thread title, and their date from the comment or description the quote is in. At most 30 parts are read in a run.
+
+```bash
+GH_TOKEN=... python -I tools/curate.py site                       # dry run: what's due, and the estimated cost
+GH_TOKEN=... python -I tools/curate.py site --show                # also print the material for each part
+GH_TOKEN=... ANTHROPIC_API_KEY=... python -I tools/curate.py site --write --model claude-haiku-5-5 --effort high [--limit 30]
+```
+
 ### Update log
 
 Every rebuild (`summarise.py --stamp --data`) and every batch of AI-written text (`summarise.py --write`,
-`recent.py --write`, `daily.py --write`, `open_requests.py --write`) adds an entry to `site/update-log.json`: when it ran, the GitHub run, what it did, how many items
+`recent.py --write`, `daily.py --write`, `open_requests.py --write`, `curate.py --write`) adds an entry to `site/update-log.json`: when it ran, the GitHub run, what it did, how many items
 passed first time, how many (and what share) were escalated to the fallback model and how many of those passed, and the
 tokens and cost per model at list price, with the list prices used and how the run started (scheduled or by hand). Each
 entry's "Show the working" gives each model's tokens times its list price, the run total, the estimate made before the

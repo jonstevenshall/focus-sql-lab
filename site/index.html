@@ -896,7 +896,8 @@
   <div class="ev-head">
     <p>Where FOCUS changes came from: the problems people reported, who asked, how the working group found out, what
       people wanted to do with the data, and the trade-offs it weighed. Each note links to its GitHub threads and to the
-      columns and datasets it concerns.</p>
+      columns and datasets it concerns. Collected by an AI model from the FOCUS_Spec issues; the daily run reads new feature
+      requests, feedback and comments, and adds items from them.</p>
     <div class="ev-filters" id="ev-filters" role="group" aria-label="Kind of evidence"></div>
     <input id="ev-search" type="search" placeholder="Search the evidence" aria-label="Search the evidence">
     <div class="view-switch" data-for="evidence" role="group" aria-label="Show as"></div>
@@ -2418,7 +2419,8 @@ async function renderAi() {
   box.innerHTML = `
     <p class="ai-intro">How FOCUS 1.5 records charges for using AI models, which are often billed in tokens, and where the
       specification stops today. Quoted text is the specification's, as published. The rest is the lab's reading, linked to
-      the GitHub threads behind it. Thread statuses are GitHub's, checked ${escapeHtml(ai.checked)}.</p>
+      the GitHub threads behind it. When those threads have new comments, the daily run has an AI model update the texts
+      under Where it stops, and a second call checks each change. Thread statuses are GitHub's, checked ${escapeHtml(ai.checked)}.</p>
 
     <div class="detail" data-key="how"><h3>How a token charge is recorded</h3>
       <ul class="how">${ai.how.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul>
@@ -3104,7 +3106,7 @@ const MODEL_NAME = { 'claude-haiku-5-5': 'Claude Haiku 5.5', 'claude-sonnet-5-5'
 const modelName = (m) => MODEL_NAME[m] || m;
 const usd = (n) => `US$${(n || 0).toFixed(n && n < 0.1 ? 4 : 2)}`;
 const LOG_TASK = { rebuild: 'Rebuilt from the specification', summaries: 'Spec page and thread summaries', recent: 'Most recent updates', daily: 'Daily summary',
-  'open-requests': 'Open request summaries', workflows: 'Workflows tab' };
+  'open-requests': 'Open request summaries', workflows: 'Workflows tab', curate: 'Evidence, AI tokens and join-key notes' };
 
 function logEntry(r) {
   const when = new Date(r.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
@@ -3119,6 +3121,10 @@ function logEntry(r) {
       ? `${plural(r.days, 'day')}, covering ${plural(r.threads, 'thread')} and ${r.items} comments, reviews and new threads; ${
         r.attempted === 1 ? '1 summary' : `${r.attempted} summaries`} to write. Each that passed the checks was fact-checked by ${
         modelName(r.reviewer)}.`
+      : r.task === 'curate'
+      ? (() => { const ps = Object.values(r.parts || {}), n = (k) => ps.reduce((t, p) => t + (p[k] || []).length, 0);
+        return `${plural(r.attempted, 'part')} with new activity on GitHub to read${r.left ? `, ${r.left} left for the next run` : ''}: ${
+          plural(n('changed'), 'text')} updated and ${plural(n('added'), 'evidence item')} added. Each change was fact-checked by ${modelName(r.reviewer)}.`; })()
       : r.task === 'workflows'
       ? `${plural(r.attempted, 'row')} to write, for files that changed. Each that passed the checks was fact-checked by ${modelName(r.reviewer)}.`
       : r.task === 'recent'
@@ -3130,7 +3136,7 @@ function logEntry(r) {
     const first = `${modelName(r.model)}${r.effort ? ` (${r.effort} effort)` : ''} wrote ${r.first_pass} that passed the checks first time.`;
     const esc = r.fallback ? ` ${r.escalated} (${r.escalated_pct}%) went to ${modelName(r.fallback)}, which passed ${r.escalated_passed}.` : '';
     const best = r.best_drafts ? ` ${r.best_drafts} published as the best draft, though it failed the checks.` : '';
-    const left = r.failed ? ` ${r.failed} ${r.task === 'recent' ? 'kept a plain excerpt for some parts' : r.task === 'daily' ? 'not written' : 'skipped'}.` : '';
+    const left = r.failed ? ` ${r.failed} ${r.task === 'recent' ? 'kept a plain excerpt for some parts' : r.task === 'daily' ? 'not written' : r.task === 'curate' ? 'left as they were, to try again next run' : 'skipped'}.` : '';
     what = `${items} ${first}${esc}${best}${left} Cost ${usd(r.cost)}${byModel && Object.keys(r.spend).length > 1 ? ` (${byModel})` : ''} at list price.`;
   }
   // How the run started (common.log_run records it). Older entries don't say: until the refresh was scheduled, its
@@ -3743,7 +3749,9 @@ async function fillNote(colId, token) {
   box.innerHTML = `<h4>The debate behind it</h4>
     <div class="note-box">
     ${n.sections.map(([h, p]) => `<h5>${escapeHtml(h)}</h5><p>${linkRefs(p)}</p>`).join('')}
-    <p class="hint">Threads read: ${n.threads.map((t) => `<a href="${ISSUE_URL}${t}" target="_blank" rel="noopener">#${t}</a>`).join(', ')}</p></div>`;
+    <p class="hint">Written by an AI model from these threads, and updated when they have new comments${n.read_to
+      ? ` (last checked ${new Date(n.read_to).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })})` : ''}: ${
+      n.threads.map((t) => `<a href="${ISSUE_URL}${t}" target="_blank" rel="noopener">#${t}</a>`).join(', ')}</p></div>`;
 }
 
 // ---- Plain summaries, requirements and attributes ------------------------------------------------------------

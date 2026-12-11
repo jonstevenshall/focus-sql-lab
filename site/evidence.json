@@ -1,5 +1,9 @@
 {
- "about": "Evidence of how the FOCUS working group found, checked and weighed user needs, curated by an AI model from the FOCUS_Spec issues and the conversation summaries. Quotes are verbatim from the issue named.",
+ "about": "Evidence of how the FOCUS working group found, checked and weighed user needs, curated by an AI model from the FOCUS_Spec issues and the conversation summaries. New feature requests, feedback and comments are read each day, and items are added from them. Quotes are verbatim from the issue named.",
+ "read": {
+  "from": "2026-12-11T17:00:00Z",
+  "threads": {}
+ },
  "items": [
   {
    "id": "ev-2619-1",

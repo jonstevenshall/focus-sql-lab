@@ -1,8 +1,9 @@
 # Every morning, rebuild site/recent.json: the FOCUS_Spec issues and pull requests people discussed in the last two
 # weeks, with AI summaries of what is new; then site/daily.json: a few paragraphs on what happened since the last
 # update, fact-checked by a second call; then site/open-requests.json: the open issues and pull requests that concern
-# each dataset and column, with a summary of each thread (Claude Haiku 5.5 at high effort; it calls the Claude API,
-# which costs money). It can also be started by hand: Actions > Daily discussions > Run workflow.
+# each dataset and column, with a summary of each thread; then reads new feature requests, feedback and comments into
+# Evidence, the AI tokens tab's "Where it stops" and the join-key notes (Claude Haiku 5.5 at high effort; it calls the
+# Claude API, which costs money). It can also be started by hand: Actions > Daily discussions > Run workflow.
 name: Daily discussions
 
 on:
@@ -80,6 +81,18 @@ jobs:
           if [ -n "$LIMIT" ]; then args+=(--limit "$LIMIT"); fi
           python -I tools/open_requests.py site "${args[@]}"
 
+      # New activity on the threads Evidence, the AI tokens tab's "Where it stops" and the join-key notes cite, and new
+      # feature requests and feedback: Haiku updates the texts or adds evidence items, a second Haiku call checks each
+      # change, and Sonnet 5.5 is the fallback. A part that fails keeps its text and is read again next run; if the step
+      # fails, the rest is still published.
+      - name: Read new activity into the curated parts
+        id: curate
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python -I tools/curate.py site --write --model claude-haiku-5-5 --effort high
+
       - name: Keep the result (trial run)
         if: ${{ github.event_name == 'workflow_dispatch' && !inputs.publish }}
         uses: actions/upload-artifact@v4
@@ -89,6 +102,10 @@ jobs:
             site/recent.json
             site/daily.json
             site/open-requests.json
+            site/evidence.json
+            site/column-notes.json
+            site/focus/ai-tokens.json
+            tools/ai-gaps.json
             site/update-log.json
           retention-days: 7
 
@@ -114,7 +131,8 @@ jobs:
       - name: Commit and push, if anything changed
         if: ${{ github.event_name == 'schedule' || inputs.publish }}
         run: |
-          git add site/recent.json site/open-requests.json site/update-log.json $(ls site/daily.json site/audit.json 2>/dev/null)
+          git add site/recent.json site/open-requests.json site/update-log.json site/evidence.json site/column-notes.json \
+            site/focus/ai-tokens.json tools/ai-gaps.json $(ls site/daily.json site/audit.json 2>/dev/null)
           if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
