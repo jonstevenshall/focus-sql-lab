@@ -141,6 +141,65 @@
      "result": "same",
      "detail": "Nothing it describes has changed.",
      "cost": 0
+    },
+    {
+     "id": "refresh-ran",
+     "name": "The daily refresh itself",
+     "at": "2026-12-11T09:59:19Z",
+     "run": "daily",
+     "result": "same",
+     "detail": "It ran and saved its results."
+    },
+    {
+     "id": "recent",
+     "name": "Most recent updates",
+     "at": "2026-12-11T09:59:19Z",
+     "run": "daily",
+     "result": "updated",
+     "detail": "13 threads written, 1 passed to Sonnet.",
+     "cost": 0.2553
+    },
+    {
+     "id": "daily",
+     "name": "Daily summary",
+     "at": "2026-12-11T09:59:19Z",
+     "run": "daily",
+     "result": "updated",
+     "detail": "1 day written, 1 passed to Sonnet.",
+     "cost": 0.0905
+    },
+    {
+     "id": "open-requests",
+     "name": "Open requests on datasets and columns",
+     "at": "2026-12-11T09:59:19Z",
+     "run": "daily",
+     "result": "updated",
+     "detail": "No summaries due. 1 thread added.",
+     "cost": 0
+    },
+    {
+     "id": "notes",
+     "name": "Notes on the join-key columns",
+     "at": "2026-12-11T09:59:19Z",
+     "run": "daily",
+     "result": "same",
+     "detail": "No new comments or closures on its 31 threads since 2026-11-13."
+    },
+    {
+     "id": "evidence",
+     "name": "Evidence",
+     "at": "2026-12-11T09:59:19Z",
+     "run": "daily",
+     "result": "flag",
+     "detail": "16 feature requests and feedback issues opened since 2026-11-18, not read for evidence yet: #2925, #2924, #2923, #2914, #2913, #2912, #2911, #2909 and 8 more."
+    },
+    {
+     "id": "ai-gaps",
+     "name": "AI tokens: where it stops",
+     "at": "2026-12-11T09:59:19Z",
+     "run": "daily",
+     "result": "flag",
+     "detail": "10 of its 27 threads have new comments or closures since 2026-11-23: #2888, #2885, #2877, #2873, #2871, #2807, #2728, #2521 and 2 more."
     }
    ]
   },

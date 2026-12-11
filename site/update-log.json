@@ -1,6 +1,200 @@
 {
  "runs": [
   {
+   "at": "2026-12-11T09:58:57Z",
+   "task": "daily",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "reviewer": "claude-haiku-5-5",
+   "days": 1,
+   "threads": 13,
+   "items": 32,
+   "attempted": 1,
+   "first_pass": 0,
+   "escalated": 1,
+   "escalated_passed": 1,
+   "failed": 0,
+   "escalated_pct": 100.0,
+   "best_drafts": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 55199,
+     "output": 16979,
+     "cost": 0.014,
+     "price": [
+      0.1,
+      0.5
+     ]
+    },
+    "claude-sonnet-5-5": {
+     "input": 28281,
+     "output": 1992,
+     "cost": 0.0765,
+     "price": [
+      2.0,
+      10.0
+     ]
+    }
+   },
+   "cost": 0.0905,
+   "estimate": {
+    "input": 35648,
+    "output": 4198,
+    "cost": 0.0122
+   },
+   "escalations": [
+    {
+     "key": "2026-12-11",
+     "title": "Daily summary for 11 December 2026",
+     "result": "passed",
+     "tries": [
+      {
+       "model": "claude-haiku-5-5",
+       "try": 1,
+       "input": 13593,
+       "output": 6875,
+       "cost": 0.0048,
+       "problems": [
+        "it uses he or she; use the username or they/them"
+       ]
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "try": 2,
+       "input": 14676,
+       "output": 2296,
+       "cost": 0.00262,
+       "review": {
+        "model": "claude-haiku-5-5",
+        "input": 13473,
+        "output": 2587,
+        "cost": 0.00264
+       },
+       "problems": [
+        "fact check: \"the latest from Matt-Cowsert, who confirmed that both small items had landed\": The latest approval was pcuci's (r6286816268, the 2→3 update, s7597951866), not Matt-Cowsert's. Matt-Cowsert's approval (r6285945820) came earlier. The approval attribution is wrong; the confirmation that both items landed is correctly attributed to Matt-Cowsert."
+       ]
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 1,
+       "input": 13592,
+       "output": 981,
+       "cost": 0.03699,
+       "problems": [
+        "give the title in brackets the first time you mention #2885, as \"#2885 (How should a non-invoicing metering layer (such as an LLM gateway) carry its computed cost when BilledCost and EffectiveCost must be 0?)\""
+       ]
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 2,
+       "input": 14689,
+       "output": 1011,
+       "cost": 0.03949,
+       "review": {
+        "model": "claude-haiku-5-5",
+        "input": 13457,
+        "output": 5221,
+        "cost": 0.00396
+       },
+       "problems": []
+      }
+     ],
+     "cost": 0.0905
+    }
+   ],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/48757710122"
+  },
+  {
+   "at": "2026-12-11T09:57:37Z",
+   "task": "recent",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "threads": 67,
+   "kept": 54,
+   "attempted": 13,
+   "first_pass": 12,
+   "escalated": 1,
+   "escalated_passed": 1,
+   "failed": 0,
+   "escalated_pct": 7.7,
+   "partly": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 184311,
+     "output": 104555,
+     "cost": 0.0707,
+     "price": [
+      0.1,
+      0.5
+     ]
+    },
+    "claude-sonnet-5-5": {
+     "input": 51426,
+     "output": 8171,
+     "cost": 0.1846,
+     "price": [
+      2.0,
+      10.0
+     ]
+    }
+   },
+   "cost": 0.2553,
+   "escalations": [
+    {
+     "key": "2848",
+     "title": "AI #2847: Restructure the Editorial Guidelines and align the AGENTS.md grouping",
+     "result": "passed",
+     "tries": [
+      {
+       "model": "claude-haiku-5-5",
+       "try": 1,
+       "problems": [
+        "the reply stopped early (max_tokens)"
+       ],
+       "input": 23629,
+       "output": 16000,
+       "cost": 0.01036
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "try": 2,
+       "problems": [
+        "gist i4840305225: it has 35 words; the limit is 30"
+       ],
+       "input": 26242,
+       "output": 11099,
+       "cost": 0.00817
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 1,
+       "problems": [
+        "summary: it has 153 words; the limit is 140",
+        "gist i4720351657: it has 31 words; the limit is 30"
+       ],
+       "input": 23628,
+       "output": 4099,
+       "cost": 0.08825
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 2,
+       "problems": [],
+       "input": 27798,
+       "output": 4072,
+       "cost": 0.09632
+      }
+     ],
+     "cost": 0.2031
+    }
+   ],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/48757710122"
+  },
+  {
    "at": "2026-12-11T09:22:52Z",
    "task": "summaries",
    "model": "claude-haiku-5-5",

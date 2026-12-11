@@ -1,7 +1,297 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-12-10T08:28:27Z",
+ "generated_at": "2026-12-11T09:49:32Z",
  "days": [
+  {
+   "id": "2026-12-11",
+   "from": "2026-12-10T08:28:27Z",
+   "to": "2026-12-11T09:49:32Z",
+   "counts": {
+    "items": 32,
+    "threads": 13,
+    "people": 7,
+    "opened": 1,
+    "merged": 0,
+    "closed": 0
+   },
+   "threads": [
+    {
+     "n": 2848,
+     "kind": "pr",
+     "title": "AI #2847: Restructure the Editorial Guidelines and align the AGENTS.md grouping",
+     "state": "open",
+     "items": 10,
+     "comments": 10,
+     "statuses": 4,
+     "people": [
+      "Matt-Cowsert",
+      "ijurica",
+      "jpradocueva",
+      "pcuci"
+     ],
+     "objects": [
+      "column:CostAndUsage.ChargeCategory",
+      "column:CostAndUsage.BilledCost",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.CommitmentDiscountId",
+      "column:CostAndUsage.ListCost",
+      "column:CostAndUsage.ListUnitPrice"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2871,
+     "kind": "pr",
+     "title": "FR #2521: Add context-window pricing properties to SKU Price Details",
+     "state": "open",
+     "items": 7,
+     "comments": 7,
+     "statuses": 0,
+     "people": [
+      "jerrysr99"
+     ],
+     "objects": [
+      "column:CostAndUsage.SkuPriceDetails",
+      "dataset:SkuPrice",
+      "column:CostAndUsage.SkuId",
+      "column:CostAndUsage.SkuPriceId",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.SkuMeter"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2826,
+     "kind": "pr",
+     "title": "Period and Update Date Filtering for DatasetConfiguration",
+     "state": "open",
+     "items": 3,
+     "comments": 3,
+     "statuses": 0,
+     "people": [
+      "beau-finopsorg",
+      "flanakin"
+     ],
+     "objects": [
+      "attribute:DatasetConfiguration",
+      "column:SkuPrice.SkuPriceLastUpdated",
+      "dataset:SkuPrice",
+      "column:SkuPrice.SkuPriceEffectiveStart",
+      "dataset:CostAndUsage",
+      "column:SkuPrice.SkuPriceEffectiveEnd"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2885,
+     "kind": "issue",
+     "title": "[Feedback] How should a non-invoicing metering layer (such as an LLM gateway) carry its computed cost when BilledCost and EffectiveCost must be 0?",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 0,
+     "people": [
+      "beau-finopsorg"
+     ],
+     "objects": [
+      "column:CostAndUsage.BilledCost",
+      "column:CostAndUsage.EffectiveCost",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.ListCost",
+      "column:CostAndUsage.ContractedCost",
+      "column:CostAndUsage.ConsumedQuantity"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2845,
+     "kind": "pr",
+     "title": "AI #2735: Align SKU Price record wording across the SKU Price dataset",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 2,
+     "people": [
+      "jpradocueva"
+     ],
+     "objects": [
+      "topic:sku-price-examples",
+      "column:SkuPrice.SkuPriceCreated",
+      "column:SkuPrice.SkuPriceEligibility",
+      "column:SkuPrice.SkuPriceLastUpdated",
+      "dataset:SkuPrice"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2925,
+     "kind": "issue",
+     "title": "[FR] Add spot prices to the SKU Price dataset",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 0,
+     "people": [
+      "beau-finopsorg"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "dataset:CostAndUsage"
+     ],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2915,
+     "kind": "pr",
+     "title": "AI #1868: Apply repository naming conventions to conflict-free folders",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2878,
+     "kind": "issue",
+     "title": "[AI]  Work on a FOCUS Mapper and Mapping Template Library",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "beau-finopsorg"
+     ],
+     "objects": [],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2831,
+     "kind": "issue",
+     "title": "[AI] Line up practitioners to review SKU Price sample data",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "beau-finopsorg"
+     ],
+     "objects": [
+      "dataset:SkuPrice"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2787,
+     "kind": "pr",
+     "title": "AI #1868: Apply repository naming conventions",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "topic:metadata-examples"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2768,
+     "kind": "issue",
+     "title": "[AI] Track the open questions for the SKU Price dataset",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "beau-finopsorg"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.ChargeCategory",
+      "column:CostAndUsage.SkuPriceId",
+      "column:CostAndUsage.ServiceProviderName",
+      "column:SkuPrice.UnitPriceType"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2728,
+     "kind": "issue",
+     "title": "[FR] Map OpenTelemetry attributes to Cost and Usage columns",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "beau-finopsorg"
+     ],
+     "objects": [
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.ResourceId",
+      "column:CostAndUsage.PrincipalId",
+      "column:CostAndUsage.ServiceProviderName",
+      "column:CostAndUsage.SubAccountId",
+      "column:CostAndUsage.ConsumedQuantity"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 1979,
+     "kind": "issue",
+     "title": "[FR] Revive FOCUS Converter project",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "beau-finopsorg"
+     ],
+     "objects": [],
+     "change": null,
+     "opened": false
+    }
+   ],
+   "cost": 0.0905,
+   "runs": 1,
+   "text": "#2848 (Restructure the Editorial Guidelines and align the AGENTS.md grouping) now has three approvals, from jpradocueva, Matt-Cowsert and pcuci. Matt-Cowsert's review asked for the Fenced Code Blocks rule to cover code blocks only, since specification files put JSON in inline code spans, and for the supporting step 1 file to be removed because it is out of date. jpradocueva agreed with both and said the supporting folder will be deleted once the guideline changes are agreed. ijurica accepted the removal and resolved the display-name thread. Matt-Cowsert moved the thread to TF-Supporting.\n\n#2845 (Align SKU Price record wording across the SKU Price dataset) got a sixth approval from jpradocueva, who also reported that the 10 December members' call approved it with no objections or abstentions.\n\nOn the SKU Price work, jerrysr99 replied to several review threads on #2871 (Add context-window pricing properties to SKU Price Details). Commit 550ac03b removes a line, adopts \"context-window tier\" wording and updates the table description, with ijurica as co-author. jerrysr99 also gave Matt-Cowsert the spec evidence on how properties with no value are handled, and said the next commit renames the property to TokenContextWindow in footnote 5 and the examples. Placement, whether a tier is a SKU or a SKU Price, stays open under #2888 and goes to TF-2 on 16 December. On #2826 (Period and Update Date Filtering for DatasetConfiguration), flanakin dropped the partition reference from line 111 and agreed with ijurica to keep #2894 separate, adding a note that the two should be approved and merged together. beau-finopsorg added a platform vendor's view that favours diffs.\n\nbeau-finopsorg opened #2925 (Add spot prices to the SKU Price dataset), asking for spot prices in SKU Price for 1.6 on the strength of a Rabobank practitioner's reply. The same practitioner feedback went onto #2831 (Line up practitioners to review SKU Price sample data) and #2768 (Track the open questions for the SKU Price dataset).\n\nbeau-finopsorg also added community input to #2885 (How should a non-invoicing metering layer (such as an LLM gateway) carry its computed cost when BilledCost and EffectiveCost must be 0?), #2878 (Work on a FOCUS Mapper and Mapping Template Library), #2728 (Map OpenTelemetry attributes to Cost and Usage columns), which asks whether user-level attribution belongs in the mapping, and #1979 (Revive FOCUS Converter project), which asks who will take on the converter.\n\nflanakin reported on #2915 (Apply repository naming conventions to conflict-free folders) that FOCUS_RM_Extraction 2 merged as v1.1.4 and the Extract and audit check passes. On #2787 (Apply repository naming conventions), flanakin fixed a relative link in the description that had led to a blank page.",
+   "written_by": "claude-sonnet-5-5",
+   "titles": {
+    "1979": "[FR] Revive FOCUS Converter project",
+    "2728": "[FR] Map OpenTelemetry attributes to Cost and Usage columns",
+    "2768": "[AI] Track the open questions for the SKU Price dataset",
+    "2787": "AI #1868: Apply repository naming conventions",
+    "2826": "Period and Update Date Filtering for DatasetConfiguration",
+    "2831": "[AI] Line up practitioners to review SKU Price sample data",
+    "2845": "AI #2735: Align SKU Price record wording across the SKU Price dataset",
+    "2848": "AI #2847: Restructure the Editorial Guidelines and align the AGENTS.md grouping",
+    "2871": "FR #2521: Add context-window pricing properties to SKU Price Details",
+    "2878": "[AI]  Work on a FOCUS Mapper and Mapping Template Library",
+    "2885": "[Feedback] How should a non-invoicing metering layer (such as an LLM gateway) carry its computed cost when BilledCost and EffectiveCost must be 0?",
+    "2888": "[AI] Finalize where SKU properties live for SKU Price general availability",
+    "2894": "Split Append delivery into Additive and Versioned Append",
+    "2915": "AI #1868: Apply repository naming conventions to conflict-free folders",
+    "2925": "[FR] Add spot prices to the SKU Price dataset"
+   }
+  },
   {
    "id": "2026-12-10",
    "from": "2026-12-09T04:14:01Z",
