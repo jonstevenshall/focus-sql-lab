@@ -896,8 +896,7 @@
   <div class="ev-head">
     <p>Where FOCUS changes came from: the problems people reported, who asked, how the working group found out, what
       people wanted to do with the data, and the trade-offs it weighed. Each note links to its GitHub threads and to the
-      columns and datasets it concerns. Collected by an AI model from the FOCUS_Spec issues; the daily run reads new feature
-      requests, feedback and comments, and adds items from them.</p>
+      columns and datasets it concerns.</p>
     <div class="ev-filters" id="ev-filters" role="group" aria-label="Kind of evidence"></div>
     <input id="ev-search" type="search" placeholder="Search the evidence" aria-label="Search the evidence">
     <div class="view-switch" data-for="evidence" role="group" aria-label="Show as"></div>
@@ -2419,8 +2418,7 @@ async function renderAi() {
   box.innerHTML = `
     <p class="ai-intro">How FOCUS 1.5 records charges for using AI models, which are often billed in tokens, and where the
       specification stops today. Quoted text is the specification's, as published. The rest is the lab's reading, linked to
-      the GitHub threads behind it. When those threads have new comments, the daily run has an AI model update the texts
-      under Where it stops, and a second call checks each change. Thread statuses are GitHub's, checked ${escapeHtml(ai.checked)}.</p>
+      the GitHub threads behind it, and updated when they have new comments. Thread statuses are GitHub's, checked ${escapeHtml(ai.checked)}.</p>
 
     <div class="detail" data-key="how"><h3>How a token charge is recorded</h3>
       <ul class="how">${ai.how.map((t) => `<li>${escapeHtml(t)}</li>`).join('')}</ul>
@@ -3749,7 +3747,7 @@ async function fillNote(colId, token) {
   box.innerHTML = `<h4>The debate behind it</h4>
     <div class="note-box">
     ${n.sections.map(([h, p]) => `<h5>${escapeHtml(h)}</h5><p>${linkRefs(p)}</p>`).join('')}
-    <p class="hint">Written by an AI model from these threads, and updated when they have new comments${n.read_to
+    <p class="hint">Threads read${n.read_to
       ? ` (last checked ${new Date(n.read_to).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })})` : ''}: ${
       n.threads.map((t) => `<a href="${ISSUE_URL}${t}" target="_blank" rel="noopener">#${t}</a>`).join(', ')}</p></div>`;
 }
