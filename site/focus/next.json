@@ -1,6 +1,6 @@
 {
  "about": "What the draft of the next FOCUS version has changed since the release, and the open pull requests for it. Built by tools/next_version.py.",
- "checked_at": "2026-12-10T07:47:38Z",
+ "checked_at": "2026-12-11T09:21:11Z",
  "release": "1.5",
  "draft": {
   "version": "1.6",
@@ -18,8 +18,8 @@
  "milestone": {
   "title": "v1.6",
   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/milestone/8",
-  "open": 88,
-  "closed": 15,
+  "open": 90,
+  "closed": 17,
   "due": "2027-03-25"
  },
  "changes": [],
@@ -54,7 +54,7 @@
    "draft": false,
    "author": "finops-DaveMoreau",
    "opened": "2026-11-30",
-   "milestone": null,
+   "milestone": "v1.6",
    "files": 19,
    "into": "2847-restructure-editorial-guidelines-and-agents-md",
    "on": 2848,
@@ -137,7 +137,7 @@
    "draft": true,
    "author": "jerrysr99",
    "opened": "2026-11-14",
-   "milestone": null,
+   "milestone": "v1.6",
    "files": 13,
    "into": "2521-context-window-pricing-properties",
    "on": 2871,
@@ -249,7 +249,7 @@
    "author": "ijurica",
    "opened": "2026-11-10",
    "milestone": "v1.6",
-   "files": 5,
+   "files": 4,
    "into": "working_draft_interim",
    "adds": [],
    "changes": [],

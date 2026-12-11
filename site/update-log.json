@@ -1,6 +1,96 @@
 {
  "runs": [
   {
+   "at": "2026-12-11T09:22:52Z",
+   "task": "summaries",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "pages": 0,
+   "threads": 3,
+   "attempted": 3,
+   "first_pass": 2,
+   "escalated": 1,
+   "escalated_passed": 1,
+   "failed": 0,
+   "escalated_pct": 33.3,
+   "left": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 89548,
+     "output": 8641,
+     "cost": 0.0133,
+     "price": [
+      0.1,
+      0.5
+     ]
+    },
+    "claude-sonnet-5-5": {
+     "input": 31888,
+     "output": 274,
+     "cost": 0.0665,
+     "price": [
+      2.0,
+      10.0
+     ]
+    }
+   },
+   "cost": 0.0798,
+   "estimate": {
+    "input": 66490,
+    "output": 6247,
+    "cost": 0.0144
+   },
+   "escalations": [
+    {
+     "key": "2871",
+     "title": "FR #2521: Add context-window pricing properties to SKU Price Details",
+     "result": "passed",
+     "tries": [
+      {
+       "model": "claude-haiku-5-5",
+       "try": 1,
+       "problems": [
+        "it has 132 words; the limit is 130"
+       ],
+       "input": 31889,
+       "output": 2008,
+       "cost": 0.00419
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "try": 2,
+       "problems": [
+        "it has 132 words; the limit is 130"
+       ],
+       "input": 32238,
+       "output": 297,
+       "cost": 0.00337
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 1,
+       "problems": [],
+       "input": 31888,
+       "output": 274,
+       "cost": 0.06652
+      }
+     ],
+     "cost": 0.07408
+    }
+   ],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/48752995030"
+  },
+  {
+   "at": "2026-12-11T09:21:50Z",
+   "task": "rebuild",
+   "spec": "a586261",
+   "spec_date": "2026-12-09",
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/48752995030"
+  },
+  {
    "at": "2026-12-10T08:37:50Z",
    "task": "open-requests",
    "model": "claude-haiku-5-5",
