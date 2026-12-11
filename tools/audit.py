@@ -339,13 +339,20 @@ if RUN == "daily":
             if error:
                 raise error
             seen[id_] = when.date().isoformat()
+            d = datetime.date.fromisoformat(BASIS[id_])
+            since = f"{d.day} {d:%B}" + (f" {d.year}" if d.year != when.year else "")
             new = sorted((n for n in threads if activity.get(n, "")[:10] > BASIS[id_]), reverse=True)
-            fresh = f"{count(len(asked), 'feature request or feedback issue').replace('request or feedback issues', 'requests and feedback issues')} opened since {BASIS[id_]}, not read for evidence yet: {some((f'#{n}' for n in sorted(asked, reverse=True)), 8)}." if id_ == "evidence" and asked else ""
-            if not new and fresh:
-                return "flag", fresh
-            if not new:
-                return "same", f"No new comments or closures on its {count(len(threads), 'thread')} since {BASIS[id_]}."
-            return "flag", f"{len(new)} of its {count(len(threads), 'thread')} {'has' if len(new) == 1 else 'have'} new comments or closures since {BASIS[id_]}: {some((f'#{n}' for n in new), 8)}. {fresh}".strip()
+            told = []
+            if new:
+                told.append(f"{len(new)} of the {len(threads)} threads it cites {'has' if len(new) == 1 else 'have'} had comments or "
+                            f"closed since {since}, so its text may be out of date: {some((f'#{n}' for n in new), 8)}.")
+            if id_ == "evidence" and asked:
+                what = "feature request or feedback issue" if len(asked) == 1 else "feature requests and feedback issues"
+                told.append(f"{len(asked)} {what} opened since {since} {'hasn' if len(asked) == 1 else 'haven'}'t been read for new "
+                            f"evidence: {some((f'#{n}' for n in sorted(asked, reverse=True)), 8)}.")
+            if told:
+                return "flag", " ".join(told)
+            return "same", f"None of the {count(len(threads), 'thread')} it cites has had comments or closed since {since}."
         return f
 
     for id_, (name, threads) in groups.items():

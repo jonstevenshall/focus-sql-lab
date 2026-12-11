@@ -2144,6 +2144,204 @@
     "column:CostAndUsage.CommitmentDiscountId",
     "column:CostAndUsage.CapacityReservationId"
    ]
+  },
+  {
+   "id": "ev-2925-1",
+   "category": "demand",
+   "statement": "A FinOps practitioner at Rabobank, answering the SKU Price preview outreach, asked for spot prices in the dataset: from FOCUS data alone, practitioners see only the prices of the SKUs they already use, so they can't plan with it. Spot had been left out of the dataset's first version, and the group had said its shape wouldn't change for spot without evidence that practitioners need it.",
+   "quote": "cannot be used for planning when using FOCUS only",
+   "quote_from": "#2925",
+   "threads": [
+    2925,
+    2565,
+    2568,
+    2831
+   ],
+   "date": "2026-12",
+   "who": [
+    "Rabobank"
+   ],
+   "objects": [
+    "dataset:SkuPrice"
+   ]
+  },
+  {
+   "id": "ev-2895-1",
+   "category": "pain",
+   "statement": "When part of a capacity reservation wasn't available, through a host failure, unscheduled maintenance or an accelerator taken out of service, FOCUS shows it as Unused, the same as capacity the customer left unused. A practitioner reconciling reserved GPU or accelerator charges has to work out delivered capacity outside FOCUS data. PSYCHE, which publishes a record format for delivered compute capacity, asked for the billing side.",
+   "quote": "that part appears as Unused, the same as capacity the customer left unused",
+   "quote_from": "#2895",
+   "threads": [
+    2895
+   ],
+   "date": "2026-11",
+   "who": [
+    "PSYCHE"
+   ],
+   "objects": [
+    "column:CostAndUsage.CapacityReservationStatus",
+    "column:CostAndUsage.CapacityReservationId"
+   ]
+  },
+  {
+   "id": "ev-2885-1",
+   "category": "pain",
+   "statement": "An LLM gateway that prices each team's token use before the invoice arrives found no conformant column for that cost: an entity that neither invoices nor originates the cost must report BilledCost and EffectiveCost as 0. Its export had carried the cost in BilledCost until a review in the FinOps Foundation's Slack.",
+   "quote": "how such an entity should carry the cost it computed itself",
+   "quote_from": "#2885",
+   "threads": [
+    2885
+   ],
+   "date": "2026-11",
+   "who": [],
+   "objects": [
+    "column:CostAndUsage.BilledCost",
+    "column:CostAndUsage.EffectiveCost",
+    "column:CostAndUsage.ListCost",
+    "column:CostAndUsage.ContractedCost"
+   ]
+  },
+  {
+   "id": "ev-2885-2",
+   "category": "demand",
+   "statement": "Talk proposals sent to the FinOps Foundation in December 2026 moved from cost per token to cost per task and per successful outcome, counting retries, tool calls and human handoffs. Practitioners on community calls the same week described tokens as only part of what AI costs.",
+   "quote": "Beyond cost per token: measuring cost per successful agent outcome",
+   "quote_from": "#2885",
+   "threads": [
+    2885
+   ],
+   "date": "2026-12",
+   "who": [
+    "FinOps Foundation"
+   ],
+   "objects": []
+  },
+  {
+   "id": "ev-2884-1",
+   "category": "pain",
+   "statement": "FinOps tools and converters that reshape provider data were held to requirements written for whoever created the data, since \"data generator\" reads as the origin. Domo, Neos, Walmart, Stitcher.ai and the FinOps Foundation asked for the participating entities to be defined again, with a role for those that process data they didn't create.",
+   "quote": "so that I am not held to requirements written for source providers",
+   "quote_from": "#2884",
+   "threads": [
+    2884,
+    1131
+   ],
+   "date": "2026-11",
+   "who": [
+    "Domo",
+    "Neos",
+    "Walmart",
+    "Stitcher.ai",
+    "FinOps Foundation"
+   ],
+   "objects": [
+    "topic:data-generator",
+    "topic:participating-entity-identification"
+   ]
+  },
+  {
+   "id": "ev-2897-1",
+   "category": "pain",
+   "statement": "A team collecting FOCUS data from several data generators can't find out the same way from each which datasets it provides, which FOCUS version a delivery follows or whether a period is complete. Metadata is recommended, not required, and nothing standard links a delivered file or table to the metadata that describes it.",
+   "quote": "Each new data generator adds another custom integration.",
+   "quote_from": "#2897",
+   "threads": [
+    2897,
+    1937,
+    1131
+   ],
+   "date": "2026-11",
+   "who": [],
+   "objects": [
+    "topic:metadata-overview",
+    "topic:recency"
+   ]
+  },
+  {
+   "id": "ev-2911-1",
+   "category": "discovery",
+   "statement": "Preparing the 1.5 example queries for the Use Case Library on focus.finops.org, the working group found 23 whose range tests drop the last period: a billing period query for January returns no rows, because BillingPeriodEnd is an exclusive bound. Feedback in the same weeks found a query that fails on PostgreSQL-style engines and DuckDB, and worked example files that still use columns removed in 1.4, so queries that filter on ServiceProviderName can't run against them.",
+   "quote": "the query returns no rows for January",
+   "quote_from": "#2911",
+   "threads": [
+    2911,
+    2882,
+    2883
+   ],
+   "date": "2026-12",
+   "who": [
+    "FinOps Foundation (Focus Working Group)"
+   ],
+   "objects": [
+    "column:CostAndUsage.BillingPeriodEnd",
+    "column:CostAndUsage.ChargePeriodEnd"
+   ]
+  },
+  {
+   "id": "ev-2909-1",
+   "category": "tradeoff",
+   "statement": "To let versioned deliveries replace earlier rows, Task Force 2 asked whether each dataset's row key, now stated only in that dataset's requirements, should become a dataset attribute or a column of its own, weighing the added size against a key every tool can read the same way.",
+   "quote": "Weigh the added column size against the benefit of a uniform, machine-readable key.",
+   "quote_from": "#2909",
+   "threads": [
+    2909,
+    2908,
+    2826
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [
+    "dataset:SkuPrice"
+   ]
+  },
+  {
+   "id": "ev-2487-1",
+   "category": "demand",
+   "statement": "Tier Zero Solutions, which forecasts the cost of agentic AI workflows, backed showing reasoning tokens separately in 1.6: billed inside output tokens, they can't be seen on the bill, so the cost of each step is understated and forecasts built on the bill come in low.",
+   "quote": "there's no way to see them on the bill",
+   "quote_from": "#2487",
+   "threads": [
+    2487
+   ],
+   "date": "2026-11",
+   "who": [
+    "Tier Zero Solutions"
+   ],
+   "objects": [
+    "column:CostAndUsage.SkuPriceDetails"
+   ]
+  },
+  {
+   "id": "ev-2728-1",
+   "category": "demand",
+   "statement": "On community calls in December 2026, an asset-management practitioner moving from application-level to user-level cost entities for AI, and a consultant whose early-AI clients want to know who uses what, asked for AI spend by user. The FinOps Foundation asked whether the proposed OpenTelemetry mapping would carry user identity.",
+   "quote": "want to know who's using what",
+   "quote_from": "#2728",
+   "threads": [
+    2728
+   ],
+   "date": "2026-12",
+   "who": [
+    "FinOps Foundation"
+   ],
+   "objects": [
+    "column:CostAndUsage.RequesterDetails"
+   ]
+  },
+  {
+   "id": "ev-972-1",
+   "category": "demand",
+   "statement": "The Green Software Foundation offered to work with FOCUS on sustainability columns, so that FOCUS takes the definitions of its Software Carbon Intensity standard, ISO/IEC 21031:2024, by reference instead of defining carbon measures of its own.",
+   "quote": "so FOCUS doesn't need to define sustainability metrics from scratch",
+   "quote_from": "#972",
+   "threads": [
+    972
+   ],
+   "date": "2026-11",
+   "who": [
+    "Green Software Foundation"
+   ],
+   "objects": []
   }
  ]
 }
