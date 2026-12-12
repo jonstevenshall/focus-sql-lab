@@ -2595,7 +2595,7 @@ function ipRender(r) {
   const body = r.markdown.replace(/^\s*#\s+[^\n]*\n/, ''); // the first line is the title
   const c = r.card, p = r.provenance;
   return `<article class="ip-doc">
-    <p class="ip-label">Private · written by an AI model (Claude Haiku 5.5) from the cited sources, reviewed once by the same model${r.revised ? ' and revised' : ''} · not official FOCUS guidance · shown only on a copy of the site that has the interpretations folder</p>
+    <p class="ip-label">Private · from the cited sources · not official FOCUS guidance · shown only on a copy of the site that has the interpretations folder</p>
     <h2 id="ip-title" tabindex="-1">${escapeHtml(r.title)}</h2>
     <details open><summary>The evidence this explains</summary>
       <p><span class="tag">${EV_KINDS[c.category]}</span> ${escapeHtml(c.date || '')}</p><p>${linkRefs(c.statement)}</p>
@@ -3072,7 +3072,7 @@ function renderWorkflows() {
       <div class="wf-src"><span class="wf-check">${checked}<span id="wf-now"></span></span>
         <button type="button" id="wf-all">Open all</button></div>
       ${w.groups.map((g) => `<h2>${escapeHtml(g.title)}${g.sub ? ` <small>${escapeHtml(g.sub)}</small>` : ''}</h2><div class="wf-list">${g.workflows.map(row).join('')}</div>`).join('')}
-      <p class="hint">Written by an AI model, first from commit ${gh(`tree/${w.commit}/.github/workflows`, w.commit.slice(0, 7))} on ${read}. Checked against GitHub every day; a row is rewritten only when its file changes.</p>`;
+      <p class="hint">First written from commit ${gh(`tree/${w.commit}/.github/workflows`, w.commit.slice(0, 7))} on ${read}. Checked against GitHub every day; a row is rewritten only when its file changes.</p>`;
     const rows = [...document.querySelectorAll('#workflows details.wf')], label = () => { $('wf-all').textContent = rows.every((d) => d.open) ? 'Close all' : 'Open all'; };
     $('wf-all').addEventListener('click', () => { const open = !rows.every((d) => d.open); rows.forEach((d) => { d.open = open; }); label(); });
     rows.forEach((d) => d.addEventListener('toggle', label));
