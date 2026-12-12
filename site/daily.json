@@ -1,11 +1,11 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-12-12T06:09:52Z",
+ "generated_at": "2026-12-12T10:14:25Z",
  "days": [
   {
    "id": "2026-12-12",
    "from": "2026-12-11T09:49:32Z",
-   "to": "2026-12-12T06:09:52Z",
+   "to": "2026-12-12T10:14:25Z",
    "counts": {
     "items": 8,
     "threads": 1,
@@ -40,9 +40,9 @@
      "opened": false
     }
    ],
-   "cost": 0.00293,
-   "runs": 1,
-   "text": "ijurica resolved three inline threads on #2871 (Add context-window pricing properties to SKU Price Details): footnote 4, the table description, and the three requirement lines. ijurica said removing the property-specific inclusion lines is the right call while SkuPriceDetails keeps its key-value structure, since column-level rules already cover every property, and that agent-checkable rules belong in the key-value restructuring tracked in #2914.\n\nMatt-Cowsert resubmitted the example intro suggestion using TokenContextWindow, noting the earlier version still said ContextWindow. In a separate review, Matt-Cowsert said two accepted suggestions on example lines 3 and 58 are missing from commit 550ac03b and proposed taking the unnamed-tier question to Task Force 1. Matt-Cowsert also set out the options for an unnamed tier (omit, null or give a value), recommended Task Force 1 decide that choice first, and noted that only the part naming SkuId or SkuPriceId waits on #2888.\n\njerrysr99 listed seven items that depend on #2888: property placement, footnote 4 and 5 wording, the unnamed-tier identifier, examples, CSVs and the design note. #2888 decides whether a context-window tier is a SKU property, a SKU Price property, or left to the service provider, so #2871 is waiting on that decision.",
+   "cost": 0.00593,
+   "runs": 2,
+   "text": "jerrysr99 listed seven items in #2871 (Add context-window pricing properties to SKU Price Details) that depend on #2888 (Finalize where SKU properties live for SKU Price general availability): property placement, footnote 4 and 5 wording, the unnamed-tier identifier, examples, CSVs and the design note. That decision would settle whether a context-window tier is a SKU property, with one SkuId per tier, or a SKU Price property, with one SkuId and separate SkuPriceId values. Matt-Cowsert's inline comment on the unnamed tier lists the options (omit, null or give a value) and recommends Task Force 1 decide that choice first, noting that only the part naming SkuId or SkuPriceId waits on #2888.\n\nijurica marked the footnote 4 and table description threads resolved. On the requirement lines, ijurica argued that removing the three property-specific inclusion lines, including lines 30 and 34, is right while SkuPriceDetails keeps its key-value structure, because column-level rules already cover every property. Agent-checkable rules, ijurica wrote, belong in the key-value restructuring tracked in #2914. Matt-Cowsert also resubmitted an example intro suggestion using TokenContextWindow and \"context-window tier\", since an earlier version still said ContextWindow.\n\nMatt-Cowsert's review says two suggestions accepted on 9 December are missing from commit 550ac03b, on lines 3 and 58 of the examples page, and proposes taking the unnamed-tier question to Task Force 1. The fixes to the examples are waiting on that commit, and the SKU placement question is waiting on #2888.",
    "written_by": "claude-haiku-5-5",
    "titles": {
     "2871": "FR #2521: Add context-window pricing properties to SKU Price Details",

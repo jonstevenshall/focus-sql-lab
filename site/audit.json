@@ -5,68 +5,6 @@
    "day": "2026-12-12",
    "checks": [
     {
-     "id": "refresh-ran",
-     "name": "The daily refresh itself",
-     "at": "2026-12-12T06:13:21Z",
-     "run": "daily",
-     "result": "same",
-     "detail": "It ran and saved its results."
-    },
-    {
-     "id": "recent",
-     "name": "Most recent updates",
-     "at": "2026-12-12T06:13:21Z",
-     "run": "daily",
-     "result": "updated",
-     "detail": "2 threads written.",
-     "cost": 0.0225
-    },
-    {
-     "id": "daily",
-     "name": "Daily summary",
-     "at": "2026-12-12T06:13:21Z",
-     "run": "daily",
-     "result": "updated",
-     "detail": "1 day written.",
-     "cost": 0.0029
-    },
-    {
-     "id": "open-requests",
-     "name": "Open requests on datasets and columns",
-     "at": "2026-12-12T06:13:21Z",
-     "run": "daily",
-     "result": "same",
-     "detail": "No summaries due.",
-     "cost": 0
-    },
-    {
-     "id": "notes",
-     "name": "Notes on the join-key columns",
-     "at": "2026-12-12T06:13:21Z",
-     "run": "daily",
-     "result": "same",
-     "detail": "None of the 31 threads it cites has had comments or closed since it was last read on 11 December.",
-     "cost": 0
-    },
-    {
-     "id": "evidence",
-     "name": "Evidence",
-     "at": "2026-12-12T06:13:21Z",
-     "run": "daily",
-     "result": "same",
-     "detail": "None of the 129 threads it cites has had comments or closed since it was last read on 11 December.",
-     "cost": 0
-    },
-    {
-     "id": "ai-gaps",
-     "name": "AI tokens: where it stops",
-     "at": "2026-12-12T06:13:21Z",
-     "run": "daily",
-     "result": "same",
-     "detail": "None of the 28 threads it cites has had comments or closed since it was last read on 11 December.",
-     "cost": 0
-    },
-    {
      "id": "model",
      "name": "Data model: datasets and columns",
      "at": "2026-12-12T09:51:36Z",
@@ -202,6 +140,68 @@
      "run": "refresh",
      "result": "same",
      "detail": "Nothing it describes has changed.",
+     "cost": 0
+    },
+    {
+     "id": "refresh-ran",
+     "name": "The daily refresh itself",
+     "at": "2026-12-12T10:15:48Z",
+     "run": "daily",
+     "result": "same",
+     "detail": "It ran and saved its results."
+    },
+    {
+     "id": "recent",
+     "name": "Most recent updates",
+     "at": "2026-12-12T10:15:48Z",
+     "run": "daily",
+     "result": "updated",
+     "detail": "2 threads written.",
+     "cost": 0.0225
+    },
+    {
+     "id": "daily",
+     "name": "Daily summary",
+     "at": "2026-12-12T10:15:48Z",
+     "run": "daily",
+     "result": "updated",
+     "detail": "1 day written.",
+     "cost": 0.0059
+    },
+    {
+     "id": "open-requests",
+     "name": "Open requests on datasets and columns",
+     "at": "2026-12-12T10:15:48Z",
+     "run": "daily",
+     "result": "same",
+     "detail": "No summaries due.",
+     "cost": 0
+    },
+    {
+     "id": "notes",
+     "name": "Notes on the join-key columns",
+     "at": "2026-12-12T10:15:48Z",
+     "run": "daily",
+     "result": "same",
+     "detail": "None of the 31 threads it cites has had comments or closed since it was last read on 11 December.",
+     "cost": 0
+    },
+    {
+     "id": "evidence",
+     "name": "Evidence",
+     "at": "2026-12-12T10:15:48Z",
+     "run": "daily",
+     "result": "same",
+     "detail": "None of the 129 threads it cites has had comments or closed since it was last read on 11 December.",
+     "cost": 0
+    },
+    {
+     "id": "ai-gaps",
+     "name": "AI tokens: where it stops",
+     "at": "2026-12-12T10:15:48Z",
+     "run": "daily",
+     "result": "same",
+     "detail": "None of the 28 threads it cites has had comments or closed since it was last read on 11 December.",
      "cost": 0
     }
    ]
