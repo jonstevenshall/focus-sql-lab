@@ -1,6 +1,14 @@
 {
  "runs": [
   {
+   "at": "2026-12-12T09:51:15Z",
+   "task": "rebuild",
+   "spec": "a586261",
+   "spec_date": "2026-12-09",
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/48959774490"
+  },
+  {
    "at": "2026-12-12T06:12:55Z",
    "task": "daily",
    "model": "claude-haiku-5-5",
