@@ -141,6 +141,68 @@
      "result": "same",
      "detail": "Nothing it describes has changed.",
      "cost": 0
+    },
+    {
+     "id": "refresh-ran",
+     "name": "The daily refresh itself",
+     "at": "2026-12-13T08:11:18Z",
+     "run": "daily",
+     "result": "same",
+     "detail": "It ran and saved its results."
+    },
+    {
+     "id": "recent",
+     "name": "Most recent updates",
+     "at": "2026-12-13T08:11:18Z",
+     "run": "daily",
+     "result": "updated",
+     "detail": "1 thread written, 1 failed the checks, 2 passed to Sonnet.",
+     "cost": 0.3184
+    },
+    {
+     "id": "daily",
+     "name": "Daily summary",
+     "at": "2026-12-13T08:11:18Z",
+     "run": "daily",
+     "result": "updated",
+     "detail": "1 day written.",
+     "cost": 0.0021
+    },
+    {
+     "id": "open-requests",
+     "name": "Open requests on datasets and columns",
+     "at": "2026-12-13T08:11:18Z",
+     "run": "daily",
+     "result": "updated",
+     "detail": "1 text written.",
+     "cost": 0.0014
+    },
+    {
+     "id": "notes",
+     "name": "Notes on the join-key columns",
+     "at": "2026-12-13T08:11:18Z",
+     "run": "daily",
+     "result": "same",
+     "detail": "None of the 31 threads it cites has had comments or closed since it was last read on 11 December.",
+     "cost": 0.0
+    },
+    {
+     "id": "evidence",
+     "name": "Evidence",
+     "at": "2026-12-13T08:11:18Z",
+     "run": "daily",
+     "result": "updated",
+     "detail": "Read the new issues and comments on #2826: added 2 items.",
+     "cost": 0.00176
+    },
+    {
+     "id": "ai-gaps",
+     "name": "AI tokens: where it stops",
+     "at": "2026-12-13T08:11:18Z",
+     "run": "daily",
+     "result": "same",
+     "detail": "None of the 28 threads it cites has had comments or closed since it was last read on 11 December.",
+     "cost": 0.0
     }
    ]
   },

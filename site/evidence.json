@@ -2,7 +2,9 @@
  "about": "Evidence of how the FOCUS working group found, checked and weighed user needs, curated by an AI model from the FOCUS_Spec issues and the conversation summaries. New feature requests, feedback and comments are read each day, and items are added from them. Quotes are verbatim from the issue named.",
  "read": {
   "from": "2026-12-11T17:00:00Z",
-  "threads": {}
+  "threads": {
+   "2826": "2026-12-13T08:11:02Z"
+  }
  },
  "items": [
   {
@@ -2346,6 +2348,41 @@
     "Green Software Foundation"
    ],
    "objects": []
+  },
+  {
+   "id": "ev-2826-1",
+   "category": "pain",
+   "statement": "Practitioners rebuilding a complete SKU Price list can be left without some prices, because the draft delivery rules on last-updated timing and which rows a delivery considers conflict with each other.",
+   "quote": "Both affect whether practitioners can rebuild a complete price list.",
+   "quote_from": "#2826",
+   "threads": [
+    2826
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [
+    "dataset:SkuPrice",
+    "attribute:DatasetConfiguration"
+   ],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-13"
+  },
+  {
+   "id": "ev-2826-2",
+   "category": "discovery",
+   "statement": "A contributor found the gap by working through delivery examples against the draft rules, showing that a price updated mid-generation can be excluded from a full delivery.",
+   "quote": "Example: a noon delivery with UpdatedSince at 09:00.",
+   "quote_from": "#2826",
+   "threads": [
+    2826
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [
+    "attribute:DatasetConfiguration"
+   ],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-13"
   }
  ]
 }

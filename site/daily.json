@@ -1,7 +1,52 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-12-12T10:14:25Z",
+ "generated_at": "2026-12-13T08:04:59Z",
  "days": [
+  {
+   "id": "2026-12-13",
+   "from": "2026-12-12T10:14:25Z",
+   "to": "2026-12-13T08:04:59Z",
+   "counts": {
+    "items": 4,
+    "threads": 1,
+    "people": 1,
+    "opened": 0,
+    "merged": 0,
+    "closed": 0
+   },
+   "threads": [
+    {
+     "n": 2826,
+     "kind": "pr",
+     "title": "Period and Update Date Filtering for DatasetConfiguration",
+     "state": "open",
+     "items": 4,
+     "comments": 4,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "attribute:DatasetConfiguration",
+      "column:SkuPrice.SkuPriceLastUpdated",
+      "dataset:SkuPrice",
+      "column:SkuPrice.SkuPriceEffectiveStart",
+      "dataset:CostAndUsage",
+      "column:SkuPrice.SkuPriceEffectiveEnd"
+     ],
+     "change": null,
+     "opened": false
+    }
+   ],
+   "cost": 0.00215,
+   "runs": 1,
+   "text": "Matt-Cowsert left a review on #2826 (Period and Update Date Filtering for DatasetConfiguration) saying two timing questions remain in the delivery rules: when a row counts as updated, and which rows a delivery considers once it starts. The review also says #2894 (Split Append delivery into Additive and Versioned Append) conflicts with this branch and needs a rebase before the pair can be reviewed.\n\nThree inline comments on dataset_configuration.md make those questions concrete. The first notes that the new rule that no row in a delivery has a last-updated value on or after the delivery's start, at line 50, can contradict the rules at lines 57, 58 and 60, which can require rows that the limit excludes. It proposes applying the delivery start to every row those rules consider. The second asks whether SkuPriceLastUpdated holds the change time or the availability time, since line 49 and the column definition can differ and cause rows to be skipped. The third thanks flanakin for the 1ffdd631 update that covers a previous delivery with no rows at lines 28 and 54, but says the UpdatedSince default on line 22 and line 82 of the supporting document still give only the latest last-updated value. It offers wording to add the empty-delivery fallback. The only activity on the thread is Matt-Cowsert's, so it is waiting on a reply from flanakin, and #2894 needs its rebase.",
+   "written_by": "claude-haiku-5-5",
+   "titles": {
+    "2826": "Period and Update Date Filtering for DatasetConfiguration",
+    "2894": "Split Append delivery into Additive and Versioned Append"
+   }
+  },
   {
    "id": "2026-12-12",
    "from": "2026-12-11T09:49:32Z",
