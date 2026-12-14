@@ -1,7 +1,170 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-12-13T08:04:59Z",
+ "generated_at": "2026-12-14T08:40:43Z",
  "days": [
+  {
+   "id": "2026-12-14",
+   "from": "2026-12-13T08:04:59Z",
+   "to": "2026-12-14T08:40:43Z",
+   "counts": {
+    "items": 19,
+    "threads": 7,
+    "people": 1,
+    "opened": 4,
+    "merged": 0,
+    "closed": 0
+   },
+   "threads": [
+    {
+     "n": 2868,
+     "kind": "pr",
+     "title": "AI #2906: Add migration tooling for semantic tags",
+     "state": "draft",
+     "items": 13,
+     "comments": 13,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "column:CostAndUsage.BilledCost",
+      "dataset:InvoiceDetail",
+      "column:CostAndUsage.ChargeCategory",
+      "dataset:CostAndUsage",
+      "dataset:BillingPeriod"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2929,
+     "kind": "pr",
+     "title": "AI #2849: Backport the 1.5 Requirements Model errata to the 1.2, 1.3 and 1.4 models",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 1,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "column:SkuPrice.ContractId",
+      "column:CostAndUsage.CommitmentDiscountStatus",
+      "column:CostAndUsage.ConsumedQuantity",
+      "column:CostAndUsage.ServiceCategory",
+      "column:CostAndUsage.ChargeClass",
+      "column:InvoiceDetail.PaymentCurrency"
+     ],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2928,
+     "kind": "issue",
+     "title": "[Feedback] ConsumedQuantity-C-006-C condition is the opposite of its rule text (1.2 to 1.5)",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "column:CostAndUsage.ConsumedQuantity",
+      "column:CostAndUsage.ChargeClass"
+     ],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2927,
+     "kind": "issue",
+     "title": "[Feedback] Requirements model has the wrong names for three ContractCommitmentFulfillmentInterval values in 1.4 and 1.5",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "column:ContractCommitment.ContractCommitmentFulfillmentInterval"
+     ],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2926,
+     "kind": "issue",
+     "title": "[Feedback] Requirements model rejects the ServiceSubcategory value \"Bare Metal\" in 1.5",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "column:CostAndUsage.ServiceSubcategory",
+      "column:CostAndUsage.ServiceCategory",
+      "column:ContractCommitment.ContractCommitmentFulfillmentInterval"
+     ],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2915,
+     "kind": "pr",
+     "title": "AI #1868: Apply repository naming conventions to conflict-free folders",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 1,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2864,
+     "kind": "pr",
+     "title": "AI #2849: Add 1.5 errata",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "column:ContractCommitment.ContractId",
+      "column:CostAndUsage.AllocatedResourceId",
+      "column:CostAndUsage.CommitmentDiscountCategory",
+      "column:CostAndUsage.CommitmentDiscountStatus",
+      "column:CostAndUsage.ServiceName",
+      "column:InvoiceDetail.PaymentCurrency"
+     ],
+     "change": null,
+     "opened": false
+    }
+   ],
+   "cost": 0.00513,
+   "runs": 1,
+   "text": "Matt-Cowsert's review of #2868 (Add migration tooling for semantic tags), a draft by finops-DaveMoreau, asks how a conversion can fix a known false positive in a mechanical file without rewording the text or losing checks. The inline comments report converter and classifier bugs, each with steps to reproduce: the check skips the schema source file, rerunning the converter on a qualified reference like InvoiceDetail.BilledCost changes it, a two-pass conversion leaves a file failing its own check, plurals and titled links are mishandled, and an empty kinds argument records no kinds. The classifier misses underscore changes and swapped link targets. The rest are suggestions on the docs and the default comparison. The review is waiting on a reply from finops-DaveMoreau.\n\nMatt-Cowsert opened #2929 (Backport the 1.5 Requirements Model errata to the 1.2, 1.3 and 1.4 models), which applies the 1.5 model fixes to the published 1.2 to 1.4 models with version bumps and new rows in each older ERRATA.md, leaving out Bare Metal. Matt-Cowsert also opened #2928 (ConsumedQuantity-C-006-C condition is the opposite of its rule text (1.2 to 1.5)), which reports that the condition is reversed and proposes CheckNotValue. Two issues opened on 13 December: #2927 (Requirements model has the wrong names for three ContractCommitmentFulfillmentInterval values in 1.4 and 1.5), about three value names that differ from the spec, and #2926 (Requirements model rejects the ServiceSubcategory value \"Bare Metal\" in 1.5), about valid rows failing C-003 and C-004. None of the new issues has a reply yet.\n\n#2915 (Apply repository naming conventions to conflict-free folders), a pull request by flanakin, now has one approval from Matt-Cowsert, who approved it as it is but asked that it merge only after the 1.5 errata release in #2864 (Add 1.5 errata), so the renames stay out of it. On #2864, Matt-Cowsert adopted ijurica's wording in the spec and model on 13 December, extended the same fix to two SKU Price columns, and asked ijurica whether including them in #2924 (Exempt null values from the allowed-values requirement in four nullable columns) works. That question is waiting on ijurica.",
+   "written_by": "claude-haiku-5-5",
+   "titles": {
+    "2864": "AI #2849: Add 1.5 errata",
+    "2868": "AI #2906: Add migration tooling for semantic tags",
+    "2915": "AI #1868: Apply repository naming conventions to conflict-free folders",
+    "2924": "[Feedback] Exempt null values from the allowed-values requirement in four nullable columns",
+    "2926": "[Feedback] Requirements model rejects the ServiceSubcategory value \"Bare Metal\" in 1.5",
+    "2927": "[Feedback] Requirements model has the wrong names for three ContractCommitmentFulfillmentInterval values in 1.4 and 1.5",
+    "2928": "[Feedback] ConsumedQuantity-C-006-C condition is the opposite of its rule text (1.2 to 1.5)",
+    "2929": "AI #2849: Backport the 1.5 Requirements Model errata to the 1.2, 1.3 and 1.4 models"
+   }
+  },
   {
    "id": "2026-12-13",
    "from": "2026-12-12T10:14:25Z",
