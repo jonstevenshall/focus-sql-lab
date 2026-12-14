@@ -1,6 +1,6 @@
 {
  "about": "Summaries of the conversation in each FOCUS_Spec issue and pull request in the Data model's history that has three or more comments or reviews, written by an AI model from each thread, and rewritten when it gains comments or reviews. They paraphrase the discussion and name participants by GitHub username.",
- "written": "2026-12-13",
+ "written": "2026-12-14",
  "summaries": {
   "42": "udam-f2 opened this PR adding the ResourceId column specification and supporting notes for #5. Review was mostly editorial: flanakin suggested wording, asked whether to adopt a style guide, preferred \"provider\" to \"vendor\" and proposed moving action items into issues. udam-f2 said the supporting notes were meant to show the discussion behind the column, not spec text, and that the folder structure would evolve. It merged in May 2023.",
   "48": "JGrubb proposed spec text for an account-level column beneath the billing account, first drafted as a usage account ID and later as SubAccountId. flanakin objected that \"usage\" excluded non-usage charges, asked which level of the provider hierarchy the column represented (udam-f2 agreed and wanted a terminology table in the appendix), and corrected Microsoft mappings and example values. thecloudman supplied Azure EA field names for the hierarchy table, and flanakin's flag about curly quotes led mike-finopsorg to open #69 to catch them at build time. udam-f2 suggested defining a sub account as an optional provider construct for organizing resources, with a required, nullable String column, and approved twice pending fixes. It was closed without merging in June 2023, and the thread doesn't say why.",
@@ -615,7 +615,8 @@
   "2807": "Matt-Cowsert asked on 31 October 2026 to move SKU Price out of preview. Task Force 2 discussed open questions, including a time filter in PR #2826, into December 2026. The group called the missing join between Cost and Usage and SKU Price a blocker. On 2 December 2026 it chose to add ContractId to Cost and Usage and a minimal Contract dataset. The thread doesn't record the outcome.",
   "2904": "In November 2026, jpradocueva opened #2904 to merge the working draft into the candidate recommendation for the FOCUS v1.5 release. It contained editorial and formatting changes agreed during the IPR review. On 3 December 2026, the group approved it without objections or abstentions on the members' call, as jpradocueva reported. The thread records no other discussion, and it shows the pull request as still open without recording a merge.",
   "2715": "Matt-Cowsert opened this issue on 22 September 2026 to align the casing of the 'Operating Model Conditions' label in Content Constraints tables. It is title case while other labels use sentence case. A Task Force 1 participant raised it while reviewing #2424, which carries the same label. The group agreed to fix it during the 1.5 consistency review rather than on #2424. The thread doesn't record the outcome.",
-  "2828": "On 4 November 2026 flanakin opened a pull request, stacked on #2473, replacing the detail scope, variant, representation and companion artifact terms with user-defined column rules. On 11 November 2026 Matt-Cowsert asked that the record minimization text cover summable values in any FOCUS dataset column, including custom ones. flanakin applied this on 8 December 2026 without changing normative text. It remains open; no merge is recorded."
+  "2828": "On 4 November 2026 flanakin opened a pull request, stacked on #2473, replacing the detail scope, variant, representation and companion artifact terms with user-defined column rules. On 11 November 2026 Matt-Cowsert asked that the record minimization text cover summable values in any FOCUS dataset column, including custom ones. flanakin applied this on 8 December 2026 without changing normative text. It remains open; no merge is recorded.",
+  "2864": "Matt-Cowsert opened PR #2864 in November 2026 to bundle the 1.5 errata. ijurica objected to row #3, which capitalized an unclear TimeSectorEnd sentence; it was removed and moved to #2923 in December 2026. ijurica also flagged spec and model mismatches for two CommitmentDiscount columns, aligned in 19f70c8 by 13 December 2026. The PR remains open; whether the Maintainers accept the two SKU Price columns in #2924 is unresolved."
  },
  "written_by": {
   "2358": "claude-haiku-5-5",
@@ -800,6 +801,7 @@
   "2904": "claude-haiku-5-5",
   "2715": "claude-haiku-5-5",
   "2828": "claude-haiku-5-5",
-  "2776": "claude-haiku-5-5"
+  "2776": "claude-haiku-5-5",
+  "2864": "claude-haiku-5-5"
  }
 }

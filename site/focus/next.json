@@ -1,6 +1,6 @@
 {
  "about": "What the draft of the next FOCUS version has changed since the release, and the open pull requests for it. Built by tools/next_version.py.",
- "checked_at": "2026-12-13T07:40:48Z",
+ "checked_at": "2026-12-14T08:06:08Z",
  "release": "1.5",
  "draft": {
   "version": "1.6",
@@ -70,7 +70,7 @@
   },
   {
    "number": 2900,
-   "title": "AI #2460: Remove dependency loop from 1.5 Requirements Model",
+   "title": "AI #2460: Narrow the ChargeCategory dependencies in the Requirements Model",
    "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2900",
    "draft": false,
    "author": "kk09v",
@@ -211,18 +211,29 @@
    "number": 2864,
    "title": "AI #2849: Add 1.5 errata",
    "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2864",
-   "draft": true,
+   "draft": false,
    "author": "Matt-Cowsert",
    "opened": "2026-11-12",
    "milestone": "v1.6",
-   "files": 1,
+   "files": 29,
    "into": "working_draft",
    "adds": [],
-   "changes": [],
-   "areas": [
-    "project guidelines"
+   "changes": [
+    "column:ContractCommitment.ContractId",
+    "column:CostAndUsage.AllocatedResourceId",
+    "column:CostAndUsage.CommitmentDiscountCategory",
+    "column:CostAndUsage.CommitmentDiscountStatus",
+    "column:CostAndUsage.ServiceName",
+    "column:InvoiceDetail.PaymentCurrency",
+    "column:SkuPrice.CommitmentDiscountCategory",
+    "column:SkuPrice.PurchasePaymentModel"
    ],
-   "group": "process"
+   "areas": [
+    "project guidelines",
+    "requirements model",
+    "supported features"
+   ],
+   "group": "CostAndUsage"
   },
   {
    "number": 2859,
