@@ -6,7 +6,10 @@
    "2826": "2026-12-13T08:11:02Z",
    "2926": "2026-12-14T08:47:01Z",
    "2927": "2026-12-14T08:47:01Z",
-   "2928": "2026-12-14T08:47:01Z"
+   "2928": "2026-12-14T08:47:01Z",
+   "2930": "2026-12-15T12:58:56Z",
+   "2931": "2026-12-15T12:58:56Z",
+   "2932": "2026-12-15T12:58:56Z"
   }
  },
  "items": [
@@ -2443,6 +2446,126 @@
    ],
    "written_by": "claude-haiku-5-5",
    "added": "2026-12-14"
+  },
+  {
+   "id": "ev-2930-1",
+   "category": "pain",
+   "statement": "The 14 commitment discount scenario CSV files still use the removed ProviderName and PublisherName columns and lack their successors, ServiceProviderName and HostProviderName. CloudVane raised this in the feedback.",
+   "quote": "use the removed ProviderName and PublisherName columns and lack their successors",
+   "quote_from": "#2930",
+   "threads": [
+    2930
+   ],
+   "date": "2026-12",
+   "who": [
+    "CloudVane"
+   ],
+   "objects": [
+    "column:CostAndUsage.ServiceProviderName",
+    "column:CostAndUsage.HostProviderName"
+   ],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-15"
+  },
+  {
+   "id": "ev-2931-1",
+   "category": "pain",
+   "statement": "When an AI charge bills text and image input on one meter, practitioners cannot see how many tokens came from each kind. They see only the total token quantity.",
+   "quote": "practitioners cannot see how much of it each kind of token used",
+   "quote_from": "#2931",
+   "threads": [
+    2931
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-15"
+  },
+  {
+   "id": "ev-2931-2",
+   "category": "use_case",
+   "statement": "FinOps practitioners want to see how many input tokens on a charge came from images, so they can judge how much of their usage images drive.",
+   "quote": "so that I can tell how much of my usage they drive",
+   "quote_from": "#2931",
+   "threads": [
+    2931
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-15"
+  },
+  {
+   "id": "ev-2931-3",
+   "category": "demand",
+   "statement": "The FinOps Foundation backs this request as Nice to Have, so that practitioners can see what drives their AI usage.",
+   "quote": "so practitioners can see what drives their AI usage",
+   "quote_from": "#2931",
+   "threads": [
+    2931
+   ],
+   "date": "2026-12",
+   "who": [
+    "FinOps Foundation"
+   ],
+   "objects": [],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-15"
+  },
+  {
+   "id": "ev-2932-1",
+   "category": "pain",
+   "statement": "PaymentCurrency has no requirement saying how its value must be written, unlike BillingCurrency, which requires the ISO 4217 code. Data generators cannot tell from the spec text how to write a value, and data can meet the text yet fail the requirements model check.",
+   "quote": "The spec text should be enough to tell me.",
+   "quote_from": "#2932",
+   "threads": [
+    2932
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [
+    "column:InvoiceDetail.PaymentCurrency",
+    "column:CostAndUsage.BillingCurrency"
+   ],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-15"
+  },
+  {
+   "id": "ev-2932-2",
+   "category": "discovery",
+   "statement": "The requirements model checks PaymentCurrency for a valid national currency code, while the specification text only gives examples. Comparing the two showed that data can pass the text and still fail the model.",
+   "quote": "The requirements model is stricter than the text.",
+   "quote_from": "#2932",
+   "threads": [
+    2932
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [
+    "column:InvoiceDetail.PaymentCurrency"
+   ],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-15"
+  },
+  {
+   "id": "ev-2932-3",
+   "category": "use_case",
+   "statement": "FinOps practitioners want to compare PaymentCurrency with BillingCurrency directly to see which invoices are billed in one currency and paid in another, without cleaning up the values first.",
+   "quote": "compare PaymentCurrency with BillingCurrency",
+   "quote_from": "#2932",
+   "threads": [
+    2932
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [
+    "column:InvoiceDetail.PaymentCurrency",
+    "column:CostAndUsage.BillingCurrency"
+   ],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-15"
   }
  ]
 }

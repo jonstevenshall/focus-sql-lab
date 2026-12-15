@@ -1,7 +1,503 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-12-14T08:40:43Z",
+ "generated_at": "2026-12-15T12:43:55Z",
  "days": [
+  {
+   "id": "2026-12-15",
+   "from": "2026-12-14T08:40:43Z",
+   "to": "2026-12-15T12:43:55Z",
+   "counts": {
+    "items": 55,
+    "threads": 22,
+    "people": 6,
+    "opened": 4,
+    "merged": 0,
+    "closed": 0
+   },
+   "threads": [
+    {
+     "n": 2868,
+     "kind": "pr",
+     "title": "AI #2906: Add migration tooling for semantic tags",
+     "state": "draft",
+     "items": 13,
+     "comments": 13,
+     "statuses": 0,
+     "people": [
+      "finops-DaveMoreau"
+     ],
+     "objects": [
+      "dataset:InvoiceDetail",
+      "column:CostAndUsage.BilledCost",
+      "column:CostAndUsage.ChargeCategory",
+      "dataset:CostAndUsage",
+      "dataset:BillingPeriod"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2864,
+     "kind": "pr",
+     "title": "AI #2849: Add 1.5 errata",
+     "state": "open",
+     "items": 9,
+     "comments": 9,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert",
+      "ijurica"
+     ],
+     "objects": [
+      "column:ContractCommitment.ContractId",
+      "column:CostAndUsage.AllocatedResourceId",
+      "column:CostAndUsage.CommitmentDiscountCategory",
+      "column:CostAndUsage.CommitmentDiscountStatus",
+      "column:CostAndUsage.ServiceName",
+      "column:SkuPrice.CommitmentDiscountCategory"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2873,
+     "kind": "pr",
+     "title": "FR #2437: Add ProcessingTier as a SkuPriceDetails property",
+     "state": "open",
+     "items": 4,
+     "comments": 4,
+     "statuses": 0,
+     "people": [
+      "jerrysr99"
+     ],
+     "objects": [
+      "column:CostAndUsage.SkuPriceDetails",
+      "dataset:SkuPrice",
+      "column:CostAndUsage.SkuId",
+      "column:CostAndUsage.SkuPriceId",
+      "column:CostAndUsage.PricingCategory"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2613,
+     "kind": "pr",
+     "title": "FR #2414: Region scope as a SkuPriceDetails property",
+     "state": "open",
+     "items": 4,
+     "comments": 4,
+     "statuses": 0,
+     "people": [
+      "jerrysr99"
+     ],
+     "objects": [
+      "column:CostAndUsage.SkuPriceDetails",
+      "dataset:SkuPrice",
+      "column:SkuPrice.PricingRegionId",
+      "column:CostAndUsage.RegionId",
+      "column:CostAndUsage.SkuId",
+      "column:CostAndUsage.SkuPriceId"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2929,
+     "kind": "pr",
+     "title": "AI #2849: Backport the 1.5 Requirements Model errata to the 1.2, 1.3 and 1.4 models",
+     "state": "open",
+     "items": 3,
+     "comments": 3,
+     "statuses": 0,
+     "people": [
+      "mike-finopsorg"
+     ],
+     "objects": [
+      "column:SkuPrice.ContractId",
+      "column:CostAndUsage.CommitmentDiscountStatus",
+      "column:CostAndUsage.ConsumedQuantity",
+      "column:CostAndUsage.ServiceCategory",
+      "column:CostAndUsage.ChargeClass",
+      "column:InvoiceDetail.PaymentCurrency"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2871,
+     "kind": "pr",
+     "title": "FR #2521: Add context-window pricing properties to SKU Price Details",
+     "state": "open",
+     "items": 3,
+     "comments": 3,
+     "statuses": 0,
+     "people": [
+      "ijurica"
+     ],
+     "objects": [
+      "column:CostAndUsage.SkuPriceDetails",
+      "dataset:SkuPrice",
+      "column:CostAndUsage.SkuId",
+      "column:CostAndUsage.SkuPriceId",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.SkuMeter"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2931,
+     "kind": "issue",
+     "title": "[FR] Break down token quantity when one meter covers several token types",
+     "state": "open",
+     "items": 2,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "column:CostAndUsage.ContractApplied",
+      "column:CostAndUsage.SkuPriceDetails",
+      "column:CostAndUsage.SkuPriceId",
+      "dataset:SkuPrice",
+      "dataset:CostAndUsage"
+     ],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2845,
+     "kind": "pr",
+     "title": "AI #2735: Align SKU Price record wording across the SKU Price dataset",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 1,
+     "people": [
+      "jerrysr99"
+     ],
+     "objects": [
+      "topic:sku-price-examples",
+      "column:SkuPrice.SkuPriceCreated",
+      "column:SkuPrice.SkuPriceEligibility",
+      "column:SkuPrice.SkuPriceLastUpdated",
+      "dataset:SkuPrice"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2843,
+     "kind": "pr",
+     "title": "FR #2782: Define the preview lifecycle for whole datasets",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "column:CostAndUsage.ChargeCategory",
+      "dataset:BillingPeriod",
+      "dataset:CostAndUsage"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2489,
+     "kind": "issue",
+     "title": "[FR] Identify multimodal AI input charges across providers",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "column:CostAndUsage.SkuPriceDetails",
+      "column:CostAndUsage.SkuMeter",
+      "dataset:SkuPrice",
+      "column:CostAndUsage.SkuId",
+      "column:CostAndUsage.SkuPriceId",
+      "attribute:UnitFormat"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2933,
+     "kind": "pr",
+     "title": "FR #2932: Add the CurrencyFormat requirement to PaymentCurrency",
+     "state": "draft",
+     "items": 1,
+     "comments": 0,
+     "statuses": 1,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "column:InvoiceDetail.PaymentCurrency",
+      "attribute:StringHandling",
+      "column:CostAndUsage.BillingCurrency",
+      "attribute:CurrencyFormat",
+      "dataset:InvoiceDetail",
+      "column:ContractCommitment.ContractCommitmentDurationType"
+     ],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2932,
+     "kind": "issue",
+     "title": "[FR] Add a Currency Format requirement to PaymentCurrency",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "column:InvoiceDetail.PaymentCurrency",
+      "attribute:CurrencyFormat",
+      "column:CostAndUsage.BillingCurrency",
+      "attribute:StringHandling",
+      "dataset:CostAndUsage"
+     ],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2930,
+     "kind": "issue",
+     "title": "[Feedback] Refine Commitment Discount Scenario CSVs - Update Participating Entities Columns",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 0,
+     "people": [
+      "ijurica"
+     ],
+     "objects": [
+      "column:CostAndUsage.ServiceProviderName",
+      "column:CostAndUsage.HostProviderName",
+      "column:CostAndUsage.InvoiceIssuerName",
+      "dataset:CostAndUsage"
+     ],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2919,
+     "kind": "pr",
+     "title": "AI #2715, AI #2703: Align column file consistency",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 1,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "column:ContractCommitment.ContractCommitmentApplicability",
+      "column:CostAndUsage.AllocatedMethodDetails",
+      "column:CostAndUsage.CommitmentProgramEligibilityDetails",
+      "column:CostAndUsage.ContractApplied",
+      "column:CostAndUsage.RequesterDetails",
+      "column:SkuPrice.ChargeCategory"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2907,
+     "kind": "pr",
+     "title": "AI #2860: Add semantic tags and the entity registry to the specification build",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "finops-DaveMoreau"
+     ],
+     "objects": [
+      "column:CostAndUsage.BilledCost"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2863,
+     "kind": "issue",
+     "title": "[AI] Tag plain Display Names, quoted values, and file datasets with the inference rules",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "finops-DaveMoreau"
+     ],
+     "objects": [],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2862,
+     "kind": "issue",
+     "title": "[AI] Convert existing references to semantic tags with the translation rules",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "finops-DaveMoreau"
+     ],
+     "objects": [
+      "dataset:SkuPrice"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2861,
+     "kind": "issue",
+     "title": "[AI] Decide the conversion and rendering rules for semantic tags",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "finops-DaveMoreau"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "column:CostAndUsage.ChargeClass",
+      "column:CostAndUsage.ServiceCategory",
+      "dataset:CostAndUsage",
+      "dataset:ContractCommitment",
+      "column:ContractCommitment.ContractPeriodStart"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2837,
+     "kind": "issue",
+     "title": "[Feedback] Correct the Payment Currency, Contract ID, and Time Sector End requirements",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "column:SkuPrice.ContractId",
+      "column:InvoiceDetail.PaymentCurrency",
+      "attribute:CurrencyFormat",
+      "column:CostAndUsage.BillingCurrency",
+      "attribute:StringHandling"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2807,
+     "kind": "issue",
+     "title": "[FR] Promote the SKU Price dataset to general availability",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "dataset:CostAndUsage",
+      "column:SkuPrice.ContractId",
+      "dataset:ContractCommitment",
+      "column:CostAndUsage.BillingAccountId",
+      "column:CostAndUsage.ContractedUnitPrice"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2165,
+     "kind": "issue",
+     "title": "[FR] Set data generator expectations for mapping documentation",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "ijurica"
+     ],
+     "objects": [],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2890,
+     "kind": "issue",
+     "title": "[AI] Finalize columns needed for a SKU Price primary key",
+     "state": "open",
+     "items": 0,
+     "comments": 0,
+     "statuses": 1,
+     "people": [],
+     "objects": [
+      "dataset:SkuPrice",
+      "column:SkuPrice.ContractId",
+      "column:SkuPrice.SkuPriceEligibility",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.SkuPriceId",
+      "column:SkuPrice.SkuPriceEffectiveStart"
+     ],
+     "change": null,
+     "opened": false
+    }
+   ],
+   "cost": 0.01115,
+   "runs": 1,
+   "text": "finops-DaveMoreau split the semantic tag conversion in #2868 (Add migration tooling for semantic tags) into a certain step that only adds links and italics and a heuristic step that a person accepts or reverts. On 15 December they said the bugs Matt-Cowsert reported are fixed in 0eba961e. The same split goes to the Working Group in #2861 (Decide the conversion and rendering rules for semantic tags): step one adds 273 links and step two proposes 2,630 changes. #2862 (Convert existing references to semantic tags with the translation rules) now covers only the certain rules, and #2863 (Tag plain Display Names, quoted values, and file datasets with the inference rules) becomes the review step. In #2907 (Add semantic tags and the entity registry to the specification build), finops-DaveMoreau confirmed jpradocueva's five resolver gaps, added three more and proposed a Link Attribute, which has no reviewer response yet.\n\nOn the 1.5 errata, Matt-Cowsert applied ijurica's shorter ServiceName wording in 45cf8d9e and added the v1.5 and v1.4 changelog notes in a66cdf18 to #2864 (Add 1.5 errata). In #2837 (Correct the Payment Currency, Contract ID, and Time Sector End requirements), PaymentCurrency moved to #2932 (Add a Currency Format requirement to PaymentCurrency) and TimeSectorEnd to #2923 (Clarify the TimeSectorEnd requirement on the next time sector), so only the ContractId cleanup stays in #2864. #2933 (Add the CurrencyFormat requirement to PaymentCurrency) is its draft and has no comments. In #2929 (Backport the 1.5 Requirements Model errata to the 1.2, 1.3 and 1.4 models), mike-finopsorg has asked three times whether requirements added to the models also appear in the spec text, and no reply is visible yet.\n\n#2873 (Add ProcessingTier as a SkuPriceDetails property) and #2613 (Region scope as a SkuPriceDetails property) both drew jerrysr99 reviews on 14 December. They ask whether the properties should be handled as #2871 (Add context-window pricing properties to SKU Price Details) handles SkuId, and both depend on #2888 (Finalize where SKU properties live for SKU Price general availability). On #2871, ijurica posted a footnote 5 suggestion on 15 December. #2931 (Break down token quantity when one meter covers several token types) has one reply from Matt-Cowsert asking for sample data first. #2489 (Identify multimodal AI input charges across providers) was narrowed to a single InputModality property, and it is waiting on davidearney to name the providers that bill inputs on separate SKUs.\n\nAmong the smaller items, Matt-Cowsert rewrote the promotion rule in #2843 (Define the preview lifecycle for whole datasets) in 7305bfe7, and jerrysr99 approved #2845 (Align SKU Price record wording across the SKU Price dataset), bringing it to seven approvals with a release-note question still unanswered. Matt-Cowsert approved #2919 (AI #2715, AI #2703: Align column file consistency) without line comments. flanakin posted a 9 December update on #2807 (Promote the SKU Price dataset to general availability) recording no decisions and moved the due date of #2890 (Finalize columns needed for a SKU Price primary key) to 6 January 2027. ijurica opened #2930 (Refine Commitment Discount Scenario CSVs - Update Participating Entities Columns) and asked on #2165 (Set data generator expectations for mapping documentation) whether to open a request for a metadata URL property.",
+   "written_by": "claude-haiku-5-5",
+   "titles": {
+    "2165": "[FR] Set data generator expectations for mapping documentation",
+    "2489": "[FR] Identify multimodal AI input charges across providers",
+    "2613": "FR #2414: Region scope as a SkuPriceDetails property",
+    "2703": "[AI] Decide whether JSON columns keep the second link to their schema and apply it consistently",
+    "2715": "[AI] Align the casing of the Operating Model Conditions label in Content Constraints tables during the 1.5 consistency review",
+    "2807": "[FR] Promote the SKU Price dataset to general availability",
+    "2837": "[Feedback] Correct the Payment Currency, Contract ID, and Time Sector End requirements",
+    "2843": "FR #2782: Define the preview lifecycle for whole datasets",
+    "2845": "AI #2735: Align SKU Price record wording across the SKU Price dataset",
+    "2861": "[AI] Decide the conversion and rendering rules for semantic tags",
+    "2862": "[AI] Convert existing references to semantic tags with the translation rules",
+    "2863": "[AI] Tag plain Display Names, quoted values, and file datasets with the inference rules",
+    "2864": "AI #2849: Add 1.5 errata",
+    "2868": "AI #2906: Add migration tooling for semantic tags",
+    "2871": "FR #2521: Add context-window pricing properties to SKU Price Details",
+    "2873": "FR #2437: Add ProcessingTier as a SkuPriceDetails property",
+    "2888": "[AI] Finalize where SKU properties live for SKU Price general availability",
+    "2890": "[AI] Finalize columns needed for a SKU Price primary key",
+    "2907": "AI #2860: Add semantic tags and the entity registry to the specification build",
+    "2919": "AI #2715, AI #2703: Align column file consistency",
+    "2923": "[FR] Clarify the TimeSectorEnd requirement on the next time sector",
+    "2929": "AI #2849: Backport the 1.5 Requirements Model errata to the 1.2, 1.3 and 1.4 models",
+    "2930": "[Feedback] Refine Commitment Discount Scenario CSVs - Update Participating Entities Columns",
+    "2931": "[FR] Break down token quantity when one meter covers several token types",
+    "2932": "[FR] Add a Currency Format requirement to PaymentCurrency",
+    "2933": "FR #2932: Add the CurrencyFormat requirement to PaymentCurrency"
+   }
+  },
   {
    "id": "2026-12-14",
    "from": "2026-12-13T08:04:59Z",

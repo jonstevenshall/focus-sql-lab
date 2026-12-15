@@ -1,14 +1,14 @@
 {
- "checked_at": "2026-12-14T08:46:26Z",
+ "checked_at": "2026-12-15T12:57:56Z",
  "wide": 15,
  "counts": {
-  "open": 359,
-  "prs": 43,
-  "issues": 316,
-  "matched": 256,
-  "strong": 68,
+  "open": 363,
+  "prs": 44,
+  "issues": 319,
+  "matched": 261,
+  "strong": 69,
   "wide": 5,
-  "weak": 183
+  "weak": 187
  },
  "about": "The open FOCUS_Spec issues and pull requests that concern each dataset and column, matched by the files they change and the names in their titles and descriptions, rebuilt daily from GitHub. Each thread's summary is written by an AI model from the thread, or reused from the History or Recent summaries, and rewritten when the thread gains comments or reviews. The summaries paraphrase those discussions and name participants by their GitHub usernames.",
  "open": [
@@ -370,7 +370,11 @@
   2926,
   2927,
   2928,
-  2929
+  2929,
+  2930,
+  2931,
+  2932,
+  2933
  ],
  "threads": {
   "959": {
@@ -531,7 +535,7 @@
    "reviews": 0,
    "summary": "Matt-Cowsert opened this feature request for a normalized recommendations dataset, because practitioners receive optimization recommendations such as rightsizing and commitment purchases from many providers in different formats; eleven organizations backed it. In 2026 the work moved to task force 2 through #2444, and the thread recorded decisions there: evaluation period start and end columns with duration deferred, past-participle date column names, and RecommendationProviderName in place of DataGeneratorName. flanakin and rileyjenk disagreed over resource configuration columns, and the scope was trimmed before initial Member review in September 2026. In October 2026 maintainers moved the dataset and its supported feature, #2583, to the 1.6 cycle for lack of consensus on its shape and names. The request remained open.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "977": {
    "number": 977,
@@ -1267,7 +1271,7 @@
    "reviews": 0,
    "summary": "Matt-Cowsert opened this request because practitioners could not tell which charges can be tagged or where a tag value came from. With kk09v and qquigley as sponsors and work starting in 1.4, TF-2 widened it from resource to charge tagging after cnharris10 noted SaaS tags without resources, and ruled out SKUs as the basis. From eleven candidate structures the group chose a key-driven TagDetails column alongside Tags, after kk09v's BigQuery tests, drafted as #1904. An AWS test showed data growing seven to eight times, tying it to column selection (#1091). In March 2026 shawnalpay opposed adding Recommended columns; maintainers found little support for #1904 as written, felt the scope had grown without re-review, and believed time had run out in the release.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "1133": {
    "number": 1133,
@@ -1607,7 +1611,7 @@
    "reviews": 0,
    "summary": "shawnalpay asked that ListUnitPrice and ListCost requirements say which pricing tier they reflect, because AWS fills them from the highest tier, inflating savings. cnharris10 asked about negotiated tiers, which udam-stitcher said affect only contracted prices. udam-stitcher also noted a contradiction in the issue text and argued list price should follow the row's SKU Price ID, so existing rules may already cover tiers. It remained open, last discussed in November 2025.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "1687": {
    "number": 1687,
@@ -2127,7 +2131,7 @@
    "reviews": 0,
    "summary": "shawnalpay asked to make Mandatory columns such as HostProviderName, ListCost and ContractedCost conditional so flat-fee SaaS and other non-cloud vendors could conform without inventing data. Earlier pull requests closed unmerged, and in 2026 the work narrowed to a contributor rubric for classifying new columns as Mandatory or Conditional (#2604), deferring existing columns to 1.6. In November 2026 the request, still open, went back to Seeking Champion for 1.6.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2371": {
    "number": 2371,
@@ -2233,8 +2237,8 @@
    "reviews": 0,
    "summary": "Issue #2409 concerns SQL examples that add up cost without saying which currency they cover. They are correct on single-currency data, but a total across currencies is misleading on multi-currency data. Two fixes are proposed: state the single-currency assumption once across the specification, and add a BillingCurrency scope to the cross-provider and breakdown examples. Matt-Cowsert's 7 December 2026 update counts 24 affected queries at the v1.5 tag, excluding per-invoice examples, and restates both options. Because 1.5 is already published, the documentation change would now land in 1.6 as a clarity change rather than an erratum, possibly alongside the comparison query fixes. No one else has commented in the last two weeks, so the maintainers' preferred option is not yet visible. The issue remains open.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2411": {
    "number": 2411,
@@ -2268,7 +2272,7 @@
    "reviews": 0,
    "summary": "Matt-Cowsert proposed a FOCUS property distinguishing globally routed from region-pinned prices, mainly driven by AI model serving. The group debated its name and its link to the SKU Price dataset, with flanakin and ijurica raising naming and consistency concerns. On 23 September 2026 PR #2613 was postponed to the 1.6 cycle, and by 7 October 2026 no one had volunteered to take it up. The issue remains open.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2418": {
    "number": 2418,
@@ -2302,7 +2306,7 @@
    "reviews": 0,
    "summary": "Matt-Cowsert opened this request on 2 June 2026 to distinguish AI inference processing tiers, such as Standard, Priority and Batch, which are priced differently. At the 3 June 2026 Task Force 2 meeting it was kept separate from #2018, and its inclusion in 1.5 was left open. On 15 November 2026 thecloudman volunteered as champion and opened #2873, proposing a ProcessingTier property. The thread doesn't record the outcome.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2444": {
    "number": 2444,
@@ -2319,7 +2323,7 @@
    "files": 36,
    "summary": "qquigley proposed a Recommendation dataset, toward #975, to normalize optimization recommendations such as rightsizing and commitment purchases across providers and join them to Cost and Usage data. Matt-Cowsert asked what anchors a recommendation when ResourceId is null, and tfcross, flanakin, ijurica and kk09v requested further columns and statuses; the group widened the scope beyond cost. flanakin wanted the resource configuration columns folded into a JSON RecommendationDetails column, while rileyjenk wanted them kept. Task force 2 renamed Currency to RecommendationCurrency after shawnalpay asked for a prefix. Merges with working_draft dropped and then duplicated a section of data_model.md, and thecloudman found links that would break; these were fixed. shawnalpay named two threads as blocking in September 2026, and the pull request was still open after its October 2026 activity.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2447": {
    "number": 2447,
@@ -2354,7 +2358,7 @@
    "files": 9,
    "summary": "finops-DaveMoreau proposed extending the Dataset Configuration attribute for #2415 so data generators could offer optional, higher-cardinality detail for documented parts of a dataset, which practitioners could select. ijurica argued the mapping from a chosen detail level to columns must be deterministic and raised aggregating records when high-cardinality columns are left out. The task force dropped the granularity framing for an opt-in documented by FOCUS dimensions, later renamed scoped detail, and ijurica explained split cost allocation as a narrower subset. Matt-Cowsert's reviews flagged undefined terms, which led to glossary entries, and how detail columns interact with column selection. ijurica's renames to detail variant and detail representation were adopted, qquigley kept Version Introduced at 1.4, and jpradocueva proposed restating requirements as checkable states. It remained open, last active in August 2026.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2487": {
    "number": 2487,
@@ -2395,20 +2399,19 @@
   "2489": {
    "number": 2489,
    "kind": "feature request",
-   "title": "[FR] Add input modality classification and recommended SkuMeter values for multimodal AI inputs",
+   "title": "[FR] Identify multimodal AI input charges across providers",
    "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2489",
    "state": "open",
    "milestone": null,
    "author": "davidearney",
    "opened": "2026-06-25",
-   "last": "2026-10-31T03:28:39Z",
-   "comments": 4,
+   "last": "2026-12-14T20:34:18Z",
+   "comments": 6,
    "reviews": 0,
-   "summary": "davidearney proposed on 25 June 2026 SkuMeter values and an InputModality property for multimodal AI input charges. On 5 October 2026, Matt-Cowsert asked for the title, use case and success criteria to be revised, since they described the mechanism rather than the outcome. On 31 October, Matt-Cowsert confirmed the request could move to Under Consideration after those revisions. No revised version is recorded, and the issue remains open.",
-   "summary_from": "written",
-   "summary_to": "2026-11-19",
-   "basis": "4/0",
-   "written_by": "claude-haiku-5-5"
+   "summary": "davidearney asked for a normative way to classify image, video and audio input charges for AI models, so practitioners could compare them across providers without parsing SkuId strings. Providers bill these inputs in incompatible units: tokens, per image, per second or per minute. Matt-Cowsert has narrowed the request for the Maintainers' agenda. It now proposes a single InputModality property on SkuPriceDetails, drops the earlier recommended SkuMeter values, and moves token meters covering several modalities to #2931. The intent is that a SKU metering one modality can be isolated by modality. The thread has no reaction beyond these two maintainer comments, so support is unknown. It is waiting on davidearney: Matt-Cowsert asked which providers bill inputs on separate SKUs, for sanitized sample rows, and whether the American Express Nice to Have rating covers both requests.",
+   "summary_from": "recent",
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2512": {
    "number": 2512,
@@ -2460,7 +2463,7 @@
    "reviews": 0,
    "summary": "Matt-Cowsert opened this request in July 2026 so FOCUS could separate AI charges priced at long-context tiers. It entered the 1.6 scope in November, led by jerrysr99. Draft PRs #2871 and #2872 debated whether the tier belongs to the SKU or SKU Price. PR #2871 then switched to one String value. The thread records no merge; in December 2026 open questions went to a wider group.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2540": {
    "number": 2540,
@@ -2581,13 +2584,13 @@
    "milestone": "v1.6",
    "author": "Matt-Cowsert",
    "opened": "2026-08-10",
-   "last": "2026-11-18T20:38:54Z",
+   "last": "2026-12-14T19:31:11Z",
    "comments": 11,
-   "reviews": 27,
+   "reviews": 28,
    "files": 7,
-   "summary": "Matt-Cowsert opened #2613 on 10 August 2026 to implement FR #2414 by adding a FOCUS-defined region scope property to SkuPriceDetails, with example values \"Global\", \"Regional\" and \"DataZone\", a footnote separating it from RegionId and Redundancy, and an appendix example. It was drafted as ServingScope.\n\nReviewers questioned the name: flanakin and marc-perreaut found \"serving\" unclear, and udam-stitcher and mike-finopsorg backed GeographicScope. ijurica wanted pricing framing dropped, and qquigley objected to an undefined population rule. Matt-Cowsert amended the footnote and argued PricingRegionId cannot close the gap. After flanakin's research (#2672), RegionScope was settled on 17 September, and #2667 merged into the branch on 23 September. jpradocueva's validation passed. On 18 November, jerrysr99 asked whether SKU versus SKU Price placement should be decided once. The PR remains open.",
+   "summary": "Matt-Cowsert opened #2613 in August 2026 to add a RegionScope property to SkuPriceDetails, with an appendix example, in response to FR #2414 on how broadly a price applies. It was first drafted as ServingScope. Reviewers flanakin, marc-perreaut and ijurica found \"serving\" and \"routing\" unclear, and ijurica questioned the pricing trigger. Matt-Cowsert moved the wording to pricing terms in #2667, which merged into the branch on 23 September 2026. The naming research in #2672 recommended RegionScope, and the supporting content records udam-stitcher's GeographicScope as set aside. In December 2026 jerrysr99 raised open questions about whether the property belongs to the SKU or the SKU Price and how it aligns with #2871, #2873 and #2888. The thread doesn't record a final decision.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2635": {
    "number": 2635,
@@ -2658,7 +2661,7 @@
    "files": 57,
    "summary": "rileyjenk proposed example custom columns, with CSV data, for the SKU Price dataset appendix as part of #2807. Matt-Cowsert requested changes because the branch had fallen behind and its rate card edits would undo later fixes, beau-finopsorg flagged conflicts and an unedited description, and flanakin asked whether the columns duplicated existing SkuPriceDetails properties. It remained open as of September 2026, with conflicts and a change request outstanding.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2654": {
    "number": 2654,
@@ -2982,7 +2985,7 @@
    "reviews": 0,
    "summary": "thecloudman opened issue #2712 on 22 September 2026 because the AllocatedRatio requirements do not state what time period the ratio covers. On 29 September 2026, Matt-Cowsert rewrote the problem statement and success criteria. On 8 October 2026, thecloudman was recorded as planning the change for the 1.6 cycle, and pull request #2713 was assigned to them. The issue remains open with no merge recorded.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2713": {
    "number": 2713,
@@ -2999,7 +3002,7 @@
    "files": 3,
    "summary": "Pull request #2713, opened as a draft by thecloudman on 22 September 2026, resolves #2712 by stating the charge period over which AllocatedRatio applies. It ties both requirements to the allocated charge's ChargePeriodStart and ChargePeriodEnd and adds an informative note on finer-grained calculation. The author expects the wording may change once #2515 and #2578 settle the origin-row model. The thread is still open and records no outcome.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2715": {
    "number": 2715,
@@ -3015,7 +3018,7 @@
    "reviews": 0,
    "summary": "Matt-Cowsert opened this issue on 22 September 2026 to align the casing of the 'Operating Model Conditions' label in Content Constraints tables. It is title case while other labels use sentence case. A Task Force 1 participant raised it while reviewing #2424, which carries the same label. The group agreed to fix it during the 1.5 consistency review rather than on #2424. The thread doesn't record the outcome.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2716": {
    "number": 2716,
@@ -3067,8 +3070,8 @@
    "reviews": 0,
    "summary": "Matt-Cowsert asks how to tell from FOCUS data whether a Pricing Currency value is a national or consumption currency. Since #2617 the two types have different Currency Format rules, but the type appears only in documentation, so a value such as Dollars cannot be spotted as wrong from the data alone. A per-row indicator column is one option, like the preview Pricing Currency Category in SKU Price. The only reply so far, from thecloudman, opposes a new column as duplicating Pricing Currency. Instead they would tighten its wording so the value itself shows the type: an ISO 4217:2015 code means national currency, anything else consumption currency. They also argue a separate indicator from the same generator would not catch wrong values. No one else has replied in two weeks, so the group's preference is unclear.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2722": {
    "number": 2722,
@@ -3139,8 +3142,8 @@
    "reviews": 0,
    "summary": "Issue #2728, opened by shawnalpay, asks the FOCUS working group to map FOCUS concepts onto OpenTelemetry attributes through a separate federated registry repository. The aim is joining billing data to application telemetry without custom tags. The latest comment, from beau-finopsorg, adds community input from the December 2026 Voice of the Community collection about who consumed AI spend. Two sources wanted user-level attribution, which beau-finopsorg says lines up closely with this request. The open question is scope: does the proposed mapping carry user-level identity, or should that be its own request? Nothing in the thread answers this yet, and no one has replied in the last two weeks, so the thread looks quiet and undecided. If user identity is included, it would mean carrying end-user identifiers alongside cost records, but the thread doesn't settle that either.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2729": {
    "number": 2729,
@@ -3206,11 +3209,11 @@
    "author": "Matt-Cowsert",
    "opened": "2026-09-30",
    "last": "2026-10-26T20:37:32Z",
-   "comments": 5,
+   "comments": 6,
    "reviews": 0,
-   "summary": "Matt-Cowsert opened this issue on 30 September 2026 to fix six lines in the SKU Price dataset and examples that called a single row the SKU Price, when they meant a SKU Price record. It followed a terminology rule from #2725. On 26 October 2026 Matt-Cowsert noted that Maintainers agreed to take the work up in the 1.6 development cycle instead of 1.5. The issue remains open.",
+   "summary": "Matt-Cowsert opened this issue on 30 September 2026 to fix six lines in #2424 that call a single row a SKU Price instead of a SKU Price record. The fix follows a terminology rule merged via #2725. Lines 28 and 29 could also require negotiated records to be global. On 26 October 2026, Maintainers agreed to defer the work to the 1.6 cycle. The issue remains open.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2737": {
    "number": 2737,
@@ -3280,7 +3283,7 @@
    "reviews": 0,
    "summary": "Matt-Cowsert asked for FOCUS price data that lets practitioners compare commitment discounts with on-demand rates, since the SKU Price dataset does not link purchases to covered usage. Draft pull request #2753 by ijurica adds a CommitmentApplicability column. In November 2026, flanakin questioned its size and complexity, and ijurica agreed to add worked examples and a size comparison. The thread does not record a decision, and the issue remains open.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2743": {
    "number": 2743,
@@ -3351,7 +3354,7 @@
    "files": 58,
    "summary": "shawnalpay proposed adding a QuantityTierCategory column to SKU Price, with allowed values Graduated or Retroactive, so tiered pricing can be calculated correctly. mike-finopsorg, jpradocueva and jerrysr99 approved. On 16 November 2026, Matt-Cowsert requested wording, version, example and rebase changes. The pull request was still open.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2749": {
    "number": 2749,
@@ -3368,7 +3371,7 @@
    "files": 3,
    "summary": "shawnalpay opened #2749 to add a mandatory, nullable SkuMeter column to the SKU Price dataset, mirroring the existing Cost and Usage column so practitioners can filter price catalogs by meter without custom x_ columns. jpradocueva, flanakin and jerrysr99 approved. Matt-Cowsert suggested rewording, a consistency-rule fix, a preview version label, and raised example CSVs and rebasing. FR #2807 questions where SkuMeter belongs. The PR remains open.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2753": {
    "number": 2753,
@@ -3385,7 +3388,7 @@
    "files": 25,
    "summary": "ijurica opened this pull request on 8 October 2026 to add a CommitmentApplicability JSON column, so commitment records state coverage and covered unit prices without separate usage rows. In November 2026 Matt-Cowsert set an action item to present it to TF2 with a size estimate. flanakin requested examples and a size comparison, and jerrysr99 questioned how analysts would query the JSON. No outcome is recorded; the pull request is open.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2759": {
    "number": 2759,
@@ -3402,7 +3405,7 @@
    "files": 24,
    "summary": "finops-DaveMoreau opened this draft pull request on 9 October 2026 to close #2758. It adds lint rule MD992, which checks and auto-fixes Display Name casing in column file introductions, plus tooling such as make lint-fix and pre-commit hooks. On 12 October 2026, ijurica asked that the rule first be added to the editorial guidelines and that the team agree how custom lint rules are tested. The thread is still open.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2760": {
    "number": 2760,
@@ -3454,8 +3457,8 @@
    "reviews": 0,
    "summary": "This tracking issue covers the SKU Price dataset as a preview, with four open questions that only generating or using the data can answer: size at provider scale, matching prices over time, commitment discounts, and whether the three UnitPriceType values keep each price on its own record. The one recent item is a comment from beau-finopsorg relaying feedback from a Rabobank practitioner. That practitioner said List, Base and Contracted cover their agreements, including private offers, if each type gets a clear definition so every vendor applies it the same way. They raised no problems with effective dates or credits, and asked for spot prices, which are tracked in #2925 and #2831. It is one customer's view; no other responses appear. The description expected Members' final approval of PR #2752 on 29 October; the outcome isn't shown.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2769": {
    "number": 2769,
@@ -3509,7 +3512,7 @@
    "files": 229,
    "summary": "flanakin opened this pull request in October 2026 to add GA: labels to all Version Introduced values. Matt-Cowsert asked for a rule mapping pre-1.0 content to Preview and GA, citing lineage gaps. flanakin said the whole pre-1.0 specification was preview. jpradocueva asked whether extraction was affected; flanakin said no. In December 2026 the overview's Preview section was clarified; labels stayed. The thread doesn't record a merge; it remains open.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2778": {
    "number": 2778,
@@ -3544,7 +3547,7 @@
    "reviews": 0,
    "summary": "finops-DaveMoreau proposed verifiable entity references in the specification source, so that each reference names its column, glossary term or other entity and a check reports mismatches in each pull request. They built a prototype on a branch, with no pull request yet. Matt-Cowsert edited the issue for triage, asking finops-DaveMoreau to confirm seven changes. The thread doesn't record a confirmation. The issue is still open.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2780": {
    "number": 2780,
@@ -3561,8 +3564,8 @@
    "files": 5,
    "summary": "PR #2780 proposes dropping the Version Updated section from the four supported features that carry it, as the answer to #2698 in the 1.5 consistency review, and adding a guideline that entity sections must not carry the section, with later changes recorded in the changelog. The case is that only four of 227 files use it, no rule says when to set it, and the largest column and attribute changes, including constraint changes, carry no marker. finops-DaveMoreau notes the four values fit a last-content-change reading if formatting and link-only edits are ignored, but none changed a requirement, so keeping the section depends on counting substantial new guidance as significant. Applying it everywhere would touch about 172 files. Reaction is thin: flanakin approved on 5 December 2026, and no objections are recorded. It stays open with no stated next step.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2782": {
    "number": 2782,
@@ -3681,12 +3684,12 @@
    "milestone": "v1.6",
    "author": "Matt-Cowsert",
    "opened": "2026-10-31",
-   "last": "2026-12-03T16:37:20Z",
-   "comments": 9,
+   "last": "2026-12-14T21:12:55Z",
+   "comments": 10,
    "reviews": 0,
-   "summary": "Matt-Cowsert asked on 31 October 2026 to move SKU Price out of preview. Task Force 2 discussed open questions, including a time filter in PR #2826, into December 2026. The group called the missing join between Cost and Usage and SKU Price a blocker. On 2 December 2026 it chose to add ContractId to Cost and Usage and a minimal Contract dataset. The thread doesn't record the outcome.",
+   "summary": "Matt-Cowsert asked on 31 October 2026 to move the SKU Price dataset out of preview, so its requirements count toward conformance. Task Force 2 meetings through December 2026 measured size (flanakin's test came to 0.27 times the toolkit format), debated time filters, and found no defined join from Cost and Usage to SKU Price, a blocker for general availability. The thread remains open; no decision was recorded.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2811": {
    "number": 2811,
@@ -3812,7 +3815,7 @@
    "files": 7,
    "summary": "Pull request #2826, opened by flanakin on 4 November 2026, proposed PeriodStart, PeriodEnd and UpdatedSince options for DatasetConfiguration, applied to SKU Price, with Overwrite delivery without UpdatedSince and Append with it. Its size case: re-sending all rows monthly would be about three times today's price sheets. It depends on #2894, and the two are to be merged together.\n\nMatt-Cowsert's reviews (25 November to 12 December 2026) flagged contradictory UpdatedSince rules, size-estimate unit errors and an Append conflict with the no-deduplication requirement. ijurica argued only #2894 resolves that conflict; flanakin kept the PRs separate. jerrysr99 asked what resets SkuPriceLastUpdated, and a representation-only rule was added. flanakin applied most fixes in December. Timing questions raised on 12 December remain. The thread doesn't record a decision, and the PR is still open.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2831": {
    "number": 2831,
@@ -3828,8 +3831,8 @@
    "reviews": 0,
    "summary": "Issue #2831 under #2807 asks for a list of practitioners willing to review SKU Price sample data once it exists. Task Force 2 agreed on 4 November 2026 that feedback is most useful once people have data to try, and Matt-Cowsert and flanakin want outreach started now so names are ready. Answers should feed open questions in #2768 standing between the preview and general availability. Spot pricing is not needed for general availability. The only update, from beau-finopsorg on 10 December 2026, adds one Rabobank practitioner who would use spot prices for comparison and planning and wants them in a future spec, while accepting the other price types, effective dates and credits. beau-finopsorg has opened #2925 to track spot pricing for 1.6. Only one reply is recorded so far, so the outreach looks at an early stage.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2832": {
    "number": 2832,
@@ -3930,13 +3933,13 @@
    "milestone": null,
    "author": "Matt-Cowsert",
    "opened": "2026-11-05",
-   "last": "2026-12-09T23:00:27Z",
-   "comments": 1,
+   "last": "2026-12-14T20:40:00Z",
+   "comments": 2,
    "reviews": 0,
-   "summary": "Matt-Cowsert opened #2837 from a review of the 1.5 specification that found three requirement lines out of step with their definitions. Two fixes are simple: PaymentCurrency should carry the Currency Format requirement BillingCurrency already has, and the redundant 'When ContractId is not null' condition can go, since the line already requires non-null values, so nothing required changes. The third is a lowercase 'must' in TimeSectorEnd, which isn't a normative keyword; capitalizing it would add a new requirement, which the errata guidelines treat as a keyword change. No one else has commented in the last two weeks. As of 9 December 2026 the TimeSectorEnd row has moved to #2923, while the other two stay in the 1.5 errata pull request #2864. For data producers, the PaymentCurrency fix would add a format check; the ContractId fix changes wording only.",
+   "summary": "Issue #2837 comes from Matt-Cowsert and tidies three requirement lines in the 1.5 specification that don't match their surrounding definitions, found in a November 2026 review. The proposed fixes were to add a Currency Format requirement to PaymentCurrency, drop a redundant 'when ContractId is not null' condition, and capitalise a lowercase 'must' in TimeSectorEnd. Matt-Cowsert's December comments move two rows out of errata: the TimeSectorEnd change would add a new requirement, so it went to #2923, and the PaymentCurrency check could fail data that meets the published text, so it went to #2932. Only the ContractId cleanup, which changes no requirement, stays in the 1.5 errata PR #2864. Only the author has commented in this window, so there is no recorded pushback, and the thread seems to be narrowing to one erratum.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2838": {
    "number": 2838,
@@ -4020,14 +4023,14 @@
    "milestone": "v1.6",
    "author": "Matt-Cowsert",
    "opened": "2026-11-09",
-   "last": "2026-12-08T17:31:26Z",
+   "last": "2026-12-15T00:40:56Z",
    "comments": 2,
-   "reviews": 17,
+   "reviews": 19,
    "files": 1,
-   "summary": "This PR adds guideline text to the Preview Process in the spec change guidelines, covering how a whole dataset is marked as preview, judged for promotion and removed. It changes no specification text and implements #2782. TF-1 is settling it thread by thread. The debate was whether a requirement existing only for a preview should drop to SHOULD in stable content. ijurica argued it should keep its normal keyword and sit outside conformance during the preview, and Matt-Cowsert adopted that. On 8 December 2026 TF-1 agreed the wording was in good shape. Still open are the release gate for each preview decision and glossary wording for supported features that depend on a preview. If merged, practitioners could see what evidence moves a preview forward. Reaction looks broadly positive; several points moved to follow-on PRs.",
+   "summary": "This PR holds the guideline text for the preview lifecycle of whole datasets, implementing FR #2782, and changes only the Preview Process in the spec change guidelines. Matt-Cowsert is working through TF-1's open points one thread at a time. TF-1 agreed on 8 December 2026 that the Q4 wording is in a good spot. ijurica argued that a requirement existing only for a preview should keep its long-term keyword and be excluded from conformance while the dataset is a preview; Matt-Cowsert adopted that. Still open are the release gate for each status decision, whether a version cap applies, the default when a preview has no new evidence, and how Extend or Remove are recorded. The 15 December rewrite ties promotion to the normal release schedule, but the thread is not finished.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2845": {
    "number": 2845,
@@ -4038,13 +4041,13 @@
    "milestone": "v1.6",
    "author": "finops-DaveMoreau",
    "opened": "2026-11-10",
-   "last": "2026-12-10T19:26:54Z",
-   "comments": 13,
-   "reviews": 9,
+   "last": "2026-12-14T19:24:58Z",
+   "comments": 14,
+   "reviews": 10,
    "files": 5,
-   "summary": "finops-DaveMoreau opened this pull request on 10 November 2026 to apply the terminology rule from #2725 to six lines in #2735, using \"SKU Price record\" where properties can differ between records. The author also proposed renaming the dataset, which the thread set aside as out of scope. kk09v noted that \"record\" is not in the glossary before approving on 2 December. ijurica approved on 11 November, questioning the release target and asking for a follow-up on the description column. TF2 agreed on 11 November that the change lands in 1.6. The currency wording was settled on 25 November. Members approved the PR without objection on 10 December 2026. The thread doesn't record a merge or whether the target branch was changed.",
+   "summary": "finops-DaveMoreau opened this pull request on 10 November 2026 to close #2735 by applying the #2725 rule, so eligibility, audit timestamp and currency lines name the SKU Price record. finops-DaveMoreau also raised whether the dataset's shared name causes confusion. kk09v called the record versus row question out of scope. ijurica approved on 11 November but queried whether the target was 1.5 or 1.6. On 12 November Matt-Cowsert reported that TF2 agreed the change lands in 1.6, requiring a retarget to working_draft_interim and an ERRATA note change. Members approved it on 10 December 2026. On 14 December jerrysr99 asked whether #2864 should list it. The thread doesn't record a merge or whether the retargeting happened.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2849": {
    "number": 2849,
@@ -4164,12 +4167,12 @@
    "author": "ijurica",
    "opened": "2026-11-11",
    "last": "2026-11-23T20:03:12Z",
-   "comments": 3,
+   "comments": 4,
    "reviews": 0,
-   "summary": "ijurica opened this issue on 11 November 2026 because SKU Price names both the glossary construct and the dataset of records, causing ambiguity in column definitions and requirement wording, as PR #2845 shows. The proposal renames the dataset to Price List and adds Price List Item for individual records. ijurica revised the description on 23 November 2026. The issue remains open and the thread records no decision.",
+   "summary": "In November 2026, ijurica opened #2856 because the SKU Price construct and dataset share a name, making it unclear whether a requirement targets the construct or individual records. It proposed renaming the dataset Price List and adding Price List Item to the glossary for records. ijurica revised the description on 23 November 2026. No one else commented, and the thread doesn't record an outcome; the issue remained open.",
    "summary_from": "written",
-   "summary_to": "2026-12-09",
-   "basis": "3/0",
+   "summary_to": "2026-12-15",
+   "basis": "4/0",
    "written_by": "claude-haiku-5-5"
   },
   "2860": {
@@ -4199,14 +4202,13 @@
    "milestone": "v1.6",
    "author": "finops-DaveMoreau",
    "opened": "2026-11-12",
-   "last": "2026-11-12T03:15:16Z",
-   "comments": 1,
+   "last": "2026-12-15T01:47:52Z",
+   "comments": 2,
    "reviews": 0,
-   "summary": "finops-DaveMoreau opened this action item on 12 November 2026 under parent #2779, depending on #2860. It proposed that the Working Group approve each conversion and rendering rule once, with an example, counts and known failure modes, and that each rule be a separate converter switch. The description was the only content, with no comments. The thread doesn't record an outcome and remains open.",
-   "summary_from": "written",
-   "summary_to": "2026-11-27",
-   "basis": "1/0",
-   "written_by": "claude-haiku-5-5"
+   "summary": "This issue sets out how the spec's markup converts to semantic tags, so the Working Group can approve each rule once instead of reviewing 300-plus files. finops-DaveMoreau's update regroups the rules: certain ones apply mechanically in step one, while heuristic ones are each decided by a person in step two. Italic glossary terms and one-word IDs move to the heuristic group; values after a column reference move to the certain group. Check mode reruns only certain rules, so reverted heuristic changes stay reverted. Repeated links are no longer dropped; a hand-written link the build wouldn't create becomes a tagged, reported link, so every link is kept. Whether repeated links are allowed is for the #2848 follow-up. Step one adds 273 links; step two proposes 2,630 changes. No one else has replied, so reaction is unclear.",
+   "summary_from": "recent",
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2862": {
    "number": 2862,
@@ -4217,14 +4219,13 @@
    "milestone": "v1.6",
    "author": "finops-DaveMoreau",
    "opened": "2026-11-12",
-   "last": "2026-11-12T03:15:18Z",
-   "comments": 1,
+   "last": "2026-12-15T01:47:53Z",
+   "comments": 2,
    "reviews": 0,
-   "summary": "finops-DaveMoreau opened this action item on 12 November 2026 to run the translation rules from #2861 over the specification, tagging entity links, italic glossary terms and plain entity IDs as mechanical. The conversion copies current markup and corrects nothing. The proposal is one pull request covering every kind and file, with maintainers choosing merge timing relative to #2787. No comments or decisions are recorded, and it remains open.",
-   "summary_from": "written",
-   "summary_to": "2026-11-27",
-   "basis": "1/0",
-   "written_by": "claude-haiku-5-5"
+   "summary": "This action item would run the translation rules approved in #2861 over the specification, turning existing references into semantic tags recorded as mechanical so CI keeps them converted. The conversion copies current markup and fixes nothing; a glossary-italic SKU Price mention would link to the glossary entry, which #2735 says is not what the record means, and that fix is left for later. The latest comment from finops-DaveMoreau, on 15 December 2026, narrows it to step 1 of the process in #2868: only the certain rules, no links removed, and repeated hand-written links kept and flagged for review. Italic glossary terms and one-word IDs move to #2863. Counts still reflect the old rules, pending #2861's confirmation of the split. Nobody else has reacted yet, so the group's view is unknown.",
+   "summary_from": "recent",
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2864": {
    "number": 2864,
@@ -4235,13 +4236,13 @@
    "milestone": "v1.6",
    "author": "Matt-Cowsert",
    "opened": "2026-11-12",
-   "last": "2026-12-13T22:12:33Z",
-   "comments": 4,
-   "reviews": 2,
-   "files": 29,
-   "summary": "Matt-Cowsert opened PR #2864 in November 2026 to bundle the 1.5 errata. ijurica objected to row #3, which capitalized an unclear TimeSectorEnd sentence; it was removed and moved to #2923 in December 2026. ijurica also flagged spec and model mismatches for two CommitmentDiscount columns, aligned in 19f70c8 by 13 December 2026. The PR remains open; whether the Maintainers accept the two SKU Price columns in #2924 is unresolved.",
+   "last": "2026-12-14T20:47:02Z",
+   "comments": 5,
+   "reviews": 8,
+   "files": 28,
+   "summary": "Matt-Cowsert opened this PR in November 2026 for the 1.5 errata, with matching spec, model and ERRATA.md changes. In December 2026 ijurica asked to split out the TimeSectorEnd line (moved to #2923) and to align some allowed-values rule text with their not-null conditions, which Matt-Cowsert accepted. ServiceName wording was shortened and changelog notes added. Flattening AllocatedResourceId was deferred to 1.6. It was open on 14 December 2026.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2866": {
    "number": 2866,
@@ -4270,14 +4271,14 @@
    "milestone": null,
    "author": "finops-DaveMoreau",
    "opened": "2026-11-13",
-   "last": "2026-12-14T04:30:29Z",
-   "comments": 1,
-   "reviews": 1,
-   "files": 24,
-   "summary": "finops-DaveMoreau's draft adds tooling that converts existing references to semantic tags, a check that fails when a converted kind would change again, and a script comparing rendered output against a base. It changes no specification content; conversions come in later items. Matt-Cowsert's main question is how a conversion can undo a known false positive in a file marked mechanical without rewording the text or switching the check off. Matt-Cowsert also reports bugs with reproduction steps: schema files skipped by the check, qualified names read wrongly, two-pass conversions failing their own check, plurals partly tagged, titled links nested, an empty kinds list recording nothing, and the classifier missing some changes. Suggestions cover docs and the default comparison. No reply from the author appears yet, so the review looks unanswered while the PR remains a draft.",
+   "last": "2026-12-15T01:47:51Z",
+   "comments": 2,
+   "reviews": 13,
+   "files": 26,
+   "summary": "This draft adds the tooling that converts existing specification references to semantic tags, changing no content. Matt-Cowsert's review on 14 December asked how a known false positive, such as Tags used as an ordinary word, can be reverted once a kind is marked mechanical, and reported several converter and comparison bugs. finops-DaveMoreau's reply on 15 December splits conversion into a certain step that only adds links and italics, and a heuristic step where a person accepts or reverts each proposal. The author says every reported case is fixed, with tests. The thread shows no reply to those fixes yet, and the schema file is left out of conversion for now.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2871": {
    "number": 2871,
@@ -4288,13 +4289,13 @@
    "milestone": "v1.6",
    "author": "jerrysr99",
    "opened": "2026-11-14",
-   "last": "2026-12-11T16:38:35Z",
+   "last": "2026-12-15T01:13:17Z",
    "comments": 21,
-   "reviews": 57,
+   "reviews": 60,
    "files": 7,
-   "summary": "The pull request, opened by jerrysr99 on 14 November 2026, proposed context-window pricing properties for SkuPriceDetails in Cost and Usage, alongside a companion SKU Price pull request, #2872. Reviewers thecloudman and finops-DaveMoreau favoured SHOULD inclusion, a stated counting basis and separate SkuIds per tier, while Matt-Cowsert and ijurica raised example data and wording. On 24 November Task Force 1 replaced the two numeric bounds with one String property, renamed TokenContextWindow on 8 December. Open points include whether the tier is a SKU or SKU Price property, deferred to #2888 at Task Force 2 on 16 December, and how to represent an unnamed tier. The thread does not record a final outcome; it remained open as of 11 December 2026.",
+   "summary": "Pull request #2871 proposed a FOCUS-defined SkuPriceDetails property identifying the context-window tier of AI model charges. It first used two numeric bounds. After Task Force 1 on 24 November 2026, jerrysr99 replaced them with one String property, renamed TokenContextWindow on 8 December 2026, and removed the inclusion rules written only for it. Reviewers thecloudman, ijurica and Matt-Cowsert sought changes on requirement levels, counting basis, nullability and wording. finops-DaveMoreau argued each tier should be its own SKU, and ijurica proposed treating it as a SKU property, which jerrysr99 and thecloudman supported. Placement went to Task Force 2 (#2888); its outcome is not recorded. Open items include the unnamed-tier case and explicit nulls. The last comment, 15 December 2026, left it open; no merge is recorded.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2872": {
    "number": 2872,
@@ -4324,13 +4325,13 @@
    "milestone": "v1.6",
    "author": "thecloudman",
    "opened": "2026-11-15",
-   "last": "2026-12-07T21:14:23Z",
+   "last": "2026-12-14T19:22:20Z",
    "comments": 4,
-   "reviews": 9,
+   "reviews": 10,
    "files": 11,
-   "summary": "In November 2026 Matt-Cowsert reviewed PR #2873, which adds ProcessingTier to SkuPriceDetails, and requested clearer applicability rules, correct Pricing Category handling and consistent examples. jerrysr99 asked whether tiers should be separate SKUs or SKU Prices. thecloudman replied that tiers chosen by the request get their own SKU, while volume-based tiers share one. On 7 December 2026 thecloudman applied most changes. The thread records no decision, and the PR is open.",
+   "summary": "The pull request, opened by thecloudman in November 2026, adds ProcessingTier to SkuPriceDetails with five allowed values. Matt-Cowsert's 18 November review asked for normative MUST NOT and SHOULD rules and consistent SkuPriceIds. thecloudman applied those changes in December 2026. jerrysr99 questioned SkuId handling against #2871 and #2888, and whether a column-level rule would replace the new bullets. The thread doesn't record an outcome; the pull request was still open.",
    "summary_from": "history",
-   "summary_to": "2026-12-14"
+   "summary_to": "2026-12-15"
   },
   "2877": {
    "number": 2877,
@@ -4419,8 +4420,8 @@
    "reviews": 0,
    "summary": "andrasKelle asks how a metering layer that computes cost without invoicing or originating it, such as an LLM gateway, should carry that figure when FOCUS 1.4 requires BilledCost and EffectiveCost to be 0. The worry is double counting: ListCost or ContractedCost could stay non-zero, but summing them across merged datasets would count the same usage twice. They also ask whether originating usage detail without the cost counts as originating, and whether such a generator should emit Cost and Usage rows at all or use custom columns or a separate allocation dataset. No one has answered these questions in the last two weeks. The only activity is two comments by beau-finopsorg sharing community material on cost per task and outcome, which they say is context rather than an answer. The thread looks stalled, with no proposed next step.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2888": {
    "number": 2888,
@@ -4434,10 +4435,11 @@
    "last": "2026-11-30T15:46:10Z",
    "comments": 6,
    "reviews": 0,
-   "summary": "This issue asks where SKU properties should live in FOCUS: in the SKU Price dataset, in a separate SKU Details dataset, or only in the SkuPriceDetails column of Cost and Usage. It affects the size analysis of #2807. ijurica's 30 November 2026 comment sets the assumptions: SKU and SKU Price properties are related but distinct, and anything in SkuPriceDetails should also appear in one of the datasets. It weighs one combined dataset (no joins, but repeated SKU properties), two linked datasets (less repetition, but joins needed), and keeping SKU properties only in SkuPriceDetails as a stopgap. The size comparison is cut off in the excerpt, so no preference is visible, and no other reactions appear. It is In Progress, and the due date moved from 25 November to 9 December 2026 so TF-2 can discuss it.",
-   "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary": "Issue #2888, opened by flanakin on 21 November 2026, asks where SKU properties belong: the SKU Price dataset, a SKU Details dataset, or only Cost and Usage. On 30 November ijurica set out three options: one combined dataset, two linked datasets, or keeping them only in SkuPriceDetails temporarily. The due date moved to 9 December 2026 for TF-2 decision. The outcome isn't recorded, and the issue is still open.",
+   "summary_from": "written",
+   "summary_to": "2026-12-15",
+   "basis": "6/0",
+   "written_by": "claude-haiku-5-5"
   },
   "2889": {
    "number": 2889,
@@ -4467,12 +4469,12 @@
    "author": "flanakin",
    "opened": "2026-11-21",
    "last": "2026-12-07T17:11:33Z",
-   "comments": 4,
+   "comments": 5,
    "reviews": 0,
    "summary": "Issue #2890, under #2807, asks which columns make up the SKU Price primary key and what SKU Price ID should represent, with billing account, dev/test pricing and provider-specific columns still open. On 7 December 2026 ijurica posted a five-layer input for the TF2 discussion, starting from the glossary definition of SKU Price. That definition excludes negotiable elements such as currency, dates and contract or account identifiers, but gives them only as examples. The open question is whether it is precise enough for price-relevant properties that are neither SKU properties nor excluded, such as conditions at time of usage. The comment notes ContractId already sits in the uniqueness rules, covering the 18 November 2026 TF2 point. The outcome determines SKU Price ID and the dataset name. So far there is only this comment, with no visible support or objections.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2891": {
    "number": 2891,
@@ -4598,8 +4600,8 @@
    "files": 12,
    "summary": "This PR tries to break a circular dependency in the 1.5 Requirements Model by adding dependencies to two SkuPriceId rules, so the loop no longer runs through them. Reviewers finops-DaveMoreau and jpradocueva found the loop is not fully gone: 36 rules were in it on the working draft and 26 remain with this change, because ChargeCategory-C-009-C still depends on the whole SkuPriceId group. finops-DaveMoreau requested changes, and kk09v said they would return the PR to draft. mike-finopsorg then pushed a commit making ChargeCategory dependencies consistent across about 29 rules, reporting no loops, and several reviewers approved. Matt-Cowsert said #2896 will carry the loop fix into 1.5 and moved this PR to v1.6. On 7 December ijurica proposed a narrower dependency for ChargeCategory-C-009-C here, which looks like it would clear the last path.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2905": {
    "number": 2905,
@@ -4631,10 +4633,29 @@
    "last": "2026-11-30T14:01:25Z",
    "comments": 0,
    "reviews": 0,
-   "summary": "finops-DaveMoreau opened this issue on 30 November 2026 to add tooling converting existing references in the specification to semantic tags. It depends on #2860, which adds the tag infrastructure, and draws on the prototype in #2819. The tooling has four parts: a converter that rewrites links, italic glossary terms and plain IDs as tags, a check that fails when a file would change on rerun, a rendered comparison sorting differences by kind, and a rules document whose tests are tied to Editorial Guidelines sections. No specification content changes. For later conversion PRs, this gives a repeatable method with evidence, and new old-style references get flagged. No replies in the last 14 days, so reaction is not visible. It remains open; merging follows #2860 and targets working_draft_interim, or working_draft after the 1.5 IPR Review ends on 3 December 2026.",
+   "summary": "On 30 November 2026, finops-DaveMoreau opened this action item, under #2779 and dependent on #2860, to add tooling that migrates existing references to semantic tags for later conversion work. It would bring a converter, a conversion check, a rendered comparison script and a rules document from the demo branch of draft PR #2819 into specification/tools/semantic/, changing no specification content. The thread records no comments or decisions. It remains open.",
+   "summary_from": "written",
+   "summary_to": "2026-12-15",
+   "basis": "0/0",
+   "written_by": "claude-haiku-5-5"
+  },
+  "2907": {
+   "number": 2907,
+   "kind": "pull request",
+   "title": "AI #2860: Add semantic tags and the entity registry to the specification build",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2907",
+   "state": "open",
+   "milestone": "v1.6",
+   "author": "finops-DaveMoreau",
+   "opened": "2026-11-30",
+   "last": "2026-12-15T00:19:06Z",
+   "comments": 4,
+   "reviews": 0,
+   "files": 19,
+   "summary": "This PR adds semantic tag tooling to the build: an entity registry, a resolver that turns tags into today's links and italics, and an opt-in make semantic=1 step, so default builds stay unchanged. jpradocueva found five ways the resolver links differently from the Editorial Guidelines, such as never linking an entity inside its own defining file, and asked for them to be recorded in the README before reviewers decide. finops-DaveMoreau agreed, corrected two items, added three more, and proposed a Link Attribute, {.link}, so existing hand-written repeat links survive conversion until a person decides. Agreement on recording the gaps looks solid, but the Link Attribute has no reviewer response yet. Next, reviewers settle the open points, and a follow-up after #2848 merges would add them to Linking before content conversion.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2908": {
    "number": 2908,
@@ -4650,8 +4671,8 @@
    "reviews": 0,
    "summary": "flanakin opened this feature request on 3 December 2026 after the Task Force 2 discussion on 2 December 2026 and #2826, which added a row key glossary term and requires each dataset to declare the columns that identify a row. Today that declaration sits only in each dataset's prose. The proposal is to consider making the row key a first-class attribute or column so practitioners and tools can find it without reading the text. It is a set of open questions rather than a decision: attribute or column, which datasets would declare one (SKU Price first), and how it interacts with last-updated columns and UpdatedSince. No one has commented yet, so there is no evidence of support or objection. Nothing is decided; the next step would be discussion of those questions.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2911": {
    "number": 2911,
@@ -4667,8 +4688,8 @@
    "reviews": 0,
    "summary": "Matt-Cowsert reports errors in the 1.5 example SQL, found while preparing queries for the Use Case Library. The first is that 23 range queries test period end with < rather than <=, so the last charge or billing period in a range drops out; a January billing query returns nothing. Second, some SUM columns lack aliases, a readability fix that could wait for 1.6. Third, AllocatedRatio and UsageQuantity are DECIMAL(10, 2), so a three-way even split sums to 0.99. None of this changes a requirement. jonstevenshall points out that ten decimal places still gives 0.9999999999 for a three-way split, so the MUST-sum-to-1 problem remains, and suggests a rounding tolerance like the one for BilledCost. Only one comment so far, so the group's view is not yet clear.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2912": {
    "number": 2912,
@@ -4684,8 +4705,8 @@
    "reviews": 0,
    "summary": "ijurica proposes deleting the bullet saying AllocatedResourceId may not be unique across ResourceId or ChargePeriod values, from both the spec and the requirements model. The reason is that MAY NOT is not a BCP 14 keyword and can be read as either permission or prohibition, so the bullet breaks the Normative Requirements Guidelines. kk09v agrees the phrasing is confusing but argues that MAY is useful for signalling something deliberately allowed. They suggest keeping MAY and separating the not, so the sentence says the value MAY be not unique. That would keep the intent and fix the keyword problem, so the choice is between removing the rule and rewording it. There is only one comment so far and no maintainer response is visible, so the thread looks early, with no direction agreed and nothing decided.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2913": {
    "number": 2913,
@@ -4701,8 +4722,8 @@
    "reviews": 0,
    "summary": "ijurica has opened feedback that some requirements model rules have a Function value that doesn't fit their check, or differs between columns for the same rule. Three CAU rules marked Type check no data type, so ijurica suggests Validation; one of them refers to a placeholder issue. Two identical property-value type rules are Type in one column and Validation in the other; ijurica says either can be argued and proposes one shared value. A national currency rule is Format in one column but Validation in three others, and Validation is suggested, since a separate Format rule already covers formatting. If accepted, these are label corrections that leave the wording unchanged. Nobody has replied yet, so the thread appears to be waiting for working group attention since 7 December 2026.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2914": {
    "number": 2914,
@@ -4718,8 +4739,8 @@
    "reviews": 0,
    "summary": "ijurica opened this issue on 7 December 2026 proposing that Key-Value Format columns (Tags, SkuPriceDetails, AllocatedTags, InvoiceDetailGrain) adopt the definition structure JSON Object Format columns already use. The aim is precision and readability: separate column and property requirements, describe each property by type and description with allowed values in a dedicated table, move implementation guidance into its own section, and add a JSON Schema per column so key names, value types and allowed values can be machine-checked. InvoiceDetailGrain would also state its keys rather than link columns by display name. The issue says most problems sit in SkuPriceDetails and InvoiceDetailGrain, while Tags and AllocatedTags mainly lack a schema and share the separate conventions. The thread has no replies yet, so there is no sign of who supports or opposes it, and no next steps have been set out.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2916": {
    "number": 2916,
@@ -4735,8 +4756,8 @@
    "reviews": 0,
    "summary": "This issue asks for a glossary definition of contract and a ContractId field in the Cost and Usage dataset. TF2 agreed on 2 December 2026 that both are needed, because they enable a join with SKU Price data, which blocks SKU Price general availability. The description records one supporter. The relationship between billing accounts and contracts is tracked in #2887. In practice, cost and usage rows would carry a contract identifier, and the ContractCommitment dataset would be checked for links to the new definition, so spend could be matched to contract terms. The work sits under #2807 and is assigned to ijurica, who is to share a pull request with TF2 by 16 December 2026. The thread has no comments yet, so there is no recorded debate or reaction to the wording.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2917": {
    "number": 2917,
@@ -4752,8 +4773,8 @@
    "reviews": 0,
    "summary": "Issue #2917 puts into practice a decision from Task Force 2 on 2 December 2026 to create a Contract dataset separate from ContractCommitment. The first version stays minimal and carries no contract terms: ContractId, ParentContractId and the contract period start and end. The same pull request would strip every contract property except ContractId from ContractCommitment. It is assigned to one person with two named supporters, is parented under #2807 and related to #2887. Opened by flanakin on 8 December 2026, it has no comments yet, so there is no visible debate about scope or fields. In practice, ContractCommitment would refer to contracts by ID while the details sit elsewhere. The next step, a draft pull request for TF2 by 16 December 2026, looks like the point where any disagreement would surface.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2918": {
    "number": 2918,
@@ -4769,8 +4790,8 @@
    "reviews": 0,
    "summary": "flanakin opened this issue on 8 December 2026 as a child of #2807, asking ijurica to prepare sample data for the contract model TF2 agreed on 2 December 2026. The samples should cover the Contract dataset, Cost and Usage rows carrying ContractId, and the ContractCommitment dataset, including a many-to-many ContractId to BillingAccountId case. The checklist asks for sample Contract rows with parent and period dates, and for commitment rows without other contract properties. In practice this looks like a way for the group to test the agreed model against concrete examples. It is a task rather than a proposal, and nothing beyond the opening has happened, so there is no discussion or sign of opinion yet. It is open, with samples due to TF2 by 9 December 2026, and no update yet.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2919": {
    "number": 2919,
@@ -4781,14 +4802,13 @@
    "milestone": null,
    "author": "flanakin",
    "opened": "2026-12-08",
-   "last": "2026-12-08T20:17:12Z",
-   "comments": 1,
-   "reviews": 1,
+   "last": "2026-12-14T16:26:37Z",
+   "comments": 2,
+   "reviews": 2,
    "files": 28,
-   "summary": "This pull request makes two editorial fixes, closing #2715 and #2703. First, the Content Constraints row 'Operating Model Conditions' becomes sentence case, 'Operating model conditions', in 23 SKU Price column files, matching the other rows; anchors stay unchanged and other datasets were already sentence case. Second, the duplicate 'For the JSON schema, please see' pointer line is removed from five JSON columns, while the conformance bullet link stays. The author notes that #2553 adds links to those same pointer lines and will need to drop them to match. The thread shows little reaction so far: no comments, approvals or change requests yet. The changes look purely editorial and low risk, so it seems to be waiting for a first review.",
-   "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary": "flanakin opened this pull request on 8 December 2026 to resolve AI #2715 and AI #2703. It sets sentence case on the Content Constraints row label in 23 SKU Price column files and drops a duplicate JSON schema pointer line from five columns. PR #2553 will need to drop the same lines. Matt-Cowsert approved on 14 December 2026. The thread records no merge, and the pull request remains open.",
+   "summary_from": "history",
+   "summary_to": "2026-12-15"
   },
   "2920": {
    "number": 2920,
@@ -4804,8 +4824,8 @@
    "reviews": 0,
    "summary": "Matt-Cowsert opened this to fill a gap in the normative requirements guidelines, which do not say when a Cost and Usage requirement may point to another dataset, such as SKU Price. The gap was raised at Task Force 1 on 8 December 2026. The preference recorded is that Cost and Usage requirements avoid such references, with a reference kept only when no other way can express the requirement. If it goes ahead, the guidelines file gets a clear rule to that effect, merged with the other 1.6 guideline updates under #2798. Related items are #2737, on how to write a rule that points to another dataset, and #2782, on stable-content rules that point to a preview dataset. Nobody has commented beyond the description, so there is no visible reaction or pushback yet. It seems to be at the drafting stage.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2922": {
    "number": 2922,
@@ -4821,8 +4841,8 @@
    "reviews": 0,
    "summary": "Matt-Cowsert opened this issue on 8 December 2026 to track the FOCUS 1.6 Data Model spreadsheet, following #2898 for 1.5. The plan is to rebuild it from the v1.6 tag with the build scripts, after checking for anything new in 1.6 the scripts do not yet handle. It also covers republishing 1.5 if any errata change a column, condition or allowed value, and three specification inconsistencies from the 1.5 review: dataset descriptions, currency formatting and some SHOULD wording. None of these change the spreadsheet today, but each would once fixed, and each is meant to get its own issue. Done means publishing the sheet to the shared drive and linking it from the Data Model page when 1.6 goes live. Nobody has commented yet; the only update sets task force F2 and a due date of 1 April 2027.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2924": {
    "number": 2924,
@@ -4838,8 +4858,8 @@
    "reviews": 0,
    "summary": "Matt-Cowsert opened this on 10 December 2026 because four nullable columns in FOCUS 1.5 must be null in some rows, yet each says it MUST be one of the allowed values with no exception for null. The conflict was first raised on #2864 for two Cost and Usage columns, which #2881 already handled in the requirements model, so spec text and model now differ. The proposed fix adds a 'when the column is not null' condition to each of the four lines, matching what the nullability rules already require, so conforming data should not change. Rows 1 and 2 need model entries updated, while the SKU Price rows have none because that dataset is Preview in 1.5. No replies yet, so no visible view on the wording. Still open and part of the 1.5 errata bundle (#2849).",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2925": {
    "number": 2925,
@@ -4855,8 +4875,8 @@
    "reviews": 0,
    "summary": "beau-finopsorg requests adding spot prices to the SKU Price dataset for FOCUS 1.6. A Rabobank practitioner says spot is also a price and that FOCUS data alone shows only SKUs already used, which limits planning. Spot was deferred from the SKU Price MVP in #2565, and whether spot and standard rates are the same SKU was left for 1.6 under #2568. #2831 said spot is not needed for general availability without evidence of need; this issue puts that evidence on record. The asks are to find spot prices for unused SKUs, compare them with non-spot and reservation prices, tell them apart from other price types, and give generators guidance. No approach is proposed and generator support is unknown. There are no replies yet, so the group's view is unclear and no next steps are stated.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2926": {
    "number": 2926,
@@ -4872,8 +4892,8 @@
    "reviews": 0,
    "summary": "Matt-Cowsert reports that the 1.5 requirements model omits \"Bare Metal\", although the 1.5 spec allows it as a ServiceSubcategory value since #2624. As a result, valid rows using it fail rules C-003 and C-004 for that column. The proposed fix adds the value to the allowed list and pairs it with the ServiceCategory Compute. The spec text is said to stay unchanged, and versions 1.2 to 1.4 are unaffected because the value is new in 1.5. Anyone validating data against the model would wrongly reject these rows until it is corrected. The issue is a candidate for the 1.5 errata, tracked in #2849. So far there are no replies or other activity, so the working group's view isn't visible yet.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2927": {
    "number": 2927,
@@ -4889,8 +4909,8 @@
    "reviews": 0,
    "summary": "Matt-Cowsert reports that the model rule for ContractCommitmentFulfillmentInterval uses three value names that differ from the spec in 1.4 and 1.5. The model says Semi-Annually, Annually and Total Term where the spec says Semi-Annual, Annual and Full Period. Rows with the spec's values therefore fail CCT-ContractCommitmentFulfillmentInterval-C-003-M, while rows with the model's names pass. The fix is to correct the model, not the spec. The spec has used the first two names since #1924, #2289 renamed Total Term before 1.4 was published, and C-004-C already uses Full Period, so the model looks like the outlier. It is flagged as a 1.5 errata candidate under #2849. No one has replied yet, so there is no visible disagreement or confirmation.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2928": {
    "number": 2928,
@@ -4906,8 +4926,8 @@
    "reviews": 0,
    "summary": "Matt-Cowsert reports that the condition on requirements model rule CAU-ConsumedQuantity-C-006-C is the reverse of its text in the 1.2 to 1.5 models. The text says ConsumedQuantity must not be null when ChargeClass is not Correction, but the model applies the rule only to Correction rows. So normal rows with a null quantity wrongly pass, while correction rows with a null quantity, which C-007-C allows, will wrongly fail once a validator bug (#164 in the validator repository) is fixed. The fix is to switch CheckValue to CheckNotValue, with the spec text unchanged. Tested on the 1.4 model with the validator fix, the corrected rule behaves as intended. It is classed as a minor non-breaking bug fix and proposed for the 1.5 errata, tracked in #2849. There are no replies yet, so it looks like it is waiting for working group review.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   },
   "2929": {
    "number": 2929,
@@ -4918,14 +4938,83 @@
    "milestone": null,
    "author": "Matt-Cowsert",
    "opened": "2026-12-14",
-   "last": "2026-12-14T04:18:44Z",
+   "last": "2026-12-14T19:22:42Z",
+   "comments": 1,
+   "reviews": 3,
+   "files": 22,
+   "summary": "This pull request carries the 1.5 requirements model errata back into the 1.2, 1.3 and 1.4 models, with version bumps and new rows in each version's ERRATA.md corrections table. It covers #2837, #2905, #2912, #2927, #2924, #2783 and #2928, and leaves specification text unchanged. Some rules are renamed from -M to -C, so tools looking up old IDs will need updating, and Bare Metal (#2926) is left out as it is new in 1.5. Matt-Cowsert reports passing model tests and validator runs, though the corrected models depend on validator change #214. Reviewer mike-finopsorg has raised the same concern three times: the models now contain requirements the published spec text does not state. No replies or approvals are visible yet, so this looks unresolved. The PR is still open and is meant to merge only after 1.5 is published.",
+   "summary_from": "recent",
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
+  },
+  "2930": {
+   "number": 2930,
+   "kind": "issue",
+   "title": "[Feedback] Refine Commitment Discount Scenario CSVs - Update Participating Entities Columns",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2930",
+   "state": "open",
+   "milestone": null,
+   "author": "ijurica",
+   "opened": "2026-12-14",
+   "last": "2026-12-14T19:18:48Z",
+   "comments": 0,
+   "reviews": 0,
+   "summary": "ijurica opened #2930 on 14 December 2026 because the 14 commitment discount scenario CSVs still carry ProviderName and PublisherName, which were removed, and lack their replacements, ServiceProviderName and HostProviderName. In every file those provider columns hold the same value, so the proposal is to drop the old columns and add the new ones with that value, keeping HostProviderName equal to ServiceProviderName as the specification requires. It also asks for consistent column naming and order, and for the appendix to drop references to the removed columns, none of which the author found. A table flags other example folders missing one or both successor columns and leaves that choice to the working group. No one has replied yet, so there is no visible reaction, and nothing has moved in the last two weeks beyond the opening post.",
+   "summary_from": "recent",
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
+  },
+  "2931": {
+   "number": 2931,
+   "kind": "feature request",
+   "title": "[FR] Break down token quantity when one meter covers several token types",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2931",
+   "state": "open",
+   "milestone": null,
+   "author": "Matt-Cowsert",
+   "opened": "2026-12-14",
+   "last": "2026-12-14T21:39:27Z",
    "comments": 1,
    "reviews": 0,
-   "files": 22,
-   "summary": "Matt-Cowsert has opened a pull request backporting the 1.5 Requirements Model errata to the published 1.2, 1.3 and 1.4 models, bumping each version and adding rows to the older ERRATA.md corrections tables. No specification text changes. The fixes cover PaymentCurrency and ContractId rules, ServiceName, AllocatedResourceId, null handling in the two CommitmentDiscount columns, and ContractCommitmentFulfillmentInterval values, plus #2928, a reversed ConsumedQuantity condition. In practice, tools that look up the old -M CommitmentDiscount rule IDs will need the new -C ones. The author reports the model tests passing and validator checks behaving as expected, though the corrected models need validator change #214. No one has reviewed or requested changes yet, so reception is unknown. Because errata apply to published versions, merging seems to wait for 1.5's publication, and #2928 still awaits Maintainer assessment.",
+   "summary": "Matt-Cowsert asks for a way to see how many input tokens on one AI charge came from text, images, audio or video, since some providers bill several token types on one meter. Practitioners could then add up and cost tokens as they do today, with nothing counted twice. The working group must choose between a new column and another row-level structure, with ContractApplied as one pattern to consider. Only the FinOps Foundation backs it so far, as nice to have, and the request was split from #2489. The sole reply, also from Matt-Cowsert, asks for sample data showing the problem before a deeper assessment, since it is unclear why data generators would need to publish anything different. The thread looks stalled on evidence rather than design, and nothing is decided.",
    "summary_from": "recent",
-   "summary_to": "2026-12-14",
-   "recent_since": "2026-11-30"
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
+  },
+  "2932": {
+   "number": 2932,
+   "kind": "feature request",
+   "title": "[FR] Add a Currency Format requirement to PaymentCurrency",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2932",
+   "state": "open",
+   "milestone": null,
+   "author": "Matt-Cowsert",
+   "opened": "2026-12-14",
+   "last": "2026-12-14T20:41:29Z",
+   "comments": 0,
+   "reviews": 0,
+   "summary": "Matt-Cowsert proposes adding a requirement that PaymentCurrency must conform to CurrencyFormat, as the other six Currency Format columns, BillingCurrency included, already do. The text asks for national currency with examples like USD, but a value such as \"US Dollars\" can meet that wording and still fail the requirements model check IND-PaymentCurrency-C-005-M, which wants a valid national currency code. The goal is that data generators know how to write values and practitioners can compare PaymentCurrency with BillingCurrency without cleaning values first. If accepted, the next requirements model would gain a matching rule, while published 1.4 and 1.5 specs and models stay unchanged. It comes from the 1.5 errata review (#2837) and is here because errata cannot carry normative changes. Nobody has replied yet, so there is no visible support or pushback, and nothing has moved since opening.",
+   "summary_from": "recent",
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
+  },
+  "2933": {
+   "number": 2933,
+   "kind": "pull request",
+   "title": "FR #2932: Add the CurrencyFormat requirement to PaymentCurrency",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2933",
+   "state": "draft",
+   "milestone": null,
+   "author": "Matt-Cowsert",
+   "opened": "2026-12-14",
+   "last": "2026-12-14T20:43:39Z",
+   "comments": 1,
+   "reviews": 0,
+   "files": 1,
+   "summary": "PR #2933 proposes adding a requirement that PaymentCurrency must conform to CurrencyFormat, so its values would have to be three-letter ISO 4217 codes such as USD rather than names like \"US Dollars\". The motivation is that v1.5 asks for a national currency without saying how to write it, while the other currency columns and the published requirements model already expect a code. If it goes ahead, data generators writing names would need to switch to codes, and practitioners filtering on a name would need to filter on the code instead; data already using codes is unaffected. It is proposed for a later release and leaves the published models alone. It is still a draft, and nobody has commented or reviewed yet, so there is no sign of support or objection so far.",
+   "summary_from": "recent",
+   "summary_to": "2026-12-15",
+   "recent_since": "2026-12-01"
   }
  },
  "objects": {
@@ -5034,12 +5123,12 @@
     "changes billingperiodstatus.md"
    ],
    [
-    2294,
+    2861,
     "weak",
     "description names BillingPeriodStatus"
    ],
    [
-    2861,
+    2294,
     "weak",
     "description names BillingPeriodStatus"
    ],
@@ -5264,6 +5353,11 @@
     "changes contractcommitmentdurationtype.md"
    ],
    [
+    2933,
+    "weak",
+    "description names ContractCommitmentDurationType"
+   ],
+   [
     2922,
     "weak",
     "description names ContractCommitmentDurationType"
@@ -5296,12 +5390,12 @@
     "changes contractcommitmentfulfillmentinterval.md"
    ],
    [
-    2929,
+    2864,
     "weak",
     "description names ContractCommitmentFulfillmentInterval"
    ],
    [
-    2864,
+    2929,
     "weak",
     "description names ContractCommitmentFulfillmentInterval"
    ],
@@ -5658,17 +5752,17 @@
     "changes contractperiodstart.md; description names ContractPeriodStart"
    ],
    [
+    2861,
+    "weak",
+    "description names ContractPeriodStart"
+   ],
+   [
     2918,
     "weak",
     "description names ContractPeriodStart"
    ],
    [
     2917,
-    "weak",
-    "description names ContractPeriodStart"
-   ],
-   [
-    2861,
     "weak",
     "description names ContractPeriodStart"
    ],
@@ -6107,6 +6201,16 @@
     "changes billedcost.md; description names BilledCost"
    ],
    [
+    2907,
+    "weak",
+    "description names BilledCost"
+   ],
+   [
+    2613,
+    "weak",
+    "description names BilledCost"
+   ],
+   [
     2911,
     "weak",
     "description names BilledCost"
@@ -6123,11 +6227,6 @@
    ],
    [
     2174,
-    "weak",
-    "description names BilledCost"
-   ],
-   [
-    2613,
     "weak",
     "description names BilledCost"
    ],
@@ -6443,6 +6542,11 @@
     2759,
     "wide",
     "changes billingcurrency.md"
+   ],
+   [
+    2932,
+    "weak",
+    "description names BillingCurrency"
    ],
    [
     2837,
@@ -6982,17 +7086,22 @@
     "changes chargeclass.md"
    ],
    [
+    2861,
+    "weak",
+    "description names ChargeClass"
+   ],
+   [
+    2864,
+    "weak",
+    "description names ChargeClass"
+   ],
+   [
     2929,
     "weak",
     "description names ChargeClass"
    ],
    [
     2928,
-    "weak",
-    "description names ChargeClass"
-   ],
-   [
-    2864,
     "weak",
     "description names ChargeClass"
    ],
@@ -7008,11 +7117,6 @@
    ],
    [
     2895,
-    "weak",
-    "description names ChargeClass"
-   ],
-   [
-    2861,
     "weak",
     "description names ChargeClass"
    ],
@@ -7938,6 +8042,11 @@
     "changes consumedquantity.md"
    ],
    [
+    2613,
+    "weak",
+    "description names ConsumedQuantity"
+   ],
+   [
     2929,
     "weak",
     "description names ConsumedQuantity"
@@ -7969,11 +8078,6 @@
    ],
    [
     2877,
-    "weak",
-    "description names ConsumedQuantity"
-   ],
-   [
-    2613,
     "weak",
     "description names ConsumedQuantity"
    ],
@@ -8035,6 +8139,11 @@
     "changes consumedunit.md"
    ],
    [
+    2613,
+    "weak",
+    "description names ConsumedUnit"
+   ],
+   [
     2487,
     "weak",
     "description names ConsumedUnit"
@@ -8046,11 +8155,6 @@
    ],
    [
     2730,
-    "weak",
-    "description names ConsumedUnit"
-   ],
-   [
-    2613,
     "weak",
     "description names ConsumedUnit"
    ],
@@ -8117,6 +8221,16 @@
     "changes contractapplied.md"
    ],
    [
+    2931,
+    "weak",
+    "description names ContractApplied"
+   ],
+   [
+    2613,
+    "weak",
+    "description names ContractApplied"
+   ],
+   [
     2914,
     "weak",
     "description names ContractApplied"
@@ -8142,17 +8256,7 @@
     "description names ContractApplied"
    ],
    [
-    2613,
-    "weak",
-    "description names ContractApplied"
-   ],
-   [
     2838,
-    "weak",
-    "description names ContractApplied"
-   ],
-   [
-    2489,
     "weak",
     "description names ContractApplied"
    ],
@@ -8219,17 +8323,17 @@
     "changes contractedcost.md"
    ],
    [
+    2613,
+    "weak",
+    "description names ContractedCost"
+   ],
+   [
     2885,
     "weak",
     "description names ContractedCost"
    ],
    [
     2842,
-    "weak",
-    "description names ContractedCost"
-   ],
-   [
-    2613,
     "weak",
     "description names ContractedCost"
    ],
@@ -8510,6 +8614,11 @@
     "changes effectivecost.md"
    ],
    [
+    2613,
+    "weak",
+    "description names EffectiveCost"
+   ],
+   [
     2911,
     "weak",
     "description names EffectiveCost"
@@ -8526,11 +8635,6 @@
    ],
    [
     2174,
-    "weak",
-    "description names EffectiveCost"
-   ],
-   [
-    2613,
     "weak",
     "description names EffectiveCost"
    ],
@@ -8707,6 +8811,11 @@
     "changes hostprovidername.md"
    ],
    [
+    2930,
+    "weak",
+    "description names HostProviderName"
+   ],
+   [
     2899,
     "weak",
     "description names HostProviderName"
@@ -8858,6 +8967,11 @@
     "changes invoiceissuername.md; description names InvoiceIssuerName"
    ],
    [
+    2930,
+    "weak",
+    "description names InvoiceIssuerName"
+   ],
+   [
     2294,
     "weak",
     "description names InvoiceIssuerName"
@@ -8920,17 +9034,17 @@
     "changes listcost.md"
    ],
    [
+    2613,
+    "weak",
+    "description names ListCost"
+   ],
+   [
     2885,
     "weak",
     "description names ListCost"
    ],
    [
     2911,
-    "weak",
-    "description names ListCost"
-   ],
-   [
-    2613,
     "weak",
     "description names ListCost"
    ],
@@ -9072,12 +9186,12 @@
     "changes listunitprice.md"
    ],
    [
-    2730,
+    2613,
     "weak",
     "description names ListUnitPrice"
    ],
    [
-    2613,
+    2730,
     "weak",
     "description names ListUnitPrice"
    ],
@@ -9214,12 +9328,12 @@
     "changes pricingcategory.md"
    ],
    [
-    2924,
+    2873,
     "weak",
     "description names PricingCategory"
    ],
    [
-    2873,
+    2924,
     "weak",
     "description names PricingCategory"
    ],
@@ -9574,6 +9688,11 @@
     "changes pricingquantity.md"
    ],
    [
+    2613,
+    "weak",
+    "description names PricingQuantity"
+   ],
+   [
     2885,
     "weak",
     "description names PricingQuantity"
@@ -9595,11 +9714,6 @@
    ],
    [
     2895,
-    "weak",
-    "description names PricingQuantity"
-   ],
-   [
-    2613,
     "weak",
     "description names PricingQuantity"
    ],
@@ -9701,6 +9815,11 @@
     "changes pricingunit.md"
    ],
    [
+    2613,
+    "weak",
+    "description names PricingUnit"
+   ],
+   [
     2922,
     "weak",
     "description names PricingUnit"
@@ -9726,22 +9845,12 @@
     "description names PricingUnit"
    ],
    [
-    2613,
-    "weak",
-    "description names PricingUnit"
-   ],
-   [
     1974,
     "weak",
     "description names PricingUnit"
    ],
    [
     2335,
-    "weak",
-    "description names PricingUnit"
-   ],
-   [
-    2489,
     "weak",
     "description names PricingUnit"
    ],
@@ -9855,12 +9964,12 @@
     "changes regionid.md"
    ],
    [
-    972,
+    2613,
     "weak",
     "description names RegionId"
    ],
    [
-    2613,
+    972,
     "weak",
     "description names RegionId"
    ],
@@ -9927,12 +10036,12 @@
     "changes regionname.md"
    ],
    [
-    972,
+    2613,
     "weak",
     "description names RegionName"
    ],
    [
-    2613,
+    972,
     "weak",
     "description names RegionName"
    ],
@@ -10252,12 +10361,17 @@
     "changes servicecategory.md"
    ],
    [
-    2929,
+    2861,
     "weak",
     "description names ServiceCategory"
    ],
    [
     2864,
+    "weak",
+    "description names ServiceCategory"
+   ],
+   [
+    2929,
     "weak",
     "description names ServiceCategory"
    ],
@@ -10273,11 +10387,6 @@
    ],
    [
     972,
-    "weak",
-    "description names ServiceCategory"
-   ],
-   [
-    2861,
     "weak",
     "description names ServiceCategory"
    ],
@@ -10496,6 +10605,11 @@
     "changes serviceprovidername.md"
    ],
    [
+    2930,
+    "weak",
+    "description names ServiceProviderName"
+   ],
+   [
     2728,
     "weak",
     "description names ServiceProviderName"
@@ -10613,12 +10727,12 @@
     "changes servicesubcategory.md"
    ],
    [
-    2929,
+    2864,
     "weak",
     "description names ServiceSubcategory"
    ],
    [
-    2864,
+    2929,
     "weak",
     "description names ServiceSubcategory"
    ],
@@ -10740,11 +10854,6 @@
     "description names SkuId"
    ],
    [
-    2489,
-    "weak",
-    "description names SkuId"
-   ],
-   [
     975,
     "weak",
     "description names SkuId"
@@ -10812,11 +10921,6 @@
     "title names SkuMeter"
    ],
    [
-    2489,
-    "strong",
-    "title names SkuMeter"
-   ],
-   [
     2776,
     "wide",
     "changes skumeter.md"
@@ -10832,6 +10936,16 @@
     "description names SkuMeter"
    ],
    [
+    2489,
+    "weak",
+    "description names SkuMeter"
+   ],
+   [
+    2613,
+    "weak",
+    "description names SkuMeter"
+   ],
+   [
     2487,
     "weak",
     "description names SkuMeter"
@@ -10843,11 +10957,6 @@
    ],
    [
     2899,
-    "weak",
-    "description names SkuMeter"
-   ],
-   [
-    2613,
     "weak",
     "description names SkuMeter"
    ],
@@ -10894,12 +11003,12 @@
     "changes skupricedetails.md; description names SkuPriceDetails"
    ],
    [
-    2873,
+    2613,
     "strong",
     "changes skupricedetails.md; title names SkuPriceDetails"
    ],
    [
-    2613,
+    2873,
     "strong",
     "changes skupricedetails.md; title names SkuPriceDetails"
    ],
@@ -10917,6 +11026,16 @@
     2819,
     "wide",
     "changes skupricedetails.md"
+   ],
+   [
+    2931,
+    "weak",
+    "description names SkuPriceDetails"
+   ],
+   [
+    2489,
+    "weak",
+    "description names SkuPriceDetails"
    ],
    [
     2728,
@@ -10975,11 +11094,6 @@
    ],
    [
     2805,
-    "weak",
-    "description names SkuPriceDetails"
-   ],
-   [
-    2489,
     "weak",
     "description names SkuPriceDetails"
    ],
@@ -11091,12 +11205,22 @@
     "changes skupriceid.md"
    ],
    [
+    2871,
+    "weak",
+    "description names SkuPriceId"
+   ],
+   [
+    2931,
+    "weak",
+    "description names SkuPriceId"
+   ],
+   [
     2864,
     "weak",
     "description names SkuPriceId"
    ],
    [
-    2871,
+    2613,
     "weak",
     "description names SkuPriceId"
    ],
@@ -11136,11 +11260,6 @@
     "description names SkuPriceId"
    ],
    [
-    2613,
-    "weak",
-    "description names SkuPriceId"
-   ],
-   [
     2437,
     "weak",
     "description names SkuPriceId"
@@ -11152,11 +11271,6 @@
    ],
    [
     2805,
-    "weak",
-    "description names SkuPriceId"
-   ],
-   [
-    2489,
     "weak",
     "description names SkuPriceId"
    ],
@@ -11495,6 +11609,11 @@
     "changes billingcurrency.md"
    ],
    [
+    2933,
+    "weak",
+    "description names BillingCurrency"
+   ],
+   [
     2922,
     "weak",
     "description names BillingCurrency"
@@ -11756,9 +11875,14 @@
   ],
   "column:InvoiceDetail.PaymentCurrency": [
    [
-    2864,
-    "wide",
-    "changes paymentcurrency.md; description names PaymentCurrency"
+    2933,
+    "strong",
+    "changes paymentcurrency.md; title names PaymentCurrency"
+   ],
+   [
+    2932,
+    "strong",
+    "title names PaymentCurrency"
    ],
    [
     2776,
@@ -11771,12 +11895,17 @@
     "changes paymentcurrency.md"
    ],
    [
-    2929,
+    2864,
     "weak",
     "description names PaymentCurrency"
    ],
    [
     2837,
+    "weak",
+    "description names PaymentCurrency"
+   ],
+   [
+    2929,
     "weak",
     "description names PaymentCurrency"
    ],
@@ -11930,17 +12059,17 @@
     "changes chargecategory.md"
    ],
    [
+    2843,
+    "weak",
+    "description names ChargeCategory"
+   ],
+   [
     2864,
     "weak",
     "description names ChargeCategory"
    ],
    [
     2768,
-    "weak",
-    "description names ChargeCategory"
-   ],
-   [
-    2843,
     "weak",
     "description names ChargeCategory"
    ],
@@ -12044,17 +12173,17 @@
     "changes contractid.md"
    ],
    [
-    2929,
-    "weak",
-    "description names ContractId"
-   ],
-   [
     2864,
     "weak",
     "description names ContractId"
    ],
    [
     2837,
+    "weak",
+    "description names ContractId"
+   ],
+   [
+    2929,
     "weak",
     "description names ContractId"
    ],
@@ -12254,6 +12383,16 @@
     "changes pricingunit.md"
    ],
    [
+    2489,
+    "weak",
+    "description names PricingUnit"
+   ],
+   [
+    2613,
+    "weak",
+    "description names PricingUnit"
+   ],
+   [
     2922,
     "weak",
     "description names PricingUnit"
@@ -12274,17 +12413,7 @@
     "description names PricingUnit"
    ],
    [
-    2613,
-    "weak",
-    "description names PricingUnit"
-   ],
-   [
     2854,
-    "weak",
-    "description names PricingUnit"
-   ],
-   [
-    2489,
     "weak",
     "description names PricingUnit"
    ],
@@ -12526,17 +12655,17 @@
     "description names SkuId"
    ],
    [
+    2489,
+    "weak",
+    "description names SkuId"
+   ],
+   [
     2842,
     "weak",
     "description names SkuId"
    ],
    [
     2877,
-    "weak",
-    "description names SkuId"
-   ],
-   [
-    2489,
     "weak",
     "description names SkuId"
    ],
@@ -12711,6 +12840,11 @@
     "changes skupriceeligibility.md"
    ],
    [
+    2613,
+    "weak",
+    "description names SkuPriceEligibility"
+   ],
+   [
     2890,
     "weak",
     "description names SkuPriceEligibility"
@@ -12727,11 +12861,6 @@
    ],
    [
     2749,
-    "weak",
-    "description names SkuPriceEligibility"
-   ],
-   [
-    2613,
     "weak",
     "description names SkuPriceEligibility"
    ],
@@ -12778,12 +12907,27 @@
     "changes skupriceid.md"
    ],
    [
+    2871,
+    "weak",
+    "description names SkuPriceId"
+   ],
+   [
+    2931,
+    "weak",
+    "description names SkuPriceId"
+   ],
+   [
     2864,
     "weak",
     "description names SkuPriceId"
    ],
    [
-    2871,
+    2489,
+    "weak",
+    "description names SkuPriceId"
+   ],
+   [
+    2613,
     "weak",
     "description names SkuPriceId"
    ],
@@ -12818,22 +12962,12 @@
     "description names SkuPriceId"
    ],
    [
-    2613,
-    "weak",
-    "description names SkuPriceId"
-   ],
-   [
     2854,
     "weak",
     "description names SkuPriceId"
    ],
    [
     2805,
-    "weak",
-    "description names SkuPriceId"
-   ],
-   [
-    2489,
     "weak",
     "description names SkuPriceId"
    ],
@@ -12895,14 +13029,14 @@
   ],
   "column:SkuPrice.SkuPriceLastUpdated": [
    [
-    2826,
-    "strong",
-    "changes skupricelastupdated.md; description names SkuPriceLastUpdated"
-   ],
-   [
     2845,
     "strong",
     "changes skupricelastupdated.md"
+   ],
+   [
+    2826,
+    "strong",
+    "changes skupricelastupdated.md; description names SkuPriceLastUpdated"
    ],
    [
     2919,
@@ -13016,17 +13150,22 @@
     "changes dataset.md"
    ],
    [
+    2861,
+    "weak",
+    "description names Billing Period"
+   ],
+   [
     2868,
     "weak",
     "description names Billing Period"
    ],
    [
-    2922,
+    2843,
     "weak",
     "description names Billing Period"
    ],
    [
-    2843,
+    2922,
     "weak",
     "description names Billing Period"
    ],
@@ -13042,11 +13181,6 @@
    ],
    [
     2782,
-    "weak",
-    "description names Billing Period"
-   ],
-   [
-    2861,
     "weak",
     "description names Billing Period"
    ],
@@ -13148,6 +13282,11 @@
     "changes dataset.md"
    ],
    [
+    2861,
+    "weak",
+    "description names Contract Commitment"
+   ],
+   [
     2918,
     "weak",
     "description names ContractCommitment"
@@ -13179,11 +13318,6 @@
    ],
    [
     2730,
-    "weak",
-    "description names Contract Commitment"
-   ],
-   [
-    2861,
     "weak",
     "description names Contract Commitment"
    ],
@@ -13335,7 +13469,22 @@
     "changes dataset.md; description names Cost and Usage"
    ],
    [
-    2929,
+    2861,
+    "weak",
+    "description names CostAndUsage"
+   ],
+   [
+    2871,
+    "weak",
+    "description names Cost and Usage"
+   ],
+   [
+    2931,
+    "weak",
+    "description names Cost and Usage"
+   ],
+   [
+    2807,
     "weak",
     "description names Cost and Usage"
    ],
@@ -13345,7 +13494,22 @@
     "description names Cost and Usage"
    ],
    [
-    2871,
+    2932,
+    "weak",
+    "description names Cost and Usage"
+   ],
+   [
+    2613,
+    "weak",
+    "description names Cost and Usage"
+   ],
+   [
+    2929,
+    "weak",
+    "description names Cost and Usage"
+   ],
+   [
+    2930,
     "weak",
     "description names Cost and Usage"
    ],
@@ -13396,11 +13560,6 @@
    ],
    [
     2900,
-    "weak",
-    "description names Cost and Usage"
-   ],
-   [
-    2807,
     "weak",
     "description names Cost and Usage"
    ],
@@ -13485,11 +13644,6 @@
     "description names Cost and Usage"
    ],
    [
-    2613,
-    "weak",
-    "description names Cost and Usage"
-   ],
-   [
     2879,
     "weak",
     "description names Cost and Usage"
@@ -13513,11 +13667,6 @@
     2872,
     "weak",
     "description names Cost and Usage"
-   ],
-   [
-    2861,
-    "weak",
-    "description names CostAndUsage"
    ],
    [
     2852,
@@ -13576,11 +13725,6 @@
    ],
    [
     2805,
-    "weak",
-    "description names Cost and Usage"
-   ],
-   [
-    2489,
     "weak",
     "description names Cost and Usage"
    ],
@@ -13917,6 +14061,11 @@
     "changes dataset.md"
    ],
    [
+    2933,
+    "weak",
+    "description names Invoice Detail"
+   ],
+   [
     2922,
     "weak",
     "description names Invoice Detail"
@@ -14009,12 +14158,12 @@
   ],
   "dataset:SkuPrice": [
    [
-    2826,
+    2871,
     "strong",
-    "changes dataset.md; description names SKU Price"
+    "title names SKU Price"
    ],
    [
-    2871,
+    2807,
     "strong",
     "title names SKU Price"
    ],
@@ -14022,6 +14171,11 @@
     2845,
     "strong",
     "changes dataset.md; title names SKU Price"
+   ],
+   [
+    2826,
+    "strong",
+    "changes dataset.md; description names SKU Price"
    ],
    [
     2768,
@@ -14040,11 +14194,6 @@
    ],
    [
     2890,
-    "strong",
-    "title names SKU Price"
-   ],
-   [
-    2807,
     "strong",
     "title names SKU Price"
    ],
@@ -14144,7 +14293,47 @@
     "changes dataset.md"
    ],
    [
+    2862,
+    "weak",
+    "description names SKU Price"
+   ],
+   [
+    2861,
+    "weak",
+    "description names SKU Price"
+   ],
+   [
+    2843,
+    "weak",
+    "description names SKU Price"
+   ],
+   [
+    2931,
+    "weak",
+    "description names SKU Price"
+   ],
+   [
     2864,
+    "weak",
+    "description names SKU Price"
+   ],
+   [
+    2489,
+    "weak",
+    "description names SKU Price"
+   ],
+   [
+    2613,
+    "weak",
+    "description names SKU Price"
+   ],
+   [
+    2873,
+    "weak",
+    "description names SKU Price"
+   ],
+   [
+    2919,
     "weak",
     "description names SKU Price"
    ],
@@ -14164,27 +14353,12 @@
     "description names SKU Price"
    ],
    [
-    2919,
-    "weak",
-    "description names SKU Price"
-   ],
-   [
-    2843,
-    "weak",
-    "description names SKU Price"
-   ],
-   [
     2916,
     "weak",
     "description names SKU Price"
    ],
    [
     2721,
-    "weak",
-    "description names SKU Price"
-   ],
-   [
-    2873,
     "weak",
     "description names SKU Price"
    ],
@@ -14234,27 +14408,12 @@
     "description names SKU Price"
    ],
    [
-    2613,
-    "weak",
-    "description names SKU Price"
-   ],
-   [
     2800,
     "weak",
     "description names SKU Price"
    ],
    [
     2866,
-    "weak",
-    "description names SKU Price"
-   ],
-   [
-    2862,
-    "weak",
-    "description names SKU Price"
-   ],
-   [
-    2861,
     "weak",
     "description names SKU Price"
    ],
@@ -14320,11 +14479,6 @@
    ],
    [
     2805,
-    "weak",
-    "description names SKU Price"
-   ],
-   [
-    2489,
     "weak",
     "description names SKU Price"
    ],
