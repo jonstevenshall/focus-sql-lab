@@ -6,7 +6,7 @@
   "release": "1.5",
   "tag": "v1.5"
  },
- "checked": "2026-12-14",
+ "checked": "2026-12-15",
  "how": [
   "A token charge is an ordinary Cost and Usage row. ServiceCategory is \"AI and Machine Learning\", ConsumedUnit is \"Tokens\" and ConsumedQuantity counts them. PricingQuantity and PricingUnit say how they were priced, which can be in blocks, such as per million tokens.",
   "Which model, and which kind of token, are recorded inside one JSON column, SkuPriceDetails, as FOCUS-defined properties. ModelDeveloper, ModelFamily, ModelId and ModelVersion describe the model. TokenDirection (input or output) and TokenCacheAction (uncached, cache read, cache write) describe the tokens. All six are new in the 1.5 candidate.",
@@ -381,14 +381,14 @@
   },
   "2489": {
    "n": 2489,
-   "title": "[FR] Add input modality classification and recommended SkuMeter values for multimodal AI inputs",
+   "title": "[FR] Identify multimodal AI input charges across providers",
    "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2489",
    "kind": "issue",
    "state": "open",
    "reason": null,
    "opened": "2026-06-25",
    "closed": null,
-   "comments": 4
+   "comments": 6
   },
   "2521": {
    "n": 2521,
@@ -520,7 +520,7 @@
    "reason": null,
    "opened": "2026-10-31",
    "closed": null,
-   "comments": 9
+   "comments": 10
   },
   "2817": {
    "n": 2817,

@@ -1,6 +1,6 @@
 {
  "about": "What the draft of the next FOCUS version has changed since the release, and the open pull requests for it. Built by tools/next_version.py.",
- "checked_at": "2026-12-14T08:06:08Z",
+ "checked_at": "2026-12-15T12:40:36Z",
  "release": "1.5",
  "draft": {
   "version": "1.6",
@@ -195,7 +195,7 @@
    "author": "finops-DaveMoreau",
    "opened": "2026-11-13",
    "milestone": null,
-   "files": 24,
+   "files": 26,
    "into": "2860-semantic-tag-build",
    "on": 2907,
    "adds": [],
@@ -215,7 +215,7 @@
    "author": "Matt-Cowsert",
    "opened": "2026-11-12",
    "milestone": "v1.6",
-   "files": 29,
+   "files": 28,
    "into": "working_draft",
    "adds": [],
    "changes": [
@@ -224,7 +224,6 @@
     "column:CostAndUsage.CommitmentDiscountCategory",
     "column:CostAndUsage.CommitmentDiscountStatus",
     "column:CostAndUsage.ServiceName",
-    "column:InvoiceDetail.PaymentCurrency",
     "column:SkuPrice.CommitmentDiscountCategory",
     "column:SkuPrice.PurchasePaymentModel"
    ],
