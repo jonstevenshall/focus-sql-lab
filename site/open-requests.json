@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-15T12:57:56Z",
+ "checked_at": "2026-12-15T14:47:22Z",
  "wide": 15,
  "counts": {
   "open": 363,
@@ -4027,7 +4027,7 @@
    "comments": 2,
    "reviews": 19,
    "files": 1,
-   "summary": "This PR holds the guideline text for the preview lifecycle of whole datasets, implementing FR #2782, and changes only the Preview Process in the spec change guidelines. Matt-Cowsert is working through TF-1's open points one thread at a time. TF-1 agreed on 8 December 2026 that the Q4 wording is in a good spot. ijurica argued that a requirement existing only for a preview should keep its long-term keyword and be excluded from conformance while the dataset is a preview; Matt-Cowsert adopted that. Still open are the release gate for each status decision, whether a version cap applies, the default when a preview has no new evidence, and how Extend or Remove are recorded. The 15 December rewrite ties promotion to the normal release schedule, but the thread is not finished.",
+   "summary": "This pull request adds guideline text on how a whole dataset moves through preview, promotion and removal, so practitioners know what they can build on now. It changes no specification text; the glossary wording goes in separate PRs. Matt-Cowsert opened it for Task Force 1 (TF-1), which settles open questions on FR #2782. On 8 December 2026 TF-1 agreed the stable-content wording was in a good spot and moved the preview designation cutoff to FR #2782. Still open are glossary terms for supported features and how Extend or Remove choices are recorded. A 15 December rewrite ties promotion to a normal pull request that Members approve, and asks whether a preview still gathering evidence needs a version limit. Reaction has been mostly about wording, so direction looks settled, but the thread is not finished.",
    "summary_from": "recent",
    "summary_to": "2026-12-15",
    "recent_since": "2026-12-01"

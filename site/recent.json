@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-15T12:43:55Z",
- "since": "2026-12-01T12:43:55Z",
+ "generated_at": "2026-12-15T14:45:36Z",
+ "since": "2026-12-01T14:45:36Z",
  "days": 14,
  "model": "claude-haiku-5-5",
  "about": "FOCUS_Spec issues and pull requests that people opened, commented on or reviewed in the last 14 days. Each summary (what is proposed and why, where the debate lies, how people feel and where it stands) and each one-line gist is written by an AI model from the thread and the issue it implements, and rewritten when the thread gains comments or reviews: they interpret, so check the thread before relying on one. Status changes are posted by the repository's own automation.",
@@ -1411,7 +1411,6 @@
     }
    ],
    "basis": [
-    "i4754809440",
     "i4756584505",
     "i4756584521",
     "i4756584532",
@@ -1444,16 +1443,6 @@
     "r6134495097"
    ],
    "events": [
-    {
-     "id": "i4754809440",
-     "kind": "inline",
-     "author": "ijurica",
-     "at": "2026-12-01T13:28:00Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2843#discussion_r4754809440",
-     "path": "guidelines/contributors/spec-change-guidelines.md",
-     "parent": null,
-     "excerpt": "Concerns - Although a SHOULD initially seemed acceptable to me for this case, as an exception, on reflection I don't think a requirement's BCP 14 keyword should change from what is right for it long term only because…"
-    },
     {
      "id": "r6134495097",
      "kind": "review",
@@ -1600,7 +1589,7 @@
      "at": "2026-12-01T15:37:41Z",
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2843#discussion_r4756635271",
      "path": "guidelines/contributors/spec-change-guidelines.md",
-     "parent": "i4754809440",
+     "parent": null,
      "excerpt": "Thanks, Irena. The Open marker this sat on left the diff in 1ea676d1, so this thread now shows as outdated. The point now lives in the thread on line 129, which summarizes your proposal and links back here. Your…"
     },
     {
@@ -1754,39 +1743,38 @@
      "excerpt": "Proposing to keep this out of PR 2843. No 1.5 content uses a supporting entity outside the SKU Price preview, and no open 1.6 PR adds one. The closest home is the part of question 4 on FR 2782 that goes in the follow-on…"
     }
    ],
-   "summary": "This PR holds the guideline text for the preview lifecycle of whole datasets, implementing FR #2782, and changes only the Preview Process in the spec change guidelines. Matt-Cowsert is working through TF-1's open points one thread at a time. TF-1 agreed on 8 December 2026 that the Q4 wording is in a good spot. ijurica argued that a requirement existing only for a preview should keep its long-term keyword and be excluded from conformance while the dataset is a preview; Matt-Cowsert adopted that. Still open are the release gate for each status decision, whether a version cap applies, the default when a preview has no new evidence, and how Extend or Remove are recorded. The 15 December rewrite ties promotion to the normal release schedule, but the thread is not finished.",
+   "summary": "This pull request adds guideline text on how a whole dataset moves through preview, promotion and removal, so practitioners know what they can build on now. It changes no specification text; the glossary wording goes in separate PRs. Matt-Cowsert opened it for Task Force 1 (TF-1), which settles open questions on FR #2782. On 8 December 2026 TF-1 agreed the stable-content wording was in a good spot and moved the preview designation cutoff to FR #2782. Still open are glossary terms for supported features and how Extend or Remove choices are recorded. A 15 December rewrite ties promotion to a normal pull request that Members approve, and asks whether a preview still gathering evidence needs a version limit. Reaction has been mostly about wording, so direction looks settled, but the thread is not finished.",
    "gists": {
-    "i4754809440": "ijurica argued a preview-only requirement should keep its long-term keyword, be excluded from conformance during the preview, and also cover the SKU Price Data Model case.",
-    "r6134495097": "Matt-Cowsert opened the review by listing the open points for TF-1, one thread per point, each labelled with its question number in FR #2782.",
-    "i4756584505": "Matt-Cowsert asked how the glossary should define supporting entity, pointing to ijurica's three options, with any glossary change to ship in its own PR.",
-    "i4756584521": "Matt-Cowsert proposed that a supporting entity leaves the scope list and loses its Preview markings before stable content uses it, and asked whether this belongs in this section.",
-    "i4756584532": "Matt-Cowsert drafted the release-lifecycle rule for previews as a MUST, since section 5.3 of the Operating Procedures already requires it, and asked whether TF-1 agrees.",
-    "i4756584545": "Matt-Cowsert raised how stable content gaining a preview-only requirement should be covered, using two examples, and asked TF-1 to confirm ijurica's proposed answer.",
-    "i4756584561": "Matt-Cowsert asked whether the tracking-issue layout and checklist rule should be MUST rather than SHOULD, since the SKU Price tracking issue already follows them.",
-    "i4756584573": "Matt-Cowsert asked who sends the request for comments to data generators, when, and how outside practitioners commit to trying a preview, and whether this needs a line here.",
-    "i4756584586": "Matt-Cowsert asked whether the release-announcement labelling line should stay in this guideline or move to a separate note on publishing a release.",
-    "i4756584607": "Matt-Cowsert asked whether each column page in a preview dataset should carry its own Preview note, so a reader opening one column sees its status.",
-    "i4756584618": "Matt-Cowsert asked which release gate each status decision is tied to, given overlapping release cycles, and whether a preview still producing evidence needs a version cap.",
-    "i4756584635": "Matt-Cowsert proposed moving what Version Introduced shows for previews and promotion to FR #2816, and raised how the glossary should cover a supported feature depending on a preview.",
-    "i4756584654": "Matt-Cowsert argued converted practitioner billing data should count as a finding, citing Billing Period, and asked whether results from synthetic data built to look like a billing export count.",
-    "i4756584669": "Matt-Cowsert asked whether the bar should be higher when only practitioners supply evidence, and whether a question needs findings from more than one implementer.",
-    "i4756584685": "Matt-Cowsert pointed out a conflict where a preview meeting the promote bar with no new evidence hits the removal default, and asked which outcome should apply.",
-    "i4756635271": "Matt-Cowsert replied that the open point now sits on the question 4 thread, which summarises ijurica's proposal, and that the proposal stands as written for TF-1.",
-    "i4843410997": "Matt-Cowsert took option A for the supporting entity definition, keeping the existing term so guideline and specification stay in step, and moved the rename options to question 1.",
-    "i4843411636": "Matt-Cowsert resolved the glossary thread: the glossary change ships in its own PR, and question 1 stays open on FR #2782 with ijurica's options.",
-    "i4843412289": "Matt-Cowsert kept the MUST on the Operating Procedures rule and moved the cutoff for designating a preview to FR #2782 as a follow-up under question 13.",
-    "i4843412789": "Matt-Cowsert kept the layout and checklist rules as SHOULD so a tracking issue can add sections, noting the SKU Price tracking issue already follows this layout.",
-    "i4843413219": "Matt-Cowsert said the request for comments and early implementer questions belong in the tracking issue, since who sends it and when can differ by dataset.",
-    "i4843413722": "Matt-Cowsert declined a separate Preview note on each column page, since the column's Version Introduced section already shows its Preview status.",
-    "i4843414193": "Matt-Cowsert said the bar counts only results from real data, so a result from a synthetic dataset is not a finding.",
-    "i4843414725": "Matt-Cowsert made removal the default only when there is no new evidence and the preview lacks enough to promote, so the conflict case goes to Members with no default.",
-    "i4844560735": "TF-1 discussed the Q4 point on 8 December 2026 and agreed the wording is in a good spot with the changes.",
-    "i4844615524": "TF-1 agreed on 8 December 2026 to keep the innocuous line on release-announcement labelling as it is.",
-    "i4844687643": "TF-1 said on 8 December 2026 the status decision text needs crisper rewording and should follow the path of other development, via a PR removing the Preview label everywhere.",
-    "i4844830309": "TF-1 noted on 8 December 2026 that the glossary has no supported feature entry, and suspects GA and Preview may need more granular entities within or across datasets.",
-    "i4844913481": "TF-1 said on 8 December 2026 the market-availability point is too stringent, though stress testing before release is expected, and multiple inputs is a soft gate.",
-    "i4922511619": "Matt-Cowsert rewrote the decision text on 15 December 2026 so promotion is a release pull request approved by Members, and listed open points on Extend, Remove and version caps.",
-    "i4922512072": "Matt-Cowsert proposed moving the supporting entity case for stable content to the follow-on PR under question 4, since no current content uses one outside the SKU Price preview."
+    "r6134495097": "Matt-Cowsert's review opens one thread per open point for TF-1, each labelled with its question number in FR #2782.",
+    "i4756584505": "Asks how the glossary should define supporting entity, since the term is used in the specification but has no glossary entry, and points to an earlier reviewer's options.",
+    "i4756584521": "Asks how to handle stable content that later uses a supporting entity, proposing the entity leave the scope list before publication, and whether this belongs in this section.",
+    "i4756584532": "Asks whether the preview-lifecycle rule should be a MUST, since the Operating Procedures already require it, and what the cutoff for designating a preview should be.",
+    "i4756584545": "Asks whether stable content may gain a requirement that exists only for a preview, proposing a SHOULD NOT where an alternative achieves the same result without changing stable content.",
+    "i4756584561": "Asks whether the tracking-issue layout and checklist rule should be MUST rather than SHOULD, since a tracking issue may need to add sections.",
+    "i4756584573": "Asks whether who sends the request for comments, when, and how outside practitioners commit to a preview need a line here or belong in the tracking issue.",
+    "i4756584586": "Asks whether the line requiring preview labels on the website and announcements should stay here or move to a separate note on publishing a release.",
+    "i4756584607": "Asks whether each column page in a preview dataset should carry its own Preview note, so a reader opening one column sees its status.",
+    "i4756584618": "Asks which release gate each status decision ties to, and whether a preview still producing new evidence needs a maximum number of versions.",
+    "i4756584635": "Proposes moving what Version Introduced shows for previews and promoted features to FR #2816, and raises glossary gaps for supported features that depend on a preview.",
+    "i4756584654": "Asks whether a result from a synthetic dataset built to look like a billing export counts as a finding, using Billing Period to show why practitioner data matters.",
+    "i4756584669": "Asks whether the evidence bar should be higher when only practitioners supply evidence, and whether a question needs findings from more than one implementer.",
+    "i4756584685": "Flags a possible conflict between the promotion bar and the removal default when a preview has no new evidence, and asks which outcome should apply.",
+    "i4756635271": "Matt-Cowsert notes this thread became outdated after a change to the diff, that the point now lives on the line 129 thread, and that the proposal stands for TF-1.",
+    "i4843410997": "Matt-Cowsert takes the option that keeps the supporting entity name, since the overview and glossary already use it; renaming options move to FR #2782 question 1.",
+    "i4843411636": "Matt-Cowsert resolves the glossary thread, noting the glossary change ships in its own PR and the naming question stays open on FR #2782.",
+    "i4843412289": "Matt-Cowsert keeps the MUST because section 5.3 already requires it, and moves the preview designation cutoff to FR #2782 under question 13. Resolved.",
+    "i4843412789": "Matt-Cowsert keeps the layout and checklist rules as SHOULD so tracking issues can add sections, citing the SKU Price tracking issue as the model. Resolved.",
+    "i4843413219": "Matt-Cowsert says the request-for-comments details belong in the tracking issue, and the early implementer point is already covered on an existing line. Resolved.",
+    "i4843413722": "Matt-Cowsert declines a separate Preview note on each column page, since the existing Version Introduced line already shows a column's preview status. Resolved.",
+    "i4843414193": "Matt-Cowsert says results from a synthetic dataset do not count as findings, since the bar counts only results from real data. Resolved.",
+    "i4843414725": "Matt-Cowsert changes the removal default to apply only when there is no new evidence and the preview lacks enough to promote, leaving promotion open. Resolved.",
+    "i4844560735": "Records that TF-1 discussed the stable-content requirement on 8 December 2026 and agreed the wording with the changes is in a good spot.",
+    "i4844615524": "Records that TF-1 decided on 8 December 2026 to keep the labelling line for the website and announcements as it is.",
+    "i4844687643": "Records that TF-1 on 8 December 2026 found the release-gate wording needs a crisper rewrite, and will follow the route used for other development efforts.",
+    "i4844830309": "Records that TF-1 on 8 December 2026 noted the glossary has no supported feature definition, and suspects GA and Preview may need more granular entities.",
+    "i4844913481": "Records that TF-1 on 8 December 2026 judged the first evidence bar too strict, and treats the multiple-inputs requirement as a soft gate alongside the project's own stress testing.",
+    "i4922511619": "Matt-Cowsert rewrites promotion as a normal pull request with Members approval, and asks TF-1 how Extend or Remove choices are recorded and whether a version maximum applies.",
+    "i4922512072": "Proposes keeping the stable-content supporting entity case out of this PR and placing it in the follow-on part of question 4 on FR #2782, asking TF-1 to confirm."
    },
    "written_by": [
     "claude-haiku-5-5"
@@ -8500,9 +8488,6 @@
    "basis": [
     "c7367243872",
     "c7389675605",
-    "i4755154375",
-    "i4755399956",
-    "i4755605238",
     "i4756084320",
     "i4779755383",
     "i4779756008",
@@ -8512,36 +8497,6 @@
     "r6172911094"
    ],
    "events": [
-    {
-     "id": "i4755154375",
-     "kind": "inline",
-     "author": "ijurica",
-     "at": "2026-12-01T13:51:45Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2880#discussion_r4755154375",
-     "path": "specification/datasets/cost_and_usage/columns/allocatedmethoddetails.md",
-     "parent": null,
-     "excerpt": "Side note 😄 the glossary also allows \"allocation method\": That said, agree with Dave's suggestion as the minimum fix. --- More precise alternative, following the existing pattern We could also pair the glossary term…"
-    },
-    {
-     "id": "i4755399956",
-     "kind": "inline",
-     "author": "ijurica",
-     "at": "2026-12-01T14:10:19Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2880#discussion_r4755399956",
-     "path": "specification/requirements_model/releases/1.5/model_rules/datasets/cost_and_usage/objects/allocatedmethoddetailsobject.json",
-     "parent": null,
-     "excerpt": "This MustSatisfy should follow the wording chosen for the UsageUnit requirement in allocatedmethoddetails.md (line 35). Option A: Minimum (glossary term) --- Option B: More precise (glossary term and column) If the…"
-    },
-    {
-     "id": "i4755605238",
-     "kind": "inline",
-     "author": "ijurica",
-     "at": "2026-12-01T14:25:29Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2880#discussion_r4755605238",
-     "path": "specification/requirements_model/releases/1.5/model_rules/datasets/cost_and_usage/objects/allocatedmethoddetailsobject.json",
-     "parent": null,
-     "excerpt": "This rule has Status \"Removed\" since 1.4. I'd keep its MustSatisfy unchanged, as it stands in the 1.4 model. Before this PR, all rules removed in 1.3 or 1.4 had the same ValidationCriteria in the 1.5 model as in the 1.4…"
-    },
     {
      "id": "i4756084320",
      "kind": "inline",
@@ -8645,20 +8600,17 @@
      "excerpt": "The group approved this PR without objections or abstentions during the December 3rd Members’ call."
     }
    ],
-   "summary": "This pull request applies nine editorial fixes from #2836 to the 1.5 draft: casing, IDs, links and a misplaced MUST, found in a review of the full 1.5 text. Maintainers agreed on 16 November to ship them in 1.5 rather than as errata, and none changes what a requirement asks for. The only real discussion was over the allocated method link in allocatedmethoddetails.md. finops-DaveMoreau suggested linking the glossary term, and Matt-Cowsert adopted it. ijurica's more precise option, pairing it with the AllocatedMethodId column, would add a model dependency, so Matt-Cowsert deferred it to 1.6. finops-DaveMoreau, ijurica and jpradocueva approved, and members approved without objection on 3 December 2026. The pull request is recorded as merged.",
+   "summary": "This pull request applies nine editorial corrections from #2836 to the 1.5 draft: casing, IDs, links, and a misplaced MUST. None changes what a requirement asks for. The Maintainers agreed on 16 November to fix these before release rather than as errata. Most of the late discussion concerned allocatedmethoddetails.md. ijurica asked for names in the Elements table to match the Allocated Method ID display name and use lowercase glossary terms, and Matt-Cowsert applied that. finops-DaveMoreau suggested linking the glossary term allocated method instead of the AllocatedMethodId column, and Matt-Cowsert adopted it. The AllocatedMethodId pairing was left for 1.6, and ijurica agreed. jpradocueva and finops-DaveMoreau approved, and the Members approved without objections on 3 December 2026. The pull request is marked merged.",
    "gists": {
-    "i4755154375": "ijurica notes the glossary also accepts allocation method, agrees the glossary link is the minimum fix, and proposes pairing the term with the AllocatedMethodId column as a more precise option.",
-    "i4755399956": "ijurica says the active rule's MustSatisfy should match the UsageUnit wording in the column file, offering a minimal option and a column-naming option that adds a dependency.",
-    "i4755605238": "ijurica asks that the MustSatisfy of the rule removed in 1.4 keep its 1.4 wording, since only the active rule should change.",
-    "i4756084320": "ijurica, as a non-blocking note, suggests correcting the Elements table names to Allocated Method ID and lowercase glossary terms, since those lines sit outside the diff.",
-    "r6150950526": "jpradocueva approved the pull request with no further comment.",
-    "i4779755383": "Matt-Cowsert reports applying finops-DaveMoreau's suggestion in dbbafe83, so line 35 now links the glossary term rather than the AllocatedMethodId column.",
-    "i4779756008": "Matt-Cowsert explains the glossary term covers allocation method, and leaves the AllocatedMethodId pairing for 1.6 because it would add a model dependency, which is more than an editorial fix.",
-    "i4779756728": "Matt-Cowsert applied the Allocated Method ID naming and lowercase glossary terms in the Elements table, leaving property references unchanged as suggested.",
-    "c7367243872": "Matt-Cowsert summarises two commits, the glossary link with its matching active rule and the Elements table name fixes, says neither changes requirements, and asks finops-DaveMoreau and ijurica for approval.",
-    "r6172827586": "finops-DaveMoreau approved the pull request, without a written comment.",
-    "r6172911094": "ijurica approved, saying their comments are addressed and that leaving the AllocatedMethodId pairing for 1.6 makes sense.",
-    "c7389675605": "jpradocueva reports that the group approved the pull request without objections or abstentions during the 3 December members call."
+    "i4756084320": "ijurica, not blocking, noted that the Elements table names should use the Allocated Method ID display name and lowercase glossary terms, and suggested fixing them here or separately.",
+    "r6150950526": "jpradocueva approved the pull request.",
+    "i4779755383": "Matt-Cowsert said the latest commit links the glossary term allocated method on line 35 instead of the AllocatedMethodId column, so the phrase no longer reads as the column.",
+    "i4779756008": "Matt-Cowsert thanked reviewers, said the glossary link keeps the requirement's meaning, and left the AllocatedMethodId pairing for 1.6 as more than an editorial fix this late.",
+    "i4779756728": "Matt-Cowsert applied the Elements table name fixes to Allocated Method ID and lowercase glossary terms, leaving property references unchanged as suggested.",
+    "c7367243872": "Matt-Cowsert summarised the two recent commits, confirmed neither changes what a requirement asks for, and asked finops-DaveMoreau and ijurica for approval.",
+    "r6172827586": "finops-DaveMoreau approved the pull request with no comment text.",
+    "r6172911094": "ijurica approved, saying all comments were addressed and that leaving the AllocatedMethodId pairing for 1.6 makes sense.",
+    "c7389675605": "jpradocueva reported that the group approved the pull request without objections or abstentions on the 3 December Members' call."
    },
    "written_by": [
     "claude-haiku-5-5"
