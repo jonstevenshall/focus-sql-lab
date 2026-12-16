@@ -3,13 +3,15 @@
  "read": {
   "from": "2026-12-11T17:00:00Z",
   "threads": {
-   "2826": "2026-12-13T08:11:02Z",
+   "2826": "2026-12-16T09:10:08Z",
    "2926": "2026-12-14T08:47:01Z",
    "2927": "2026-12-14T08:47:01Z",
    "2928": "2026-12-14T08:47:01Z",
    "2930": "2026-12-15T12:58:56Z",
    "2931": "2026-12-15T12:58:56Z",
-   "2932": "2026-12-15T12:58:56Z"
+   "2932": "2026-12-15T12:58:56Z",
+   "2831": "2026-12-16T09:10:08Z",
+   "2936": "2026-12-16T09:10:08Z"
   }
  },
  "items": [
@@ -2566,6 +2568,77 @@
    ],
    "written_by": "claude-haiku-5-5",
    "added": "2026-12-15"
+  },
+  {
+   "id": "ev-2826-3",
+   "category": "pain",
+   "statement": "Without an updated-since filter, a SKU Price feed would resend every price row each month. Based on 14 monthly Azure EA price sheets, that is about 45.79M rows and roughly 7.5 GB, against 4.17M rows and 0.64 GB for changes only, so practitioners would receive files far larger than they need.",
+   "quote": "Without UpdatedSince, the one-row-per-price-type layout is ~3x the size of today's monthly price sheets.",
+   "quote_from": "#2826",
+   "threads": [
+    2826
+   ],
+   "date": "2026-11",
+   "who": [
+    "Azure EA"
+   ],
+   "objects": [
+    "dataset:SkuPrice",
+    "attribute:DatasetConfiguration"
+   ],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-16"
+  },
+  {
+   "id": "ev-2831-1",
+   "category": "pain",
+   "statement": "A public sector and logistics practitioner assumed Base covers their private pricing agreements, so practitioners may not find the Base versus Contracted distinction clear.",
+   "quote": "the Base vs. Contracted line may not be clear to practitioners",
+   "quote_from": "#2831",
+   "threads": [
+    2831
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [
+    "dataset:SkuPrice"
+   ],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-16"
+  },
+  {
+   "id": "ev-2831-2",
+   "category": "pain",
+   "statement": "A GPU cloud provider that generates the data asks whether SKU Price ID stays stable when dynamic pricing changes prices several times an hour, and how to show a SKU partly covered by a commitment.",
+   "quote": "how to represent a SKU partly covered by a commitment",
+   "quote_from": "#2831",
+   "threads": [
+    2831
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [
+    "dataset:SkuPrice"
+   ],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-16"
+  },
+  {
+   "id": "ev-2831-3",
+   "category": "pain",
+   "statement": "An infrastructure-as-a-service provider that does not advertise rates would likely publish only Contracted prices, or null if the specification allowed it.",
+   "quote": "doesn't advertise rates, so would likely publish Contracted prices only",
+   "quote_from": "#2831",
+   "threads": [
+    2831
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [
+    "dataset:SkuPrice"
+   ],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-16"
   }
  ]
 }

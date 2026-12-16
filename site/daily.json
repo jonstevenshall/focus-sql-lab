@@ -1,21 +1,424 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-12-15T14:45:36Z",
+ "generated_at": "2026-12-16T08:58:06Z",
  "days": [
   {
    "id": "2026-12-16",
    "from": "2026-12-15T12:43:55Z",
-   "to": "2026-12-15T14:45:36Z",
+   "to": "2026-12-16T08:58:06Z",
    "counts": {
-    "items": 0,
-    "threads": 0,
-    "people": 0,
-    "opened": 0,
-    "merged": 0,
-    "closed": 0
+    "items": 56,
+    "threads": 19,
+    "people": 8,
+    "opened": 3,
+    "merged": 1,
+    "closed": 4
    },
-   "threads": [],
-   "text": ""
+   "threads": [
+    {
+     "n": 2907,
+     "kind": "pr",
+     "title": "AI #2860: Add semantic tags and the entity registry to the specification build",
+     "state": "open",
+     "items": 16,
+     "comments": 16,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert",
+      "ijurica",
+      "jpradocueva"
+     ],
+     "objects": [
+      "column:CostAndUsage.BilledCost",
+      "column:CostAndUsage.ChargeCategory",
+      "dataset:SkuPrice",
+      "dataset:CostAndUsage"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2894,
+     "kind": "pr",
+     "title": "Split Append delivery into Additive and Versioned Append",
+     "state": "open",
+     "items": 6,
+     "comments": 6,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert",
+      "flanakin"
+     ],
+     "objects": [
+      "topic:correction-handling-examples",
+      "attribute:CorrectionHandling",
+      "attribute:DeliveryHandling",
+      "dataset:SkuPrice",
+      "dataset:CostAndUsage"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2864,
+     "kind": "pr",
+     "title": "AI #2849: Add 1.5 errata",
+     "state": "open",
+     "items": 6,
+     "comments": 6,
+     "statuses": 3,
+     "people": [
+      "davidearney",
+      "flanakin",
+      "ijurica"
+     ],
+     "objects": [
+      "column:ContractCommitment.ContractId",
+      "column:CostAndUsage.AllocatedResourceId",
+      "column:CostAndUsage.CommitmentDiscountCategory",
+      "column:CostAndUsage.CommitmentDiscountStatus",
+      "column:CostAndUsage.ServiceName",
+      "column:SkuPrice.CommitmentDiscountCategory"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2934,
+     "kind": "pr",
+     "title": "AI #2460-C009: Make CAU-ChargeCategory-C-009-C depend on the SkuPriceId nullability",
+     "state": "merged",
+     "items": 4,
+     "comments": 3,
+     "statuses": 3,
+     "people": [
+      "Matt-Cowsert",
+      "davidearney",
+      "ijurica",
+      "jpradocueva"
+     ],
+     "objects": [
+      "column:CostAndUsage.SkuPriceId",
+      "column:CostAndUsage.ChargeCategory",
+      "column:CostAndUsage.ServiceProviderName",
+      "column:CostAndUsage.ListUnitPrice",
+      "column:CostAndUsage.SkuPriceDetails"
+     ],
+     "change": "merged",
+     "opened": true
+    },
+    {
+     "n": 2871,
+     "kind": "pr",
+     "title": "FR #2521: Add context-window pricing properties to SKU Price Details",
+     "state": "open",
+     "items": 4,
+     "comments": 4,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert",
+      "ijurica"
+     ],
+     "objects": [
+      "column:CostAndUsage.SkuPriceDetails",
+      "dataset:SkuPrice",
+      "column:CostAndUsage.SkuId",
+      "column:CostAndUsage.SkuPriceId",
+      "dataset:CostAndUsage",
+      "attribute:NullHandling"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2935,
+     "kind": "pr",
+     "title": "docs: Align column file consistency",
+     "state": "closed",
+     "items": 2,
+     "comments": 1,
+     "statuses": 1,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "column:ContractCommitment.ContractCommitmentApplicability",
+      "column:CostAndUsage.AllocatedMethodDetails",
+      "column:CostAndUsage.CommitmentProgramEligibilityDetails",
+      "column:CostAndUsage.ContractApplied",
+      "column:CostAndUsage.RequesterDetails",
+      "column:SkuPrice.ChargeCategory"
+     ],
+     "change": "closed without merging",
+     "opened": true
+    },
+    {
+     "n": 2800,
+     "kind": "issue",
+     "title": "[AI]  Plan around 1.5 Preview Material - outbound and inbound",
+     "state": "completed",
+     "items": 2,
+     "comments": 2,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert",
+      "beau-finopsorg"
+     ],
+     "objects": [
+      "dataset:SkuPrice"
+     ],
+     "change": "closed as completed",
+     "opened": false
+    },
+    {
+     "n": 2902,
+     "kind": "issue",
+     "title": "[AI]  Share activities around promotion of the FOCUS Mapping Tool with with Mike",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 1,
+     "people": [
+      "Matt-Cowsert",
+      "beau-finopsorg"
+     ],
+     "objects": [],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2900,
+     "kind": "pr",
+     "title": "AI #2460: Narrow the ChargeCategory dependencies in the Requirements Model",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 2,
+     "people": [
+      "davidearney",
+      "finops-DaveMoreau"
+     ],
+     "objects": [
+      "column:CostAndUsage.RequesterDetails",
+      "column:CostAndUsage.ChargeCategory",
+      "column:CostAndUsage.SkuPriceId",
+      "column:CostAndUsage.EffectiveCost",
+      "column:CostAndUsage.ListUnitPrice",
+      "column:CostAndUsage.ContractedUnitPrice"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2843,
+     "kind": "pr",
+     "title": "FR #2782: Define the preview lifecycle for whole datasets",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "column:CostAndUsage.ChargeCategory",
+      "dataset:BillingPeriod"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2826,
+     "kind": "pr",
+     "title": "Period and Update Date Filtering for DatasetConfiguration",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 0,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "attribute:DatasetConfiguration",
+      "column:SkuPrice.SkuPriceLastUpdated",
+      "dataset:SkuPrice",
+      "column:SkuPrice.SkuPriceEffectiveStart",
+      "dataset:CostAndUsage",
+      "column:SkuPrice.SkuPriceEffectiveEnd"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2782,
+     "kind": "issue",
+     "title": "[FR] Define the preview lifecycle for whole datasets",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "column:CostAndUsage.ChargeCategory",
+      "dataset:BillingPeriod",
+      "dataset:CostAndUsage"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2521,
+     "kind": "issue",
+     "title": "[FR] Distinguish AI model costs by context window size",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "column:CostAndUsage.SkuPriceDetails",
+      "column:CostAndUsage.SkuPriceId",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.PricingUnit",
+      "column:SkuPrice.QuantityTierMinimum"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2936,
+     "kind": "issue",
+     "title": "[Feedback] Flatten the single-child not-null condition group in AllocatedResourceId",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 0,
+     "people": [
+      "ijurica"
+     ],
+     "objects": [
+      "column:CostAndUsage.AllocatedResourceId",
+      "column:CostAndUsage.ResourceId"
+     ],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2920,
+     "kind": "issue",
+     "title": "[AI] Add a guideline on Cost and Usage requirements that reference other datasets",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 1,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "dataset:CostAndUsage",
+      "dataset:SkuPrice"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2888,
+     "kind": "issue",
+     "title": "[AI] Finalize where SKU properties live for SKU Price general availability",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "jerrysr99"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.SkuId"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2831,
+     "kind": "issue",
+     "title": "[AI] Line up practitioners to review SKU Price sample data",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 1,
+     "people": [
+      "beau-finopsorg"
+     ],
+     "objects": [
+      "dataset:SkuPrice"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2899,
+     "kind": "issue",
+     "title": "[AI] Publish the FOCUS 1.5 use cases and SQL queries to the FOCUS website",
+     "state": "closed",
+     "items": 0,
+     "comments": 0,
+     "statuses": 0,
+     "people": [],
+     "objects": [],
+     "change": "closed as completed",
+     "opened": false
+    },
+    {
+     "n": 2806,
+     "kind": "issue",
+     "title": "[AI] Consolidate findings on gaps and conflicts in the contributor guidelines",
+     "state": "closed",
+     "items": 0,
+     "comments": 0,
+     "statuses": 0,
+     "people": [],
+     "objects": [],
+     "change": "closed as completed",
+     "opened": false
+    }
+   ],
+   "cost": 0.01137,
+   "runs": 1,
+   "text": "#2934 (Make CAU-ChargeCategory-C-009-C depend on the SkuPriceId nullability) was merged on 15 December after two approvals. On #2907 (Add semantic tags and the entity registry to the specification build), Matt-Cowsert's 16 December review asks for fixes before the first conversion, including a crash on unqualified value tags and a false REG017 on the data model. ijurica asks for {.link} to be stated as an exception to first-occurrence linking, and jpradocueva reported that TF-SUP decided on 15 December to wait before allowing exceptions.\n\n#2894 (Split Append delivery into Additive and Versioned Append) drew Matt-Cowsert's review, which asks for three wording changes and for the conflicts with #2826 (Period and Update Date Filtering for DatasetConfiguration) to be resolved. flanakin fixed the 1.5 DeliveryHandling model. #2864 (Add 1.5 errata) now has three approvals, from davidearney, flanakin and ijurica, and ijurica opened #2936 (Flatten the single-child not-null condition group in AllocatedResourceId) for the follow-up that davidearney called out of scope.\n\n#2871 (Add context-window pricing properties to SKU Price Details) drew wording suggestions from ijurica. Matt-Cowsert said items 2 and 3 on jerrysr99's dependency list can be settled now, while items 5 to 7 wait on #2888 (Finalize where SKU properties live for SKU Price general availability), where jerrysr99 prefers a separate SKU Details dataset. #2521 (Distinguish AI model costs by context window size) had a 15 December update that made no decisions. On #2843 (Define the preview lifecycle for whole datasets), Matt-Cowsert resolved two threads, and #2782 (Define the preview lifecycle for whole datasets) records agreement that leaving preview follows the normal spec-change path, with the time limit still unsettled.\n\n#2900 (Narrow the ChargeCategory dependencies in the Requirements Model) gained approval from finops-DaveMoreau and now has five approvals. Matt-Cowsert moved #2920 (Add a guideline on Cost and Usage requirements that reference other datasets) and #2902 (Share activities around promotion of the FOCUS Mapping Tool with with Mike) to 12 January 2027. flanakin moved #2831 (Line up practitioners to review SKU Price sample data) to 13 January 2027. #2800 (Plan around 1.5 Preview Material - outbound and inbound) was closed as completed, as superseded by #2831. #2935 (docs: Align column file consistency) was closed without merging as a duplicate of #2919 (AI #2715, AI #2703: Align column file consistency), and #2899 (Publish the FOCUS 1.5 use cases and SQL queries to the FOCUS website) and #2806 (Consolidate findings on gaps and conflicts in the contributor guidelines) were closed as completed.",
+   "written_by": "claude-haiku-5-5",
+   "titles": {
+    "2521": "[FR] Distinguish AI model costs by context window size",
+    "2703": "[AI] Decide whether JSON columns keep the second link to their schema and apply it consistently",
+    "2715": "[AI] Align the casing of the Operating Model Conditions label in Content Constraints tables during the 1.5 consistency review",
+    "2782": "[FR] Define the preview lifecycle for whole datasets",
+    "2800": "[AI]  Plan around 1.5 Preview Material - outbound and inbound",
+    "2806": "[AI] Consolidate findings on gaps and conflicts in the contributor guidelines",
+    "2826": "Period and Update Date Filtering for DatasetConfiguration",
+    "2831": "[AI] Line up practitioners to review SKU Price sample data",
+    "2843": "FR #2782: Define the preview lifecycle for whole datasets",
+    "2864": "AI #2849: Add 1.5 errata",
+    "2871": "FR #2521: Add context-window pricing properties to SKU Price Details",
+    "2888": "[AI] Finalize where SKU properties live for SKU Price general availability",
+    "2894": "Split Append delivery into Additive and Versioned Append",
+    "2899": "[AI] Publish the FOCUS 1.5 use cases and SQL queries to the FOCUS website",
+    "2900": "AI #2460: Narrow the ChargeCategory dependencies in the Requirements Model",
+    "2902": "[AI]  Share activities around promotion of the FOCUS Mapping Tool with with Mike",
+    "2907": "AI #2860: Add semantic tags and the entity registry to the specification build",
+    "2919": "AI #2715, AI #2703: Align column file consistency",
+    "2920": "[AI] Add a guideline on Cost and Usage requirements that reference other datasets",
+    "2934": "AI #2460-C009: Make CAU-ChargeCategory-C-009-C depend on the SkuPriceId nullability",
+    "2935": "docs: Align column file consistency",
+    "2936": "[Feedback] Flatten the single-child not-null condition group in AllocatedResourceId"
+   }
   },
   {
    "id": "2026-12-15",

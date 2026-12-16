@@ -1,6 +1,212 @@
 {
  "runs": [
   {
+   "at": "2026-12-16T09:10:58Z",
+   "task": "curate",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "reviewer": "claude-haiku-5-5",
+   "attempted": 5,
+   "first_pass": 5,
+   "escalated": 0,
+   "escalated_passed": 0,
+   "failed": 0,
+   "escalated_pct": 0.0,
+   "left": 0,
+   "parts": {
+    "evidence": {
+     "read": [
+      2936,
+      2831,
+      2826
+     ],
+     "changed": [],
+     "added": [
+      "ev-2826-3",
+      "ev-2831-1",
+      "ev-2831-2",
+      "ev-2831-3"
+     ],
+     "failed": [],
+     "cost": 0.0039
+    },
+    "ai-gaps": {
+     "read": [
+      2888,
+      2871,
+      2521
+     ],
+     "changed": [],
+     "added": [],
+     "failed": [],
+     "cost": 0.0018
+    },
+    "notes": {
+     "read": [],
+     "changed": [],
+     "added": [],
+     "failed": [],
+     "cost": 0.0
+    }
+   },
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 20585,
+     "output": 7286,
+     "cost": 0.0057,
+     "price": [
+      0.1,
+      0.5
+     ]
+    }
+   },
+   "cost": 0.0057,
+   "estimate": {
+    "input": 42262,
+    "output": 20785,
+    "cost": 0.0168
+   },
+   "escalations": [],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/49758617777"
+  },
+  {
+   "at": "2026-12-16T09:09:49Z",
+   "task": "daily",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "reviewer": "claude-haiku-5-5",
+   "days": 1,
+   "threads": 19,
+   "items": 56,
+   "attempted": 1,
+   "first_pass": 1,
+   "escalated": 0,
+   "escalated_passed": 0,
+   "failed": 0,
+   "escalated_pct": 0.0,
+   "best_drafts": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 40502,
+     "output": 14639,
+     "cost": 0.0114,
+     "price": [
+      0.1,
+      0.5
+     ]
+    }
+   },
+   "cost": 0.0114,
+   "estimate": {
+    "input": 52166,
+    "output": 4198,
+    "cost": 0.0167
+   },
+   "escalations": [],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/49758617777"
+  },
+  {
+   "at": "2026-12-16T09:08:50Z",
+   "task": "recent",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "threads": 84,
+   "kept": 62,
+   "attempted": 22,
+   "first_pass": 21,
+   "escalated": 1,
+   "escalated_passed": 0,
+   "failed": 1,
+   "escalated_pct": 4.5,
+   "partly": 1,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 223174,
+     "output": 150113,
+     "cost": 0.0974,
+     "price": [
+      0.1,
+      0.5
+     ]
+    },
+    "claude-sonnet-5-5": {
+     "input": 59022,
+     "output": 8217,
+     "cost": 0.2002,
+     "price": [
+      2.0,
+      10.0
+     ]
+    }
+   },
+   "cost": 0.2976,
+   "escalations": [
+    {
+     "key": "2871",
+     "title": "FR #2521: Add context-window pricing properties to SKU Price Details",
+     "result": "partly",
+     "tries": [
+      {
+       "model": "claude-haiku-5-5",
+       "try": 1,
+       "problems": [
+        "the reply stopped early (max_tokens)"
+       ],
+       "input": 27406,
+       "output": 16000,
+       "cost": 0.01074
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "try": 2,
+       "problems": [
+        "gist i4769885868: it has 31 words; the limit is 30",
+        "gist i4770050749: it has 38 words; the limit is 30",
+        "gist i4814632747: it has 31 words; the limit is 30",
+        "gist i4831419656: it has 32 words; the limit is 30",
+        "gist c7497413176: it has 31 words; the limit is 30",
+        "gist i4832664239: it has 31 words; the limit is 30",
+        "gist i4932453844: it has 31 words; the limit is 30"
+       ],
+       "input": 31207,
+       "output": 12514,
+       "cost": 0.00938
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 1,
+       "problems": [
+        "gist c7497413176: it has 32 words; the limit is 30",
+        "gist c7530035446: it has 31 words; the limit is 30",
+        "gist i4884148681: write dates as 29 October 2026, or as a month and year"
+       ],
+       "input": 27405,
+       "output": 4109,
+       "cost": 0.0959
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 2,
+       "problems": [
+        "gist c7497413176: it has 31 words; the limit is 30"
+       ],
+       "input": 31617,
+       "output": 4108,
+       "cost": 0.10431
+      }
+     ],
+     "cost": 0.22033
+    }
+   ],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/49758617777"
+  },
+  {
    "at": "2026-12-16T08:49:45Z",
    "task": "summaries",
    "model": "claude-haiku-5-5",
