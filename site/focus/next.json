@@ -1,6 +1,6 @@
 {
  "about": "What the draft of the next FOCUS version has changed since the release, and the open pull requests for it. Built by tools/next_version.py.",
- "checked_at": "2026-12-15T14:16:40Z",
+ "checked_at": "2026-12-16T08:46:00Z",
  "release": "1.5",
  "draft": {
   "version": "1.6",
@@ -19,7 +19,7 @@
   "title": "v1.6",
   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/milestone/8",
   "open": 90,
-  "closed": 17,
+  "closed": 18,
   "due": "2027-03-25"
  },
  "changes": [],
@@ -47,6 +47,22 @@
   }
  ],
  "proposed": [
+  {
+   "number": 2919,
+   "title": "AI #2715, AI #2703: Align column file consistency",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2919",
+   "draft": false,
+   "author": "flanakin",
+   "opened": "2026-12-08",
+   "milestone": null,
+   "files": 28,
+   "into": "working_draft_interim",
+   "adds": [],
+   "changes": [],
+   "areas": [],
+   "definitions": 28,
+   "group": "wide"
+  },
   {
    "number": 2907,
    "title": "AI #2860: Add semantic tags and the entity registry to the specification build",
@@ -76,24 +92,26 @@
    "author": "kk09v",
    "opened": "2026-11-23",
    "milestone": "v1.6",
-   "files": 12,
-   "into": "working_draft",
+   "files": 14,
+   "into": "working_draft_interim",
    "adds": [],
-   "changes": [],
+   "changes": [
+    "column:CostAndUsage.RequesterDetails"
+   ],
    "areas": [
     "requirements model"
    ],
-   "group": "process"
+   "group": "CostAndUsage"
   },
   {
    "number": 2894,
    "title": "Split Append delivery into Additive and Versioned Append",
    "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2894",
-   "draft": true,
+   "draft": false,
    "author": "flanakin",
    "opened": "2026-11-21",
    "milestone": null,
-   "files": 8,
+   "files": 9,
    "into": "xe/sku-price-changed-since",
    "on": 2826,
    "adds": [],
@@ -105,6 +123,7 @@
    "areas": [
     "examples",
     "glossary",
+    "requirements model",
     "supporting content"
    ],
    "group": "rules"
@@ -259,13 +278,12 @@
    "author": "ijurica",
    "opened": "2026-11-10",
    "milestone": "v1.6",
-   "files": 4,
+   "files": 3,
    "into": "working_draft_interim",
    "adds": [],
    "changes": [],
    "areas": [
-    "project guidelines",
-    "supporting content"
+    "project guidelines"
    ],
    "group": "process"
   },

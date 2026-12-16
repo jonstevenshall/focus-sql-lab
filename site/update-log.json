@@ -1,6 +1,108 @@
 {
  "runs": [
   {
+   "at": "2026-12-16T08:49:45Z",
+   "task": "summaries",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "pages": 0,
+   "threads": 10,
+   "attempted": 10,
+   "first_pass": 9,
+   "escalated": 1,
+   "escalated_passed": 0,
+   "failed": 1,
+   "escalated_pct": 10.0,
+   "left": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 136597,
+     "output": 36613,
+     "cost": 0.032,
+     "price": [
+      0.1,
+      0.5
+     ]
+    },
+    "claude-sonnet-5-5": {
+     "input": 79179,
+     "output": 1968,
+     "cost": 0.178,
+     "price": [
+      2.0,
+      10.0
+     ]
+    }
+   },
+   "cost": 0.21,
+   "estimate": {
+    "input": 112249,
+    "output": 20836,
+    "cost": 0.0308
+   },
+   "escalations": [
+    {
+     "key": "2871",
+     "title": "FR #2521: Add context-window pricing properties to SKU Price Details",
+     "result": "failed",
+     "tries": [
+      {
+       "model": "claude-haiku-5-5",
+       "try": 1,
+       "problems": [
+        "it has 551 words; the limit is 130"
+       ],
+       "input": 39050,
+       "output": 5997,
+       "cost": 0.0069
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "try": 2,
+       "problems": [
+        "it has 143 words; the limit is 130"
+       ],
+       "input": 40250,
+       "output": 323,
+       "cost": 0.00419
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 1,
+       "problems": [
+        "the reply stopped early (max_tokens)"
+       ],
+       "input": 39049,
+       "output": 1024,
+       "cost": 0.08834
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 2,
+       "problems": [
+        "it has 440 words; the limit is 130"
+       ],
+       "input": 40130,
+       "output": 944,
+       "cost": 0.0897
+      }
+     ],
+     "cost": 0.18913
+    }
+   ],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/49756296737"
+  },
+  {
+   "at": "2026-12-16T08:46:29Z",
+   "task": "rebuild",
+   "spec": "a586261",
+   "spec_date": "2026-12-09",
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/49756296737"
+  },
+  {
    "at": "2026-12-15T14:47:20Z",
    "task": "recent",
    "model": "claude-haiku-5-5",
