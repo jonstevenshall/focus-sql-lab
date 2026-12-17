@@ -498,7 +498,7 @@
    "reason": null,
    "opened": "2026-09-29",
    "closed": null,
-   "comments": 7
+   "comments": 8
   },
   "2805": {
    "n": 2805,
@@ -546,14 +546,14 @@
   },
   "2871": {
    "n": 2871,
-   "title": "FR #2521: Add context-window pricing properties to SKU Price Details",
+   "title": "FR #2521: Add TokenContextWindow as a SkuPriceDetails property",
    "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871",
    "kind": "pr",
    "state": "open",
    "reason": null,
    "opened": "2026-11-14",
    "closed": null,
-   "comments": 22
+   "comments": 24
   },
   "2872": {
    "n": 2872,

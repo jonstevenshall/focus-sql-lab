@@ -1,12 +1,12 @@
 {
  "about": "What the draft of the next FOCUS version has changed since the release, and the open pull requests for it. Built by tools/next_version.py.",
- "checked_at": "2026-12-17T00:26:33Z",
+ "checked_at": "2026-12-17T22:21:34Z",
  "release": "1.5",
  "draft": {
   "version": "1.6",
   "branch": "working_draft_interim",
-  "commit": "b9d01be55405babed89e6ab0c9e39411403aed6a",
-  "date": "2026-11-19"
+  "commit": "c6c77765d594078915a5dbebee73428f03869c18",
+  "date": "2026-12-18"
  },
  "datasets": {
   "CostAndUsage": "Cost and Usage",
@@ -18,13 +18,356 @@
  "milestone": {
   "title": "v1.6",
   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/milestone/8",
-  "open": 90,
-  "closed": 18,
+  "open": 87,
+  "closed": 21,
   "due": "2027-03-25"
  },
- "changes": [],
- "pages": [],
+ "changes": [
+  {
+   "key": "column:ContractCommitment.ContractId",
+   "name": "Contract ID",
+   "source": "specification/datasets/contract_commitment/columns/contractid.md",
+   "change": "changed",
+   "fields": [],
+   "added": {
+    "Requirements": [
+     "ContractId MUST be a unique identifier within the service provider.",
+     "ContractId SHOULD be a fully-qualified identifier."
+    ]
+   },
+   "removed": {
+    "Requirements": [
+     "When ContractId is not null, ContractId MUST adhere to the following requirements:",
+     "  ContractId MUST be a unique identifier within the service provider.",
+     "  ContractId SHOULD be a fully-qualified identifier."
+    ]
+   },
+   "prs": [
+    2864
+   ]
+  },
+  {
+   "key": "column:CostAndUsage.AllocatedResourceId",
+   "name": "Allocated Resource ID",
+   "source": "specification/datasets/cost_and_usage/columns/allocatedresourceid.md",
+   "change": "changed",
+   "fields": [],
+   "added": {},
+   "removed": {
+    "Requirements": [
+     "  AllocatedResourceId MAY NOT be unique across ResourceId or ChargePeriod values."
+    ]
+   },
+   "prs": [
+    2864
+   ]
+  },
+  {
+   "key": "column:CostAndUsage.CommitmentDiscountCategory",
+   "name": "Commitment Discount Category",
+   "source": "specification/datasets/cost_and_usage/columns/commitmentdiscountcategory.md",
+   "change": "changed",
+   "fields": [],
+   "added": {
+    "Requirements": [
+     "CommitmentDiscountCategory MUST be one of the allowed values when CommitmentDiscountCategory is not null."
+    ]
+   },
+   "removed": {
+    "Requirements": [
+     "CommitmentDiscountCategory MUST be one of the allowed values."
+    ]
+   },
+   "prs": [
+    2864
+   ]
+  },
+  {
+   "key": "column:CostAndUsage.CommitmentDiscountStatus",
+   "name": "Commitment Discount Status",
+   "source": "specification/datasets/cost_and_usage/columns/commitmentdiscountstatus.md",
+   "change": "changed",
+   "fields": [],
+   "added": {
+    "Requirements": [
+     "CommitmentDiscountStatus MUST be one of the allowed values when CommitmentDiscountStatus is not null."
+    ]
+   },
+   "removed": {
+    "Requirements": [
+     "CommitmentDiscountStatus MUST be one of the allowed values."
+    ]
+   },
+   "prs": [
+    2864
+   ]
+  },
+  {
+   "key": "column:CostAndUsage.ServiceName",
+   "name": "Service Name",
+   "source": "specification/datasets/cost_and_usage/columns/servicename.md",
+   "change": "changed",
+   "fields": [],
+   "added": {
+    "Requirements": [
+     "  ServiceName SHOULD be associated with the ServiceSubcategory \"Other ([ServiceCategory])\" corresponding to its ServiceCategory (e.g., \"Other (Compute)\") when no suitable ServiceSubcategory is available."
+    ]
+   },
+   "removed": {
+    "Requirements": [
+     "  ServiceName SHOULD be associated with the ServiceSubcategory \"Other\" when no suitable ServiceSubcategory is available."
+    ]
+   },
+   "prs": [
+    2864
+   ]
+  },
+  {
+   "key": "dataset:SkuPrice",
+   "name": "SKU Price",
+   "source": "specification/datasets/sku_price/dataset.md",
+   "change": "changed",
+   "fields": [],
+   "added": {
+    "Relationships": [
+     "* Service Provider: The Cost and Usage Service Provider Name matches the SKU Price record's Service Provider Name.\n* Effective Period: The Cost and Usage Charge Period Start is on or after the SKU Price record's SKU Price Effective Start and before its SKU Price Effective End; for this criterion, a null SKU Price Effective Start represents the earliest available time, and a null SKU Price Effective End represents the latest available time.\n Contract: The Contract ID matches a ContractId property extracted from the charge's Contract Applied array (ContractApplied.Elements[].ContractId), or is null for a public list price. Note that ContractApplied only resolves prices associated with contract commitments.\n* Pricing Currency: The SKU Price record's Pricing Currency matches the charge's PricingCurrency, or the charge's BillingCurrency when the operating model does not include pricing and billing currency differences.\n* Unit Price Type: The SKU Price record's Unit Price Type is filtered to a single value (e.g., \"List\"). Because one contract can carry more than one price type for the same SKU Price ID (e.g., a \"Base\" rate and a \"Contracted\" rate), the other criteria alone can match more than one record. Comparing a billed contracted rate against its published catalog rate, for example, requires looking up the corresponding SKU Price record where Unit Price Type is \"List\"."
+    ]
+   },
+   "removed": {
+    "Relationships": [
+     "* Service Provider: The Cost and Usage Service Provider Name matches the SKU Price record's Service Provider Name.\n* Effective Period: The Cost and Usage Charge Period Start is on or after the SKU Price record's SKU Price Effective Start and before its SKU Price Effective End; for this criterion, a null SKU Price Effective Start represents the earliest available time, and a null SKU Price Effective End represents the latest available time.\n Contract: The Contract ID matches a ContractId property extracted from the charge's Contract Applied array (ContractApplied.Elements[].ContractId), or is null for a public list price. Note that ContractApplied only resolves prices associated with contract commitments.\n* Pricing Currency: The SKU price's Pricing Currency matches the charge's PricingCurrency, or the charge's BillingCurrency when the operating model does not include pricing and billing currency differences.\n* Unit Price Type: The SKU Price record's Unit Price Type is filtered to a single value (e.g., \"List\"). Because one contract can carry more than one price type for the same SKU Price ID (e.g., a \"Base\" rate and a \"Contracted\" rate), the other criteria alone can match more than one record. Comparing a billed contracted rate against its published catalog rate, for example, requires looking up the corresponding SKU Price record where Unit Price Type is \"List\"."
+    ]
+   },
+   "prs": [
+    2845
+   ]
+  },
+  {
+   "key": "column:SkuPrice.CommitmentDiscountCategory",
+   "name": "Commitment Discount Category",
+   "source": "specification/datasets/sku_price/columns/commitmentdiscountcategory.md",
+   "change": "changed",
+   "fields": [],
+   "added": {
+    "Requirements": [
+     "CommitmentDiscountCategory MUST be one of the allowed values when CommitmentDiscountCategory is not null."
+    ]
+   },
+   "removed": {
+    "Requirements": [
+     "CommitmentDiscountCategory MUST be one of the allowed values."
+    ]
+   },
+   "prs": [
+    2864
+   ]
+  },
+  {
+   "key": "column:SkuPrice.PurchasePaymentModel",
+   "name": "Purchase Payment Model",
+   "source": "specification/datasets/sku_price/columns/purchasepaymentmodel.md",
+   "change": "changed",
+   "fields": [],
+   "added": {
+    "Requirements": [
+     "PurchasePaymentModel MUST be one of the allowed values when PurchasePaymentModel is not null."
+    ]
+   },
+   "removed": {
+    "Requirements": [
+     "PurchasePaymentModel MUST be one of the allowed values."
+    ]
+   },
+   "prs": [
+    2864
+   ]
+  },
+  {
+   "key": "column:SkuPrice.SkuPriceCreated",
+   "name": "SKU Price Created",
+   "source": "specification/datasets/sku_price/columns/skupricecreated.md",
+   "change": "changed",
+   "fields": [],
+   "added": {
+    "Requirements": [
+     "SkuPriceCreated MUST represent the moment in time the SkuPrice record was instantiated."
+    ]
+   },
+   "removed": {
+    "Requirements": [
+     "SkuPriceCreated MUST represent the moment in time the SKU Price record was instantiated."
+    ]
+   },
+   "prs": [
+    2845
+   ]
+  },
+  {
+   "key": "column:SkuPrice.SkuPriceLastUpdated",
+   "name": "SKU Price Last Updated",
+   "source": "specification/datasets/sku_price/columns/skupricelastupdated.md",
+   "change": "changed",
+   "fields": [],
+   "added": {
+    "Requirements": [
+     "SkuPriceLastUpdated MUST represent the most recent moment in time when any column value of the SkuPrice record was created or modified."
+    ]
+   },
+   "removed": {
+    "Requirements": [
+     "SkuPriceLastUpdated MUST represent the most recent moment in time when any column value of the SKU Price record was created or modified."
+    ]
+   },
+   "prs": [
+    2845
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "title": "Price Effectivity and Currency",
+   "area": "examples",
+   "source": "specification/appendix/sku_price_examples/price_effectivity_and_currency.md",
+   "change": "changed",
+   "prs": [
+    2845
+   ]
+  },
+  {
+   "title": "Account Structures",
+   "area": "supported features",
+   "source": "specification/supported_features/account_structures.md",
+   "change": "changed",
+   "prs": [
+    2864
+   ]
+  },
+  {
+   "title": "Charge Categorization",
+   "area": "supported features",
+   "source": "specification/supported_features/charge_categorization.md",
+   "change": "changed",
+   "prs": [
+    2864
+   ]
+  },
+  {
+   "title": "Commit Usage and Under Usage",
+   "area": "supported features",
+   "source": "specification/supported_features/commit_usage_and_under_usage.md",
+   "change": "changed",
+   "prs": [
+    2864
+   ]
+  },
+  {
+   "title": "Commitment Program Eligibility Details",
+   "area": "supported features",
+   "source": "specification/supported_features/commitment_program_eligibility_details.md",
+   "change": "changed",
+   "prs": [
+    2864
+   ]
+  },
+  {
+   "title": "Contract Commitments",
+   "area": "supported features",
+   "source": "specification/supported_features/contract_commitments.md",
+   "change": "changed",
+   "prs": [
+    2864
+   ]
+  },
+  {
+   "title": "Cost and Usage Attribution",
+   "area": "supported features",
+   "source": "specification/supported_features/cost_and_usage_attribution.md",
+   "change": "changed",
+   "prs": [
+    2864
+   ]
+  },
+  {
+   "title": "Cost Comparison",
+   "area": "supported features",
+   "source": "specification/supported_features/cost_comparison.md",
+   "change": "changed",
+   "prs": [
+    2864
+   ]
+  },
+  {
+   "title": "Effective Cost Analysis",
+   "area": "supported features",
+   "source": "specification/supported_features/effective_cost.md",
+   "change": "changed",
+   "prs": [
+    2864
+   ]
+  },
+  {
+   "title": "Participating Entity Identification",
+   "area": "supported features",
+   "source": "specification/supported_features/participating_entity_identification.md",
+   "change": "changed",
+   "prs": [
+    2864
+   ]
+  },
+  {
+   "title": "Service Categorization",
+   "area": "supported features",
+   "source": "specification/supported_features/service_categorization.md",
+   "change": "changed",
+   "prs": [
+    2864
+   ]
+  },
+  {
+   "title": "Verification, Comparison, and Fluctuation Tracking of Unit Prices",
+   "area": "supported features",
+   "source": "specification/supported_features/verify_compare_track_unit_prices.md",
+   "change": "changed",
+   "prs": [
+    2864
+   ]
+  }
+ ],
  "merged": [
+  {
+   "number": 2864,
+   "title": "AI #2849: Add 1.5 errata",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2864",
+   "merged": "2026-12-17",
+   "files": 28,
+   "areas": [
+    "project guidelines",
+    "requirements model",
+    "specification build",
+    "supported features"
+   ]
+  },
+  {
+   "number": 2848,
+   "title": "AI #2847: Restructure the Editorial Guidelines and align the AGENTS.md grouping",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2848",
+   "merged": "2026-12-17",
+   "files": 3,
+   "areas": [
+    "project guidelines"
+   ]
+  },
+  {
+   "number": 2845,
+   "title": "AI #2735: Align SKU Price record wording across the SKU Price dataset",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2845",
+   "merged": "2026-12-17",
+   "files": 5,
+   "areas": [
+    "examples",
+    "specification build"
+   ]
+  },
   {
    "number": 2823,
    "title": "AI #2822: Add spec.md in builds",
@@ -47,6 +390,27 @@
   }
  ],
  "proposed": [
+  {
+   "number": 2938,
+   "title": "FR #2521: Add the AI Context Window Pricing examples (stacked on #2871)",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2938",
+   "draft": true,
+   "author": "jerrysr99",
+   "opened": "2026-12-17",
+   "milestone": null,
+   "files": 6,
+   "into": "2521-context-window-pricing-properties",
+   "on": 2871,
+   "adds": [],
+   "changes": [
+    "column:CostAndUsage.SkuPriceDetails"
+   ],
+   "areas": [
+    "example data",
+    "examples"
+   ],
+   "group": "CostAndUsage"
+  },
   {
    "number": 2919,
    "title": "AI #2715, AI #2703: Align column file consistency",
@@ -71,15 +435,14 @@
    "author": "finops-DaveMoreau",
    "opened": "2026-11-30",
    "milestone": "v1.6",
-   "files": 19,
-   "into": "2847-restructure-editorial-guidelines-and-agents-md",
-   "on": 2848,
+   "files": 20,
+   "into": "working_draft_interim",
    "adds": [],
    "changes": [],
    "areas": [
-    "GitHub automation",
     "project guidelines",
     "specification build",
+    "supporting content",
     "tools and settings"
    ],
    "group": "process"
@@ -92,16 +455,14 @@
    "author": "kk09v",
    "opened": "2026-11-23",
    "milestone": "v1.6",
-   "files": 14,
+   "files": 188,
    "into": "working_draft_interim",
    "adds": [],
-   "changes": [
-    "column:CostAndUsage.RequesterDetails"
-   ],
+   "changes": [],
    "areas": [
     "requirements model"
    ],
-   "group": "CostAndUsage"
+   "group": "process"
   },
   {
    "number": 2894,
@@ -187,23 +548,19 @@
   },
   {
    "number": 2871,
-   "title": "FR #2521: Add context-window pricing properties to SKU Price Details",
+   "title": "FR #2521: Add TokenContextWindow as a SkuPriceDetails property",
    "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871",
    "draft": false,
    "author": "jerrysr99",
    "opened": "2026-11-14",
    "milestone": "v1.6",
-   "files": 7,
+   "files": 1,
    "into": "working_draft_interim",
    "adds": [],
    "changes": [
     "column:CostAndUsage.SkuPriceDetails"
    ],
-   "areas": [
-    "example data",
-    "examples",
-    "supporting content"
-   ],
+   "areas": [],
    "group": "CostAndUsage"
   },
   {
@@ -227,33 +584,6 @@
    "group": "process"
   },
   {
-   "number": 2864,
-   "title": "AI #2849: Add 1.5 errata",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2864",
-   "draft": false,
-   "author": "Matt-Cowsert",
-   "opened": "2026-11-12",
-   "milestone": "v1.6",
-   "files": 28,
-   "into": "working_draft",
-   "adds": [],
-   "changes": [
-    "column:ContractCommitment.ContractId",
-    "column:CostAndUsage.AllocatedResourceId",
-    "column:CostAndUsage.CommitmentDiscountCategory",
-    "column:CostAndUsage.CommitmentDiscountStatus",
-    "column:CostAndUsage.ServiceName",
-    "column:SkuPrice.CommitmentDiscountCategory",
-    "column:SkuPrice.PurchasePaymentModel"
-   ],
-   "areas": [
-    "project guidelines",
-    "requirements model",
-    "supported features"
-   ],
-   "group": "CostAndUsage"
-  },
-  {
    "number": 2859,
    "title": "AI #2771: Separate Champion scope entry from PR approval",
    "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2859",
@@ -269,45 +599,6 @@
     "project guidelines"
    ],
    "group": "process"
-  },
-  {
-   "number": 2848,
-   "title": "AI #2847: Restructure the Editorial Guidelines and align the AGENTS.md grouping",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2848",
-   "draft": false,
-   "author": "ijurica",
-   "opened": "2026-11-10",
-   "milestone": "v1.6",
-   "files": 3,
-   "into": "working_draft_interim",
-   "adds": [],
-   "changes": [],
-   "areas": [
-    "project guidelines"
-   ],
-   "group": "process"
-  },
-  {
-   "number": 2845,
-   "title": "AI #2735: Align SKU Price record wording across the SKU Price dataset",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2845",
-   "draft": false,
-   "author": "finops-DaveMoreau",
-   "opened": "2026-11-10",
-   "milestone": "v1.6",
-   "files": 5,
-   "into": "working_draft_interim",
-   "adds": [],
-   "changes": [
-    "column:SkuPrice.SkuPriceCreated",
-    "column:SkuPrice.SkuPriceEligibility",
-    "column:SkuPrice.SkuPriceLastUpdated",
-    "dataset:SkuPrice"
-   ],
-   "areas": [
-    "examples"
-   ],
-   "group": "SkuPrice"
   },
   {
    "number": 2843,
@@ -422,15 +713,22 @@
    "author": "jpradocueva",
    "opened": "2026-11-03",
    "milestone": "v1.6",
-   "files": 5,
+   "files": 13,
    "into": "working_draft",
    "adds": [],
-   "changes": [],
+   "changes": [
+    "column:SkuPrice.SkuPriceCreated",
+    "column:SkuPrice.SkuPriceEligibility",
+    "column:SkuPrice.SkuPriceLastUpdated",
+    "dataset:SkuPrice"
+   ],
    "areas": [
     "GitHub automation",
+    "examples",
+    "project guidelines",
     "specification build"
    ],
-   "group": "process"
+   "group": "SkuPrice"
   },
   {
    "number": 2813,
