@@ -141,6 +141,68 @@
      "result": "updated",
      "detail": "#2907 (no longer open).",
      "cost": 0
+    },
+    {
+     "id": "refresh-ran",
+     "name": "The daily refresh itself",
+     "at": "2026-12-17T23:10:00Z",
+     "run": "daily",
+     "result": "same",
+     "detail": "It ran and saved its results."
+    },
+    {
+     "id": "recent",
+     "name": "Most recent updates",
+     "at": "2026-12-17T23:10:00Z",
+     "run": "daily",
+     "result": "updated",
+     "detail": "16 threads written, 1 passed to Sonnet.",
+     "cost": 0.2815
+    },
+    {
+     "id": "daily",
+     "name": "Daily summary",
+     "at": "2026-12-17T23:10:00Z",
+     "run": "daily",
+     "result": "updated",
+     "detail": "1 day written.",
+     "cost": 0.0086
+    },
+    {
+     "id": "open-requests",
+     "name": "Open requests on datasets and columns",
+     "at": "2026-12-17T23:10:00Z",
+     "run": "daily",
+     "result": "updated",
+     "detail": "3 texts written. 2 threads added, 2 threads closed or no longer matched.",
+     "cost": 0.0048
+    },
+    {
+     "id": "notes",
+     "name": "Notes on the join-key columns",
+     "at": "2026-12-17T23:10:00Z",
+     "run": "daily",
+     "result": "same",
+     "detail": "None of the 31 threads it cites has had comments or closed since it was last read on 11 December.",
+     "cost": 0.0
+    },
+    {
+     "id": "evidence",
+     "name": "Evidence",
+     "at": "2026-12-17T23:10:00Z",
+     "run": "daily",
+     "result": "flag",
+     "detail": "Read the new issues and comments on #2826: added 1 item. Couldn't add evidence from #2728: what was written failed the checks on both models, so nothing was added and the next run tries again.",
+     "cost": 0.01864
+    },
+    {
+     "id": "ai-gaps",
+     "name": "AI tokens: where it stops",
+     "at": "2026-12-17T23:10:00Z",
+     "run": "daily",
+     "result": "updated",
+     "detail": "Read the new comments on #2871, #2728: updated “Pricing dimensions not covered yet”.",
+     "cost": 0.00757
     }
    ]
   },

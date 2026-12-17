@@ -1,6 +1,316 @@
 {
  "runs": [
   {
+   "at": "2026-12-17T23:10:00Z",
+   "task": "curate",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "reviewer": "claude-haiku-5-5",
+   "attempted": 4,
+   "first_pass": 3,
+   "escalated": 1,
+   "escalated_passed": 0,
+   "failed": 1,
+   "escalated_pct": 25.0,
+   "left": 0,
+   "parts": {
+    "evidence": {
+     "read": [
+      2826
+     ],
+     "changed": [],
+     "added": [
+      "ev-2826-7"
+     ],
+     "failed": [
+      {
+       "part": "#2728",
+       "why": "checks"
+      }
+     ],
+     "cost": 0.01864
+    },
+    "ai-gaps": {
+     "read": [
+      2871,
+      2728
+     ],
+     "changed": [
+      "“Pricing dimensions not covered yet”"
+     ],
+     "added": [],
+     "failed": [],
+     "cost": 0.00757
+    },
+    "notes": {
+     "read": [],
+     "changed": [],
+     "added": [],
+     "failed": [],
+     "cost": 0.0
+    }
+   },
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 40524,
+     "output": 16582,
+     "cost": 0.0123,
+     "price": [
+      0.1,
+      0.5
+     ]
+    },
+    "claude-sonnet-5-5": {
+     "input": 4293,
+     "output": 529,
+     "cost": 0.0139,
+     "price": [
+      2.0,
+      10.0
+     ]
+    }
+   },
+   "cost": 0.0262,
+   "estimate": {
+    "input": 30690,
+    "output": 16669,
+    "cost": 0.0144
+   },
+   "escalations": [
+    {
+     "key": "evidence:2728",
+     "title": "Evidence: #2728",
+     "result": "failed",
+     "tries": [
+      {
+       "model": "claude-haiku-5-5",
+       "try": 1,
+       "input": 1986,
+       "output": 1529,
+       "cost": 0.00096,
+       "review": {
+        "model": "claude-haiku-5-5",
+        "input": 2012,
+        "output": 1563,
+        "cost": 0.00098
+       },
+       "problems": [
+        "fact check: \"Practitioners evaluating OpenTelemetry for AI tooling report that most AI platforms do not provide telemetry showing what, how and when consumers used the service\": The material describes a single practitioner ('A practitioner looking at OpenTelemetry for AI tooling'), not plural practitioners.",
+        "fact check: \"Four separate community sources, including FOCUS community Slack practitioners, are asking for AI cost to be joined to who or what consumed it.\": This restates the same demand already recorded from the community calls and overlaps items 1 and 2, so it repeats evidence rather than adding a new user need."
+       ]
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "try": 2,
+       "input": 2581,
+       "output": 664,
+       "cost": 0.00059,
+       "review": {
+        "model": "claude-haiku-5-5",
+        "input": 1898,
+        "output": 682,
+        "cost": 0.00053
+       },
+       "problems": [
+        "fact check: \"reports that most AI platforms do not provide telemetry that shows what, how and when consumers used the service\": The source says such telemetry would allow a deeper understanding of the 'what/how/when' of the consumers. It does not say the telemetry shows when consumers used the service, so the paraphrase changes what the practitioner reported."
+       ]
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 1,
+       "input": 1985,
+       "output": 272,
+       "cost": 0.00669,
+       "problems": [
+        "item 2: its quote has 18 words; quote 3 to 15"
+       ]
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 2,
+       "input": 2308,
+       "output": 257,
+       "cost": 0.00719,
+       "review": {
+        "model": "claude-haiku-5-5",
+        "input": 1908,
+        "output": 880,
+        "cost": 0.00063
+       },
+       "problems": [
+        "fact check: \"most AI platforms give no telemetry showing who consumes the service\": The source says most AI platforms do not provide telemetry that allows a deeper understanding of consumers. It does not say they provide no telemetry at all, so 'give no telemetry' overstates the claim."
+       ]
+      }
+     ],
+     "cost": 0.01757
+    }
+   ],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/50178092312"
+  },
+  {
+   "at": "2026-12-17T23:08:20Z",
+   "task": "open-requests",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "threads": 261,
+   "kept": 258,
+   "attempted": 3,
+   "first_pass": 3,
+   "escalated": 0,
+   "escalated_passed": 0,
+   "failed": 0,
+   "escalated_pct": 0.0,
+   "left": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 9018,
+     "output": 7882,
+     "cost": 0.0048,
+     "price": [
+      0.1,
+      0.5
+     ]
+    }
+   },
+   "cost": 0.0048,
+   "estimate": {
+    "input": 10990,
+    "output": 6252,
+    "cost": 0.0054
+   },
+   "escalations": [],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/50178092312"
+  },
+  {
+   "at": "2026-12-17T23:07:23Z",
+   "task": "daily",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "reviewer": "claude-haiku-5-5",
+   "days": 1,
+   "threads": 14,
+   "items": 34,
+   "attempted": 1,
+   "first_pass": 1,
+   "escalated": 0,
+   "escalated_passed": 0,
+   "failed": 0,
+   "escalated_pct": 0.0,
+   "best_drafts": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 29978,
+     "output": 11238,
+     "cost": 0.0086,
+     "price": [
+      0.1,
+      0.5
+     ]
+    }
+   },
+   "cost": 0.0086,
+   "estimate": {
+    "input": 39258,
+    "output": 4200,
+    "cost": 0.0135
+   },
+   "escalations": [],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/50178092312"
+  },
+  {
+   "at": "2026-12-17T23:06:36Z",
+   "task": "recent",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "threads": 75,
+   "kept": 59,
+   "attempted": 16,
+   "first_pass": 15,
+   "escalated": 1,
+   "escalated_passed": 1,
+   "failed": 0,
+   "escalated_pct": 6.2,
+   "partly": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 237513,
+     "output": 131760,
+     "cost": 0.0896,
+     "price": [
+      0.1,
+      0.5
+     ]
+    },
+    "claude-sonnet-5-5": {
+     "input": 47834,
+     "output": 9621,
+     "cost": 0.1919,
+     "price": [
+      2.0,
+      10.0
+     ]
+    }
+   },
+   "cost": 0.2815,
+   "escalations": [
+    {
+     "key": "2826",
+     "title": "Period and Update Date Filtering for DatasetConfiguration",
+     "result": "passed",
+     "tries": [
+      {
+       "model": "claude-haiku-5-5",
+       "try": 1,
+       "problems": [
+        "the reply stopped early (max_tokens)"
+       ],
+       "input": 21485,
+       "output": 16000,
+       "cost": 0.01015
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "try": 2,
+       "problems": [
+        "gist i4953469176: it has 34 words; the limit is 30"
+       ],
+       "input": 25662,
+       "output": 8863,
+       "cost": 0.007
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 1,
+       "problems": [
+        "gist i4833181536: it has 32 words; the limit is 30"
+       ],
+       "input": 21484,
+       "output": 4812,
+       "cost": 0.09109
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 2,
+       "problems": [],
+       "input": 26350,
+       "output": 4809,
+       "cost": 0.10079
+      }
+     ],
+     "cost": 0.20903
+    }
+   ],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/50178092312"
+  },
+  {
    "at": "2026-12-17T22:23:24Z",
    "task": "summaries",
    "model": "claude-haiku-5-5",

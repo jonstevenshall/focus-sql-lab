@@ -3,7 +3,7 @@
  "read": {
   "from": "2026-12-11T17:00:00Z",
   "threads": {
-   "2826": "2026-12-17T01:06:48Z",
+   "2826": "2026-12-17T23:08:20Z",
    "2926": "2026-12-14T08:47:01Z",
    "2927": "2026-12-14T08:47:01Z",
    "2928": "2026-12-14T08:47:01Z",
@@ -2738,6 +2738,24 @@
    "date": "2026-12",
    "who": [],
    "objects": [],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ev-2826-7",
+   "category": "use_case",
+   "statement": "Practitioners want to receive only the SKU Price rows they need: those in a chosen billing period, optionally limited to rows changed since a given time, rather than the full price list each month.",
+   "quote": "so practitioners get only the rows they need",
+   "quote_from": "#2826",
+   "threads": [
+    2826
+   ],
+   "date": "2026-11",
+   "who": [],
+   "objects": [
+    "dataset:SkuPrice",
+    "attribute:DatasetConfiguration"
+   ],
    "written_by": "claude-haiku-5-5",
    "added": "2026-12-17"
   }
