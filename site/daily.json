@@ -1,7 +1,95 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-12-16T08:58:06Z",
+ "generated_at": "2026-12-17T00:59:24Z",
  "days": [
+  {
+   "id": "2026-12-17",
+   "from": "2026-12-16T08:58:06Z",
+   "to": "2026-12-17T00:59:24Z",
+   "counts": {
+    "items": 12,
+    "threads": 3,
+    "people": 2,
+    "opened": 1,
+    "merged": 0,
+    "closed": 0
+   },
+   "threads": [
+    {
+     "n": 2826,
+     "kind": "pr",
+     "title": "Period and Update Date Filtering for DatasetConfiguration",
+     "state": "open",
+     "items": 9,
+     "comments": 9,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert",
+      "ijurica"
+     ],
+     "objects": [
+      "attribute:DatasetConfiguration",
+      "column:SkuPrice.SkuPriceLastUpdated",
+      "dataset:SkuPrice",
+      "column:SkuPrice.SkuPriceEffectiveStart",
+      "dataset:CostAndUsage",
+      "column:SkuPrice.SkuPriceEffectiveEnd"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2888,
+     "kind": "issue",
+     "title": "[AI] Finalize where SKU properties live for SKU Price general availability",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 0,
+     "people": [
+      "ijurica"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "dataset:CostAndUsage",
+      "attribute:DatasetConfiguration",
+      "column:CostAndUsage.SkuId"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2937,
+     "kind": "issue",
+     "title": "[FR] Clarify spend commitment reporting when discounts vary by SKU",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "column:ContractCommitment.ContractCommitmentDiscountPercentage"
+     ],
+     "change": null,
+     "opened": true
+    }
+   ],
+   "cost": 0.04978,
+   "runs": 1,
+   "text": "Matt-Cowsert opened #2937 (Clarify spend commitment reporting when discounts vary by SKU), arguing that FOCUS 1.5 cannot cleanly report one spend commitment whose discount differs by SKU. In their example a single commitment gives 30% off one SKU and 25% off another, and either SKU can use the whole amount. FOCUS 1.5 allows one discount percentage, so any choice misstates the other SKU. Matt-Cowsert asks whether existing guidance already ties the purchase, both SKUs and the unused balance together without double counting, and if not, whether a null percentage should be allowed. No one has replied yet.\n\nOn #2826 (Period and Update Date Filtering for DatasetConfiguration), Matt-Cowsert left a review that thanks flanakin for applying the delivery start limit and makes four suggestions: carry the previous UpdatedSince forward when the last delivery had no rows, apply the scheduled-delivery default only when the previous delivery had rows, add the delivery start limit to the full-delivery rule so a price changed during the run isn't dropped, and align the supporting steps document with those rules. The review also lists the #2894 merge conflict as an open item. Matt-Cowsert further said that the two lines defining SkuPriceLastUpdated and update filtering cannot both hold for a change that becomes available late, and offered two routes: one column with the change counted at availability, or a separate availability column.\n\nijurica pressed the second route in three comments. They want SkuPriceLastUpdated to keep its moment-of-change meaning, with a separate column such as xRowAvailableForDelivery. They argue that availability can differ between export and API delivery, so a shared UpdatedSince may not be safe when a practitioner switches channels. They also argue that the default UpdatedSince can miss rows that become available after they changed. This is waiting on flanakin.\n\nOn #2888 (Finalize where SKU properties live for SKU Price general availability), ijurica stated a preference for Option 2, separate SKU Details and SKU Price datasets, with configurable delivery. Practitioners would get separate datasets by default or a combined one, with the data generator doing the join. In reply to jerrysr99, ijurica said follow-on work under Option 2 would define the join keys and the period-overlap rule, and that DatasetConfiguration could be extended to let practitioners choose separate or combined delivery.",
+   "written_by": "claude-sonnet-5-5",
+   "titles": {
+    "2826": "Period and Update Date Filtering for DatasetConfiguration",
+    "2888": "[AI] Finalize where SKU properties live for SKU Price general availability",
+    "2894": "Split Append delivery into Additive and Versioned Append",
+    "2937": "[FR] Clarify spend commitment reporting when discounts vary by SKU"
+   },
+   "questioned": [
+    "FOCUS 1.5 allows one discount percentage"
+   ]
+  },
   {
    "id": "2026-12-16",
    "from": "2026-12-15T12:43:55Z",

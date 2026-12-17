@@ -3,7 +3,7 @@
  "read": {
   "from": "2026-12-11T17:00:00Z",
   "threads": {
-   "2826": "2026-12-16T09:10:08Z",
+   "2826": "2026-12-17T01:06:48Z",
    "2926": "2026-12-14T08:47:01Z",
    "2927": "2026-12-14T08:47:01Z",
    "2928": "2026-12-14T08:47:01Z",
@@ -11,7 +11,8 @@
    "2931": "2026-12-15T12:58:56Z",
    "2932": "2026-12-15T12:58:56Z",
    "2831": "2026-12-16T09:10:08Z",
-   "2936": "2026-12-16T09:10:08Z"
+   "2936": "2026-12-16T09:10:08Z",
+   "2937": "2026-12-17T01:06:48Z"
   }
  },
  "items": [
@@ -2639,6 +2640,106 @@
    ],
    "written_by": "claude-haiku-5-5",
    "added": "2026-12-16"
+  },
+  {
+   "id": "ev-2826-4",
+   "category": "pain",
+   "statement": "Practitioners who retrieve SKU Price data incrementally can miss rows that became available after they were last changed. Using the latest last-updated value of the previous delivery as UpdatedSince can skip a late-arriving row, so it is never delivered in the incremental sequence.",
+   "quote": "record A is never delivered through this incremental delivery sequence",
+   "quote_from": "#2826",
+   "threads": [
+    2826
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [
+    "dataset:SkuPrice",
+    "attribute:DatasetConfiguration"
+   ],
+   "written_by": "claude-sonnet-5-5",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ev-2826-5",
+   "category": "pain",
+   "statement": "The draft gives SkuPriceLastUpdated two conflicting meanings: the moment a row was changed and the moment it became available for delivery. For a row available after it was changed, a provider cannot satisfy both requirements, and consumers cannot tell what the column means.",
+   "quote": "a column should keep a single purpose",
+   "quote_from": "#2826",
+   "threads": [
+    2826
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [
+    "column:SkuPrice.SkuPriceLastUpdated",
+    "attribute:DatasetConfiguration"
+   ],
+   "written_by": "claude-sonnet-5-5",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ev-2826-6",
+   "category": "pain",
+   "statement": "A provider can make a row available through different delivery channels, such as scheduled export and API, at different times. Practitioners switching or combining channels cannot safely reuse the same UpdatedSince value.",
+   "quote": "cannot assume that the same `UpdatedSince` value can be used safely",
+   "quote_from": "#2826",
+   "threads": [
+    2826
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [
+    "attribute:DatasetConfiguration"
+   ],
+   "written_by": "claude-sonnet-5-5",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ev-2937-1",
+   "category": "pain",
+   "statement": "Data generators have no clear way to report a single spend commitment when its discount varies by covered SKU. Picking one rate misstates the other SKU's terms, a blended rate shifts with usage and is undefined when neither SKU is used, and a row per rate can double the committed spend.",
+   "quote": "Picking one rate misstates the other SKU’s terms.",
+   "quote_from": "#2937",
+   "threads": [
+    2937
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ev-2937-2",
+   "category": "demand",
+   "statement": "The FinOps Foundation requests consistent guidance for data generators on reporting a shared spend commitment when the discount varies by SKU, rated as nice to have.",
+   "quote": "Give data generators consistent guidance for reporting a shared spend commitment",
+   "quote_from": "#2937",
+   "threads": [
+    2937
+   ],
+   "date": "2026-12",
+   "who": [
+    "FinOps Foundation"
+   ],
+   "objects": [],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-17"
+  },
+  {
+   "id": "ev-2937-3",
+   "category": "use_case",
+   "statement": "FinOps practitioners preparing forecasts want to identify when the discount on a single spend commitment varies by covered SKU, so they can flag forecasts that apply one SKU's discount to the entire commitment.",
+   "quote": "identify when the discount on a single spend commitment varies by covered SKU",
+   "quote_from": "#2937",
+   "threads": [
+    2937
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-17"
   }
  ]
 }

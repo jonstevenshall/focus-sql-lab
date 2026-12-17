@@ -1,6 +1,299 @@
 {
  "runs": [
   {
+   "at": "2026-12-17T01:07:51Z",
+   "task": "curate",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "reviewer": "claude-haiku-5-5",
+   "attempted": 3,
+   "first_pass": 2,
+   "escalated": 1,
+   "escalated_passed": 1,
+   "failed": 0,
+   "escalated_pct": 33.3,
+   "left": 0,
+   "parts": {
+    "evidence": {
+     "read": [
+      2937,
+      2826
+     ],
+     "changed": [],
+     "added": [
+      "ev-2826-4",
+      "ev-2826-5",
+      "ev-2826-6",
+      "ev-2937-1",
+      "ev-2937-2",
+      "ev-2937-3"
+     ],
+     "failed": [],
+     "cost": 0.04127
+    },
+    "ai-gaps": {
+     "read": [
+      2888
+     ],
+     "changed": [],
+     "added": [],
+     "failed": [],
+     "cost": 0.00058
+    },
+    "notes": {
+     "read": [],
+     "changed": [],
+     "added": [],
+     "failed": [],
+     "cost": 0.0
+    }
+   },
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 35728,
+     "output": 9884,
+     "cost": 0.0085,
+     "price": [
+      0.1,
+      0.5
+     ]
+    },
+    "claude-sonnet-5-5": {
+     "input": 12314,
+     "output": 870,
+     "cost": 0.0333,
+     "price": [
+      2.0,
+      10.0
+     ]
+    }
+   },
+   "cost": 0.0418,
+   "estimate": {
+    "input": 27980,
+    "output": 12470,
+    "cost": 0.0104
+   },
+   "escalations": [
+    {
+     "key": "evidence:2826",
+     "title": "Evidence: #2826",
+     "result": "passed",
+     "tries": [
+      {
+       "model": "claude-haiku-5-5",
+       "try": 1,
+       "input": 5861,
+       "output": 1559,
+       "cost": 0.00137,
+       "problems": [
+        "item 1: its quote has 20 words; quote 3 to 15"
+       ]
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "try": 2,
+       "input": 6261,
+       "output": 1848,
+       "cost": 0.00155,
+       "review": {
+        "model": "claude-haiku-5-5",
+        "input": 5862,
+        "output": 1310,
+        "cost": 0.00124
+       },
+       "problems": [
+        "fact check: \"The group weighed keeping one last-updated column\": The material shows no group deliberation. Matt-Cowsert lays out two options and asks whether Task Force 2 could pick one, so the group has not weighed them. The item overstates the discussion."
+       ]
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 1,
+       "input": 5860,
+       "output": 509,
+       "cost": 0.01681,
+       "problems": [
+        "it records 4 items; record at most three",
+        "item 2: its quote has 19 words; quote 3 to 15",
+        "item 3: its quote has 16 words; quote 3 to 15"
+       ]
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 2,
+       "input": 6454,
+       "output": 361,
+       "cost": 0.01652,
+       "review": {
+        "model": "claude-haiku-5-5",
+        "input": 5888,
+        "output": 1902,
+        "cost": 0.00154
+       },
+       "problems": []
+      }
+     ],
+     "cost": 0.03903
+    }
+   ],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/49946435763"
+  },
+  {
+   "at": "2026-12-17T01:06:30Z",
+   "task": "daily",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "reviewer": "claude-haiku-5-5",
+   "days": 1,
+   "threads": 3,
+   "items": 12,
+   "attempted": 1,
+   "first_pass": 0,
+   "escalated": 1,
+   "escalated_passed": 0,
+   "failed": 0,
+   "escalated_pct": 100.0,
+   "best_drafts": 1,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 33210,
+     "output": 11980,
+     "cost": 0.0093,
+     "price": [
+      0.1,
+      0.5
+     ]
+    },
+    "claude-sonnet-5-5": {
+     "input": 12223,
+     "output": 1602,
+     "cost": 0.0405,
+     "price": [
+      2.0,
+      10.0
+     ]
+    }
+   },
+   "cost": 0.0498,
+   "estimate": {
+    "input": 15275,
+    "output": 4198,
+    "cost": 0.0067
+   },
+   "escalations": [
+    {
+     "key": "2026-12-17",
+     "title": "Daily summary for 17 December 2026",
+     "result": "best",
+     "tries": [
+      {
+       "model": "claude-haiku-5-5",
+       "try": 1,
+       "input": 5642,
+       "output": 3064,
+       "cost": 0.0021,
+       "review": {
+        "model": "claude-haiku-5-5",
+        "input": 5181,
+        "output": 1444,
+        "cost": 0.00124
+       },
+       "problems": [
+        "fact check: \"Only ijurica has commented so far.\": The background says jerrysr99 and ijurica have both commented on #2888 and that only these two have commented so far. Saying only ijurica has commented misstates the thread's state. The day's items show only ijurica's comments, but jerrysr99's earlier comment (c7761351083, which ijurica replies to) is still part of the thread.",
+        "fact check: \"raised two open items: the availability question on line 49 and the empty-delivery default\": Review r6380686693 lists three open items: the line 49 availability question, the empty-delivery default, and the #2894 merge conflict. The summary names only two as open items and then mentions the merge conflict separately, so the count is wrong."
+       ]
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "try": 2,
+       "input": 6597,
+       "output": 2381,
+       "cost": 0.00185,
+       "review": {
+        "model": "claude-haiku-5-5",
+        "input": 5198,
+        "output": 1626,
+        "cost": 0.00133
+       },
+       "problems": [
+        "fact check: \"Matt-Cowsert's review on #2826 (Period and Update Date Filtering for DatasetConfiguration) requests changes\": The review is recorded as \"Review by Matt-Cowsert (commented)\" (r6380686693). Calling it a change request misstates the review state, even though its text asks for changes."
+       ]
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 1,
+       "input": 5641,
+       "output": 805,
+       "cost": 0.01933,
+       "review": {
+        "model": "claude-haiku-5-5",
+        "input": 5300,
+        "output": 1691,
+        "cost": 0.00138
+       },
+       "problems": [
+        "fact check: \"Matt-Cowsert submitted a review requesting changes, thanking flanakin for applying the delivery start limit.\": The review is recorded as \"commented\" (r6380686693), not as a change request. Calling it a request for changes misstates the review state, although its body does list suggested changes."
+       ]
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 2,
+       "input": 6582,
+       "output": 797,
+       "cost": 0.02113,
+       "review": {
+        "model": "claude-haiku-5-5",
+        "input": 5292,
+        "output": 1774,
+        "cost": 0.00142
+       },
+       "problems": [
+        "fact check: \"FOCUS 1.5 allows one discount percentage\": The material says FOCUS 1.5 requires one discount percentage (background of #2937, and the issue's framing). The summary turns a requirement into a permission, which misstates the issue's central claim."
+       ]
+      }
+     ],
+     "cost": 0.04978,
+     "published": 2
+    }
+   ],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/49946435763"
+  },
+  {
+   "at": "2026-12-17T01:05:25Z",
+   "task": "recent",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "threads": 85,
+   "kept": 73,
+   "attempted": 12,
+   "first_pass": 12,
+   "escalated": 0,
+   "escalated_passed": 0,
+   "failed": 0,
+   "escalated_pct": 0.0,
+   "partly": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 161949,
+     "output": 86192,
+     "cost": 0.0593,
+     "price": [
+      0.1,
+      0.5
+     ]
+    }
+   },
+   "cost": 0.0593,
+   "escalations": [],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/49946435763"
+  },
+  {
    "at": "2026-12-17T00:28:07Z",
    "task": "summaries",
    "model": "claude-haiku-5-5",
