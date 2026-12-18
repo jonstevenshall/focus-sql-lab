@@ -1,6 +1,143 @@
 {
  "runs": [
   {
+   "at": "2026-12-18T22:19:38Z",
+   "task": "summaries",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "pages": 0,
+   "threads": 9,
+   "attempted": 9,
+   "first_pass": 7,
+   "escalated": 2,
+   "escalated_passed": 2,
+   "failed": 0,
+   "escalated_pct": 22.2,
+   "left": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 230011,
+     "output": 25260,
+     "cost": 0.0356,
+     "price": [
+      0.1,
+      0.5
+     ]
+    },
+    "claude-sonnet-5-5": {
+     "input": 54616,
+     "output": 1147,
+     "cost": 0.1207,
+     "price": [
+      2.0,
+      10.0
+     ]
+    }
+   },
+   "cost": 0.1563,
+   "estimate": {
+    "input": 213446,
+    "output": 18755,
+    "cost": 0.0477
+   },
+   "escalations": [
+    {
+     "key": "2613",
+     "title": "FR #2414: Region scope as a SkuPriceDetails property",
+     "result": "passed",
+     "tries": [
+      {
+       "model": "claude-haiku-5-5",
+       "try": 1,
+       "problems": [
+        "it has 664 words; the limit is 130"
+       ],
+       "input": 13177,
+       "output": 4745,
+       "cost": 0.00369
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "try": 2,
+       "problems": [
+        "it has 211 words; the limit is 130"
+       ],
+       "input": 14634,
+       "output": 515,
+       "cost": 0.00172
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 1,
+       "problems": [
+        "write dates as 29 October 2026, or as a month and year",
+        "it has 236 words; the limit is 130"
+       ],
+       "input": 13176,
+       "output": 579,
+       "cost": 0.03214
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 2,
+       "problems": [],
+       "input": 13828,
+       "output": 306,
+       "cost": 0.03072
+      }
+     ],
+     "cost": 0.06827
+    },
+    {
+     "key": "2826",
+     "title": "Period and Update Date Filtering for DatasetConfiguration",
+     "result": "passed",
+     "tries": [
+      {
+       "model": "claude-haiku-5-5",
+       "try": 1,
+       "problems": [
+        "it has 142 words; the limit is 130"
+       ],
+       "input": 27613,
+       "output": 1609,
+       "cost": 0.00357
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "try": 2,
+       "problems": [
+        "it has 136 words; the limit is 130"
+       ],
+       "input": 27988,
+       "output": 314,
+       "cost": 0.00296
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 1,
+       "problems": [],
+       "input": 27612,
+       "output": 262,
+       "cost": 0.05784
+      }
+     ],
+     "cost": 0.06437
+    }
+   ],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/50399621709"
+  },
+  {
+   "at": "2026-12-18T22:16:58Z",
+   "task": "rebuild",
+   "spec": "a586261",
+   "spec_date": "2026-12-09",
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/50399621709"
+  },
+  {
    "at": "2026-12-17T23:10:00Z",
    "task": "curate",
    "model": "claude-haiku-5-5",
