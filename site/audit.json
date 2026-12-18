@@ -141,6 +141,68 @@
      "result": "same",
      "detail": "Nothing it describes has changed.",
      "cost": 0
+    },
+    {
+     "id": "refresh-ran",
+     "name": "The daily refresh itself",
+     "at": "2026-12-18T23:07:38Z",
+     "run": "daily",
+     "result": "same",
+     "detail": "It ran and saved its results."
+    },
+    {
+     "id": "recent",
+     "name": "Most recent updates",
+     "at": "2026-12-18T23:07:38Z",
+     "run": "daily",
+     "result": "updated",
+     "detail": "13 threads written, 12 failed the checks, 1 passed to Sonnet.",
+     "cost": 0.2859
+    },
+    {
+     "id": "daily",
+     "name": "Daily summary",
+     "at": "2026-12-18T23:07:38Z",
+     "run": "daily",
+     "result": "failed",
+     "detail": "0 days written, 1 failed the checks.",
+     "cost": 0
+    },
+    {
+     "id": "open-requests",
+     "name": "Open requests on datasets and columns",
+     "at": "2026-12-18T23:07:38Z",
+     "run": "daily",
+     "result": "failed",
+     "detail": "0 texts written, 7 failed the checks. 1 thread added.",
+     "cost": 0
+    },
+    {
+     "id": "notes",
+     "name": "Notes on the join-key columns",
+     "at": "2026-12-18T23:07:38Z",
+     "run": "daily",
+     "result": "same",
+     "detail": "None of the 31 threads it cites has had comments or closed since it was last read on 11 December.",
+     "cost": 0.0
+    },
+    {
+     "id": "evidence",
+     "name": "Evidence",
+     "at": "2026-12-18T23:07:38Z",
+     "run": "daily",
+     "result": "flag",
+     "detail": "Couldn't add evidence from #2444, #2728, #2826, #2939: the call to the model failed, and the next run tries again.",
+     "cost": 0.0
+    },
+    {
+     "id": "ai-gaps",
+     "name": "AI tokens: where it stops",
+     "at": "2026-12-18T23:07:38Z",
+     "run": "daily",
+     "result": "flag",
+     "detail": "Couldn't update “Pricing dimensions not covered yet”, “They sit inside a JSON column”: the call to the model failed, and the next run tries again.",
+     "cost": 0.0
     }
    ]
   },
