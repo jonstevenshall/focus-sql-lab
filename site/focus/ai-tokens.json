@@ -6,7 +6,7 @@
   "release": "1.5",
   "tag": "v1.5"
  },
- "checked": "2026-12-18",
+ "checked": "2026-12-19",
  "how": [
   "A token charge is an ordinary Cost and Usage row. ServiceCategory is \"AI and Machine Learning\", ConsumedUnit is \"Tokens\" and ConsumedQuantity counts them. PricingQuantity and PricingUnit say how they were priced, which can be in blocks, such as per million tokens.",
   "Which model, and which kind of token, are recorded inside one JSON column, SkuPriceDetails, as FOCUS-defined properties. ModelDeveloper, ModelFamily, ModelId and ModelVersion describe the model. TokenDirection (input or output) and TokenCacheAction (uncached, cache read, cache write) describe the tokens. All six are new in the 1.5 candidate.",
@@ -521,7 +521,7 @@
    "reason": null,
    "opened": "2026-10-31",
    "closed": null,
-   "comments": 10
+   "comments": 11
   },
   "2817": {
    "n": 2817,
@@ -605,11 +605,11 @@
    "title": "[AI] Finalize where SKU properties live for SKU Price general availability",
    "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2888",
    "kind": "issue",
-   "state": "open",
-   "reason": null,
+   "state": "closed",
+   "reason": "completed",
    "opened": "2026-11-21",
-   "closed": null,
-   "comments": 9
+   "closed": "2026-12-19",
+   "comments": 10
   },
   "2895": {
    "n": 2895,
