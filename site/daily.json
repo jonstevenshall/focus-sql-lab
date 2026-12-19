@@ -1,7 +1,127 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-12-18T22:58:07Z",
+ "generated_at": "2026-12-19T22:26:10Z",
  "days": [
+  {
+   "id": "2026-12-20",
+   "from": "2026-12-18T22:58:07Z",
+   "to": "2026-12-19T22:26:10Z",
+   "counts": {
+    "items": 5,
+    "threads": 5,
+    "people": 1,
+    "opened": 2,
+    "merged": 0,
+    "closed": 2
+   },
+   "threads": [
+    {
+     "n": 2888,
+     "kind": "issue",
+     "title": "[AI] Finalize where SKU properties live for SKU Price general availability",
+     "state": "completed",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "dataset:CostAndUsage",
+      "attribute:DatasetConfiguration",
+      "column:CostAndUsage.SkuId"
+     ],
+     "change": "closed as completed",
+     "opened": false
+    },
+    {
+     "n": 2735,
+     "kind": "issue",
+     "title": "[AI] Align the SKU Price record wording across the SKU Price dataset",
+     "state": "completed",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "dataset:SkuPrice"
+     ],
+     "change": "closed as completed",
+     "opened": false
+    },
+    {
+     "n": 2941,
+     "kind": "issue",
+     "title": "[AI] Collect candidate dataset and record names in the naming sheet",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 1,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "dataset:SkuPrice"
+     ],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2940,
+     "kind": "issue",
+     "title": "[AI] Open a PR to make SKU Price dataset names easy to rename",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 1,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "dataset:SkuPrice"
+     ],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2807,
+     "kind": "issue",
+     "title": "[FR] Promote the SKU Price dataset to general availability",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.ContractedUnitPrice",
+      "condition:IncludesUnitPricing"
+     ],
+     "change": null,
+     "opened": false
+    }
+   ],
+   "cost": 0.00306,
+   "runs": 1,
+   "text": "flanakin closed #2888 (Finalize where SKU properties live for SKU Price general availability) as completed on 19 December. It records TF2's 16 December decision to keep two datasets, one for SKU properties and one for SKU Price, with SKU properties kept out of SKU Price for general availability. The SKU dataset moves to champion scope outside core v1.6, and follow-up is tracked in #1045. flanakin also commented on #2807 (Promote the SKU Price dataset to general availability) with the 16 December status update recording that decision. #2807 is not settled, since naming, uniqueness rules and deletion handling are still unresolved.\n\nflanakin also closed #2735 (Align the SKU Price record wording across the SKU Price dataset) as completed. The reason given is that #2845 (Align SKU Price record wording across the SKU Price dataset) applied the wording and merged on 17 December into working_draft_interim. GitHub did not close the issue automatically because that branch is not the default.\n\nTwo new issues from flanakin set up the naming work that follows the 16 December meeting, both under #2807. #2941 (Collect candidate dataset and record names in the naming sheet) gathers candidate names for the SKU properties and SKU Price datasets and their records in a shared sheet, then has TF2 review them. #2940 (Open a PR to make SKU Price dataset names easy to rename) asks for a pull request that isolates the SKU Price dataset name so a rename takes one change; it is assigned to ijurica. Both are with TF-Core 2 with a due date of 6 January 2027. Neither has a comment yet, so both are waiting on the work itself. Both relate to #2856 (Clarify distinction between SKU Price construct and SKU Price records).",
+   "written_by": "claude-haiku-5-5",
+   "titles": {
+    "1045": "[FR] Add SKU Properties Dataset",
+    "2735": "[AI] Align the SKU Price record wording across the SKU Price dataset",
+    "2807": "[FR] Promote the SKU Price dataset to general availability",
+    "2845": "AI #2735: Align SKU Price record wording across the SKU Price dataset",
+    "2856": "[AI] Clarify distinction between `SKU Price` construct and `SKU Price` records",
+    "2888": "[AI] Finalize where SKU properties live for SKU Price general availability",
+    "2940": "[AI] Open a PR to make SKU Price dataset names easy to rename",
+    "2941": "[AI] Collect candidate dataset and record names in the naming sheet"
+   }
+  },
   {
    "id": "2026-12-19",
    "from": "2026-12-17T22:57:08Z",
@@ -511,10 +631,42 @@
      "opened": false
     }
    ],
-   "cost": 0,
-   "runs": 1,
-   "text": null,
-   "failed": true
+   "background": "earlier items",
+   "cost": 0.01905,
+   "runs": 2,
+   "text": "ijurica and thecloudman approved #2871 (Add TokenContextWindow as a SkuPriceDetails property), bringing it to two approvals, and ijurica resolved the examples thread there because the examples moved to #2938. ijurica also opened #2939 (Define whether SkuPriceDetails property values may be null or empty strings) to settle whether omitted, null and empty values are handled alike for every SkuPriceDetails property, and suggested forbidding empty and whitespace-only TokenContextWindow values until it does. On #2873 (Add ProcessingTier as a SkuPriceDetails property), flanakin found the Requirements bullets consistent but raised two glossary-link fixes and an ordering nit. On #2613 (Region scope as a SkuPriceDetails property), flanakin found no arithmetic or schema errors and flagged only a missing RegionId link in footnote 5.\n\nijurica's approval brought #2919 (AI #2715, AI #2703: Align column file consistency) to three. flanakin found no blocking issues in #2900 (Narrow the ChargeCategory dependencies in the Requirements Model) and confirmed that ijurica's #2827 concern is resolved. On #2929 (Backport the 1.5 Requirements Model errata to the 1.2, 1.3 and 1.4 models), flanakin's review found no functional issues, but three mike-finopsorg questions are unanswered and a PaymentCurrency spec-text gap needs a maintainer decision. #2604 (Add the feature-level rubric for Mandatory and Conditional) has a should-fix on how its design notes describe the MUST gate on PricingCurrencyEffectiveCost, and is waiting on the author. #2915 (Apply repository naming conventions to conflict-free folders) has green checks and two approvals, but its merge is blocked.\n\nOn #2894 (Split Append delivery into Additive and Versioned Append), flanakin says four Matt-Cowsert wording and merge items were already resolved and has escalated Copilot's row-key gap for a decision. #2826 (Period and Update Date Filtering for DatasetConfiguration) is waiting on a Task Force 2 choice over the line 49 and line 12 conflict. #2583 (Add Recommendation supported feature, examples, and sample data (FR 975)) has one blocker: its column names predate a base-branch rename, so the author must rebase. #2907 (Add semantic tags and the entity registry to the specification build) has an unposted draft review listing a crash in the Content Constraints row parser.\n\n#2749 (Add SkuMeter to SkuPrice dataset), #2843 (Define the preview lifecycle for whole datasets) and #2723 (Validate SQL block columns against the dataset each query reads) have no blocking findings, and #2859 (Separate Champion scope entry from PR approval) needs one cosmetic fix. #2778 (Update the editorial guidelines for section heading naming and supported column coverage) must re-home its rules after #2848 merged on 17 December, and shawnalpay's requested changes still block #2770 (Define review artifact process). #2748 (Add QuantityTierCategory to SkuPrice dataset) has a QuantityTierMaximum contradiction. flanakin's note on #2662 (Update commitment discount examples to the FOCUS 1.3 schema) records blocking schema errors only in an unposted local draft, while flanakin's comment on #2661 (Update SaaS examples to the FOCUS 1.3 schema) lists blockers directly, since no GitHub review could be posted. #2787 (Apply repository naming conventions) has three approvals, and #2444 (Add Recommendation dataset) has a merge conflict.",
+   "written_by": "claude-haiku-5-5",
+   "titles": {
+    "2444": "AI #2381: Add `Recommendation` dataset",
+    "2583": "AI #2575: Add Recommendation supported feature, examples, and sample data (FR 975)",
+    "2604": "FR #2335: Add the feature-level rubric for Mandatory and Conditional",
+    "2613": "FR #2414: Region scope as a SkuPriceDetails property",
+    "2661": "FR #1974: Update SaaS examples to the FOCUS 1.3 schema",
+    "2662": "FR #1974: Update commitment discount examples to the FOCUS 1.3 schema",
+    "2703": "[AI] Decide whether JSON columns keep the second link to their schema and apply it consistently",
+    "2715": "[AI] Align the casing of the Operating Model Conditions label in Content Constraints tables during the 1.5 consistency review",
+    "2723": "[Maintenance] Validate SQL block columns against the dataset each query reads",
+    "2748": "AI #2364: Add `QuantityTierCategory` to `SkuPrice` dataset",
+    "2749": "AI #2364: Add `SkuMeter` to `SkuPrice` dataset",
+    "2770": "AI #2769: Define review artifact process",
+    "2778": "AI #2572: Update the editorial guidelines for section heading naming and supported column coverage",
+    "2787": "AI #1868: Apply repository naming conventions",
+    "2826": "Period and Update Date Filtering for DatasetConfiguration",
+    "2827": "Feedback #2821: Replace undefined Entry references with RequesterDetailsObject paths",
+    "2843": "FR #2782: Define the preview lifecycle for whole datasets",
+    "2848": "AI #2847: Restructure the Editorial Guidelines and align the AGENTS.md grouping",
+    "2859": "AI #2771: Separate Champion scope entry from PR approval",
+    "2871": "FR #2521: Add TokenContextWindow as a SkuPriceDetails property",
+    "2873": "FR #2437: Add ProcessingTier as a SkuPriceDetails property",
+    "2894": "Split Append delivery into Additive and Versioned Append",
+    "2900": "AI #2460: Narrow the ChargeCategory dependencies in the Requirements Model",
+    "2907": "AI #2860: Add semantic tags and the entity registry to the specification build",
+    "2915": "AI #1868: Apply repository naming conventions to conflict-free folders",
+    "2919": "AI #2715, AI #2703: Align column file consistency",
+    "2929": "AI #2849: Backport the 1.5 Requirements Model errata to the 1.2, 1.3 and 1.4 models",
+    "2938": "FR #2521: Add the AI Context Window Pricing examples (stacked on #2871)",
+    "2939": "[Feedback] Define whether SkuPriceDetails property values may be null or empty strings"
+   }
   },
   {
    "id": "2026-12-18",

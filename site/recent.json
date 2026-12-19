@@ -1,10 +1,400 @@
 {
- "generated_at": "2026-12-18T22:58:07Z",
- "since": "2026-12-04T22:58:07Z",
+ "generated_at": "2026-12-19T22:26:10Z",
+ "since": "2026-12-05T22:26:10Z",
  "days": 14,
  "model": "claude-haiku-5-5",
  "about": "FOCUS_Spec issues and pull requests that people opened, commented on or reviewed in the last 14 days. Each summary (what is proposed and why, where the debate lies, how people feel and where it stands) and each one-line gist is written by an AI model from the thread and the issue it implements, and rewritten when the thread gains comments or reviews: they interpret, so check the thread before relying on one. Status changes are posted by the repository's own automation.",
  "threads": [
+  {
+   "number": 2941,
+   "kind": "issue",
+   "title": "[AI] Collect candidate dataset and record names in the naming sheet",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2941",
+   "state": "open",
+   "labels": [],
+   "author": "flanakin",
+   "opened": "2026-12-19",
+   "last": "2026-12-19T07:57:21Z",
+   "earlier": 0,
+   "objects": [
+    "dataset:SkuPrice"
+   ],
+   "files_matched": false,
+   "refs": [
+    {
+     "n": 2807,
+     "title": "[FR] Promote the SKU Price dataset to general availability"
+    },
+    {
+     "n": 2856,
+     "title": "[AI] Clarify distinction between `SKU Price` construct and `SKU Price` records"
+    }
+   ],
+   "basis": [
+    "o2941"
+   ],
+   "events": [
+    {
+     "id": "o2941",
+     "kind": "opened",
+     "author": "flanakin",
+     "at": "2026-12-19T07:57:21Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2941",
+     "excerpt": "Assignee(s): @flanakin Parent Issue: 2807 Detailed Description On Dec 16, TF2 agreed to collect candidate names for the SKU properties and SKU Price datasets and their records in a shared sheet. Related: AI 2856.…"
+    },
+    {
+     "id": "s7863492532",
+     "kind": "status",
+     "at": "2026-12-19T07:57:35Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2941#issuecomment-7863492532",
+     "lines": [
+      "Initialized Due Date: 2027-01-06",
+      "Initialized Task Force: TF-Core 2",
+      "Initialized AI Status: Open"
+     ]
+    }
+   ],
+   "summary": "This is an action item from TF2, which on 16 December agreed to gather candidate names for the SKU properties and SKU Price datasets and their records in a shared sheet. The issue, opened by flanakin and linked to parent #2807 and related #2856, has two steps: collect the candidates, then review them. So far the thread holds only the opening description and a status update setting a due date of 6 January 2027. No one has raised objections or proposed specific names, so there is no visible disagreement, though the final names are not yet shown. If the review goes ahead, the chosen names will shape the vocabulary used for these datasets and records in the specification. Opened on 19 December with no replies yet, it looks early rather than stalled.",
+   "gists": {
+    "o2941": "flanakin opened this item to collect candidate names for the SKU properties and SKU Price datasets and records in a shared sheet, then review them in TF2."
+   },
+   "written_by": [
+    "claude-haiku-5-5"
+   ],
+   "style": 2
+  },
+  {
+   "number": 2940,
+   "kind": "issue",
+   "title": "[AI] Open a PR to make SKU Price dataset names easy to rename",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2940",
+   "state": "open",
+   "labels": [],
+   "author": "flanakin",
+   "opened": "2026-12-19",
+   "last": "2026-12-19T07:57:15Z",
+   "earlier": 0,
+   "objects": [
+    "dataset:SkuPrice"
+   ],
+   "files_matched": false,
+   "refs": [
+    {
+     "n": 2807,
+     "title": "[FR] Promote the SKU Price dataset to general availability"
+    },
+    {
+     "n": 2856,
+     "title": "[AI] Clarify distinction between `SKU Price` construct and `SKU Price` records"
+    }
+   ],
+   "basis": [
+    "o2940"
+   ],
+   "events": [
+    {
+     "id": "o2940",
+     "kind": "opened",
+     "author": "flanakin",
+     "at": "2026-12-19T07:57:15Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2940",
+     "excerpt": "Assignee(s): @ijurica Parent Issue: 2807 Detailed Description On Dec 16, TF2 agreed to make dataset names easy to rename while names stay open (see AI 2856). Open a PR that isolates the dataset name so a rename is a…"
+    },
+    {
+     "id": "s7863491865",
+     "kind": "status",
+     "at": "2026-12-19T07:57:32Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2940#issuecomment-7863491865",
+     "lines": [
+      "Initialized Due Date: 2027-01-06",
+      "Initialized Task Force: TF-Core 2"
+     ]
+    }
+   ],
+   "summary": "Issue #2940, opened by flanakin on 19 December 2026 and assigned to ijurica, asks for a pull request that isolates the dataset name in the SKU Price dataset so that a rename becomes a single change. It follows a TF2 agreement reached on 16 December (see #2856) to make dataset names easy to rename while the names themselves stay open, and it sits under parent issue #2807. The thread has no comments yet. Apart from the opening description, the only activity is a status change setting a due date of 6 January 2027 and assigning the work to TF-Core 2. The stated next steps are to open the PR and have TF2 review it. Nothing in the thread shows opposition, but there has been no reaction so far, so the issue looks early and still open.",
+   "gists": {
+    "o2940": "flanakin asked for a PR isolating the SKU Price dataset name so renames take one change, per the 16 December TF2 agreement; TF2 review is the next step."
+   },
+   "written_by": [
+    "claude-haiku-5-5"
+   ],
+   "style": 2
+  },
+  {
+   "number": 2735,
+   "kind": "issue",
+   "title": "[AI] Align the SKU Price record wording across the SKU Price dataset",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2735",
+   "state": "completed",
+   "labels": [],
+   "author": "Matt-Cowsert",
+   "opened": "2026-09-30",
+   "last": "2026-12-19T07:56:56Z",
+   "earlier": 4,
+   "objects": [
+    "dataset:SkuPrice"
+   ],
+   "files_matched": false,
+   "refs": [
+    {
+     "n": 2424,
+     "title": "AI #2364: Add `SKU Price` dataset"
+    },
+    {
+     "n": 2725,
+     "title": null
+    },
+    {
+     "n": 2509,
+     "title": null
+    },
+    {
+     "n": 2845,
+     "title": "AI #2735: Align SKU Price record wording across the SKU Price dataset"
+    }
+   ],
+   "basis": [
+    "c7863484708"
+   ],
+   "events": [
+    {
+     "id": "s7535382460",
+     "kind": "status",
+     "at": "2026-12-09T00:05:23Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2735#issuecomment-7535382460",
+     "lines": [
+      "flanakin updated Due Date: 2026-12-10",
+      "flanakin updated AI Status: In Progress → In Review",
+      "flanakin updated AI Status: Open → In Progress"
+     ]
+    },
+    {
+     "id": "s7714085423",
+     "kind": "status",
+     "at": "2026-12-14T21:13:29Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2735#issuecomment-7714085423",
+     "lines": [
+      "flanakin updated Due Date: 2026-12-10 → 2026-12-17"
+     ]
+    },
+    {
+     "id": "c7863484708",
+     "kind": "comment",
+     "author": "flanakin",
+     "at": "2026-12-19T07:56:56Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2735#issuecomment-7863484708",
+     "excerpt": "🤖 [AI] Closing as completed. PR 2845 applied the wording change and merged on Dec 17 into workingdraftinterim. GitHub did not auto-close this issue because that is not the default branch."
+    }
+   ],
+   "summary": "Matt-Cowsert asked for six lines in the SKU Price dataset and examples to be reworded, so that a single row is called a SKU Price record in informative text and a SkuPrice record in requirements, following the terminology rule in #2725. The glossary's SKU Price is the stable construct, but effective dates, currency and contract identifiers can differ between records under one SKU Price ID. Read against the SKU Price, the IsGlobalScope requirement could seem to demand true on negotiated records too. Logging it here kept #2424 from needing another approval round. Little discussion followed the description. flanakin closed it as completed on 19 December 2026, noting #2845 applied the wording and merged on 17 December into working_draft_interim, so the wording reached that branch rather than the 1.5 working draft named in the description.",
+   "gists": {
+    "c7863484708": "flanakin closed the issue as completed, since #2845 applied the wording and merged on 17 December 2026; GitHub did not auto-close because the branch is not the default."
+   },
+   "written_by": [
+    "claude-haiku-5-5"
+   ],
+   "style": 2
+  },
+  {
+   "number": 2888,
+   "kind": "issue",
+   "title": "[AI] Finalize where SKU properties live for SKU Price general availability",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2888",
+   "state": "completed",
+   "labels": [],
+   "author": "flanakin",
+   "opened": "2026-11-21",
+   "last": "2026-12-19T07:56:54Z",
+   "earlier": 5,
+   "objects": [
+    "dataset:SkuPrice",
+    "dataset:CostAndUsage",
+    "attribute:DatasetConfiguration",
+    "column:CostAndUsage.SkuId"
+   ],
+   "files_matched": false,
+   "refs": [
+    {
+     "n": 2807,
+     "title": "[FR] Promote the SKU Price dataset to general availability"
+    },
+    {
+     "n": 2749,
+     "title": "AI #2364: Add `SkuMeter` to `SkuPrice` dataset"
+    },
+    {
+     "n": 2613,
+     "title": "FR #2414: Region scope as a SkuPriceDetails property"
+    },
+    {
+     "n": 1045,
+     "title": null
+    }
+   ],
+   "basis": [
+    "c7761351083",
+    "c7778888993",
+    "c7779225633",
+    "c7863484381"
+   ],
+   "events": [
+    {
+     "id": "s7528883039",
+     "kind": "status",
+     "at": "2026-12-08T19:38:04Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2888#issuecomment-7528883039",
+     "lines": [
+      "flanakin updated Due Date: 2026-12-09 → 2026-12-16"
+     ]
+    },
+    {
+     "id": "c7761351083",
+     "kind": "comment",
+     "author": "jerrysr99",
+     "at": "2026-12-16T06:19:56Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2888#issuecomment-7761351083",
+     "excerpt": "Preference: Option 2 Rationale: The split between SKU properties and SKU Price properties is explicit in the structure. A combined view can always be derived from two datasets with a join, but two datasets cannot be…"
+    },
+    {
+     "id": "c7778888993",
+     "kind": "comment",
+     "author": "ijurica",
+     "at": "2026-12-16T17:00:23Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2888#issuecomment-7778888993",
+     "excerpt": "Preference: Option 2: Separate datasets (SKU Details and SKU Price), with configurable delivery Rationale: - The key trade-offs are dataset size and usability, rather than the follow-on work. - For me, the deciding…"
+    },
+    {
+     "id": "c7779225633",
+     "kind": "comment",
+     "author": "ijurica",
+     "at": "2026-12-16T17:11:59Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2888#issuecomment-7779225633",
+     "parent": "c7761351083",
+     "excerpt": "@jerrysr99 Yes. 3. Follow-on work covers this under Option 2: The dataset relationships and the supported feature would define the join keys and the period-overlap rule, so consumers do not need to work out the join on…"
+    },
+    {
+     "id": "c7863484381",
+     "kind": "comment",
+     "author": "flanakin",
+     "at": "2026-12-19T07:56:54Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2888#issuecomment-7863484381",
+     "excerpt": "🤖 [AI] Closing as resolved. TF2 decided on Dec 16 to keep two datasets, one for SKU properties and one for SKU Price. SKU properties stay out of SKU Price for GA. The SKU dataset moves to champion scope outside core…"
+    }
+   ],
+   "summary": "The question was where SKU properties should live for SKU Price general availability: the SKU Price dataset, a separate SKU Details dataset, or only Cost and Usage. TF2 chose two separate datasets, one for SKU properties and one for SKU Price properties, so SKU properties stay out of SKU Price for GA. The reasoning is dataset size and usability, and separate datasets can be joined later while splitting a combined one is harder. jerrysr99 and ijurica both preferred this option, and no one dissented. jerrysr99 asked whether the specification should define the join keys and period-overlap rule; ijurica pointed to planned join guidance and suggested letting practitioners opt into combined delivery. The issue closed on 19 December 2026, with the SKU dataset moved to champion scope outside core v1.6 and follow-up tracked in #1045.",
+   "gists": {
+    "c7761351083": "Prefers Option 2 since two datasets can be joined but one cannot reliably be split, and asks whether the spec should define the join keys and period-overlap rule.",
+    "c7778888993": "Prefers Option 2 with configurable delivery: practitioners could choose separate or combined datasets, with the data generator doing any join.",
+    "c7779225633": "Answers jerrysr99 that the follow-on work covers dataset relationships and join guidance including the temporal join, and proposes extending DatasetConfiguration so combined delivery is a choice.",
+    "c7863484381": "Closes the issue, noting that TF2 decided on 16 December to keep two datasets, with SKU properties out of SKU Price for GA and follow-up work moved to #1045."
+   },
+   "written_by": [
+    "claude-haiku-5-5"
+   ],
+   "style": 2
+  },
+  {
+   "number": 2807,
+   "kind": "issue",
+   "title": "[FR] Promote the SKU Price dataset to general availability",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2807",
+   "state": "open",
+   "labels": [
+    "feature"
+   ],
+   "author": "Matt-Cowsert",
+   "opened": "2026-10-31",
+   "last": "2026-12-19T07:56:46Z",
+   "earlier": 9,
+   "objects": [
+    "dataset:SkuPrice",
+    "dataset:CostAndUsage",
+    "column:CostAndUsage.ContractedUnitPrice",
+    "condition:IncludesUnitPricing"
+   ],
+   "files_matched": false,
+   "refs": [
+    {
+     "n": 2768,
+     "title": "[AI] Track the open questions for the SKU Price dataset"
+    },
+    {
+     "n": 1057,
+     "title": "[FR] Add separate SKU-price dataset"
+    },
+    {
+     "n": 2424,
+     "title": "AI #2364: Add `SKU Price` dataset"
+    },
+    {
+     "n": 2595,
+     "title": null
+    },
+    {
+     "n": 2752,
+     "title": "Mark SKU Price dataset as preview"
+    },
+    {
+     "n": 2762,
+     "title": null
+    },
+    {
+     "n": 2811,
+     "title": null
+    },
+    {
+     "n": 2782,
+     "title": "[FR] Define the preview lifecycle for whole datasets"
+    },
+    {
+     "n": 2748,
+     "title": "AI #2364: Add `QuantityTierCategory` to `SkuPrice` dataset"
+    },
+    {
+     "n": 2749,
+     "title": "AI #2364: Add `SkuMeter` to `SkuPrice` dataset"
+    },
+    {
+     "n": 960,
+     "title": null
+    },
+    {
+     "n": 2769,
+     "title": null
+    }
+   ],
+   "basis": [
+    "c7714070432",
+    "c7863482705"
+   ],
+   "events": [
+    {
+     "id": "c7714070432",
+     "kind": "comment",
+     "author": "flanakin",
+     "at": "2026-12-14T21:12:55Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2807#issuecomment-7714070432",
+     "excerpt": "🤖 [AI] Status Update - TF2 - December 9, 2026 Discussion No decisions were made. - AI 2888: The group compared two options for SKU properties. One keeps them in the SKU Price dataset. The other uses a separate SKU…"
+    },
+    {
+     "id": "c7863482705",
+     "kind": "comment",
+     "author": "flanakin",
+     "at": "2026-12-19T07:56:46Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2807#issuecomment-7863482705",
+     "excerpt": "🤖 [AI] Status Update - TF2 - December 16, 2026 Discussion Decisions: - AI 2888: Keep two datasets, one for SKU properties and one for SKU Price. No combined dataset for now. Providers may deliver them joined. SKU…"
+    }
+   ],
+   "summary": "Matt-Cowsert asked for the SKU Price dataset to leave preview and become generally available, so practitioners and tool vendors can build price lookups and cost estimates on a stable shape. Open questions in #2768 about size, matching prices to charge dates, commitment discounts and unique records still block it. Two status updates cover the last two weeks. On 9 December 2026 views on where SKU properties should live were split. On 16 December 2026 the group decided to keep SKU properties in a separate dataset from SKU Price, which providers may deliver joined, and out of SKU Price for general availability. A SKU dataset moves to champion scope, outside v1.6. Naming, uniqueness rules, an availability column in #2826 and deletion handling remain open, so the thread is not settled. Next meeting: 6 January 2027.",
+   "gists": {
+    "c7714070432": "The 9 December 2026 update says the group compared keeping SKU properties in SKU Price with a separate dataset, views were split, and no decision was made.",
+    "c7863482705": "The 16 December 2026 update records a decision to keep SKU properties and SKU Price as separate datasets, with SKU properties kept out of SKU Price for GA."
+   },
+   "written_by": [
+    "claude-haiku-5-5"
+   ],
+   "style": 2
+  },
   {
    "number": 2871,
    "kind": "pr",
@@ -3148,7 +3538,15 @@
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2723#issuecomment-7833059043",
      "excerpt": "<!-- reactor-context --> 🤖 [AI] Reactor context for this PR. Reactor edits this comment after each run. Decisions - Treated this as a full-pass code review (not a light pass) since it changes test logic, per the…"
     }
-   ]
+   ],
+   "summary": "Matt-Cowsert's PR rewrites the SQL block check in test_sql_blocks.py so each column is validated against the dataset its query reads, not against all datasets' columns combined. This closes #2722, where a query selecting ListUnitPrice from SkuPrice passed only because another dataset defines that column. Columns from UNNEST, LATERAL, JSON_TABLE or a star over a UNION keep a looser check, and the PR adds self-tests on a fixed schema. So, SQL blocks reading a column their table lacks will now fail. The only activity is an AI-generated review context comment from flanakin, dated 18 December 2026, which reports no blocking issues and one suggestion about the fallback name set in _local_names. The draft review was not posted, and pytest could not run in that sandbox, so the claimed test result is unverified. No human has responded yet.",
+   "gists": {
+    "c7833059043": "flanakin's AI reactor context comment records a full-pass review with no blocking findings, one non-blocking suggestion on _local_names, and that the draft review was not posted to GitHub."
+   },
+   "written_by": [
+    "claude-haiku-5-5"
+   ],
+   "style": 2
   },
   {
    "number": 2661,
@@ -3192,7 +3590,15 @@
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2661#issuecomment-7831324562",
      "excerpt": "<!-- reactor-context --> 🤖 [AI] Reactor context for this PR. Reactor edits this comment after each run. Decisions - Did not post a GitHub review or inline comments — gh api is blocked by Reactor's guard in this session,…"
     }
-   ]
+   ],
+   "summary": "PR #2661 updates the SaaS example datasets to the FOCUS 1.3 schema as a partial step toward #1974, which asks that specification examples pass the FOCUS Validator. izadoraluizalabs says it adds required columns, normalises IDs, currency, provider and SKU values, and does not claim a clean validator run, since some conditional-rule failures await Task Force review. The activity shown is an AI reactor comment from flanakin, dated 18 December 2026, reporting a review of the current head. It lists blockers: CommitmentDiscountStatus set to Active, null BilledCost in virtual currency files, ServiceCategory Database instead of Databases, and cost figures that don't reconcile on some rows. It also questions exclusions in the rules file. The reviewer could not post to GitHub, so these findings sit only in the comment. No reply from the author appears, so the PR looks unresolved.",
+   "gists": {
+    "c7831324562": "An AI reactor comment under flanakin's name reporting review findings on the current head, since it could not post a GitHub review; it lists blockers and several should-fix items."
+   },
+   "written_by": [
+    "claude-haiku-5-5"
+   ],
+   "style": 2
   },
   {
    "number": 2604,
@@ -3281,7 +3687,17 @@
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2604#issuecomment-7831141918",
      "excerpt": "<!-- reactor-context --> 🤖 [AI] Reactor context for this PR. Reactor edits this comment after each run. Decisions - Posted one ⚠️ Should-fix line comment (design-notes.md:38) plus a summary review body, no blockers or…"
     }
-   ]
+   ],
+   "summary": "PR #2604, opened by Matt-Cowsert, adds a contributor rubric for deciding whether a new FOCUS column is Mandatory or Conditional, restructured by ijurica as a five-step procedure. It sits behind the #2335 request to relax Mandatory columns for flat-fee SaaS and other non-cloud vendors. Nothing in the thread disputes the rubric itself. On 18 December 2026 flanakin gave an overall positive review, finding the flowchart, prose and links consistent with the specification. One accuracy gap was raised: the design notes describe the MUST gate on PricingCurrencyEffectiveCost as virtual currency alone, when the shipped table also requires list unit prices. This is a should-fix with suggested wording, and no blockers were found. Five phrasing and table-alignment threads from shawnalpay and jpradocueva remain open for the author. The PR looks close to ready, pending the author's reply.",
+   "gists": {
+    "i4973245291": "flanakin's should-fix says the design notes understate the MUST gate on PricingCurrencyEffectiveCost, which requires both virtual currency and list unit prices, and proposes replacement wording.",
+    "r6405136222": "flanakin's review praises the restructure, reports the flowchart, prose and links check out against the specification, flags one accuracy gap, and finds no blockers.",
+    "c7831141918": "flanakin's reactor context comment records one should-fix and a summary review posted without blockers, five earlier threads left open, and the new thread awaiting the author."
+   },
+   "written_by": [
+    "claude-haiku-5-5"
+   ],
+   "style": 2
   },
   {
    "number": 2583,
@@ -3336,7 +3752,16 @@
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2583#issuecomment-7830999151",
      "excerpt": "<!-- reactor-context --> 🤖 [AI] Reactor context for this PR. Reactor edits this comment after each run. Decisions - Posted one Blocker finding (stale column names vs. the PR's base branch) as a single PR comment, since…"
     }
-   ]
+   ],
+   "summary": "qquigley's pull request adds practitioner documentation for the Recommendation dataset in FOCUS 1.5 (#2575, #975): a supported feature page, a worked example and sample data. The dataset is defined in #2444, so this PR explains and shows its use, and the issue says the supported feature was missed before the 13 August 2026 draft gate. On 18 December 2026 flanakin reviewed it and found the content and SQL sound, but raised one blocker: after the last commit the base branch renamed Currency and EstimatedMonthlyCostImpact to RecommendationCurrency and EstimatedDeltaCost, so the CSV, prose and queries use names that no longer exist. Fixing that needs a rebase and edits across three files. The author hasn't replied, and a later re-review added nothing new, so the PR seems to be waiting on the author.",
+   "gists": {
+    "c7830981061": "flanakin reviewed the sample data and SQL as sound and consistent, but raised one blocker: the content uses column names the base branch renamed after this PR's last commit.",
+    "c7830999151": "The reactor context note records that the same blocker was re-checked and still stands, so no new comment was posted and the author needs to rebase."
+   },
+   "written_by": [
+    "claude-haiku-5-5"
+   ],
+   "style": 2
   },
   {
    "number": 2929,
@@ -3488,17 +3913,19 @@
      "excerpt": "<!-- reactor-context --> 🤖 [AI] Reactor context for this PR. Reactor edits this comment after each run. Decisions - Treated this as a full-pass review (not light) because it changes requirementsmodel validation rules,…"
     }
    ],
-   "summary": "This pull request carries the 1.5 requirements model errata back into the 1.2, 1.3 and 1.4 models, with version bumps and new rows in each version's ERRATA.md corrections table. It covers #2837, #2905, #2912, #2927, #2924, #2783 and #2928, and leaves specification text unchanged. Some rules are renamed from -M to -C, so tools looking up old IDs will need updating, and Bare Metal (#2926) is left out as it is new in 1.5. Matt-Cowsert reports passing model tests and validator runs, though the corrected models depend on validator change #214. Reviewer mike-finopsorg has raised the same concern three times: the models now contain requirements the published spec text does not state. No replies or approvals are visible yet, so this looks unresolved. The PR is still open and is meant to merge only after 1.5 is published.",
+   "summary": "Matt-Cowsert proposes carrying the 1.5 requirements-model errata back into the published 1.2, 1.3 and 1.4 models, plus fixes for #2783 and #2928, with new ERRATA.md rows and no specification text changes. The main concern is that the model changes outrun the published spec text: mike-finopsorg asked on 14 December whether the added PaymentCurrency rule and ServiceName MustSatisfy wording appear in the normative text, and no reply is recorded. Tools looking up the old -M rule IDs will need the new -C IDs. flanakin's automated review on 18 December found the changes consistent with #2864 and raised no functional issues, but noted the author checklist is unticked. The PR is open and its branch is one commit behind working_draft. Support for the goal is clear, but the thread looks stalled until the spec-text question gets a maintainer answer.",
    "gists": {
-    "o2929": "Opens the PR backporting the 1.5 model errata to the 1.2 to 1.4 models, bumping versions and adding ERRATA rows, with no specification text changes.",
-    "i4918808734": "mike-finopsorg asks whether the new CommitmentDiscountCategory MustSatisfy addition is also going into the specification normative text, since only the model changes.",
-    "i4918827026": "mike-finopsorg repeats the concern for the 1.2 ServiceName model update, asking why nothing was updated in the earlier specification versions.",
-    "i4918848813": "mike-finopsorg says they cannot find the PaymentCurrency rule in the 1.4 specification, questioning whether the model rule has a matching spec requirement."
+    "o2929": "Matt-Cowsert backports the 1.5 requirements-model errata to the 1.2, 1.3 and 1.4 models, adds #2783 and #2928 fixes, and updates ERRATA.md, with no spec text changes.",
+    "i4918808734": "mike-finopsorg asks whether the added CommitmentDiscountCategory MustSatisfy text is being added to the normative spec text, since the model now requires it.",
+    "i4918827026": "mike-finopsorg asks the same about the ServiceName MustSatisfy change in 1.2, noting nothing was updated in the earlier specs.",
+    "i4918848813": "mike-finopsorg says they cannot find the PaymentCurrency rule in the 1.4 spec and asks whether it exists there.",
+    "c7830975174": "flanakin's automated review found the changes consistent with #2864 and the surrounding model files, with no functional issues, and suggests ticking the unchecked author checklist before merge.",
+    "c7830982868": "flanakin's reactor status note lists the three unanswered mike-finopsorg threads, a PaymentCurrency spec-text gap also present in 1.5, and the need for a maintainer decision."
    },
    "written_by": [
     "claude-haiku-5-5"
    ],
-   "stale": true
+   "style": 2
   },
   {
    "number": 2613,
@@ -3630,17 +4057,18 @@
      "excerpt": "<!-- reactor-context --> 🤖 [AI] Reactor context for this PR. Reactor edits this comment after each run. Decisions - Did not re-raise jerrysr99's 2026-12-14 open questions (SKU-vs-SKU-Price classification, missing…"
     }
    ],
-   "summary": "PR #2613 from Matt-Cowsert adds a RegionScope property to SkuPriceDetails, with an appendix example, so FOCUS data can tell globally priced rates from region-pinned ones, as FR #2414 asks. The latest activity is a detailed review by jerrysr99 on 14 December 2026, and no author reply is recorded. The questions concern fit rather than the idea: should RegionScope follow the rule ProcessingTier and TokenContextWindow get in #2873 and #2871, which treat SkuId differently; does scope belong to the SKU or the SKU Price; and should the property appear only where a provider prices several scopes. Footnote 5 also conflicts with #2871 and #2873 in the same file. jerrysr99 suggests settling these together under #2888, so the thread looks to be waiting on that decision.",
+   "summary": "Matt-Cowsert's PR adds a FOCUS-defined RegionScope property to SkuPriceDetails, with values such as Global and Regional, to separate globally routed from region-pinned prices. jerrysr99's 14 December 2026 review raises a classification question: RegionScope changes the price of the same capability and a customer can choose it, like ProcessingTier (#2873) and TokenContextWindow (#2871), yet this PR gives each scope its own SkuId while #2871 keeps one. jerrysr99 asks whether one rule should settle all three under #2888. That decides whether each scope is a separate SKU or a price variant, which changes how producers identify rows. Nobody has answered in two weeks, so this looks stalled. The PR is postponed until the SKU Price dataset matures in 1.6, and footnote 5 still conflicts with #2871 and #2873. flanakin's automated review found no arithmetic or schema errors.",
    "gists": {
-    "i4918959768": "jerrysr99 notes the examples treat region scope as a SKU Price property, while a baseline bullet makes each scope a distinct SKU, and asks which level to follow.",
-    "r6338067937": "jerrysr99's review asks whether RegionScope should follow the ProcessingTier and TokenContextWindow rule, whether missing bullets are deliberate, and flags footnote 5 conflicts with #2871 and #2873.",
-    "i4918959785": "jerrysr99 asks whether the identifier example would hold if #2888 gives one SkuId with a SkuPriceId per scope, and whether the bullet should say it shows one outcome.",
-    "i4918959803": "jerrysr99 notes footnote 5 does not say when RegionScope is included, asks which rule applies given the examples page and a TF-2 record, and whether TF-1's column-level rule covers it."
+    "i4918959768": "Asks whether the examples should treat region scope as a SKU Price property or as a distinct SKU with its own SkuId, and whether to wait for #2888.",
+    "r6338067937": "Review asks whether RegionScope should follow the SKU versus SKU Price rule of ProcessingTier and TokenContextWindow, and whether the missing inclusion bullets are deliberate; also flags footnote 5 conflicts.",
+    "i4918959785": "Asks whether the example still holds if #2888 settles on one SkuId with a SkuPriceId per scope, and suggests the bullet say it shows one possible outcome.",
+    "i4918959803": "Asks whether RegionScope is populated only where a provider prices several scopes, as the examples say, or whether the SHOULD rule for all FOCUS-defined properties applies.",
+    "c7830949445": "Automated review by flanakin finds no arithmetic or schema errors and flags a missing RegionId link in footnote 5 as a minor fix."
    },
    "written_by": [
     "claude-haiku-5-5"
    ],
-   "stale": true
+   "style": 2
   },
   {
    "number": 2873,
@@ -3861,26 +4289,28 @@
      "excerpt": "<!-- reactor-context --> 🤖 [AI] Reactor context for this PR. Reactor edits this comment after each run. Decisions - Posted findings as a single gh pr comment rather than a formal GitHub PR review, since gh api is…"
     }
    ],
-   "summary": "This PR adds ProcessingTier to SkuPriceDetails with allowed values Standard, Priority, Flex, Batch and Other, so AI processing tiers that change price can be told apart across providers. After Matt-Cowsert's review, thecloudman added MUST NOT and SHOULD bullets tied to whether a price depends on the tier, and fixed the examples so shared input prices carry Standard. In the last two weeks jerrysr99 raised the main open point: this PR treats a request-selected tier as its own SKU, while #2871 keeps one SkuId across context-window tiers. jerrysr99 also asks whether a column-level inclusion rule would replace the new bullets. The first question depends on #2888 and the second on a column-level rule still undecided, and no decision is recorded. The 9 December decision thecloudman proposed isn't shown. The PR is still open and looks to be waiting on #2888.",
+   "summary": "This PR adds ProcessingTier as a SkuPriceDetails property with five allowed values (Standard, Priority, Flex, Batch, Other), so AI inference spend at different processing tiers can be told apart, as FR #2437 asks. Matt-Cowsert asked when the property applies; on 7 December thecloudman added MUST NOT and SHOULD requirements tied to whether a price depends on the tier. The open point, raised by jerrysr99 on 14 December, is whether a request-selected tier should get its own SkuId, when #2871 keeps one SkuId across context-window tiers; that waits on #2888. jerrysr99 also asks whether a column-level inclusion rule would replace the per-property bullets. flanakin's 18 December review found two glossary-link issues and an ordering nit, and confirmed the arithmetic. thecloudman wanted Task Force 2 to settle the rule on 9 December, but the thread records no decision yet.",
    "gists": {
-    "i4832126300": "thecloudman applied the suggested MUST NOT and SHOULD bullets, keyed to whether the price depends on the tier, because footnote 5 was working as a requirement.",
-    "i4832126565": "thecloudman agreed that Standard on every tier is wrong once a commitment discount applies, and that a single-tier SKU wording would cover every row, and applied the fix.",
-    "i4832126910": "Shared SKU Prices in Scenario A's linked CSVs now carry Standard, and cache write and read prices carry no ProcessingTier because they do not depend on the tier.",
-    "i4832127218": "The same fix was applied to Scenario B's shared input rows, which now carry Standard, while output, cached input and context cache storage prices carry no ProcessingTier.",
-    "i4832127504": "thecloudman confirmed LatticeScale bills cache-placed tokens on its ordinary input meter at every tier, so none of the four rows can carry TokenCacheAction, and added a bullet saying so.",
-    "i4832127853": "Applied the suggested change to the supporting content and corrected the Baseline Scenario bullet, which holds here only because Acme Corp has no commitment discount.",
-    "i4832128113": "thecloudman agreed that Solora AI's Standard input row also uses Input Tokens as its unit and applied the correction.",
-    "i4832128365": "thecloudman accepted that a table in the supporting content contradicted another line of the page and fixed it.",
-    "c7496330720": "Proposes that request-chosen tiers, such as processing tier and context window, get their own SkuId, while volume-based quantity tiers stay one SKU; asks TF-2 to settle this 9 December.",
-    "i4918845133": "Suggests describing the property by the tier itself, without saying whether it belongs to the SKU or the SKU Price, until #2888 settles that, to keep it consistent with #2871.",
-    "i4918845159": "Asks whether these two bullets would be removed if a column-level inclusion rule is adopted, or kept as the explicit form for properties with allowed values.",
-    "i4918845172": "Asks whether the example still holds if #2888 gives one SkuId with a SkuPriceId per tier, and suggests marking the identifier shape as one possible outcome.",
-    "r6337931206": "Asks why request-selected tiers here and in #2871 are handled differently, proposes one rule under #2888, and flags a footnote 5 merge conflict with #2871."
+    "i4832126300": "thecloudman agreed footnote 5 was acting as a requirement and added MUST NOT and SHOULD bullets keyed to whether the price depends on the tier.",
+    "i4832126565": "thecloudman accepted two wording fixes: Standard on every tier is wrong once a commitment discount applies, and a single-tier SKU wording would cover every row.",
+    "i4832126910": "thecloudman made the shared input and output SKU Prices in Scenario A carry ProcessingTier Standard, and said cache prices carry none since Batch covers input and output only.",
+    "i4832127218": "thecloudman applied the same fix to Scenario B: shared input SKU Prices carry Standard, while output, cached input and context cache storage are single-tier and have no ProcessingTier.",
+    "i4832127504": "thecloudman agreed LatticeScale bills cache writes on its ordinary input meter at every tier, so none of the tiered rows can carry TokenCacheAction, and added a bullet saying so.",
+    "i4832127853": "thecloudman applied the suggested wording on the supporting content page and corrected the Baseline Scenario bullet, which now says why Standard holds on every row.",
+    "i4832128113": "thecloudman agreed Solora AI's Standard input row uses the same Input Tokens meter name as the Batch row, and applied the change.",
+    "i4832128365": "thecloudman agreed a table on the supporting content page contradicted an earlier line and fixed it.",
+    "c7496330720": "Proposed a rule: request-selected tiers get their own SkuId, while volume-based quantity tiers stay one SKU; asked Task Force 2 to settle it on 9 December.",
+    "i4918845133": "jerrysr99 suggested footnote 5 describe the tier without saying whether it is a SKU or SKU Price characteristic until #2888 settles, matching #2871's footnote.",
+    "i4918845159": "jerrysr99 asked whether the two ProcessingTier Requirements bullets would be removed if a column-level inclusion rule is adopted, or kept as the explicit form for allowed-value properties.",
+    "i4918845172": "jerrysr99 asked whether the example still holds if #2888 uses one SkuId with a SkuPriceId per tier, and suggested the identifier bullet say it shows one outcome.",
+    "r6337931206": "jerrysr99 asked what distinguishes ProcessingTier from #2871's context-window tier given different SkuId handling, proposed settling it under #2888, and asked whether a column-level rule would replace the bullets.",
+    "c7830936620": "flanakin's review found the Requirements bullets and Scenario A and B arithmetic consistent with the existing pattern, and raised two glossary-link fixes and one ordering nit.",
+    "c7830944363": "Automated context note saying no new review was posted at the unchanged head, and that the three earlier findings were re-checked and still stand."
    },
    "written_by": [
     "claude-haiku-5-5"
    ],
-   "stale": true
+   "style": 2
   },
   {
    "number": 2859,
@@ -3917,7 +4347,15 @@
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2859#issuecomment-7828860110",
      "excerpt": "<!-- reactor-context --> 🤖 [AI] Reactor context for this PR. Reactor edits this comment after each run. Decisions - Scoped this as a light-pass doc/prose review per the review-depth rule (guidelines prose, <300 changed…"
     }
-   ]
+   ],
+   "summary": "qquigley proposes that a Maintainer's approval stop doing two jobs on Champion scope PRs: pulling an out-of-scope Feature Request into Task Force discussion and counting toward merge. A non-author Maintainer would leave a fixed-form sponsorship comment on the FR, which doesn't count toward merging or move it to Core. Readiness criteria include a linked PR and discussion with one other member, and Maintainers would decide at a meeting whether the FR is ready for a Task Force. The thread looks quiet: its only activity is flanakin's 18 December 2026 reactor-context note reporting no blockers. Matt-Cowsert's open threads from 16 November 2026 ask whether a lead's comment on a Core FR would flip its scope, and whether a held-back FR can still reach a Task Force. Handling of existing approvals on in-flight PRs such as #2444 is open.",
+   "gists": {
+    "c7828860110": "flanakin's reactor-context comment records a light-pass review with no blockers and one cosmetic path-format suggestion, noting Matt-Cowsert's two open threads remain unaddressed."
+   },
+   "written_by": [
+    "claude-haiku-5-5"
+   ],
+   "style": 2
   },
   {
    "number": 2749,
@@ -3974,7 +4412,16 @@
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2749#issuecomment-7828821454",
      "excerpt": "<!-- reactor-context --> 🤖 [AI] Reactor context for this PR. Reactor edits this comment after each run. Decisions - Treated the review as clean (0 blockers / 0 should-fix / 0 suggestions) — all substantive points raised…"
     }
-   ]
+   ],
+   "summary": "shawnalpay's pull request adds a mandatory, nullable SkuMeter column to the SKU Price dataset, so price catalogues can be filtered and joined on the same meter identifier used in Cost and Usage, instead of embedding it in SkuPriceEligibility JSON or custom x_ columns. If merged, providers pricing per meter would carry the field directly. The open question is whether SkuMeter belongs on SKU Price at all, which FR #2807 raises and Matt-Cowsert questioned. Task Force 2's views were split at its 14 December 2026 update, with no outcome recorded since. Matt-Cowsert also noted the ten example CSVs lack the mandatory column. flanakin's 18 December 2026 review found no spec issues and left the example point to that discussion. Earlier approvals came from jpradocueva, flanakin and jerrysr99. The thread seems to be waiting on that decision.",
+   "gists": {
+    "c7828811762": "flanakin's review found no spec-form, glossary, ordering or table issues in skumeter.md, dataset.md and columns.mdpp, and deliberately did not re-raise the missing SkuMeter in example CSVs, already under discussion.",
+    "c7828821454": "flanakin's automated context note records the review as clean, that nothing new was posted to GitHub, and the two open threads: the example CSVs and the undecided FR #2807."
+   },
+   "written_by": [
+    "claude-haiku-5-5"
+   ],
+   "style": 2
   },
   {
    "number": 2778,
@@ -4060,7 +4507,15 @@
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2778#issuecomment-7828820035",
      "excerpt": "<!-- reactor-context --> 🤖 [AI] Reactor context for this PR. Reactor edits this comment after each run. Decisions - Did not run npx catalyst pr 2778 --skip-merge (Phase 7 reconcile), since it updates labels/assignees…"
     }
-   ]
+   ],
+   "summary": "PR #2778 adds two editorial conventions requested in #2572: section headings follow the Display Name rules even when a heading's content uses ColumnIds, and every column listed on a supported features page appears in at least one query there. It also carries three #2766 rules on column lists, query descriptions and SQL quoting. The only recent activity is an automated review from flanakin, which says the branch is blocked: #2848 merged on 17 December 2026 and restructured the same file, so the new rules need re-homing. It also flags a bullet missing a MUST or SHOULD keyword and an incomplete correct and incorrect example pair. No human has responded in this window, so reaction is unclear. The PR stays open until Matt-Cowsert resolves the conflict and fixes those points.",
+   "gists": {
+    "c7828820035": "flanakin's automated review says the branch conflicts with #2848, merged 17 December 2026, so the rules must be re-homed; it also flags a missing keyword and an incomplete example pair."
+   },
+   "written_by": [
+    "claude-haiku-5-5"
+   ],
+   "style": 2
   },
   {
    "number": 2843,
@@ -4359,32 +4814,33 @@
      "excerpt": "<!-- reactor-context --> 🤖 [AI] Reactor context for this PR. Reactor edits this comment after each run. Decisions - Classified this as a light-pass review (docs-prose diff, 75 lines, no code/tests/rules changed) per…"
     }
    ],
-   "summary": "This PR adds guideline text to the Preview Process for whole-dataset previews such as SKU Price, filling the lifecycle gap left by #2762 under FR #2782. It changes no specification text. Most discussion sits in threads TF-1 worked through on 8 and 15 December 2026. Matt-Cowsert settled several points: the term supporting entity stays, layout rules are SHOULD, and column pages show preview status via Version Introduced. Some questions moved elsewhere. The main open point is how a preview ends. The 17 December 2026 rewrite makes every Extend or Remove outcome a pull request, with Remove as the default if nothing is approved by the deadline. That fallback is new and needs TF-1's agreement. ijurica has approved, but only one approval is recorded, so this looks close to ready rather than settled.",
+   "summary": "This PR drafts lifecycle rules for whole-dataset previews under FR #2782, changing only the Preview Process in the spec change guidelines. Each preview gets a tracking issue, and at each release members promote, extend or remove it, with removal the default only when there is no new evidence. After TF-1's 8 December discussion, Matt-Cowsert resolved most line threads, keeping the existing supporting entity term and moving glossary and rename questions to separate work. The 15 December rewrite made every outcome a normal release pull request and added a deadline fallback. Two points remain open for TF-1: whether a preview that keeps producing evidence gets a version cap, and whether the deadline fallback is accepted. ijurica approved, and flanakin's automated review found no blockers. The thread looks close, but it cannot merge until TF-1 settles every open question.",
    "gists": {
-    "i4843410997": "Matt-Cowsert kept the term supporting entity to match the overview and glossary, and moved the renaming options to question 1 on FR #2782.",
-    "i4843411636": "Matt-Cowsert resolved the glossary thread: the glossary change ships in its own PR, this file does not depend on it, and the naming question stays open.",
-    "i4843412289": "Matt-Cowsert kept the MUST requirement because section 5.3 of the Operating Procedures already requires it, and moved the designation cutoff to FR #2782 under question 13.",
+    "i4843410997": "Matt-Cowsert kept the term supporting entity to match the specification, reworded the three conditions, and noted the rename options move to question 1.",
+    "i4843411636": "Matt-Cowsert resolved the glossary thread, since the glossary change ships in its own PR, and kept the open question as question 1 on FR #2782.",
+    "i4843412289": "Matt-Cowsert kept the MUST wording because section 5.3 of the Operating Procedures already requires it, and moved the preview designation cutoff to FR #2782.",
     "i4843412789": "Matt-Cowsert kept both layout items as SHOULD so a tracking issue can add a section it needs, noting the SKU Price tracking issue already follows this layout.",
-    "i4843413219": "Matt-Cowsert says request-for-comments details belong in the tracking issue, which already records responders, and early-implementer guidance is already covered, so the thread is resolved.",
-    "i4843413722": "Matt-Cowsert declined a separate preview note on each column page, since the Version Introduced section already shows the preview status.",
-    "i4843414193": "Matt-Cowsert says a result from a synthetic dataset is not a finding, because the guideline counts only results from real data.",
-    "i4843414725": "Matt-Cowsert kept Promote open where a preview meets the bar, making removal the default only when there is no new evidence and not enough to promote.",
-    "i4844560735": "Matt-Cowsert reports that TF-1 agreed on 8 December 2026 that the text is in a good spot with the changes.",
-    "i4844615524": "Matt-Cowsert reports that TF-1 decided on 8 December 2026 to keep an innocuous line as it is.",
-    "i4844687643": "Matt-Cowsert reports TF-1 agreed the wording needs crisper drafting and that preview removal should follow the same pull request path as other development work.",
-    "i4844830309": "TF-1 noted on 8 December 2026 that the glossary does not define supported feature and suspects GA and Preview may need to cover finer-grained entities within or across datasets.",
-    "i4844913481": "TF-1 finds the first point too strict, since items often ship before market availability, though stress testing comes first; multiple prospective inputs before closing is a soft gate.",
-    "i4922511619": "Matt-Cowsert drafted a rewrite making Promote a pull request on the normal release schedule, and listed open questions on recording Extend or Remove and any version cap.",
-    "i4922512072": "Matt-Cowsert proposes moving a supporting entity used outside the SKU Price preview to the follow-on part of question 4, since no current content does so; TF-1 to confirm.",
-    "i4933255829": "Matt-Cowsert resolved the thread: an entity that stable content starts to use is no longer preview-only, and what happens to it is recorded under question 4 for the follow-on PR.",
-    "i4933257252": "Matt-Cowsert resolved it: TF-1 agreed on 17 November 2026 that a supported feature depending on a preview is also a preview, so the glossary needs no change.",
-    "i4967361427": "Matt-Cowsert updated the draft: Extend or Remove outcomes become pull requests, a named lead drives them, no version cap is set, and a new fallback rule needs TF-1's yes.",
-    "r6397995877": "ijurica approved the review, with no written comment."
+    "i4843413219": "Matt-Cowsert said request-for-comments details belong in the tracking issue, since timing and form vary by dataset, and early implementers can come from inside or outside the group.",
+    "i4843413722": "Matt-Cowsert declined a separate note on each column page, saying the column's Version Introduced field already shows its Preview status.",
+    "i4843414193": "Matt-Cowsert said a validation result from a synthetic dataset is not a finding, because the rule counts only results from real data.",
+    "i4843414725": "Matt-Cowsert made removal the default only when there is no new evidence and the preview lacks enough to promote; a preview meeting the bar stays open for members.",
+    "i4844560735": "Matt-Cowsert reported that TF-1 discussed the changes on 8 December and agreed the draft is in a good position.",
+    "i4844615524": "Matt-Cowsert reported that TF-1 decided on 8 December to keep the reviewed line as it stands.",
+    "i4844687643": "Matt-Cowsert reported that TF-1 agreed the wording needs tightening, and that removing Preview labels would follow the same separate-PR route as other development efforts.",
+    "i4844830309": "Matt-Cowsert reported that TF-1 noted the glossary has no supported feature definition and that the GA and Preview entries may need to cover finer-grained entities.",
+    "i4844913481": "Matt-Cowsert relayed TF-1's view that the first gate, market availability, is too strict, while the multiple-inputs gate before closing is only a soft one.",
+    "i4922511619": "Matt-Cowsert rewrote the Promote step as a release-schedule pull request approved by Members, and left open how Extend and Remove are recorded and whether a version cap applies.",
+    "i4922512072": "Matt-Cowsert proposed moving the case of a supporting entity used outside the SKU Price preview to the follow-on PR under question 4, and asked TF-1 to confirm.",
+    "i4933255829": "Matt-Cowsert resolved this: an entity that stable content starts to use is no longer preview-only, so its handling goes to question 4 for the follow-on PR.",
+    "i4933257252": "Matt-Cowsert resolved the thread: a supported feature depending on a preview is also a preview, as TF-1 agreed on 17 November, so the glossary needs no change here.",
+    "i4967361427": "Matt-Cowsert updated the draft so every outcome is a release pull request, names a lead, sets no version cap, and adds a deadline fallback needing TF-1's yes.",
+    "r6397995877": "ijurica approved the PR on 17 December without a written comment.",
+    "c7828736249": "flanakin's automated review on 18 December found no blockers, suggesting clearer wording on first use of supporting entities and on the 'this list' reference."
    },
    "written_by": [
     "claude-haiku-5-5"
    ],
-   "stale": true
+   "style": 2
   },
   {
    "number": 2848,
@@ -4840,51 +5296,48 @@
      "excerpt": "The group approved this PR without objections or abstentions during the December 17th Members’ call."
     }
    ],
-   "summary": "This PR is phase 1 of tidying the Editorial Guidelines (#2847). Rules are moved rather than rewritten: the overview table goes, the document gets a title, contents and grouped sections, and the AGENTS.md summaries are regrouped under the same names. Most of the discussion, between ijurica and jpradocueva, was about a MUST and a SHOULD on entity display names for the same text. They kept the MUST, which already applies, and added exemptions for ID sections, code, some tables and anchors. Other proposals were narrowed or parked for follow-ups, including the backtick rules, column-value scope and grammatical number. Matt-Cowsert asked for two small fixes, which were made, and a duplicate working copy was removed. Approvals came from jpradocueva, pcuci, Matt-Cowsert and finops-DaveMoreau, and the group approved without objection on 17 December 2026, so the PR is merged.",
+   "summary": "This phase-one PR restructures the Editorial Guidelines (issue #2847) by removing the overview table, adding a title and table of contents, and grouping sections by subject, with matching regroupings in AGENTS.md. Most discussion, led by ijurica and jpradocueva, concerned the Entity ID and entity-reference rules. Several were narrowed or deferred because a MUST would have flagged many correct uses, such as IDs in code and sample-data tables. Matt-Cowsert asked that Fenced Code Blocks cover only code blocks, not inline code spans, and that the out-of-date step 1 copy be removed; both changes were made. Approvals came from jpradocueva, Matt-Cowsert, pcuci and finops-DaveMoreau, and the group approved without objection on 17 December 2026. The PR is merged; backticks, example formatting and exemption lists are left for follow-ups.",
    "gists": {
-    "i4797206919": "jpradocueva suggested rewording the State and Conditions rule to use forms of to be for value checks, reserving equals for inequalities.",
-    "i4797330067": "jpradocueva proposed a note that the Pricing Quantity example is an illustrative copy, with the column file as the source of truth, replacing a working-draft note.",
-    "i4798254858": "jpradocueva pointed out that the MUST and SHOULD rules on display names conflict and suggested removing the SHOULD rule, since the MUST already applies.",
-    "i4820541572": "jpradocueva suggested dropping the Entity ID formatting rule and reinforcing the ID naming and number rules, including a MUST that IDs not change for grammatical number.",
-    "i4820561903": "jpradocueva suggested removing the italics around Pascal case in the Entity ID Case rule.",
-    "i4820879411": "jpradocueva asked for a reference to the exceptions in the Linking on First Occurrence rule.",
-    "i4820894039": "jpradocueva proposed deleting a note because an existing rule already covers the same point.",
-    "i4839287237": "ijurica argued for keeping the italics on Pascal Case, a glossary term used in its glossary sense, and deferred glossary linking in guideline documents to a follow-up.",
-    "i4839928402": "ijurica said the changes needed for the step 1 supporting file were already done and that remaining points go to separate follow-ups; the thread was resolved.",
-    "i4840305225": "ijurica agreed the Entity ID rules need work but objected: it may drop a requirement, ignores entities without ID sections, and its number MUST conflicts with the NRG singular SHOULD.",
-    "i4840538923": "ijurica agreed to drop the SHOULD, since removing the conflict beats keeping a MUST that misfires in some sections, and asked for exemptions to be listed specifically.",
-    "i4840634787": "ijurica accepted jpradocueva's column example note with one change, keeping the source comment for the copied column file below it.",
-    "i4840904944": "ijurica accepted the State and Conditions rewording with the two examples in separate code spans and applied the same format to other Wording examples, flagging example formatting for follow-up.",
-    "i4841090501": "ijurica committed the removal of Display Names Usage and raised the open question of the exemption list, noting that tables is too broad since some tables contain prose.",
-    "i4841126792": "ijurica committed the split code span change and applied the same format to other Wording examples, flagging rules on example formatting for a follow-up.",
-    "i4841989115": "ijurica counted about 3,850 Entity ID uses outside Requirements sections, mostly correct, and proposed exempting ID sections, code and sample tables now, leaving other cases for follow-up.",
-    "i4842066179": "ijurica committed part of the exemption list, covering ID sections, code, Content Constraints and sample-data tables, link targets and entities without a name section, and asked jpradocueva to confirm.",
-    "i4842740152": "jpradocueva acknowledged that Pascal Case was missing from the glossary and resolved the italics thread.",
-    "i4842761845": "jpradocueva resolved the Entity ID thread, agreeing to revisit it later if needed.",
-    "i4845294755": "ijurica reworked the display name exception as a single-line exception to match the Single-Line Exceptions rule and avoid ambiguity with a list.",
-    "i4845533453": "ijurica dropped the backtick wording from the Entity ID and Column Values rules, since a backtick ban would make many spec Entity IDs and this document's own examples non-conforming.",
-    "i4845882009": "ijurica narrowed Column Values to allowed String values used in a sentence, because the broader wording would make content that conforms today non-conforming.",
-    "i4846106216": "ijurica repeated the notice that the backtick wording was dropped and that Column Values was narrowed, citing table cells, sample values and numeric values as the reasons.",
-    "i4846320681": "ijurica proposed an Entity Scope rule limited to FOCUS entities, based on the working-draft wording with the example list kept as it was.",
-    "i4846629864": "ijurica changed these rules to Rules about FOCUS entities in Entity Scope, since in its new section the original phrase would read as covering the whole document.",
-    "i4847168539": "ijurica proposed the single-line exception listing ID sections, code and formulas, Content Constraints tables, sample-data tables and link targets as exempt from the display name rule.",
-    "i4874858969": "Matt-Cowsert asked that the Fenced Code Blocks rule not cover inline code spans, since specification files put JSON in code spans, and proposed narrower wording.",
-    "i4874858979": "Matt-Cowsert recommended removing the step 1 working copy in supporting_content, as it is out of date and repeats rules that changed during review.",
-    "r6282989644": "Matt-Cowsert's review asked for two small changes: narrow the Fenced Code Blocks rule to exclude inline code, and remove the step 1 copy in supporting_content.",
-    "i4874940257": "jpradocueva agreed to Matt-Cowsert's narrowing of the Fenced Code Blocks rule.",
-    "i4875000632": "jpradocueva agreed the step 1 folder should be removed, as it was kept for discussion history but is now out of date.",
-    "r6283176319": "jpradocueva approved stage 1 of the editorial guidelines evaluation.",
-    "i4876939690": "ijurica accepted removing the step 1 supporting file and resolved the thread.",
-    "i4876973373": "ijurica resolved the Display Names Usage thread, reading jpradocueva's approval as agreement with the removal.",
-    "r6285945820": "Matt-Cowsert approved, confirming both fixes landed: Fenced Code Blocks now covers code blocks only, and the out-of-date file was removed.",
-    "r6286816268": "pcuci approved the PR without a written comment.",
-    "r6398482220": "finops-DaveMoreau approved the PR without a written comment.",
-    "c7817977711": "jpradocueva reported that the group approved the PR without objections or abstentions on the 17 December 2026 members call."
+    "i4820541572": "Proposed dropping one Entity ID rule, rewording the naming rule to require exact spelling and letter case, and adding a MUST against changing Entity IDs for grammatical number.",
+    "i4820561903": "Suggested removing the italics around Pascal case in the Entity ID Case rule.",
+    "i4820879411": "Asked that the first-occurrence linking rule refer to the exceptions listed below it.",
+    "i4820894039": "Said a note is already covered by another rule and can be deleted.",
+    "i4839287237": "Kept the italics on Pascal Case because it is a glossary term; linking guideline documents to the glossary was left for a follow-up.",
+    "i4839928402": "Said the changes needed for the step 1 supporting file are done, listed points deferred to follow-ups, and resolved the thread.",
+    "i4840305225": "Agreed the Entity ID rules need work but raised concerns: defining versus referencing IDs, entities without ID sections, and a new MUST conflicting with the SHOULD on singular form.",
+    "i4840538923": "Agreed removing the conflicting MUST is better, but said the exemption list is too broad because some tables contain prose, and proposed listing specific exemptions.",
+    "i4840634787": "Accepted the column example change, keeping the source comment for the copied column file below the new note.",
+    "i4840904944": "Accepted the split code-span example in State and Conditions, planned the same format for other Wording examples, and flagged example-formatting rules for follow-up.",
+    "i4841090501": "Committed the removal of Display Names Usage and raised open questions on the exemption list for entities without a name section and for tables.",
+    "i4841126792": "Committed the split code-span example and applied the same format to other Wording examples; example-formatting rules were deferred.",
+    "i4841989115": "Added some exemptions now because the MUST would misfire about 3,850 times outside Requirements sections, leaving other tables and column lists for A-08.",
+    "i4842066179": "Committed part of the exemption list, covering ID sections, code, certain tables, anchors and entities without a name section, and asked for jpradocueva's view.",
+    "i4842740152": "Said Pascal Case was missing from the glossary and resolved the thread.",
+    "i4842761845": "Resolved the Entity ID naming thread, noting it can be revisited later if needed.",
+    "i4845294755": "Rewrote the exemption as a single-line exception, matching the Spelling Out Numbers style so it reads clearly.",
+    "i4845533453": "Dropped the or in backticks wording, since no backtick rule exists and a ban would make about 88 Entity IDs in code spans non-conforming; backtick rules deferred.",
+    "i4845882009": "Narrowed Column Values to allowed values of String columns used in sentences, because the wider wording would flag conforming table, sample and numeric content.",
+    "i4846106216": "Repeated the notice about dropping backticks and narrowing Column Values, with reasons and open backtick questions for follow-up.",
+    "i4846320681": "Suggested the Entity Scope wording, saying rules about FOCUS entities apply to all entities defined in the specification, with an example list.",
+    "i4846629864": "Changed These rules to Rules about FOCUS entities in Entity Scope, since in its new location the original wording could read as covering the whole document.",
+    "i4847168539": "Proposed the single-line exception covering ID sections, code and formulas, Content Constraints and sample-data tables, and link targets.",
+    "i4874858969": "Asked that Fenced Code Blocks cover code blocks only, since specification files put JSON in code spans on 35 lines in 7 files.",
+    "i4874858979": "Recommended removing the step 1 copy in supporting_content because it is out of date and no longer matches rules changed during review.",
+    "r6282989644": "Left two small items: limit Fenced Code Blocks so it excludes inline code spans, and remove the step 1 copy from supporting_content.",
+    "i4874940257": "Agreed with the Fenced Code Blocks change proposed by Matt-Cowsert.",
+    "i4875000632": "Said the supporting_content guidelines folder will be deleted once the guideline changes are agreed, as it is now out of date.",
+    "r6283176319": "Approved stage 1 of the editorial guidelines evaluation.",
+    "i4876939690": "Accepted the removal of the step 1 supporting file and resolved the thread.",
+    "i4876973373": "Resolved the Display Names thread, taking jpradocueva's approval as agreement with the change.",
+    "r6285945820": "Approved after the Fenced Code Blocks change and removal of the out-of-date supporting file both landed.",
+    "r6286816268": "Approved the PR; the review carried no written comment.",
+    "r6398482220": "Approved the PR; the review carried no written comment.",
+    "c7817977711": "Reported that the group approved the PR without objections or abstentions at the 17 December 2026 Members' call."
    },
    "written_by": [
     "claude-haiku-5-5"
    ],
-   "stale": true
+   "style": 2
   },
   {
    "number": 2864,
@@ -5833,94 +6286,6 @@
    "style": 2
   },
   {
-   "number": 2888,
-   "kind": "issue",
-   "title": "[AI] Finalize where SKU properties live for SKU Price general availability",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2888",
-   "state": "open",
-   "labels": [],
-   "author": "flanakin",
-   "opened": "2026-11-21",
-   "last": "2026-12-16T17:11:59Z",
-   "earlier": 5,
-   "objects": [
-    "dataset:SkuPrice",
-    "dataset:CostAndUsage",
-    "attribute:DatasetConfiguration",
-    "column:CostAndUsage.SkuId"
-   ],
-   "files_matched": false,
-   "refs": [
-    {
-     "n": 2807,
-     "title": "[FR] Promote the SKU Price dataset to general availability"
-    },
-    {
-     "n": 2749,
-     "title": "AI #2364: Add `SkuMeter` to `SkuPrice` dataset"
-    },
-    {
-     "n": 2613,
-     "title": "FR #2414: Region scope as a SkuPriceDetails property"
-    },
-    {
-     "n": 1045,
-     "title": null
-    }
-   ],
-   "basis": [
-    "c7761351083",
-    "c7778888993",
-    "c7779225633"
-   ],
-   "events": [
-    {
-     "id": "s7528883039",
-     "kind": "status",
-     "at": "2026-12-08T19:38:04Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2888#issuecomment-7528883039",
-     "lines": [
-      "flanakin updated Due Date: 2026-12-09 → 2026-12-16"
-     ]
-    },
-    {
-     "id": "c7761351083",
-     "kind": "comment",
-     "author": "jerrysr99",
-     "at": "2026-12-16T06:19:56Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2888#issuecomment-7761351083",
-     "excerpt": "Preference: Option 2 Rationale: The split between SKU properties and SKU Price properties is explicit in the structure. A combined view can always be derived from two datasets with a join, but two datasets cannot be…"
-    },
-    {
-     "id": "c7778888993",
-     "kind": "comment",
-     "author": "ijurica",
-     "at": "2026-12-16T17:00:23Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2888#issuecomment-7778888993",
-     "excerpt": "Preference: Option 2: Separate datasets (SKU Details and SKU Price), with configurable delivery Rationale: - The key trade-offs are dataset size and usability, rather than the follow-on work. - For me, the deciding…"
-    },
-    {
-     "id": "c7779225633",
-     "kind": "comment",
-     "author": "ijurica",
-     "at": "2026-12-16T17:11:59Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2888#issuecomment-7779225633",
-     "parent": "c7761351083",
-     "excerpt": "@jerrysr99 Yes. 3. Follow-on work covers this under Option 2: The dataset relationships and the supported feature would define the join keys and the period-overlap rule, so consumers do not need to work out the join on…"
-    }
-   ],
-   "summary": "The issue asks where SKU properties should live for SKU Price general availability: in the SKU Price dataset, a separate SKU Details dataset, or only Cost and Usage, since this changes dataset size. The options are compared, but the decision is still open for TF2. jerrysr99 and ijurica both prefer separate SKU Details and SKU Price datasets, since a combined view can be joined from two datasets but not the reverse. jerrysr99 asks whether the specification should define the join keys and period-overlap rule. ijurica points out that follow-on work already covers join guidance, and proposes a DatasetConfiguration option so practitioners can receive combined data, with the generator doing the join. Choosing Option 2 would need a SKU Details dataset and join guidance. Support leans towards Option 2, but only these two have commented so far.",
-   "gists": {
-    "c7761351083": "jerrysr99 prefers Option 2 for an explicit split and independent versioning of SKU descriptive attributes (see #1045), and asks whether the specification should define how consumers join the datasets.",
-    "c7778888993": "ijurica prefers Option 2 with configurable delivery, letting practitioners get separate datasets by default or a combined one, with the data generator doing the join.",
-    "c7779225633": "ijurica answers jerrysr99 that follow-on work already covers join keys and the temporal join, and that DatasetConfiguration could be extended so practitioners pick separate or combined delivery."
-   },
-   "written_by": [
-    "claude-haiku-5-5"
-   ],
-   "style": 2
-  },
-  {
    "number": 2936,
    "kind": "issue",
    "title": "[Feedback] Flatten the single-child not-null condition group in AllocatedResourceId",
@@ -6052,14 +6417,6 @@
      "excerpt": "The promotion plan is here: It covers six launch activities (demo video, finops.org launch post, live walkthrough, data generator outreach, talk submissions, and social/Slack), each with a definition of done and success…"
     },
     {
-     "id": "c7753014805",
-     "kind": "comment",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-15T23:14:20Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2902#issuecomment-7753014805",
-     "excerpt": "Moving this to early in Jan, as the tooling isn't published yet for external review/feedback."
-    },
-    {
      "id": "s7753014681",
      "kind": "status",
      "at": "2026-12-15T23:14:20Z",
@@ -6068,6 +6425,14 @@
       "Matt-Cowsert updated Due Date: 2026-11-19 → 2027-01-12",
       "beau-finopsorg updated AI Status: In Review → On Hold"
      ]
+    },
+    {
+     "id": "c7753014805",
+     "kind": "comment",
+     "author": "Matt-Cowsert",
+     "at": "2026-12-15T23:14:20Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2902#issuecomment-7753014805",
+     "excerpt": "Moving this to early in Jan, as the tooling isn't published yet for external review/feedback."
     }
    ],
    "summary": "This issue asks for five or six options to promote the FOCUS data mapping tool, each with clear definitions of done and measures. beau-finopsorg has drafted six launch activities in a linked plan (demo video, launch post, live walkthrough, data generator outreach, talk submissions, and social and Slack) and asked mike-finopsorg to answer open questions on publication, launch date and analytics. beau-finopsorg also wants a session on the release plan, including papers and training. Matt-Cowsert moved the due date from 19 November 2026 to 12 January 2027 because the tooling is not yet published for external review, and beau-finopsorg set the issue to On Hold. No reply from mike-finopsorg appears in the last two weeks, so the work looks paused until the tool is public and launch details are settled.",
@@ -7299,98 +7664,6 @@
    "gists": {
     "o2931": "Matt-Cowsert requested a breakdown of token quantity by type on AI meters covering several token types, so practitioners can see what drives usage; split from #2489.",
     "c7714769258": "Matt-Cowsert asks for sample data showing why this is a problem before a deeper assessment, since it is unclear why data generators would need to change what they publish."
-   },
-   "written_by": [
-    "claude-haiku-5-5"
-   ],
-   "style": 2
-  },
-  {
-   "number": 2807,
-   "kind": "issue",
-   "title": "[FR] Promote the SKU Price dataset to general availability",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2807",
-   "state": "open",
-   "labels": [
-    "feature"
-   ],
-   "author": "Matt-Cowsert",
-   "opened": "2026-10-31",
-   "last": "2026-12-14T21:12:55Z",
-   "earlier": 9,
-   "objects": [
-    "dataset:SkuPrice",
-    "dataset:CostAndUsage",
-    "column:CostAndUsage.ContractedUnitPrice",
-    "condition:IncludesUnitPricing"
-   ],
-   "files_matched": false,
-   "refs": [
-    {
-     "n": 2768,
-     "title": "[AI] Track the open questions for the SKU Price dataset"
-    },
-    {
-     "n": 1057,
-     "title": "[FR] Add separate SKU-price dataset"
-    },
-    {
-     "n": 2424,
-     "title": "AI #2364: Add `SKU Price` dataset"
-    },
-    {
-     "n": 2595,
-     "title": null
-    },
-    {
-     "n": 2752,
-     "title": "Mark SKU Price dataset as preview"
-    },
-    {
-     "n": 2762,
-     "title": null
-    },
-    {
-     "n": 2811,
-     "title": null
-    },
-    {
-     "n": 2782,
-     "title": "[FR] Define the preview lifecycle for whole datasets"
-    },
-    {
-     "n": 2748,
-     "title": "AI #2364: Add `QuantityTierCategory` to `SkuPrice` dataset"
-    },
-    {
-     "n": 2749,
-     "title": "AI #2364: Add `SkuMeter` to `SkuPrice` dataset"
-    },
-    {
-     "n": 960,
-     "title": null
-    },
-    {
-     "n": 2769,
-     "title": null
-    }
-   ],
-   "basis": [
-    "c7714070432"
-   ],
-   "events": [
-    {
-     "id": "c7714070432",
-     "kind": "comment",
-     "author": "flanakin",
-     "at": "2026-12-14T21:12:55Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2807#issuecomment-7714070432",
-     "excerpt": "🤖 [AI] Status Update - TF2 - December 9, 2026 Discussion No decisions were made. - AI 2888: The group compared two options for SKU properties. One keeps them in the SKU Price dataset. The other uses a separate SKU…"
-    }
-   ],
-   "summary": "Matt-Cowsert asked in #2807 to move the SKU Price dataset out of preview so its requirements count toward conformance and users get a stable shape. A 14 December 2026 status update from flanakin, covering the 9 December TF2 meeting, records no decisions. The open question is whether SKU properties stay in the SKU Price dataset or move to a new SKU Details dataset, and views are split. That choice could change the dataset's shape before general availability, which matters to anyone generating or using price data. Spot pricing (#2831) was pushed to a future version, and contract discussion (#2917) resumes in January. It looks slow-moving: the SKU properties question carries to 16 December, and this update does not mention the join between Cost and Usage and SKU Price that earlier meetings flagged.",
-   "gists": {
-    "c7714070432": "Status update from TF2 meeting of 9 December 2026: no decisions made; views split on keeping SKU properties in SKU Price versus a new dataset, discussion continuing 16 December."
    },
    "written_by": [
     "claude-haiku-5-5"
@@ -9719,78 +9992,6 @@
    "summary": "flanakin opened this request after the 2 December 2026 TF2 discussion of #2826, which uses a dataset's row key so UpdatedSince deliveries can supersede earlier versions of a row. Today each dataset restates its key columns in its own requirements, so no single place shows the key, and incomplete keys are easy to write. The proposal is to promote the key to a dataset-level attribute or a dedicated column, such as a row identifier. The issue notes the trade-off: an extra column adds size, weighed against a uniform, machine-readable key. If adopted, practitioners could find each key in one place and tools could read it without parsing prose. Nothing has been recorded since the issue opened on 6 December 2026, so support and objections are unknown. It looks unstarted rather than stalled, and the form is undecided.",
    "gists": {
     "o2909": "flanakin opened the issue, asking for the row key to be promoted to a dataset-level attribute or dedicated column so practitioners and tools can find it consistently."
-   },
-   "written_by": [
-    "claude-haiku-5-5"
-   ],
-   "style": 2
-  },
-  {
-   "number": 2780,
-   "kind": "pr",
-   "title": "AI #2698: Drop Version Updated from supported features",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2780",
-   "state": "open",
-   "labels": [],
-   "author": "finops-DaveMoreau",
-   "opened": "2026-10-17",
-   "last": "2026-12-05T11:00:00Z",
-   "earlier": 12,
-   "objects": [
-    "column:CostAndUsage.ContractApplied",
-    "column:CostAndUsage.InvoiceId",
-    "column:CostAndUsage.InvoiceDetailId",
-    "column:SkuPrice.ContractId",
-    "column:ContractCommitment.ContractCommitmentId",
-    "column:CostAndUsage.PricingCurrency",
-    "column:CostAndUsage.PricingCurrencyEffectiveCost",
-    "column:CostAndUsage.ServiceProviderName"
-   ],
-   "files_matched": false,
-   "refs": [
-    {
-     "n": 2698,
-     "title": null
-    },
-    {
-     "n": 2509,
-     "title": null
-    },
-    {
-     "n": 2099,
-     "title": "[FR] Distinguish cached from uncached token costs"
-    },
-    {
-     "n": 982,
-     "title": "[FR] Clarify definitions of EffectiveCost vs BilledCost across providers"
-    }
-   ],
-   "basis": [
-    "r6202562918"
-   ],
-   "events": [
-    {
-     "id": "r6202562918",
-     "kind": "review",
-     "state": "approved",
-     "author": "flanakin",
-     "at": "2026-12-05T11:00:00Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2780#pullrequestreview-6202562918",
-     "excerpt": ""
-    },
-    {
-     "id": "s7436862226",
-     "kind": "status",
-     "at": "2026-12-05T11:00:28Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2780#issuecomment-7436862226",
-     "lines": [
-      "Review Bot updated PR Approvals: 0 → 1"
-     ]
-    }
-   ],
-   "summary": "PR #2780 proposes dropping the Version Updated section from the four supported features that carry it, as the answer to #2698 in the 1.5 consistency review, and adding a guideline that entity sections must not carry the section, with later changes recorded in the changelog. The case is that only four of 227 files use it, no rule says when to set it, and the largest column and attribute changes, including constraint changes, carry no marker. finops-DaveMoreau notes the four values fit a last-content-change reading if formatting and link-only edits are ignored, but none changed a requirement, so keeping the section depends on counting substantial new guidance as significant. Applying it everywhere would touch about 172 files. Reaction is thin: flanakin approved on 5 December 2026, and no objections are recorded. It stays open with no stated next step.",
-   "gists": {
-    "r6202562918": "flanakin approved the pull request on 5 December 2026, with no written comment attached to the approval."
    },
    "written_by": [
     "claude-haiku-5-5"

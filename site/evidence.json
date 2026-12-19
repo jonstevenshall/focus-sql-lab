@@ -3,7 +3,7 @@
  "read": {
   "from": "2026-12-11T17:00:00Z",
   "threads": {
-   "2826": "2026-12-17T23:08:20Z",
+   "2826": "2026-12-19T22:35:27Z",
    "2926": "2026-12-14T08:47:01Z",
    "2927": "2026-12-14T08:47:01Z",
    "2928": "2026-12-14T08:47:01Z",
@@ -12,7 +12,10 @@
    "2932": "2026-12-15T12:58:56Z",
    "2831": "2026-12-16T09:10:08Z",
    "2936": "2026-12-16T09:10:08Z",
-   "2937": "2026-12-17T01:06:48Z"
+   "2937": "2026-12-17T01:06:48Z",
+   "2444": "2026-12-19T22:35:27Z",
+   "2728": "2026-12-19T22:35:27Z",
+   "2939": "2026-12-19T22:35:27Z"
   }
  },
  "items": [
@@ -2758,6 +2761,128 @@
    ],
    "written_by": "claude-haiku-5-5",
    "added": "2026-12-17"
+  },
+  {
+   "id": "ev-2444-1",
+   "category": "use_case",
+   "statement": "Practitioners want to analyse cost optimisation recommendations from different providers and vendors together, prioritise them by estimated savings, and join them to Cost and Usage data through shared identifiers.",
+   "quote": "so they can be analyzed together, prioritized by estimated savings",
+   "quote_from": "#2444",
+   "threads": [
+    2444
+   ],
+   "date": "2026-06",
+   "who": [],
+   "objects": [
+    "dataset:CostAndUsage"
+   ],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-19"
+  },
+  {
+   "id": "ev-2728-2",
+   "category": "demand",
+   "statement": "The FOCUS Voice of the Community collection backs this request, citing four separate community sources that want to join AI cost to who or what consumed it.",
+   "quote": "+1 from the FOCUS Voice of the Community collection",
+   "quote_from": "#2728",
+   "threads": [
+    2728
+   ],
+   "date": "2026-12",
+   "who": [
+    "FOCUS Voice of the Community"
+   ],
+   "objects": [
+    "dataset:CostAndUsage"
+   ],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-19"
+  },
+  {
+   "id": "ev-2728-3",
+   "category": "pain",
+   "statement": "A practitioner building AI chargeback on Azure finds that billed token categories cannot be reconciled with API and diagnostic data, which makes accurate chargeback difficult.",
+   "quote": "cannot be directly reconciled with the API and diagnostic data",
+   "quote_from": "#2728",
+   "threads": [
+    2728
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [
+    "dataset:CostAndUsage"
+   ],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-19"
+  },
+  {
+   "id": "ev-2728-4",
+   "category": "pain",
+   "statement": "A practitioner looking at OpenTelemetry for AI tooling finds that most AI platforms do not provide telemetry showing who or what consumed the service and when.",
+   "quote": "Most AI platforms do not provide telemetry that allows a deeper understanding",
+   "quote_from": "#2728",
+   "threads": [
+    2728
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [
+    "dataset:CostAndUsage"
+   ],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-19"
+  },
+  {
+   "id": "ev-2826-8",
+   "category": "tradeoff",
+   "statement": "Task Force 2 must choose between keeping one last-updated column whose meaning is redefined as the time a change becomes available for delivery, or adding a separate availability column and dropping the constraint on the last-updated column. The choice decides what consumers can rely on the column to mean, and what providers must satisfy.",
+   "quote": "This changes a normative requirement's semantics",
+   "quote_from": "#2826",
+   "threads": [
+    2826
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [
+    "attribute:DatasetConfiguration"
+   ],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-19"
+  },
+  {
+   "id": "ev-2939-1",
+   "category": "pain",
+   "statement": "Practitioners cannot tell whether a null or empty value in SkuPriceDetails means not applicable, unknown or not provided, or whether it means the same as an omitted key. The specification's rules do not settle this for most properties.",
+   "quote": "A practitioner cannot tell whether a null or empty value means",
+   "quote_from": "#2939",
+   "threads": [
+    2939
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [
+    "column:CostAndUsage.SkuPriceDetails"
+   ],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-19"
+  },
+  {
+   "id": "ev-2939-2",
+   "category": "tradeoff",
+   "statement": "The group weighs general rules for all FOCUS-defined property values against property-specific rules, and must also decide whether empty and whitespace-only values are a MUST NOT or a SHOULD NOT, as StringHandling uses SHOULD NOT for columns. Allowing null with a defined meaning, as Tags does, is another option.",
+   "quote": "so the obligation level for property values is part of the question",
+   "quote_from": "#2939",
+   "threads": [
+    2939
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [
+    "attribute:StringHandling",
+    "column:CostAndUsage.SkuPriceDetails"
+   ],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-19"
   }
  ]
 }

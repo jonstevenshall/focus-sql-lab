@@ -1,6 +1,257 @@
 {
  "runs": [
   {
+   "at": "2026-12-19T22:37:24Z",
+   "task": "curate",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "reviewer": "claude-haiku-5-5",
+   "attempted": 6,
+   "first_pass": 5,
+   "escalated": 1,
+   "escalated_passed": 0,
+   "failed": 1,
+   "escalated_pct": 16.7,
+   "left": 0,
+   "parts": {
+    "evidence": {
+     "read": [
+      2939,
+      2826,
+      2728,
+      2444
+     ],
+     "changed": [],
+     "added": [
+      "ev-2444-1",
+      "ev-2728-2",
+      "ev-2728-3",
+      "ev-2728-4",
+      "ev-2826-8",
+      "ev-2939-1",
+      "ev-2939-2"
+     ],
+     "failed": [],
+     "cost": 0.00708
+    },
+    "ai-gaps": {
+     "read": [
+      2888,
+      2807,
+      2613
+     ],
+     "changed": [
+      "“They sit inside a JSON column”"
+     ],
+     "added": [],
+     "failed": [
+      {
+       "part": "“Pricing dimensions not covered yet”",
+       "why": "checks"
+      }
+     ],
+     "cost": 0.05276
+    },
+    "notes": {
+     "read": [],
+     "changed": [],
+     "added": [],
+     "failed": [],
+     "cost": 0.0
+    }
+   },
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 59546,
+     "output": 19778,
+     "cost": 0.0158,
+     "price": [
+      0.1,
+      0.5
+     ]
+    },
+    "claude-sonnet-5-5": {
+     "input": 15116,
+     "output": 1378,
+     "cost": 0.044,
+     "price": [
+      2.0,
+      10.0
+     ]
+    }
+   },
+   "cost": 0.0599,
+   "estimate": {
+    "input": 58793,
+    "output": 25036,
+    "cost": 0.0253
+   },
+   "escalations": [
+    {
+     "key": "gap:dimensions",
+     "title": "AI tokens: where it stops: “Pricing dimensions not covered yet”",
+     "result": "failed",
+     "tries": [
+      {
+       "model": "claude-haiku-5-5",
+       "try": 1,
+       "input": 7188,
+       "output": 3413,
+       "cost": 0.00243,
+       "review": {
+        "model": "claude-haiku-5-5",
+        "input": 7708,
+        "output": 3021,
+        "cost": 0.00228
+       },
+       "problems": [
+        "fact check: \"Whether a context window tier also gets its own SkuId, or one SKU has a SkuPriceId for each tier as in the quantity tier pricing example, waits on the decision about where SKU properties live (#2888).\": The new 18 December comment says #2938 follows a Task Force 2 direction on #2888 of one SkuId per tier, and the next sentence repeats that. Presenting the #2888 question as still wholly pending sits awkwardly beside that direction, and the text never says whether the direction covers context window tiers."
+       ]
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "try": 2,
+       "input": 8038,
+       "output": 1968,
+       "cost": 0.00179,
+       "problems": [
+        "it has 328 words; the limit is 320"
+       ]
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 1,
+       "input": 7187,
+       "output": 699,
+       "cost": 0.02136,
+       "problems": [
+        "it has 339 words; the limit is 320"
+       ]
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 2,
+       "input": 7929,
+       "output": 679,
+       "cost": 0.02265,
+       "problems": [
+        "it has 328 words; the limit is 320"
+       ]
+      }
+     ],
+     "cost": 0.05051
+    }
+   ],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/50547692600"
+  },
+  {
+   "at": "2026-12-19T22:35:27Z",
+   "task": "open-requests",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "threads": 262,
+   "kept": 260,
+   "attempted": 2,
+   "first_pass": 2,
+   "escalated": 0,
+   "escalated_passed": 0,
+   "failed": 0,
+   "escalated_pct": 0.0,
+   "left": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 7747,
+     "output": 5714,
+     "cost": 0.0036,
+     "price": [
+      0.1,
+      0.5
+     ]
+    }
+   },
+   "cost": 0.0036,
+   "estimate": {
+    "input": 9325,
+    "output": 4169,
+    "cost": 0.004
+   },
+   "escalations": [],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/50547692600"
+  },
+  {
+   "at": "2026-12-19T22:34:45Z",
+   "task": "daily",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "reviewer": "claude-haiku-5-5",
+   "days": 2,
+   "threads": 29,
+   "items": 44,
+   "attempted": 2,
+   "first_pass": 2,
+   "escalated": 0,
+   "escalated_passed": 0,
+   "failed": 0,
+   "escalated_pct": 0.0,
+   "best_drafts": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 83713,
+     "output": 27470,
+     "cost": 0.0221,
+     "price": [
+      0.1,
+      0.5
+     ]
+    }
+   },
+   "cost": 0.0221,
+   "estimate": {
+    "input": 58611,
+    "output": 8399,
+    "cost": 0.0213
+   },
+   "escalations": [],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/50547692600"
+  },
+  {
+   "at": "2026-12-19T22:32:54Z",
+   "task": "recent",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "threads": 89,
+   "kept": 72,
+   "attempted": 17,
+   "first_pass": 17,
+   "escalated": 0,
+   "escalated_passed": 0,
+   "failed": 0,
+   "escalated_pct": 0.0,
+   "partly": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 142660,
+     "output": 94647,
+     "cost": 0.0616,
+     "price": [
+      0.1,
+      0.5
+     ]
+    }
+   },
+   "cost": 0.0616,
+   "escalations": [],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/50547692600"
+  },
+  {
    "at": "2026-12-19T21:34:46Z",
    "task": "summaries",
    "model": "claude-haiku-5-5",
