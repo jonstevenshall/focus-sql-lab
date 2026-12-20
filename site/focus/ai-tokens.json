@@ -162,7 +162,7 @@
   {
    "id": "dimensions",
    "title": "Pricing dimensions not covered yet",
-   "text": "The specification names dimensions that the token properties deliberately leave out, and each has an open request. Others have been raised since: processing tiers such as batch or priority, provisioned throughput, regional prices and finer AI service subcategories. A tool vendor asked on 28 November for reasoning tokens to be shown apart from output tokens in 1.6, since inside them they can't be seen on the bill (#2487). Work on AI pricing for 1.6 started with context window size (#2521), with processing tiers and provisioned throughput to follow. Two now have pull requests. #2871 adds TokenContextWindow to SkuPriceDetails: one text value with the provider's own name for the tier, such as \"Long\" or a token range, which FOCUS doesn't normalise. Its draft omits the property, rather than setting it to null, when a provider does not name the tier; Task Force 1 discussed this on 15 December without recording a decision. Task Force 1 dropped the earlier numeric bounds on 24 November: in providers' billing samples (#2877), AWS and Google Cloud name some tiers only as long context, and a billing row adds up many requests, so its tokens can't be checked against bounds. A companion draft still adds numeric bounds as SKU Price columns, and waits on #2871 (#2872). #2873 adds a ProcessingTier property with the values Standard, Priority, Flex, Batch and Other, and gives each processing tier its own SkuId. Whether a context window tier also gets its own SkuId, or one SKU has a SkuPriceId for each tier as in the quantity tier pricing example, waits on the decision about where SKU properties live (#2888); the examples that show this choice are in draft #2938, stacked on #2871. A query for what caching saves was taken out until the SKU Price dataset can supply the uncached price (#2702).",
+   "text": "The specification names dimensions that the token properties deliberately leave out, and each has an open request. Others have been raised since: processing tiers such as batch or priority, provisioned throughput, regional prices and finer AI service subcategories. A tool vendor asked on 28 November for reasoning tokens to be shown apart from output tokens in 1.6, since inside them they can't be seen on the bill (#2487). Work on AI pricing for 1.6 started with context window size (#2521), with processing tiers and provisioned throughput to follow. Two now have pull requests. #2871 adds TokenContextWindow to SkuPriceDetails: one text value with the provider's own name for the tier, such as \"Long\" or a token range, which FOCUS doesn't normalise. Its draft omits the property, rather than setting it to null, when a provider does not name the tier; Task Force 1 discussed this on 15 December without recording a decision, and it remains an open question that Task Force 1 has yet to confirm. A review suggestion to also exclude empty and whitespace-only values led to a separate issue on whether such rules should apply to every SkuPriceDetails property (#2939). Task Force 1 dropped the earlier numeric bounds on 24 November: in providers' billing samples (#2877), AWS and Google Cloud name some tiers only as long context, and a billing row adds up many requests, so its tokens can't be checked against bounds. A companion draft still adds numeric bounds as SKU Price columns, and waits on #2871 (#2872). #2873 adds a ProcessingTier property with the values Standard, Priority, Flex, Batch and Other, and gives each processing tier its own SkuId. For context window tiers, Task Force 2's direction on #2888 is one SkuId per tier, and the examples showing this have moved to draft #2938, stacked on #2871. A query for what caching saves was taken out until the SKU Price dataset can supply the uncached price (#2702).",
    "quotes": [
     {
      "text": "Dimensions that qualify a charge without describing the direction of its tokens or their interaction with a cache, such as token modality, reasoning effort, cache retention duration, and context window size, are not values of these properties.",
@@ -185,7 +185,8 @@
     2414,
     1943,
     2702,
-    2938
+    2938,
+    2939
    ]
   },
   {
@@ -655,6 +656,17 @@
    "opened": "2026-12-17",
    "closed": null,
    "comments": 1
+  },
+  "2939": {
+   "n": 2939,
+   "title": "[Feedback] Define whether SkuPriceDetails property values may be null or empty strings",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2939",
+   "kind": "issue",
+   "state": "open",
+   "reason": null,
+   "opened": "2026-12-18",
+   "closed": null,
+   "comments": 0
   }
  }
 }

@@ -1,7 +1,52 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-12-19T22:26:10Z",
+ "generated_at": "2026-12-20T22:39:18Z",
  "days": [
+  {
+   "id": "2026-12-21",
+   "from": "2026-12-19T22:26:10Z",
+   "to": "2026-12-20T22:39:18Z",
+   "counts": {
+    "items": 1,
+    "threads": 1,
+    "people": 1,
+    "opened": 0,
+    "merged": 0,
+    "closed": 0
+   },
+   "threads": [
+    {
+     "n": 2871,
+     "kind": "pr",
+     "title": "FR #2521: Add TokenContextWindow as a SkuPriceDetails property",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "column:CostAndUsage.SkuPriceDetails",
+      "dataset:SkuPrice",
+      "column:CostAndUsage.SkuId",
+      "column:CostAndUsage.SkuPriceId",
+      "dataset:CostAndUsage",
+      "attribute:NullHandling"
+     ],
+     "change": null,
+     "opened": false
+    }
+   ],
+   "cost": 0.00155,
+   "runs": 1,
+   "text": "Matt-Cowsert replied on #2871 (Add TokenContextWindow as a SkuPriceDetails property) to say that footnote 5 now covers the unnamed tier: TokenContextWindow is left out for that tier rather than set to null. Leaving out the SkuId or SkuPriceId part also means the pull request no longer waits on #2888 (Finalize where SKU properties live for SKU Price general availability). The wording is waiting on Task Force 1 to confirm it.",
+   "written_by": "claude-haiku-5-5",
+   "titles": {
+    "2871": "FR #2521: Add TokenContextWindow as a SkuPriceDetails property",
+    "2888": "[AI] Finalize where SKU properties live for SKU Price general availability"
+   }
+  },
   {
    "id": "2026-12-20",
    "from": "2026-12-18T22:58:07Z",
