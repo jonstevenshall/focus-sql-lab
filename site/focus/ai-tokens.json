@@ -6,7 +6,7 @@
   "release": "1.5",
   "tag": "v1.5"
  },
- "checked": "2026-12-19",
+ "checked": "2026-12-20",
  "how": [
   "A token charge is an ordinary Cost and Usage row. ServiceCategory is \"AI and Machine Learning\", ConsumedUnit is \"Tokens\" and ConsumedQuantity counts them. PricingQuantity and PricingUnit say how they were priced, which can be in blocks, such as per million tokens.",
   "Which model, and which kind of token, are recorded inside one JSON column, SkuPriceDetails, as FOCUS-defined properties. ModelDeveloper, ModelFamily, ModelId and ModelVersion describe the model. TokenDirection (input or output) and TokenCacheAction (uncached, cache read, cache write) describe the tokens. All six are new in the 1.5 candidate.",
@@ -259,6 +259,17 @@
    "opened": "2025-05-12",
    "closed": "2026-09-27",
    "comments": 7
+  },
+  "1045": {
+   "n": 1045,
+   "title": "[FR] Add SKU Properties Dataset",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/1045",
+   "kind": "issue",
+   "state": "open",
+   "reason": null,
+   "opened": "2025-05-15",
+   "closed": null,
+   "comments": 11
   },
   "1857": {
    "n": 1857,
@@ -644,17 +655,6 @@
    "opened": "2026-12-17",
    "closed": null,
    "comments": 1
-  },
-  "1045": {
-   "n": 1045,
-   "title": "[FR] Add SKU Properties Dataset",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/1045",
-   "kind": "issue",
-   "state": "open",
-   "reason": null,
-   "opened": "2025-05-15",
-   "closed": null,
-   "comments": 11
   }
  }
 }
