@@ -1,7 +1,186 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-12-20T22:39:18Z",
+ "generated_at": "2026-12-22T01:43:32Z",
  "days": [
+  {
+   "id": "2026-12-22",
+   "from": "2026-12-20T22:39:18Z",
+   "to": "2026-12-22T01:43:32Z",
+   "counts": {
+    "items": 10,
+    "threads": 8,
+    "people": 5,
+    "opened": 3,
+    "merged": 0,
+    "closed": 0
+   },
+   "threads": [
+    {
+     "n": 2944,
+     "kind": "pr",
+     "title": "Maintenance #2943: Assign new Maintenance issues to Matt Cowsert",
+     "state": "open",
+     "items": 3,
+     "comments": 2,
+     "statuses": 2,
+     "people": [
+      "Matt-Cowsert",
+      "flanakin",
+      "udam-stitcher"
+     ],
+     "objects": [],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2943,
+     "kind": "issue",
+     "title": "[Maintenance] Assign new Maintenance issues to Matt Cowsert",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2942,
+     "kind": "issue",
+     "title": "[Maintenance] Point requirements model tests at the rule files, and correct model-rules paths in contributor docs",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 0,
+     "people": [
+      "qquigley"
+     ],
+     "objects": [],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2915,
+     "kind": "pr",
+     "title": "AI #1868: Apply repository naming conventions to conflict-free folders",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 1,
+     "people": [
+      "qquigley"
+     ],
+     "objects": [],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2894,
+     "kind": "pr",
+     "title": "Split Append delivery into Additive and Versioned Append",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "jerrysr99"
+     ],
+     "objects": [
+      "topic:correction-handling-examples",
+      "attribute:CorrectionHandling",
+      "attribute:DeliveryHandling",
+      "dataset:SkuPrice",
+      "dataset:CostAndUsage"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2871,
+     "kind": "pr",
+     "title": "FR #2521: Add TokenContextWindow as a SkuPriceDetails property",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "jerrysr99"
+     ],
+     "objects": [
+      "column:CostAndUsage.SkuPriceDetails",
+      "dataset:SkuPrice",
+      "column:CostAndUsage.SkuId",
+      "column:CostAndUsage.SkuPriceId",
+      "dataset:CostAndUsage",
+      "attribute:NullHandling"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2842,
+     "kind": "pr",
+     "title": "AI #2841: Add 1.4 to 1.5 migration guide",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "column:CostAndUsage.ChargeCategory",
+      "column:CostAndUsage.ContractedUnitPrice",
+      "column:CostAndUsage.ServiceProviderName",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.SkuPriceId"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2826,
+     "kind": "pr",
+     "title": "Period and Update Date Filtering for DatasetConfiguration",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "jerrysr99"
+     ],
+     "objects": [
+      "attribute:DatasetConfiguration",
+      "column:SkuPrice.SkuPriceLastUpdated",
+      "dataset:SkuPrice",
+      "column:SkuPrice.SkuPriceEffectiveStart",
+      "dataset:CostAndUsage",
+      "column:SkuPrice.SkuPriceEffectiveEnd"
+     ],
+     "change": null,
+     "opened": false
+    }
+   ],
+   "cost": 0.00527,
+   "runs": 1,
+   "text": "qquigley opened #2942 (Point requirements model tests at the rule files, and correct model-rules paths in contributor docs) after finding that two requirements model tests read folders that do not exist, so the 674 rule files under releases/ are never checked. The proposal points the tests at releases/X.Y/model-rules and corrects three docs with wrong rule paths, and those doc changes depend on #2915 (Apply repository naming conventions to conflict-free folders) merging first. Nobody has commented yet. #2915 also received a third approval on 21 December, from qquigley, after Matt-Cowsert and Arjun-Trident. Matt-Cowsert wants it merged only after the 1.5 errata release in #2864.\n\nMatt-Cowsert opened #2943 (Assign new Maintenance issues to Matt Cowsert) on 21 December, asking that new Maintenance issues go to Matt-Cowsert rather than shawnalpay, following the WG Chair change on 1 October. The one-line template change is in #2944 (Assign new Maintenance issues to Matt Cowsert), which closes #2943. udam-stitcher approved #2944 without comment. flanakin's automated review also approved it with no blocking findings, but could not verify the Matt-Cowsert handle.\n\njerrysr99 raised two questions on 21 December. On #2894 (Split Append delivery into Additive and Versioned Append), an inline comment on delivery_handling.md asks whether Versioned Append should say what a practitioner keeps when two rows share a row key and last-updated value but differ, for example by requiring identical values across artifacts. That thread is waiting on an answer. On #2826 (Period and Update Date Filtering for DatasetConfiguration), jerrysr99 asked which version is current when change order and availability order differ, and wants the chosen option to say so. That thread is stalled pending the Task Force 2 decision.\n\nOn #2871 (Add TokenContextWindow as a SkuPriceDetails property), jerrysr99 agreed with ijurica's suggestion to exclude empty and whitespace-only values, applied it in commit 9ff0989d, and noted it can be removed if a column-wide rule lands. flanakin's automated review of #2842 (Add 1.4 to 1.5 migration guide) reports no blockers or should-fix findings, with the capitalisation suggestion resolved in e8d7275. The linter and tag comparisons have not been run.",
+   "written_by": "claude-haiku-5-5",
+   "titles": {
+    "2826": "Period and Update Date Filtering for DatasetConfiguration",
+    "2842": "AI #2841: Add 1.4 to 1.5 migration guide",
+    "2864": "AI #2849: Add 1.5 errata",
+    "2871": "FR #2521: Add TokenContextWindow as a SkuPriceDetails property",
+    "2894": "Split Append delivery into Additive and Versioned Append",
+    "2915": "AI #1868: Apply repository naming conventions to conflict-free folders",
+    "2942": "[Maintenance] Point requirements model tests at the rule files, and correct model-rules paths in contributor docs",
+    "2943": "[Maintenance] Assign new Maintenance issues to Matt Cowsert",
+    "2944": "Maintenance #2943: Assign new Maintenance issues to Matt Cowsert"
+   }
+  },
   {
    "id": "2026-12-21",
    "from": "2026-12-19T22:26:10Z",
