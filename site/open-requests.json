@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-22T01:54:11Z",
+ "checked_at": "2026-12-22T23:59:37Z",
  "wide": 15,
  "counts": {
   "open": 364,
@@ -4004,7 +4004,7 @@
    "comments": 4,
    "reviews": 23,
    "files": 1,
-   "summary": "This PR drafts lifecycle rules for whole-dataset previews under FR #2782, changing only the Preview Process in the spec change guidelines. Each preview gets a tracking issue, and at each release members promote, extend or remove it, with removal the default only when there is no new evidence. After TF-1's 8 December discussion, Matt-Cowsert resolved most line threads, keeping the existing supporting entity term and moving glossary and rename questions to separate work. The 15 December rewrite made every outcome a normal release pull request and added a deadline fallback. Two points remain open for TF-1: whether a preview that keeps producing evidence gets a version cap, and whether the deadline fallback is accepted. ijurica approved, and flanakin's automated review found no blockers. The thread looks close, but it cannot merge until TF-1 settles every open question.",
+   "summary": "PR #2843 is a guideline-only change to the Preview Process, implementing part of FR #2782 on how a whole-dataset preview is promoted, extended or removed. It changes no specification text. The main idea is that each Promote, Extend or Remove choice becomes its own pull request on the normal release schedule, with approval confirming the evidence. Members have not agreed a maximum number of preview versions, and the new fallback for missed deadlines still needs TF-1's yes. Matt-Cowsert has moved the supporting-entity point to follow-on work and is resolving threads as they settle. ijurica has approved, and flanakin's automated review found no blockers. Support looks solid, but the thread is not close to merging: TF-1 must still settle the remaining threads, and the Promote wording is unresolved.",
    "summary_from": "recent",
    "summary_to": "2026-12-22",
    "recent_since": "2026-12-08"
@@ -4665,10 +4665,11 @@
    "last": "2026-12-08T02:18:47Z",
    "comments": 2,
    "reviews": 0,
-   "summary": "This issue asks for a glossary definition of contract and a ContractId field in the Cost and Usage dataset. TF2 agreed on 2 December 2026 that both are needed, because they enable a join with SKU Price data, which blocks SKU Price general availability. The description records one supporter. The relationship between billing accounts and contracts is tracked in #2887. In practice, cost and usage rows would carry a contract identifier, and the ContractCommitment dataset would be checked for links to the new definition, so spend could be matched to contract terms. The work sits under #2807 and is assigned to ijurica, who is to share a pull request with TF2 by 16 December 2026. The thread has no comments yet, so there is no recorded debate or reaction to the wording.",
-   "summary_from": "recent",
+   "summary": "Issue #2916, opened by flanakin on 8 December 2026, proposes defining \"contract\" in the glossary and adding ContractId to the Cost and Usage dataset. Task Force 2 agreed on 2 December 2026, since a join with SKU Price data is needed. The work includes a pull request shared by 16 December 2026. The thread has no comments and is still open; the outcome isn't recorded.",
+   "summary_from": "written",
    "summary_to": "2026-12-22",
-   "recent_since": "2026-12-08"
+   "basis": "2/0",
+   "written_by": "claude-haiku-5-5"
   },
   "2917": {
    "number": 2917,
@@ -4682,10 +4683,11 @@
    "last": "2026-12-08T02:20:11Z",
    "comments": 2,
    "reviews": 0,
-   "summary": "Issue #2917 puts into practice a decision from Task Force 2 on 2 December 2026 to create a Contract dataset separate from ContractCommitment. The first version stays minimal and carries no contract terms: ContractId, ParentContractId and the contract period start and end. The same pull request would strip every contract property except ContractId from ContractCommitment. It is assigned to one person with two named supporters, is parented under #2807 and related to #2887. Opened by flanakin on 8 December 2026, it has no comments yet, so there is no visible debate about scope or fields. In practice, ContractCommitment would refer to contracts by ID while the details sit elsewhere. The next step, a draft pull request for TF2 by 16 December 2026, looks like the point where any disagreement would surface.",
-   "summary_from": "recent",
+   "summary": "flanakin opened this issue on 8 December 2026 after Task Force 2 agreed on 2 December 2026 to create a Contract dataset, separate from ContractCommitment, minimal and without contract terms. The assignee accepted the action. The plan is a pull request adding ContractId, ParentContractId and contract period dates, and removing other properties from ContractCommitment, shared by 16 December. The issue is open, and the thread doesn't record the outcome.",
+   "summary_from": "written",
    "summary_to": "2026-12-22",
-   "recent_since": "2026-12-08"
+   "basis": "2/0",
+   "written_by": "claude-haiku-5-5"
   },
   "2918": {
    "number": 2918,
@@ -4699,10 +4701,11 @@
    "last": "2026-12-08T05:14:17Z",
    "comments": 2,
    "reviews": 0,
-   "summary": "flanakin opened this issue on 8 December 2026 as a child of #2807, asking ijurica to prepare sample data for the contract model TF2 agreed on 2 December 2026. The samples should cover the Contract dataset, Cost and Usage rows carrying ContractId, and the ContractCommitment dataset, including a many-to-many ContractId to BillingAccountId case. The checklist asks for sample Contract rows with parent and period dates, and for commitment rows without other contract properties. In practice this looks like a way for the group to test the agreed model against concrete examples. It is a task rather than a proposal, and nothing beyond the opening has happened, so there is no discussion or sign of opinion yet. It is open, with samples due to TF2 by 9 December 2026, and no update yet.",
-   "summary_from": "recent",
+   "summary": "On 8 December 2026, flanakin opened issue #2918 to prepare sample data showing the contract model agreed in TF2 on 2 December. The samples were to cover the Contract dataset, Cost and Usage rows with ContractId, and ContractCommitment rows, including a many-to-many ContractId to BillingAccountId case. ijurica was assigned, with samples due to TF2 by 9 December. No outcome is recorded, and the issue remains open.",
+   "summary_from": "written",
    "summary_to": "2026-12-22",
-   "recent_since": "2026-12-08"
+   "basis": "2/0",
+   "written_by": "claude-haiku-5-5"
   },
   "2919": {
    "number": 2919,
@@ -4733,7 +4736,7 @@
    "last": "2026-12-15T22:15:36Z",
    "comments": 3,
    "reviews": 0,
-   "summary": "This issue, opened by Matt-Cowsert, asks for the normative requirements guidelines to say that a Cost and Usage rule may point to another dataset, such as SKU Price, only when nothing else can express the requirement. The gap was raised at Task Force 1 on 8 December 2026, and the agreed preference is to avoid such references, keeping them as a last resort. In practice, authors would be steered towards self-contained rules. It is linked to #2737, on writing rules that point to another dataset, and #2782, on stable rules pointing to a preview dataset. There are no replies beyond the description and one comment, so no visible debate or pushback yet. On 15 December 2026 Matt-Cowsert moved the due date to 12 January 2027, saying it is not urgent. It looks parked until the new year.",
+   "summary": "This issue proposes a guideline in the normative requirements guidelines on when a Cost and Usage requirement may point to another dataset, such as SKU Price. The gap was raised at TF1 on 8 December 2026, and Matt-Cowsert and the person who raised it agreed to write down a preference: avoid such references, and keep one only when nothing else can express the requirement. For FOCUS producers and users, this sets a default against cross-dataset dependencies, though the thread does not say how strictly the exception would be judged. No one else has commented, so support is untested. Matt-Cowsert has moved the due date to 12 January 2027 as it is not urgent. It remains open and is meant to merge with other 1.6 updates under #2798.",
    "summary_from": "recent",
    "summary_to": "2026-12-22",
    "recent_since": "2026-12-08"
@@ -4750,10 +4753,11 @@
    "last": "2026-12-08T22:24:12Z",
    "comments": 1,
    "reviews": 0,
-   "summary": "Matt-Cowsert opened this issue on 8 December 2026 to track the FOCUS 1.6 Data Model spreadsheet, following #2898 for 1.5. The plan is to rebuild it from the v1.6 tag with the build scripts, after checking for anything new in 1.6 the scripts do not yet handle. It also covers republishing 1.5 if any errata change a column, condition or allowed value, and three specification inconsistencies from the 1.5 review: dataset descriptions, currency formatting and some SHOULD wording. None of these change the spreadsheet today, but each would once fixed, and each is meant to get its own issue. Done means publishing the sheet to the shared drive and linking it from the Data Model page when 1.6 goes live. Nobody has commented yet; the only update sets task force F2 and a due date of 1 April 2027.",
-   "summary_from": "recent",
+   "summary": "Matt-Cowsert opened this action item on 8 December 2026 to track the FOCUS 1.6 Data Model spreadsheet, continuing #2898, which published 1.5. The 1.6 spreadsheet would be rebuilt from the v1.6 tag and replace 1.5 as the main link on the Data Model page. The issue also lists three 1.5 review items and a definition of done. It remains open, and the thread records no discussion or outcome.",
+   "summary_from": "written",
    "summary_to": "2026-12-22",
-   "recent_since": "2026-12-08"
+   "basis": "1/0",
+   "written_by": "claude-haiku-5-5"
   },
   "2924": {
    "number": 2924,

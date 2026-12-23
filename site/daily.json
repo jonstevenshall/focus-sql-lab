@@ -1,7 +1,45 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-12-22T01:43:32Z",
+ "generated_at": "2026-12-22T23:55:10Z",
  "days": [
+  {
+   "id": "2026-12-23",
+   "from": "2026-12-22T01:43:32Z",
+   "to": "2026-12-22T23:55:10Z",
+   "counts": {
+    "items": 1,
+    "threads": 1,
+    "people": 1,
+    "opened": 0,
+    "merged": 0,
+    "closed": 0
+   },
+   "threads": [
+    {
+     "n": 2944,
+     "kind": "pr",
+     "title": "Maintenance #2943: Assign new Maintenance issues to Matt Cowsert",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 1,
+     "people": [
+      "qquigley"
+     ],
+     "objects": [],
+     "change": null,
+     "opened": false
+    }
+   ],
+   "cost": 0.00119,
+   "runs": 1,
+   "text": "qquigley approved #2944 (Assign new Maintenance issues to Matt Cowsert) on 22 December with no written comment, bringing its approvals to two. The pull request, opened by Matt-Cowsert on 21 December, changes one line in the Maintenance issue template so new issues are assigned to Matt-Cowsert rather than shawnalpay, following the working group chair change. It closes #2943 (Assign new Maintenance issues to Matt Cowsert).",
+   "written_by": "claude-haiku-5-5",
+   "titles": {
+    "2943": "[Maintenance] Assign new Maintenance issues to Matt Cowsert",
+    "2944": "Maintenance #2943: Assign new Maintenance issues to Matt Cowsert"
+   }
+  },
   {
    "id": "2026-12-22",
    "from": "2026-12-20T22:39:18Z",
