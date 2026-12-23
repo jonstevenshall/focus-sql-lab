@@ -1,6 +1,37 @@
 {
  "runs": [
   {
+   "at": "2026-12-23T23:52:16Z",
+   "task": "recent",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "threads": 69,
+   "kept": 63,
+   "attempted": 6,
+   "first_pass": 6,
+   "escalated": 0,
+   "escalated_passed": 0,
+   "failed": 0,
+   "escalated_pct": 0.0,
+   "partly": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 105661,
+     "output": 59300,
+     "cost": 0.0402,
+     "price": [
+      0.1,
+      0.5
+     ]
+    }
+   },
+   "cost": 0.0402,
+   "escalations": [],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/51466795927"
+  },
+  {
    "at": "2026-12-23T23:22:29Z",
    "task": "rebuild",
    "spec": "a586261",
