@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-24T23:40:11Z",
- "since": "2026-12-10T23:40:11Z",
+ "generated_at": "2026-12-25T23:29:55Z",
+ "since": "2026-12-11T23:29:55Z",
  "days": 14,
  "model": "claude-haiku-5-5",
  "about": "FOCUS_Spec issues and pull requests that people opened, commented on or reviewed in the last 14 days. Each summary (what is proposed and why, where the debate lies, how people feel and where it stands) and each one-line gist is written by an AI model from the thread and the issue it implements, and rewritten when the thread gains comments or reviews: they interpret, so check the thread before relying on one. Status changes are posted by the repository's own automation.",
@@ -55,7 +55,7 @@
      "author": "flanakin",
      "at": "2026-12-21T19:36:43Z",
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2944#issuecomment-7924140471",
-     "excerpt": "<!-- reactor-context --> ⚛️ [Catalyst][Reactor] Reactor context for this PR. Reactor edits this comment after each run. Decisions - Verdict: approve, with no blocking findings. This is a draft, not published. - Left…"
+     "excerpt": "<!-- reactor-context --> ⚛️ [Catalyst][Reactor] Reactor context for this PR. Reactor edits this comment after each run. Decisions - Verdict is approve. There are no blocking findings, and the review is a draft that I…"
     },
     {
      "id": "r6447344490",
@@ -834,18 +834,17 @@
    "author": "jerrysr99",
    "opened": "2026-11-14",
    "last": "2026-12-21T01:28:41Z",
-   "earlier": 19,
+   "earlier": 21,
    "objects": [
     "column:CostAndUsage.SkuPriceDetails",
     "dataset:SkuPrice",
     "column:CostAndUsage.SkuId",
-    "column:CostAndUsage.SkuPriceId",
     "dataset:CostAndUsage",
-    "attribute:NullHandling",
-    "column:SkuPrice.PricingRegionId",
+    "column:CostAndUsage.SkuPriceId",
+    "column:CostAndUsage.SkuMeter",
+    "column:CostAndUsage.ChargeDescription",
     "attribute:KeyValueFormat",
-    "column:CostAndUsage.ServiceCategory",
-    "column:CostAndUsage.SkuMeter"
+    "attribute:StringHandling"
    ],
    "files_matched": true,
    "refs": [
@@ -878,34 +877,16 @@
      "title": "FR #2414: Region scope as a SkuPriceDetails property"
     },
     {
-     "n": 2914,
-     "title": null
-    },
-    {
      "n": 2939,
      "title": "[Feedback] Define whether SkuPriceDetails property values may be null or empty strings"
     }
    ],
    "basis": [
-    "c7626095434",
-    "c7627465809",
     "c7741146071",
     "c7795207550",
     "c7796199072",
     "c7828677214",
     "c7828683941",
-    "i4884040074",
-    "i4884115844",
-    "i4884148681",
-    "i4884162561",
-    "i4884176489",
-    "i4884176717",
-    "i4884176931",
-    "i4889038818",
-    "i4889075576",
-    "i4890198864",
-    "i4890729792",
-    "i4890732245",
     "i4922387966",
     "i4922563330",
     "i4922780295",
@@ -928,157 +909,10 @@
     "i4979892448",
     "i4993653043",
     "i4996108250",
-    "r6302516734",
     "r6413688380",
     "r6417502227"
    ],
    "events": [
-    {
-     "id": "i4884040074",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-11T06:26:52Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4884040074",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": null,
-     "excerpt": "@Matt-Cowsert On the December 8 TF1 request for evidence on how the rest of the spec treats a property with no value, this is what the spec says as of workingdraftinterim at b9d01be. This also answers my December 9…"
-    },
-    {
-     "id": "i4884115844",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-11T06:36:53Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4884115844",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": null,
-     "excerpt": "@thecloudman Keeping this thread open until the unnamed-tier question and 2888 settle. I posted the spec evidence on missing and absent values in Matt's thread and proposed footnote 5 as the home for the unnamed-tier…"
-    },
-    {
-     "id": "i4884148681",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-11T06:41:24Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4884148681",
-     "path": "supporting_content/datasets/context-window-pricing.md",
-     "parent": null,
-     "excerpt": "@thecloudman Agreed—the Direction section should record December 1 as well. Because December 8 TF-1 subsequently renamed the property to TokenContextWindow and reopened the inclusion rule, and 2888 (SKU vs. SKU Price)…"
-    },
-    {
-     "id": "i4884162561",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-11T06:43:17Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4884162561",
-     "path": "specification/appendix/ai_context_window_pricing_examples.md",
-     "parent": null,
-     "excerpt": "@ijurica Keeping this thread open pending 2888 (continuing at TF-2 on December 16). Following December 8 TF-1, the next commit adopts TokenContextWindow and incorporates your neutral wording updates (using…"
-    },
-    {
-     "id": "i4884176489",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-11T06:45:12Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4884176489",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": null,
-     "excerpt": "@ijurica Agreed. Commit 550ac03b removes this line, with you as co-author, and uses \"context-window tier\" in the table and footnotes 4 and 5. Provider-defined, not normalized, stays stated in the table description and…"
-    },
-    {
-     "id": "i4884176717",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-11T06:45:13Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4884176717",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": null,
-     "excerpt": "@ijurica Agreed. Commit 550ac03b updates the table description to Service provider's label for the context-window tier on the renamed TokenContextWindow row, with you as co-author. Placement (SKU vs. SKU Price) stays…"
-    },
-    {
-     "id": "i4884176931",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-11T06:45:15Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4884176931",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": null,
-     "excerpt": "@ijurica Agreed. Commit 550ac03b updates footnote 4 to use \"context-window tier\" and \"context-window size\" with the renamed TokenContextWindow, with you as co-author. Placement (SKU vs. SKU Price) stays open under 2888."
-    },
-    {
-     "id": "i4889038818",
-     "kind": "inline",
-     "author": "ijurica",
-     "at": "2026-12-11T14:27:17Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4889038818",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": null,
-     "excerpt": "thanks! resolving."
-    },
-    {
-     "id": "i4889075576",
-     "kind": "inline",
-     "author": "ijurica",
-     "at": "2026-12-11T14:30:14Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4889075576",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": null,
-     "excerpt": "thanks! resolving."
-    },
-    {
-     "id": "c7626095434",
-     "kind": "comment",
-     "author": "ijurica",
-     "at": "2026-12-11T15:49:07Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#issuecomment-7626095434",
-     "parent": null,
-     "excerpt": "@jerrysr99, on your December 8 question: I think removing them was the right call, at least as long as SkuPriceDetails keeps its current Key-Value structure. Explicit inclusion rules for every FOCUS-defined property,…"
-    },
-    {
-     "id": "i4890198864",
-     "kind": "inline",
-     "author": "ijurica",
-     "at": "2026-12-11T15:55:35Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4890198864",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": null,
-     "excerpt": "Thanks, resolving! BTW, I believe removing these three lines (this one and lines 30 and 34) is the right call, at least as long as SkuPriceDetails keeps its current Key-Value structure. See this general comment for…"
-    },
-    {
-     "id": "i4890729792",
-     "kind": "inline",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-11T16:37:19Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4890729792",
-     "path": "specification/appendix/ai_context_window_pricing_examples.md",
-     "parent": "r6302516734",
-     "excerpt": "Line 30 of this page says the Solora General row carries no TokenContextWindow, so the property does not mark every charge. This is the line 3 wording you accepted on December 9, with TokenContextWindow and…"
-    },
-    {
-     "id": "r6302516734",
-     "kind": "review",
-     "state": "commented",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-11T16:37:19Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#pullrequestreview-6302516734",
-     "excerpt": "Two suggestions you accepted on December 9 are not in commit 550ac03b yet, on lines 3 and 58 of aicontextwindowpricingexamples.md. I also suggest we take the unnamed-tier question to Task Force 1. Line 3 has a fresh…"
-    },
-    {
-     "id": "i4890732245",
-     "kind": "inline",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-11T16:37:30Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4890732245",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": null,
-     "excerpt": "Jerry, your list shows how the spec treats a missing value. It covers item 4 of the December 8 action item. On your footnote 5 question, only the part that names SkuId or SkuPriceId waits on 2888 (SKU versus SKU Price).…"
-    },
-    {
-     "id": "c7627465809",
-     "kind": "comment",
-     "author": "jerrysr99",
-     "at": "2026-12-11T16:38:35Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#issuecomment-7627465809",
-     "excerpt": "Dependencies on 2888 2888 decides whether a context-window tier is a SKU property (one SkuId per tier), a SKU Price property (one SkuId with separate SkuPriceId values), or left to the service provider. The following…"
-    },
     {
      "id": "i4922387966",
      "kind": "inline",
@@ -1086,7 +920,7 @@
      "at": "2026-12-15T00:25:35Z",
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4922387966",
      "path": "specification/appendix/ai_context_window_pricing_examples.md",
-     "parent": "i4890729792",
+     "parent": null,
      "excerpt": "Agree with limiting this sentence to the charges the property applies to. Suggest expressing that condition through the tier rather than the price, to match the table definition (\"Service provider's label for the…"
     },
     {
@@ -1144,7 +978,7 @@
      "at": "2026-12-15T16:01:11Z",
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4932457134",
      "path": "specification/appendix/ai_context_window_pricing_examples.md",
-     "parent": "i4890729792",
+     "parent": null,
      "excerpt": "Irena's wording replaces my suggestion above. It ties the sentence to a service offering with named context-window tiers, which matches the table row for TokenContextWindow."
     },
     {
@@ -1234,7 +1068,7 @@
      "at": "2026-12-17T04:32:50Z",
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4957290457",
      "path": "specification/appendix/ai_context_window_pricing_examples.md",
-     "parent": "i4890729792",
+     "parent": null,
      "excerpt": "Agree. Irena's December 14 wording, which Matt supported on December 15, will be used for line 3: \"The following examples illustrate how a Cost and Usage FOCUS dataset uses the FOCUS-defined SKU Price Details property…"
     },
     {
@@ -1377,52 +1211,37 @@
      "excerpt": "Agree — both empty and whitespace-only strings are absent-value placeholders, and excluding them matches footnote 5. I applied your suggestion verbatim in 9ff0989d. If 2939 introduces a column-wide rule for…"
     }
    ],
-   "summary": "PR #2871 adds one FOCUS-defined String property, TokenContextWindow, to SkuPriceDetails in Cost and Usage, letting practitioners see which context-window pricing tier an AI charge was priced at without parsing provider text. Task Force 1 replaced the numeric bounds with a provider-defined, non-normalized label. Whether a tier is a SKU or SKU Price (#2888) affects only the stacked examples in #2938. Footnote 5 says the property is omitted, not null, when a provider leaves a tier unnamed. Matt-Cowsert sees no reason to revisit that; the room leaned that way on 15 December, but Task Force 1 has not confirmed it. ijurica and thecloudman approved on 18 December; empty and whitespace-only values are now excluded, with a column-wide rule split to #2939. Nothing is merged. Task Force 1 confirmation is the next step, at its meeting on 5 January.",
+   "summary": "This pull request adds TokenContextWindow, one FOCUS property, to SkuPriceDetails in Cost and Usage, so practitioners can see which context-window pricing tier a charge fell under without parsing provider text. Its value is the provider's own tier label, unnormalized. The main open question was whether a tier is a SKU or a SKU Price; that went to Task Force 2 on #2888, where the 16 December 2026 discussion leaned toward SKU, and the examples moved to #2938. Reviewers have largely agreed on wording: ijurica and jerrysr99 settled footnotes 4 and 5, including omitting the property when a provider names no tier, and ijurica added a rule against empty or whitespace-only values. ijurica and thecloudman approved on 18 December 2026. Task Force 1 needs to confirm the omission rule at its next meeting. No merge is recorded.",
    "gists": {
-    "i4884040074": "jerrysr99 answered Matt-Cowsert's request for evidence on how the spec treats absent values, citing footnote 4, the key-omission rules and a parallel wording in #2873.",
-    "i4884115844": "jerrysr99 said the thread stays open until the unnamed-tier question and #2888 settle, and proposed footnote 5 as the home for the unnamed-tier rule.",
-    "i4884148681": "jerrysr99 agreed the design note should record the 1 December decision and said a dated chronology would follow once #2888 is settled.",
-    "i4884162561": "jerrysr99 said the examples page would adopt TokenContextWindow and ijurica's neutral wording, keeping the thread open while #2888 is pending.",
-    "i4884176489": "jerrysr99 agreed to remove the inclusion line that ijurica questioned and rely on column-level rules, noting the agent-checkable rules point stays open.",
-    "i4884176717": "jerrysr99 updated the table description to Service provider's label for the context-window tier, with ijurica as co-author; placement stays open under #2888.",
-    "i4884176931": "jerrysr99 updated footnote 4 to use context-window tier and context-window size following ijurica's suggestion, with placement still open under #2888.",
-    "i4889038818": "ijurica thanked jerrysr99 and resolved the thread once the wording change was made.",
-    "i4889075576": "ijurica thanked jerrysr99 and resolved another thread after the wording change.",
-    "c7626095434": "ijurica argued removing the inclusion lines is right while SkuPriceDetails keeps its Key-Value structure, since column-level rules already cover applicability, and moved the explicit-rules debate to #2914.",
-    "i4890198864": "ijurica repeated that removing the three inclusion lines is the right call while the Key-Value structure stays, pointing to the general comment for reasoning.",
-    "i4890729792": "Matt-Cowsert proposed reworded line 3 text for the examples page using TokenContextWindow and context-window tier, and noted an earlier suggestion still used the old name ContextWindow.",
-    "r6302516734": "Matt-Cowsert said two accepted suggestions are missing from the latest commit and asked that the unnamed-tier question go to Task Force 1.",
-    "i4890732245": "Matt-Cowsert said the unnamed-tier choice (omit, null or value) can go to Task Force 1 first, since only the SkuId part of the footnote waits on #2888.",
-    "c7627465809": "jerrysr99 listed the PR items that depend on the #2888 SKU-versus-SKU Price decision, including placement, footnotes, examples, CSVs and the design note.",
-    "i4922387966": "ijurica suggested limiting example line 3 to charges the property applies to, framed by named context-window tiers rather than by price.",
-    "i4922563330": "ijurica proposed aligning footnote 5 with the table definition, replacing applies to with associated with, and covering the unnamed tier without naming SkuPriceId.",
-    "i4922780295": "ijurica posted a combined footnote 5 suggestion on the current head that keeps the omit rule for unnamed tiers and aligns wording with the table definition.",
-    "i4931491448": "ijurica suggested footnote 4 say context-window tier instead of context-window size, to match the table and the footnote's closing sentence.",
-    "c7741146071": "Matt-Cowsert said items 2 and 3 can be settled in this PR, items 1, 4 and 8 sit outside it, and items 5 to 7 wait on #2888.",
-    "i4932453844": "ijurica suggested describing context-window tiers as an offering property rather than a price, removing the counting clause and the tier-SKU Price sentence.",
-    "i4932457134": "Matt-Cowsert said ijurica's wording replaces their earlier line 3 suggestion, since it ties the sentence to offerings with named context-window tiers.",
-    "i4957289493": "jerrysr99 applied ijurica's footnote 4 wording using context-window tier, noting it matches the footnote's closing sentence and the table description.",
-    "i4957289616": "jerrysr99 applied the combined footnote 5 wording but left out the closing link to the appendix example, which returns in the stacked pull request.",
-    "i4957289721": "jerrysr99 asked Matt-Cowsert whether Task Force 1 should confirm the unnamed-tier omission, since the 15 December discussion leaned that way without a formal decision.",
-    "i4957289869": "jerrysr99 agreed that a tier the provider does not name is omitted, using ijurica's wording, which does not name SkuPriceId and so does not depend on #2888.",
-    "i4957289965": "jerrysr99 agreed examples should not alone settle SKU versus SKU Price, and said the examples will show one SkuId per tier once Task Force 2 confirms it.",
-    "i4957290109": "jerrysr99 agreed the accepted Solora General row wording is not yet in a commit and will be applied in the stacked examples pull request.",
-    "i4957290217": "jerrysr99 said the line 3 suggestion is superseded by the separate line 3 thread, and line 3 will be updated in the stacked pull request.",
-    "i4957290333": "jerrysr99 agreed to rename Scenario A to solora-reasoning-max with unshared IDs, but the CSVs move to the stacked pull request, with IDs following the Task Force 2 outcome.",
-    "i4957290457": "jerrysr99 said ijurica's 14 December wording will be used for example line 3 in the stacked pull request, which Matt-Cowsert supported.",
-    "i4957290573": "jerrysr99 said ijurica's suggested line 5 wording will be applied word for word in the stacked examples pull request.",
-    "i4957290672": "jerrysr99 said the supporting design note is removed from this pull request after Task Force 1 on 15 December, and the dated chronology now sits in the PR description.",
-    "c7795207550": "jerrysr99 summarized how each dependency item was handled, said the PR now changes only skupricedetails.md, and asked reviewers to re-review before Members Weekly on 17 December.",
-    "c7796199072": "jerrysr99 said the AI Context Window Pricing example and its CSVs are now in draft pull request #2938, stacked on this one, with review comments addressed there.",
-    "c7828677214": "flanakin's automated review found no blockers and matched the Task Force 1 decisions, suggesting the TokenContextWindow requirement block sit alphabetically; the nit is cosmetic and non-blocking.",
-    "c7828683941": "flanakin's reactor context noted no new findings since the last review, leaving the ordering suggestion as the only open, non-blocking item for jerrysr99 to decide.",
-    "i4979741714": "ijurica said the examples have moved to #2938, which follows the Task Force 2 direction of one SkuId per tier, and resolved the thread there.",
-    "i4979854620": "ijurica noted the empty-value question applies to every SkuPriceDetails property and opened #2939 to discuss whether to set column-wide exclusions.",
-    "i4979892448": "ijurica suggested also excluding empty and whitespace-only strings as absent-value placeholders to match footnote 5, and offered the requirement lines to add.",
-    "r6413688380": "ijurica approved the pull request.",
-    "r6417502227": "thecloudman approved the pull request.",
-    "i4993653043": "Matt-Cowsert said footnote 5 now omits the property for unnamed tiers and sees no reason to revisit it, while Task Force 1 still needs to confirm it.",
-    "i4996108250": "jerrysr99 agreed that empty and whitespace-only values are absent-value placeholders and applied the suggestion in 9ff0989d, noting the lines can go if #2939 adds column-wide rules."
+    "i4922387966": "ijurica asked that the examples opening sentence tie the property to service offerings with named tiers rather than to price, matching the table definition.",
+    "i4922563330": "ijurica proposed footnote 5 wording: associated with the SKU Price rather than applies to, tier rather than price, and covering unnamed tiers, without prejudging #2888.",
+    "i4922780295": "ijurica pointed to a combined footnote 5 suggestion on the current head that keeps the unnamed-tier omission rule and aligns with the table definition.",
+    "i4931491448": "ijurica suggested footnote 4 say context-window tier instead of context-window size, to match the footnote's closing sentence and the table.",
+    "c7741146071": "Matt-Cowsert sorted jerrysr99's dependency list: items 1, 4 and 8 sit outside this PR, items 2 and 3 are settled by footnote 5, items 5 to 7 wait on #2888.",
+    "i4932453844": "ijurica suggested describing the tier as a property of a service offering rather than a price, dropping the counting clause and the tier-to-SKU Price sentence.",
+    "i4932457134": "Matt-Cowsert said ijurica's line 3 wording replaces their own suggestion because it ties the sentence to offerings with named context-window tiers.",
+    "i4957289493": "jerrysr99 agreed with the footnote 4 change to context-window tier and applied it word for word.",
+    "i4957289616": "jerrysr99 applied the combined footnote 5 wording but left out the closing example sentence until the stacked examples pull request.",
+    "i4957289721": "jerrysr99 applied the omit-rather-than-null wording for unnamed tiers and asked whether Task Force 1 should confirm it, since the 15 December 2026 discussion leaned that way.",
+    "i4957289869": "jerrysr99 agreed to omit TokenContextWindow when a provider does not name a tier, applied the combined wording without the SkuPriceId clause, and credited ijurica as co-author.",
+    "i4957289965": "jerrysr99 said the examples should not be the only place answering SKU versus SKU Price, and that point moves to the stacked examples pull request following #2888.",
+    "i4957290109": "jerrysr99 noted the agreed Solora General row wording is not yet committed and will be applied in the stacked examples pull request.",
+    "i4957290217": "jerrysr99 said their own line 3 suggestion is superseded by the later agreed wording, which will be applied in the stacked examples pull request.",
+    "i4957290333": "jerrysr99 agreed to give Scenario A its own model and rename its SkuId and SkuPriceId values, in the stacked pull request, with the ID pattern following #2888.",
+    "i4957290457": "jerrysr99 agreed to use Irena's 14 December 2026 wording for line 3 of the examples, to be applied in the stacked pull request.",
+    "i4957290573": "jerrysr99 agreed to apply ijurica's suggested wording for line 5 word for word, in the stacked examples pull request.",
+    "i4957290672": "jerrysr99 agreed the record should include 1 December 2026, removed the supporting design note, and added a dated chronology to the pull request description.",
+    "c7795207550": "jerrysr99 asked the reviewers to re-review the now single-file pull request before Members Weekly on 17 December 2026.",
+    "c7796199072": "jerrysr99 said the AI Context Window Pricing example and its CSVs are now in draft #2938, stacked on this pull request, with review comments addressed there.",
+    "c7828677214": "flanakin's automated review found no blockers and said the property, requirement, table row and footnotes match the Task Force 1 decisions, with one cosmetic suggestion to reorder the requirement block.",
+    "c7828683941": "flanakin's reactor note records no new findings since 9ff0989, leaves the ordering suggestion as the only open item for the author to decide, and requests no changes.",
+    "i4979741714": "ijurica said further example discussion continues in #2938, which follows Task Force 2's direction on #2888, and resolved the thread.",
+    "i4979854620": "ijurica noted the omit-versus-null question applies to every SkuPriceDetails property and opened #2939 to discuss column-wide rules.",
+    "i4979892448": "ijurica suggested the requirement also exclude empty and whitespace-only strings to match footnote 5, and said these lines can go if #2939 yields general rules.",
+    "r6413688380": "ijurica approved the pull request without a review comment.",
+    "r6417502227": "thecloudman approved the pull request without a review comment.",
+    "i4993653043": "Matt-Cowsert said footnote 5 settles the unnamed tier by leaving the property out, saw no reason to revisit it, and noted Task Force 1 still needs to confirm it.",
+    "i4996108250": "jerrysr99 agreed to exclude empty and whitespace-only values, applied the suggestion in 9ff0989d, and noted these lines may be dropped if #2939 adds a column-wide rule."
    },
    "written_by": [
     "claude-haiku-5-5"
@@ -1933,7 +1752,7 @@
    "author": "flanakin",
    "opened": "2026-10-23",
    "last": "2026-12-18T16:50:00Z",
-   "earlier": 8,
+   "earlier": 9,
    "objects": [
     "topic:metadata-examples"
    ],
@@ -1989,18 +1808,9 @@
     }
    ],
    "basis": [
-    "c7604782918",
     "c7847172197"
    ],
    "events": [
-    {
-     "id": "c7604782918",
-     "kind": "comment",
-     "author": "flanakin",
-     "at": "2026-12-11T00:02:54Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2787#issuecomment-7604782918",
-     "excerpt": "🤖 [AI] @qquigley Thanks, that was a relative link in the PR description that resolved against the PR URL. Fixed: it now points to Repository Naming Conventions. The file itself is unchanged."
-    },
     {
      "id": "c7847172197",
      "kind": "comment",
@@ -2010,10 +1820,9 @@
      "excerpt": "<!-- reactor-context --> 🤖 [AI] Reactor context for this PR. Reactor edits this comment after each run. Decisions - None Open threads - None Last report The PR has reached a clean, fully-approved state since the last…"
     }
    ],
-   "summary": "flanakin's pull request applies the repository naming conventions across the whole FOCUS repo, closing #1868 ahead of the 1.5 consistency review. It renames 1,090 files and 99 folders: entity folders and files drop their separator, other names move to kebab-case, and every reference is updated. Some items are deliberately left alone, such as Python files, CSS and version markdown the Makefile selects, and links pinned to other branches. The main practical cost is merge conflicts: the description lists 20 open v1.6 pull requests that would conflict, and asks that #2915 merge first. Matt-Cowsert, ijurica and finops-DaveMoreau have approved, and a recent automated status note says checks pass and the PR is mergeable. Last fortnight's activity was a link fix and that status note, with no new debate. It looks ready to merge, though no merge decision is recorded yet.",
+   "summary": "flanakin proposes applying the repository naming conventions across the FOCUS repo before the 1.5 consistency review (#2509), closing #1868. Entity folders and files drop separators, such as costandusage and stringhandling.md, while other names move to kebab-case. The first commit is pure renames across about 1,090 files; the second updates links, includes, the Makefile, workflows and docs. The goal is consistency; the cost is merge disruption, since many open v1.6 pull requests would conflict and some .mdpp edits must be re-applied, so #2915 goes first. Matt-Cowsert, ijurica and finops-DaveMoreau approved, and the naming gaps and broken-link question raised in review were addressed. Support looks solid. As of 18 December 2026, checks pass, the PR is mergeable with three approvals, and remaining notes are non-blocking. It looks ready to merge.",
    "gists": {
-    "c7604782918": "flanakin corrected a relative link in the PR description that resolved against the PR URL, so it now points to the conventions guideline; the file itself is unchanged.",
-    "c7847172197": "An automated status note from flanakin's account says checks now pass, the PR is mergeable with three approvals, and remaining reviewer notes were called non-blocking follow-ups."
+    "c7847172197": "Automated reactor status note reports checks passing, the PR mergeable with three approvals, no open threads, and earlier reviewer notes treated as non-blocking follow-ups."
    },
    "written_by": [
     "claude-haiku-5-5"
@@ -3491,10 +3300,7 @@
     "dataset:CostAndUsage",
     "column:SkuPrice.SkuPriceEligibility",
     "column:CostAndUsage.ServiceProviderName",
-    "column:CostAndUsage.SkuId",
-    "column:CostAndUsage.ChargeDescription",
-    "column:InvoiceDetail.InvoiceDetailDescription",
-    "column:ContractCommitment.ContractCommitmentDescription"
+    "column:CostAndUsage.SkuId"
    ],
    "files_matched": true,
    "refs": [
@@ -3526,7 +3332,7 @@
      "author": "flanakin",
      "at": "2026-12-18T03:10:16Z",
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2749#issuecomment-7828821454",
-     "excerpt": "<!-- reactor-context --> ⚛️ [Catalyst][Reactor] Reactor context for this PR. Reactor edits this comment after each run. Decisions - Treated this as a clean, independent re-verification pass (0 blockers / 0 should-fix /…"
+     "excerpt": "<!-- reactor-context --> ⚛️ [Catalyst][Reactor] Reactor context for this PR. Reactor edits this comment after each run. Decisions - Reused the prior clean result (0 blockers, 0 should-fix, 0 suggestions) because the…"
     }
    ],
    "summary": "shawnalpay's pull request adds a mandatory, nullable SkuMeter column to the SKU Price dataset, so price catalogues can be filtered and joined on the same meter identifier used in Cost and Usage, instead of embedding it in SkuPriceEligibility JSON or custom x_ columns. If merged, providers pricing per meter would carry the field directly. The open question is whether SkuMeter belongs on SKU Price at all, which FR #2807 raises and Matt-Cowsert questioned. Task Force 2's views were split at its 14 December 2026 update, with no outcome recorded since. Matt-Cowsert also noted the ten example CSVs lack the mandatory column. flanakin's 18 December 2026 review found no spec issues and left the example point to that discussion. Earlier approvals came from jpradocueva, flanakin and jerrysr99. The thread seems to be waiting on that decision.",
@@ -4833,14 +4639,6 @@
      "excerpt": "The promotion plan is here: It covers six launch activities (demo video, finops.org launch post, live walkthrough, data generator outreach, talk submissions, and social/Slack), each with a definition of done and success…"
     },
     {
-     "id": "c7753014805",
-     "kind": "comment",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-15T23:14:20Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2902#issuecomment-7753014805",
-     "excerpt": "Moving this to early in Jan, as the tooling isn't published yet for external review/feedback."
-    },
-    {
      "id": "s7753014681",
      "kind": "status",
      "at": "2026-12-15T23:14:20Z",
@@ -4849,6 +4647,14 @@
       "Matt-Cowsert updated Due Date: 2026-11-19 → 2027-01-12",
       "beau-finopsorg updated AI Status: In Review → On Hold"
      ]
+    },
+    {
+     "id": "c7753014805",
+     "kind": "comment",
+     "author": "Matt-Cowsert",
+     "at": "2026-12-15T23:14:20Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2902#issuecomment-7753014805",
+     "excerpt": "Moving this to early in Jan, as the tooling isn't published yet for external review/feedback."
     }
    ],
    "summary": "This issue asks for five or six options to promote the FOCUS data mapping tool, each with clear definitions of done and measures. beau-finopsorg has drafted six launch activities in a linked plan (demo video, launch post, live walkthrough, data generator outreach, talk submissions, and social and Slack) and asked mike-finopsorg to answer open questions on publication, launch date and analytics. beau-finopsorg also wants a session on the release plan, including papers and training. Matt-Cowsert moved the due date from 19 November 2026 to 12 January 2027 because the tooling is not yet published for external review, and beau-finopsorg set the issue to On Hold. No reply from mike-finopsorg appears in the last two weeks, so the work looks paused until the tool is public and launch details are settled.",

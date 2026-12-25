@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-24T23:43:21Z",
+ "checked_at": "2026-12-25T23:31:46Z",
  "wide": 15,
  "counts": {
   "open": 364,
@@ -1558,8 +1558,8 @@
    "reviews": 0,
    "summary": "#1523 asks FOCUS to allow a null ListCost for charges with no public list price. ListUnitPrice may be null, but ListCost may not, so providers end up entering 0. Microsoft does this for EA and MCA Marketplace and reservation usage, and Grafana's call-us pricing has no published price. Matt-Cowsert wants a clear rule separating no list price from a list price of zero, so practitioners can filter truly free services. The only recent activity is a comment from beau-finopsorg on 17 December 2026. A hardware-as-a-service provider reports ListUnitPrice equal to its contracted price, because it cannot report null and publishes no rates, hiding that no public price exists. The same question arises for SKU Price in #2768. No positions or decisions are recorded, so the issue seems to be waiting for the working group to settle the rule.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "1555": {
    "number": 1555,
@@ -2411,8 +2411,8 @@
    "reviews": 0,
    "summary": "davidearney asked for a normative way to classify image, video and audio input charges for AI models, so practitioners could compare them across providers without parsing SkuId strings. Providers bill these inputs in incompatible units: tokens, per image, per second or per minute. Matt-Cowsert has narrowed the request for the Maintainers' agenda. It now proposes a single InputModality property on SkuPriceDetails, drops the earlier recommended SkuMeter values, and moves token meters covering several modalities to #2931. The intent is that a SKU metering one modality can be isolated by modality. The thread has no reaction beyond these two maintainer comments, so support is unknown. It is waiting on davidearney: Matt-Cowsert asked which providers bill inputs on separate SKUs, for sanitized sample rows, and whether the American Express Nice to Have rating covers both requests.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2512": {
    "number": 2512,
@@ -2535,8 +2535,8 @@
    "files": 8,
    "summary": "qquigley's pull request adds practitioner documentation for the Recommendation dataset in FOCUS 1.5 (#2575, #975): a supported feature page, a worked example and sample data. The dataset is defined in #2444, so this PR explains and shows its use, and the issue says the supported feature was missed before the 13 August 2026 draft gate. On 18 December 2026 flanakin reviewed it and found the content and SQL sound, but raised one blocker: after the last commit the base branch renamed Currency and EstimatedMonthlyCostImpact to RecommendationCurrency and EstimatedDeltaCost, so the CSV, prose and queries use names that no longer exist. Fixing that needs a rebase and edits across three files. The author hasn't replied, and a later re-review added nothing new, so the PR seems to be waiting on the author.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2598": {
    "number": 2598,
@@ -2571,8 +2571,8 @@
    "files": 3,
    "summary": "PR #2604, opened by Matt-Cowsert, adds a contributor rubric for deciding whether a new FOCUS column is Mandatory or Conditional, restructured by ijurica as a five-step procedure. It sits behind the #2335 request to relax Mandatory columns for flat-fee SaaS and other non-cloud vendors. Nothing in the thread disputes the rubric itself. On 18 December 2026 flanakin gave an overall positive review, finding the flowchart, prose and links consistent with the specification. One accuracy gap was raised: the design notes describe the MUST gate on PricingCurrencyEffectiveCost as virtual currency alone, when the shipped table also requires list unit prices. This is a should-fix with suggested wording, and no blockers were found. Five phrasing and table-alignment threads from shawnalpay and jpradocueva remain open for the author. The PR looks close to ready, pending the author's reply.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2613": {
    "number": 2613,
@@ -2713,8 +2713,8 @@
    "files": 29,
    "summary": "PR #2661 updates the SaaS example datasets to the FOCUS 1.3 schema as a partial step toward #1974, which asks that specification examples pass the FOCUS Validator. izadoraluizalabs says it adds required columns, normalises IDs, currency, provider and SKU values, and does not claim a clean validator run, since some conditional-rule failures await Task Force review. The activity shown is an AI reactor comment from flanakin, dated 18 December 2026, reporting a review of the current head. It lists blockers: CommitmentDiscountStatus set to Active, null BilledCost in virtual currency files, ServiceCategory Database instead of Databases, and cost figures that don't reconcile on some rows. It also questions exclusions in the rules file. The reviewer could not post to GitHub, so these findings sit only in the comment. No reply from the author appears, so the PR looks unresolved.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2662": {
    "number": 2662,
@@ -2731,8 +2731,8 @@
    "files": 18,
    "summary": "Pull request #2662 from izadoraluizalabs moves the commitment discount examples to the FOCUS 1.3 schema, under #1974, which asks that the specification's examples pass the FOCUS Validator. The only activity is a note from flanakin, 18 December 2026, recording an unposted draft AI-assisted review. The draft finds the 14 commitment_discount_scenarios files clean but flags three blocking problems in the four commitment_discount_flexibility files, which look like unintended migration overwrites: an invalid CommitmentDiscountStatus value, two overage rows wrongly linked to a commitment discount with zeroed cost, and ChargeClass set to Correction on ordinary usage rows. It also notes all three author checklist boxes are unchecked. No author reply is visible, so the PR seems to be waiting on fixes. Open questions are whether the draft gets posted and whether the flexibility files get re-validated.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2673": {
    "number": 2673,
@@ -3102,8 +3102,8 @@
    "files": 1,
    "summary": "Matt-Cowsert's PR rewrites the SQL block check in test_sql_blocks.py so each column is validated against the dataset its query reads, not against all datasets' columns combined. This closes #2722, where a query selecting ListUnitPrice from SkuPrice passed only because another dataset defines that column. Columns from UNNEST, LATERAL, JSON_TABLE or a star over a UNION keep a looser check, and the PR adds self-tests on a fixed schema. So, SQL blocks reading a column their table lacks will now fail. The only activity is an AI-generated review context comment from flanakin, dated 18 December 2026, which reports no blocking issues and one suggestion about the fallback name set in _local_names. The draft review was not posted, and pytest could not run in that sandbox, so the claimed test result is unverified. No human has responded yet.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2724": {
    "number": 2724,
@@ -3137,8 +3137,8 @@
    "reviews": 0,
    "summary": "Issue #2728, opened by shawnalpay on 29 September 2026, asks for a FinOps-owned OpenTelemetry registry in a sister repository. It would define focus.* attributes and map them to existing OTel attributes such as enduser.id, so people can join FOCUS billing rows with application telemetry like tenant usage or GenAI tokens without custom tags or translation tables. If adopted, data generators and observability platforms would merge that registry as an overlay on the CNCF base, with versioned artifacts tied to FOCUS releases. The only recent activity is a +1 from beau-finopsorg, who reports four community sources wanting to tie AI cost to the consumer that caused it. Demand for the goal looks clear, but no maintainer response or objection appears in the last two weeks, and the issue is still open, so the design is unsettled.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2729": {
    "number": 2729,
@@ -3436,8 +3436,8 @@
    "reviews": 0,
    "summary": "This tracking issue for the SKU Price preview gained two comments from beau-finopsorg on 17 December 2026, relaying feedback from outreach to data generators and a FinOps platform. The first raises three cases the preview does not clearly cover: providers that publish no list price, whether a SKU Price ID should stay the same when prices change several times an hour, and how partial commitment coverage should be recorded. The second reports that a multi-cloud platform sees limited need for price books, since it works from billed line items, though some MSPs bring custom ones, and flags an AWS Support per-unit price edge case. beau-finopsorg asks whether these belong on the open-questions list or should become separate feature requests. No one has replied in the last two weeks, so these questions look unanswered.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2769": {
    "number": 2769,
@@ -3472,8 +3472,8 @@
    "files": 1,
    "summary": "Matt-Cowsert proposes a process for review artifacts: watermarked, fixed PDFs of content held back from a FOCUS release, shared for feedback but not for production use or conformance. The first would be the SKU Price dataset (#2424), kept out of FOCUS 1.5 and tracked on #2768, as an alternative to the preview route in #2762 and #2752. Members would choose among stable, preview, review artifact or deferral, and approving this PR does not rule out previews. The only activity is an automated context comment by flanakin, noting that shawnalpay's changes-requested review still blocks merging, plus a missing cross-link to the preview process and two minor wording points. The default-path question from #2782 remains open, so the thread looks stalled, with no next step yet set out.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2776": {
    "number": 2776,
@@ -3507,8 +3507,8 @@
    "files": 1,
    "summary": "PR #2778 adds two editorial conventions requested in #2572: section headings follow the Display Name rules even when a heading's content uses ColumnIds, and every column listed on a supported features page appears in at least one query there. It also carries three #2766 rules on column lists, query descriptions and SQL quoting. The only recent activity is an automated review from flanakin, which says the branch is blocked: #2848 merged on 17 December 2026 and restructured the same file, so the new rules need re-homing. It also flags a bullet missing a MUST or SHOULD keyword and an incomplete correct and incorrect example pair. No human has responded in this window, so reaction is unclear. The PR stays open until Matt-Cowsert resolves the conflict and fixes those points.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2779": {
    "number": 2779,
@@ -3559,8 +3559,8 @@
    "reviews": 0,
    "summary": "Issue #2782 asks for the rest of the preview lifecycle for whole datasets, which PR #2762 left open. PR #2843 adds it to the specification change guidelines. On 8 December the group agreed that a preview-only requirement keeps its keyword and is skipped in conformance checks while in preview, kept the naming line, and decided a missing data generator does not block leaving preview. On 15 December it agreed that leaving preview follows the normal spec-change path and that a named lead commits before a dataset enters preview. Still open is how long a preview can stay without active work: one member suggested two release cycles, while ijurica preferred checking active core-scope work over two releases. Matt-Cowsert plans to take the PR to Members after review and approval. Support looks broadly settled, but the time limit is not.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2783": {
    "number": 2783,
@@ -3809,8 +3809,8 @@
    "reviews": 0,
    "summary": "This thread tracks outreach to practitioners who could test SKU Price sample data. It aims to learn whether the dataset's shape helps or hinders their work, feeding #2768 and #2807. Spot pricing is also asked about, though the group said it isn't needed for general availability. By mid-December beau-finopsorg had contacted 66 people; 7 gave feedback and 2 more agreed to talk. Replies so far answer design questions, as no sample data exists yet. Raised points include Base versus Contracted wording, stable IDs under frequent price changes, and partly committed SKUs. Spot pricing answers are thin: one financial services practitioner wants them, a logistics practitioner is unfamiliar. Engagement looks steady and not contentious. The due date has moved to 13 January 2027. Next, beau-finopsorg will follow up when data is ready and set up a process for logging feedback.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2832": {
    "number": 2832,
@@ -3916,8 +3916,8 @@
    "reviews": 0,
    "summary": "Issue #2837 is a feedback item from the 1.5 specification review, flagging three requirement lines that don't match their surrounding definitions. The proposed fixes were to add a Currency Format requirement to PaymentCurrency, drop an always-true 'not null' condition from ContractId, and treat a lowercase 'must' in TimeSectorEnd as MUST. Matt-Cowsert, who opened it, is the only one who has commented in the last fortnight, so there is little wider reaction. The 14 December 2026 update splits the items. PaymentCurrency is no longer an erratum, since adding the check would make data that meets the current text fail it, so it moves to feature request #2932. TimeSectorEnd moves to #2923. The ContractId correction stays in the 1.5 errata pull request #2864. Practically, the errata bundle would carry only the ContractId fix, with the other two waiting for feature request decisions.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2838": {
    "number": 2838,
@@ -3988,8 +3988,8 @@
    "files": 1,
    "summary": "PR #2842 by Matt-Cowsert adds a 1.4 to 1.5 section to the version migration guidance, implementing #2841. The key point is that 1.5 removes and renames no columns and changes no types, so the risk lies in values that can change silently. The one presence change that can break a query is ContractedUnitPrice possibly being absent when negotiated pricing lacks unit pricing. The SKU Price preview is marked optional and excluded from conformance, though the requirements model still marks two excluded rules Active, a separate fix. Feedback is light: a Reactor comment from flanakin reports no blockers after a fix in e8d7275, and GitHub shows approval. It should merge only after working_draft is merged into working_draft_interim, which lacks the v1.5 changelog.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2843": {
    "number": 2843,
@@ -4006,8 +4006,8 @@
    "files": 1,
    "summary": "PR #2843 is a guideline-only change to the Preview Process, implementing part of FR #2782 on how a whole-dataset preview is promoted, extended or removed. It changes no specification text. The main idea is that each Promote, Extend or Remove choice becomes its own pull request on the normal release schedule, with approval confirming the evidence. Members have not agreed a maximum number of preview versions, and the new fallback for missed deadlines still needs TF-1's yes. Matt-Cowsert has moved the supporting-entity point to follow-on work and is resolving threads as they settle. ijurica has approved, and flanakin's automated review found no blockers. Support looks solid, but the thread is not close to merging: TF-1 must still settle the remaining threads, and the Promote wording is unresolved.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2849": {
    "number": 2849,
@@ -4167,8 +4167,8 @@
    "reviews": 0,
    "summary": "This issue sets out how the spec's markup converts to semantic tags, so the Working Group can approve each rule once instead of reviewing 300-plus files. finops-DaveMoreau's update regroups the rules: certain ones apply mechanically in step one, while heuristic ones are each decided by a person in step two. Italic glossary terms and one-word IDs move to the heuristic group; values after a column reference move to the certain group. Check mode reruns only certain rules, so reverted heuristic changes stay reverted. Repeated links are no longer dropped; a hand-written link the build wouldn't create becomes a tagged, reported link, so every link is kept. Whether repeated links are allowed is for the #2848 follow-up. Step one adds 273 links; step two proposes 2,630 changes. No one else has replied, so reaction is unclear.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2862": {
    "number": 2862,
@@ -4184,8 +4184,8 @@
    "reviews": 0,
    "summary": "This action item would run the translation rules approved in #2861 over the specification, turning existing references into semantic tags recorded as mechanical so CI keeps them converted. The conversion copies current markup and fixes nothing; a glossary-italic SKU Price mention would link to the glossary entry, which #2735 says is not what the record means, and that fix is left for later. The latest comment from finops-DaveMoreau, on 15 December 2026, narrows it to step 1 of the process in #2868: only the certain rules, no links removed, and repeated hand-written links kept and flagged for review. Italic glossary terms and one-word IDs move to #2863. Counts still reflect the old rules, pending #2861's confirmation of the split. Nobody else has reacted yet, so the group's view is unknown.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2866": {
    "number": 2866,
@@ -4220,8 +4220,8 @@
    "files": 26,
    "summary": "This draft adds the tooling that converts existing specification references to semantic tags, changing no content. Matt-Cowsert's review on 14 December asked how a known false positive, such as Tags used as an ordinary word, can be reverted once a kind is marked mechanical, and reported several converter and comparison bugs. finops-DaveMoreau's reply on 15 December splits conversion into a certain step that only adds links and italics, and a heuristic step where a person accepts or reverts each proposal. The author says every reported case is fixed, with tests. The thread shows no reply to those fixes yet, and the schema file is left out of conversion for now.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2871": {
    "number": 2871,
@@ -4507,8 +4507,8 @@
    "files": 188,
    "summary": "This PR narrows 31 Cost and Usage rules so they depend on specific ChargeCategory rules rather than the whole group, removing the dependency loops in the Requirements Model. It is now a 1.6 consistency change rather than errata. Recent activity is mostly approval: finops-DaveMoreau and davidearney approved on 15 December, with no outstanding change requests. The one substantive point came from ijurica on 17 December, who noticed the diff also carried an unrelated #2827 commit because the base had moved without it, and asked Matt-Cowsert to confirm a sync before merge. An automated review by flanakin on 18 December says the current diff is clean and the concern is resolved. The activity shown includes no reply from Matt-Cowsert, so the sync is worth confirming. The PR remains open with CI green and no merge recorded.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2905": {
    "number": 2905,
@@ -4561,8 +4561,8 @@
    "files": 20,
    "summary": "PR #2907 adds semantic tag tooling to the spec build: an entity registry, a resolver that turns tags into today's links and italics, an opt-in make semantic=1 step, and a Semantic Tags guideline section, with no content change. Most debate centres on the {.link} Link Attribute, which keeps repeated hand-written links during conversion. ijurica wants it stated as an explicit exception to first-occurrence linking, while jpradocueva reports TF-SUP chose on 15 December to wait before allowing exceptions. Matt-Cowsert asks whether it should come out and reports several tool bugs, including a crash on values with no dataset. Tooling support looks solid, but the {.link} question is unresolved. finops-DaveMoreau has replied, and flanakin's automated review flags a crash and a rebase conflict. Next: fix the findings, settle {.link}, and rebase.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2908": {
    "number": 2908,
@@ -4739,8 +4739,8 @@
    "reviews": 0,
    "summary": "This issue proposes a guideline in the normative requirements guidelines on when a Cost and Usage requirement may point to another dataset, such as SKU Price. The gap was raised at TF1 on 8 December 2026, and Matt-Cowsert and the person who raised it agreed to write down a preference: avoid such references, and keep one only when nothing else can express the requirement. For FOCUS producers and users, this sets a default against cross-dataset dependencies, though the thread does not say how strictly the exception would be judged. No one else has commented, so support is untested. Matt-Cowsert has moved the due date to 12 January 2027 as it is not urgent. It remains open and is meant to merge with other 1.6 updates under #2798.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2922": {
    "number": 2922,
@@ -4810,8 +4810,8 @@
    "reviews": 0,
    "summary": "Matt-Cowsert reports that the 1.5 requirements model omits \"Bare Metal\", although the 1.5 spec allows it as a ServiceSubcategory value since #2624. As a result, valid rows using it fail rules C-003 and C-004 for that column. The proposed fix adds the value to the allowed list and pairs it with the ServiceCategory Compute. The spec text is said to stay unchanged, and versions 1.2 to 1.4 are unaffected because the value is new in 1.5. Anyone validating data against the model would wrongly reject these rows until it is corrected. The issue is a candidate for the 1.5 errata, tracked in #2849. So far there are no replies or other activity, so the working group's view isn't visible yet.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2927": {
    "number": 2927,
@@ -4827,8 +4827,8 @@
    "reviews": 0,
    "summary": "Matt-Cowsert reports that the model rule for ContractCommitmentFulfillmentInterval uses three value names that differ from the spec in 1.4 and 1.5. The model says Semi-Annually, Annually and Total Term where the spec says Semi-Annual, Annual and Full Period. Rows with the spec's values therefore fail CCT-ContractCommitmentFulfillmentInterval-C-003-M, while rows with the model's names pass. The fix is to correct the model, not the spec. The spec has used the first two names since #1924, #2289 renamed Total Term before 1.4 was published, and C-004-C already uses Full Period, so the model looks like the outlier. It is flagged as a 1.5 errata candidate under #2849. No one has replied yet, so there is no visible disagreement or confirmation.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2928": {
    "number": 2928,
@@ -4844,8 +4844,8 @@
    "reviews": 0,
    "summary": "Matt-Cowsert reports that the condition on requirements model rule CAU-ConsumedQuantity-C-006-C is the reverse of its text in the 1.2 to 1.5 models. The text says ConsumedQuantity must not be null when ChargeClass is not Correction, but the model applies the rule only to Correction rows. So normal rows with a null quantity wrongly pass, while correction rows with a null quantity, which C-007-C allows, will wrongly fail once a validator bug (#164 in the validator repository) is fixed. The fix is to switch CheckValue to CheckNotValue, with the spec text unchanged. Tested on the 1.4 model with the validator fix, the corrected rule behaves as intended. It is classed as a minor non-breaking bug fix and proposed for the 1.5 errata, tracked in #2849. There are no replies yet, so it looks like it is waiting for working group review.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2929": {
    "number": 2929,
@@ -4862,8 +4862,8 @@
    "files": 22,
    "summary": "Matt-Cowsert proposes carrying the 1.5 requirements-model errata back into the published 1.2, 1.3 and 1.4 models, plus fixes for #2783 and #2928, with new ERRATA.md rows and no specification text changes. The main concern is that the model changes outrun the published spec text: mike-finopsorg asked on 14 December whether the added PaymentCurrency rule and ServiceName MustSatisfy wording appear in the normative text, and no reply is recorded. Tools looking up the old -M rule IDs will need the new -C IDs. flanakin's automated review on 18 December found the changes consistent with #2864 and raised no functional issues, but noted the author checklist is unticked. The PR is open and its branch is one commit behind working_draft. Support for the goal is clear, but the thread looks stalled until the spec-text question gets a maintainer answer.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2930": {
    "number": 2930,
@@ -4879,8 +4879,8 @@
    "reviews": 0,
    "summary": "ijurica opened #2930 on 14 December 2026 because the 14 commitment discount scenario CSVs still carry ProviderName and PublisherName, which were removed, and lack their replacements, ServiceProviderName and HostProviderName. In every file those provider columns hold the same value, so the proposal is to drop the old columns and add the new ones with that value, keeping HostProviderName equal to ServiceProviderName as the specification requires. It also asks for consistent column naming and order, and for the appendix to drop references to the removed columns, none of which the author found. A table flags other example folders missing one or both successor columns and leaves that choice to the working group. No one has replied yet, so there is no visible reaction, and nothing has moved in the last two weeks beyond the opening post.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2931": {
    "number": 2931,
@@ -4896,8 +4896,8 @@
    "reviews": 0,
    "summary": "Matt-Cowsert asks for a way to see how many input tokens on one AI charge came from text, images, audio or video, since some providers bill several token types on one meter. Practitioners could then add up and cost tokens as they do today, with nothing counted twice. The working group must choose between a new column and another row-level structure, with ContractApplied as one pattern to consider. Only the FinOps Foundation backs it so far, as nice to have, and the request was split from #2489. The sole reply, also from Matt-Cowsert, asks for sample data showing the problem before a deeper assessment, since it is unclear why data generators would need to publish anything different. The thread looks stalled on evidence rather than design, and nothing is decided.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2932": {
    "number": 2932,
@@ -4913,8 +4913,8 @@
    "reviews": 0,
    "summary": "Matt-Cowsert proposes adding a requirement that PaymentCurrency must conform to CurrencyFormat, as the other six Currency Format columns, BillingCurrency included, already do. The text asks for national currency with examples like USD, but a value such as \"US Dollars\" can meet that wording and still fail the requirements model check IND-PaymentCurrency-C-005-M, which wants a valid national currency code. The goal is that data generators know how to write values and practitioners can compare PaymentCurrency with BillingCurrency without cleaning values first. If accepted, the next requirements model would gain a matching rule, while published 1.4 and 1.5 specs and models stay unchanged. It comes from the 1.5 errata review (#2837) and is here because errata cannot carry normative changes. Nobody has replied yet, so there is no visible support or pushback, and nothing has moved since opening.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2933": {
    "number": 2933,
@@ -4931,8 +4931,8 @@
    "files": 1,
    "summary": "PR #2933 proposes adding a requirement that PaymentCurrency must conform to CurrencyFormat, so its values would have to be three-letter ISO 4217 codes such as USD rather than names like \"US Dollars\". The motivation is that v1.5 asks for a national currency without saying how to write it, while the other currency columns and the published requirements model already expect a code. If it goes ahead, data generators writing names would need to switch to codes, and practitioners filtering on a name would need to filter on the code instead; data already using codes is unaffected. It is proposed for a later release and leaves the published models alone. It is still a draft, and nobody has commented or reviewed yet, so there is no sign of support or objection so far.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2936": {
    "number": 2936,
@@ -4948,8 +4948,8 @@
    "reviews": 0,
    "summary": "ijurica proposes flattening the one-child group under the AllocatedResourceId not-null condition into a single bullet, matching the Normative Requirements Guidelines' preference for flat bullets where ordering is enough. The meaning stays the same, but the Requirements Model would need changes: C-007-C and C-008-O are removed, a new conditional rule replaces them, and C-000-C is repointed to it. The proposal came out of the #2864 review, where it was agreed as an editorial change for 1.6 rather than the 1.5 erratum, because of the model change. The thread has no replies yet, so beyond that agreement there is little visible reaction on wording or support. It remains open, opened on 16 December 2026, and the thread does not say who will make the model edits or when 1.6 will carry them.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2937": {
    "number": 2937,
@@ -4965,8 +4965,8 @@
    "reviews": 0,
    "summary": "Matt-Cowsert opened this issue on 16 December 2026 to ask how data generators should report one spend commitment when its discount varies by SKU. In the example, a single $100 commitment gives one SKU 30% off and another 25% off, and either SKU can draw on the whole amount. FOCUS 1.5 requires one discount percentage, so picking a rate misstates the other SKU, a blended rate shifts with usage and is undefined when neither SKU is used, and a row per rate can double the committed spend. The issue asks whether existing guidance already links one purchase, both SKUs and unused balance without double counting. If not, it floats allowing a null percentage, which consumers would need to tell apart from missing data. No one has replied yet, so the working group's view is not yet known.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2938": {
    "number": 2938,
@@ -4983,8 +4983,8 @@
    "files": 6,
    "summary": "jerrysr99 has opened a draft PR that restores the AI Context Window Pricing appendix example and its two CSV datasets, moved out of #2871 so that PR stays limited to specification text. It implements FR #2521 on separating AI charges by context-window tier. The examples show the TokenContextWindow property on SkuPriceDetails, with one scenario using word labels for tiers and another using range text. It stays a draft until Task Force 2 formally settles #2888 on whether a context-window tier is a SKU or SKU Price property. Discussion leaned towards SKU on 16 December 2026 without a formal close, so the examples give each tier its own SkuId; if the outcome differs, those values will change. It also restores footnote 5's closing sentence. The thread shows no reviews or comments yet, so its reception is unknown.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2939": {
    "number": 2939,
@@ -5000,8 +5000,8 @@
    "reviews": 0,
    "summary": "ijurica opened this issue on 18 December 2026 to ask whether SkuPriceDetails property values may be null or empty strings, as the specification is silent. KeyValueFormat allows null and any string, while StringHandling's empty-string rule covers only column values, as a SHOULD NOT, so the answer is currently set property by property. Token properties exclude null and empty values through their allowed values, TokenContextWindow does so in #2871, and most others are not addressed. The concern is that practitioners cannot tell whether a null or empty value means not applicable, unknown or not provided. Options range from general rules that omit the key when there is no value, to extending them to custom properties, allowing null with a defined meaning as Tags does, or keeping per-property rules. No one has replied yet, so the group's preference is not visible.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2940": {
    "number": 2940,
@@ -5017,8 +5017,8 @@
    "reviews": 0,
    "summary": "Issue #2940, opened by flanakin on 19 December 2026 and assigned to ijurica, asks for a pull request that isolates the dataset name in the SKU Price dataset so that a rename becomes a single change. It follows a TF2 agreement reached on 16 December (see #2856) to make dataset names easy to rename while the names themselves stay open, and it sits under parent issue #2807. The thread has no comments yet. Apart from the opening description, the only activity is a status change setting a due date of 6 January 2027 and assigning the work to TF-Core 2. The stated next steps are to open the PR and have TF2 review it. Nothing in the thread shows opposition, but there has been no reaction so far, so the issue looks early and still open.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   },
   "2941": {
    "number": 2941,
@@ -5034,8 +5034,8 @@
    "reviews": 0,
    "summary": "This is an action item from TF2, which on 16 December agreed to gather candidate names for the SKU properties and SKU Price datasets and their records in a shared sheet. The issue, opened by flanakin and linked to parent #2807 and related #2856, has two steps: collect the candidates, then review them. So far the thread holds only the opening description and a status update setting a due date of 6 January 2027. No one has raised objections or proposed specific names, so there is no visible disagreement, though the final names are not yet shown. If the review goes ahead, the chosen names will shape the vocabulary used for these datasets and records in the specification. Opened on 19 December with no replies yet, it looks early rather than stalled.",
    "summary_from": "recent",
-   "summary_to": "2026-12-24",
-   "recent_since": "2026-12-10"
+   "summary_to": "2026-12-25",
+   "recent_since": "2026-12-11"
   }
  },
  "objects": {
