@@ -1,10 +1,111 @@
 {
- "generated_at": "2026-12-25T23:29:55Z",
- "since": "2026-12-11T23:29:55Z",
+ "generated_at": "2026-12-26T22:55:37Z",
+ "since": "2026-12-12T22:55:37Z",
  "days": 14,
  "model": "claude-haiku-5-5",
  "about": "FOCUS_Spec issues and pull requests that people opened, commented on or reviewed in the last 14 days. Each summary (what is proposed and why, where the debate lies, how people feel and where it stands) and each one-line gist is written by an AI model from the thread and the issue it implements, and rewritten when the thread gains comments or reviews: they interpret, so check the thread before relying on one. Status changes are posted by the repository's own automation.",
  "threads": [
+  {
+   "number": 2946,
+   "kind": "issue",
+   "title": "[Feedback] Contract Commitment by Category query: join on the service provider as well as ContractCommitmentId",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2946",
+   "state": "open",
+   "labels": [
+    "needs triage",
+    "feedback"
+   ],
+   "author": "Matt-Cowsert",
+   "opened": "2026-12-26",
+   "last": "2026-12-26T19:09:22Z",
+   "earlier": 0,
+   "objects": [
+    "column:ContractCommitment.ContractCommitmentId",
+    "dataset:ContractCommitment",
+    "column:CostAndUsage.ServiceProviderName",
+    "dataset:CostAndUsage"
+   ],
+   "files_matched": false,
+   "refs": [
+    {
+     "n": 2882,
+     "title": null
+    }
+   ],
+   "basis": [
+    "o2946"
+   ],
+   "events": [
+    {
+     "id": "o2946",
+     "kind": "opened",
+     "author": "Matt-Cowsert",
+     "at": "2026-12-26T19:09:22Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2946",
+     "excerpt": "Submitting Organization (Optional) FOCUS Working Group Feedback Summary The \"Report on Usage Against Contract Commitment by Category\" query in specification/supportedfeatures/contractcommitments.md joins Cost and Usage…"
+    }
+   ],
+   "summary": "Matt-Cowsert opened this on 26 December 2026 because the Report on Usage Against Contract Commitment by Category query joins cost and usage to commitments on ContractCommitmentId alone. The spec only requires that ID to be unique within a service provider, so two providers can share a value. In the example, one Nimbus charge of 12 is matched to both providers' commitments named R and totals 24 instead of 12. The suggested fix is adding the service provider name to the join. The issue notes that a data generator following the SHOULD for fully-qualified IDs avoids the case, but data from two providers sharing an ID is possible. It is linked to #2882, which covers the GROUP BY of the same query. No one has replied yet, so the working group's view is unknown and the issue remains open.",
+   "gists": {
+    "o2946": "Reports that the query's join on ContractCommitmentId alone can double-count applied cost across providers that share an ID, and proposes adding the service provider name to the join."
+   },
+   "written_by": [
+    "claude-haiku-5-5"
+   ],
+   "style": 2
+  },
+  {
+   "number": 2945,
+   "kind": "issue",
+   "title": "[Feedback] Exempt null from the 0.0 to 1.0 range of ContractCommitmentDiscountPercentage",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2945",
+   "state": "open",
+   "labels": [
+    "needs triage",
+    "feedback",
+    "errata"
+   ],
+   "author": "Matt-Cowsert",
+   "opened": "2026-12-26",
+   "last": "2026-12-26T19:08:46Z",
+   "earlier": 0,
+   "objects": [
+    "column:ContractCommitment.ContractCommitmentDiscountPercentage",
+    "column:ContractCommitment.ContractCommitmentBenefitCategory"
+   ],
+   "files_matched": false,
+   "refs": [
+    {
+     "n": 2924,
+     "title": "[Feedback] Exempt null values from the allowed-values requirement in four nullable columns"
+    },
+    {
+     "n": 2849,
+     "title": "[AI] Track the 1.5 errata from Maintainer assessment to one errata PR"
+    }
+   ],
+   "basis": [
+    "o2945"
+   ],
+   "events": [
+    {
+     "id": "o2945",
+     "kind": "opened",
+     "author": "Matt-Cowsert",
+     "at": "2026-12-26T19:08:46Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2945",
+     "excerpt": "Submitting Organization (Optional) FOCUS Working Group Feedback Summary ContractCommitmentDiscountPercentage must be null when ContractCommitmentBenefitCategory is \"Availability\" (line 13). The next line says it \"MUST…"
+    }
+   ],
+   "summary": "Matt-Cowsert reports that the 0.0 to 1.0 range rule for ContractCommitmentDiscountPercentage has no exception for null, yet the column must be null when ContractCommitmentBenefitCategory is Availability, so a row that follows the null rule breaks the range rule as written. The requirements model rule CCT-ContractCommitmentDiscountPercentage-C-006-M has the same gap through an empty condition. The proposed fix limits the range wording to non-null values and adds a null check to the model rule. The author suggests it as a candidate for the 1.5 errata under #2849, and notes it is similar to #2924 but concerns a number range. Whether a null fails the model rule depends on how a tool compares null with a number, which hasn't been tested with the FOCUS validator. Opened 26 December 2026, the thread has no replies yet, so the working group's view is unknown.",
+   "gists": {
+    "o2945": "Matt-Cowsert reported the range rule conflicts with the null requirement for Availability rows, and proposed a non-null qualifier in the spec and a null-check condition in the model rule."
+   },
+   "written_by": [
+    "claude-haiku-5-5"
+   ],
+   "style": 2
+  },
   {
    "number": 2944,
    "kind": "pr",
@@ -274,9 +375,6 @@
    "basis": [
     "c7847001772",
     "c7847011592",
-    "i4899640176",
-    "i4899640188",
-    "i4899640798",
     "i4939187498",
     "i4939187683",
     "i4951952695",
@@ -292,49 +390,9 @@
     "i4958426592",
     "i4958426815",
     "i5008948459",
-    "r6314288339",
     "r6380686693"
    ],
    "events": [
-    {
-     "id": "i4899640176",
-     "kind": "inline",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-12T17:17:37Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2826#discussion_r4899640176",
-     "path": "specification/attributes/dataset_configuration.md",
-     "parent": "r6314288339",
-     "excerpt": "Line 50 now says no row in a delivery has a last-updated value on or after the start of that delivery. Commit e80e6686 added line 50. Lines 57, 58, and 60 do not carry the same limit, so they can require a row that line…"
-    },
-    {
-     "id": "i4899640188",
-     "kind": "inline",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-12T17:17:37Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2826#discussion_r4899640188",
-     "path": "specification/attributes/dataset_configuration.md",
-     "parent": "r6314288339",
-     "excerpt": "Line 49 says a last-updated value cannot be earlier than when the row became available for delivery. Line 12 of specification/datasets/skuprice/columns/skupricelastupdated.md says SkuPriceLastUpdated is the moment the…"
-    },
-    {
-     "id": "r6314288339",
-     "kind": "review",
-     "state": "commented",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-12T17:17:37Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2826#pullrequestreview-6314288339",
-     "excerpt": "Two timing questions remain in the delivery rules: when a row counts as updated, and which rows a delivery considers once it starts. Both affect whether practitioners can rebuild a complete price list. The rest of the…"
-    },
-    {
-     "id": "i4899640798",
-     "kind": "inline",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-12T17:17:46Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2826#discussion_r4899640798",
-     "path": "specification/attributes/dataset_configuration.md",
-     "parent": null,
-     "excerpt": "Thanks for the 1ffdd631 update. Lines 28 and 54 now cover a previous delivery with no rows. Two spots still give only the latest last-updated value: the UpdatedSince default on line 22, and line 82 of…"
-    },
     {
      "id": "i4939187498",
      "kind": "inline",
@@ -342,7 +400,7 @@
      "at": "2026-12-16T00:52:27Z",
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2826#discussion_r4939187498",
      "path": "specification/attributes/dataset_configuration.md",
-     "parent": "i4899640176",
+     "parent": null,
      "excerpt": "🤖 [AI] Good catch. Lines 57, 58 and 60 now limit rows to those last updated before the start of the delivery, matching line 50."
     },
     {
@@ -352,7 +410,7 @@
      "at": "2026-12-16T00:52:28Z",
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2826#discussion_r4939187683",
      "path": "specification/attributes/dataset_configuration.md",
-     "parent": "i4899640188",
+     "parent": null,
      "excerpt": "🤖 [AI] Line 49 governs. When a change is published after it is made, the last-updated value is the time it became available for delivery. A value stamped earlier would break line 49, so no change to the column…"
     },
     {
@@ -362,7 +420,7 @@
      "at": "2026-12-16T19:32:21Z",
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2826#discussion_r4951952695",
      "path": "specification/attributes/dataset_configuration.md",
-     "parent": "i4899640188",
+     "parent": null,
      "excerpt": "Keep the purpose of SkuPriceLastUpdated The column definition gives SkuPriceLastUpdated a clear purpose, the moment of change (skupricelastupdated.md, line 12): Line 49 constrains the same column by a different moment,…"
     },
     {
@@ -441,7 +499,7 @@
      "at": "2026-12-16T21:25:02Z",
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2826#discussion_r4953469176",
      "path": "specification/attributes/dataset_configuration.md",
-     "parent": "i4899640188",
+     "parent": null,
      "excerpt": "Treating line 49 as governing, so \"modified\" means the time a change becomes available, works for delivery. Line 12 of skupricelastupdated.md still reads as the moment of change, though, and both lines are MUST rules. A…"
     },
     {
@@ -507,34 +565,30 @@
      "at": "2026-12-21T22:38:39Z",
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2826#discussion_r5008948459",
      "path": "specification/attributes/dataset_configuration.md",
-     "parent": "i4899640188",
+     "parent": null,
      "excerpt": "Question from the practitioner side, for the Task Force 2 choice between the two options in this thread. A pipeline that applies UpdatedSince deliveries keeps the row with the latest SkuPriceLastUpdated for each row…"
     }
    ],
-   "summary": "PR #2826 adds period and UpdatedSince options to DatasetConfiguration for SKU Price, so practitioners take only changed rows; the author estimates a full monthly sheet at about 7.5 GB against 0.64 GB for changes. The open question is timing: does SkuPriceLastUpdated record when a price changed or when it became available for delivery? Matt-Cowsert shows these can conflict under the current MUST rules, and ijurica proposes a separate availability column because channels may release rows at different times. flanakin escalated the choice to Task Force 2 on 18 December, and jerrysr99 noted the two readings can leave a pipeline with different current rows. Nothing is decided. It looks stalled awaiting Task Force 2, and the PR also depends on #2894, which needs a rebase before the pair can be reviewed.",
+   "summary": "The PR adds PeriodStart, PeriodEnd and UpdatedSince options to DatasetConfiguration and applies them to SKU Price, so practitioners pull only needed rows. Without UpdatedSince, the layout is roughly three times today's monthly sheets. Matt-Cowsert's review raised gaps for empty and scheduled deliveries, most of which flanakin has fixed. The main open issue, raised by ijurica, is that line 49 ties SkuPriceLastUpdated to availability while its definition ties it to the moment of change, which clashes when a row is published late. Options are to redefine the column as availability time or add a separate column. Matt-Cowsert has not picked a side; flanakin escalated the choice to Task Force 2 on 18 December. jerrysr99 added on 21 December that the options could leave pipelines with different current rows. No decision is recorded, and the thread looks stalled.",
    "gists": {
-    "i4899640176": "Matt-Cowsert said the no-later-than-delivery-start limit does not reach the other inclusion rules, so a price updated mid-delivery could be required or left out, and suggested applying the limit throughout.",
-    "i4899640188": "Matt-Cowsert asked whether SkuPriceLastUpdated holds change time or availability time, since lines 12 and 49 can disagree, and suggested a note or agreement on one time.",
-    "r6314288339": "Matt-Cowsert's review said two timing questions remain, on when a row counts as updated and which rows a delivery considers; #2894 needs a rebase.",
-    "i4899640798": "Matt-Cowsert said the empty-previous-delivery case is covered on two lines but the UpdatedSince default and a supporting doc step still use only the latest value, and proposed wording.",
-    "i4939187498": "flanakin agreed with the mid-delivery point and limited the affected rules to rows last updated before the delivery start, matching the line 50 limit.",
-    "i4939187683": "flanakin said line 49 governs, so for published changes the last-updated value is the time the row became available, and the column definition stays unchanged.",
-    "i4951952695": "ijurica argued SkuPriceLastUpdated should keep its moment-of-change purpose, showed line 49 conflicts for late-available rows, and proposed a separate column such as x_RowAvailableForDelivery.",
-    "i4952759797": "ijurica showed that under a separate-column approach, availability can differ between API and export, so one UpdatedSince value may not be safe when a practitioner switches channels.",
-    "i4953024533": "ijurica gave an example where, under the default UpdatedSince, a row that becomes available late can be missed by the next scheduled export delivery.",
-    "i4953468093": "Matt-Cowsert suggested that after an empty delivery the UpdatedSince default falls back to that delivery's own UpdatedSince, since an empty delivery has no latest value.",
-    "i4953468111": "Matt-Cowsert suggested limiting the scheduled-delivery rule to cases where the previous delivery had rows, leaving the empty case to the existing line 54 rule.",
-    "i4953468122": "Matt-Cowsert suggested full deliveries exclude later versions of a row key updated before delivery start, so a price changed mid-run is not dropped.",
-    "i4953468135": "Matt-Cowsert suggested the supporting doc steps deliver rows updated before delivery start and use the empty-delivery fallback for the next UpdatedSince.",
-    "r6380686693": "Matt-Cowsert's review says four suggestions and a reply were posted, with the line 49 question as the main open item and the #2894 merge conflict still present.",
-    "i4953469176": "Matt-Cowsert said lines 12 and 49 cannot both be met for a late-available change, and offered two fixes: one column using availability time, or ijurica's separate column.",
-    "i4958426115": "flanakin applied Matt-Cowsert's suggested UpdatedSince table default for empty previous deliveries.",
-    "i4958426333": "flanakin applied Matt-Cowsert's suggested condition limiting the scheduled-delivery rule to previous deliveries that had rows.",
-    "i4958426592": "flanakin applied Matt-Cowsert's suggested delivery start limit for full deliveries, covering later versions of the same row key.",
-    "i4958426815": "flanakin applied Matt-Cowsert's suggested wording for the supporting doc steps on delivering rows and the next UpdatedSince.",
-    "c7847001772": "flanakin flagged the line 49 versus line 12 conflict as needing discussion because it changes a normative rule, and asked Task Force 2 to choose between Matt-Cowsert's two options.",
-    "c7847011592": "flanakin's automation reported no decision and no new activity since the last run, with CI green and the escalated threads still awaiting Task Force 2.",
-    "i5008948459": "jerrysr99 asked whether the Task Force 2 choice should state which version is current when change order and availability order differ, using an example."
+    "i4939187498": "flanakin changed lines 57, 58 and 60 so rows are limited to those last updated before the delivery start, matching line 50, as Matt-Cowsert's review asked.",
+    "i4939187683": "flanakin says line 49 governs, so a change published after it is made takes its availability time as the last-updated value, and the column definition stays unchanged.",
+    "i4951952695": "ijurica argues SkuPriceLastUpdated should keep meaning the moment of change and proposes a separate availability column, since line 49 conflicts with the definition for late-published rows.",
+    "i4952759797": "ijurica notes availability can differ by delivery channel, so a practitioner cannot assume one UpdatedSince value works across export and API without accounting for channel timing.",
+    "i4953024533": "ijurica argues that under the default UpdatedSince, incremental deliveries can miss rows that become available after they changed, because the next UpdatedSince skips them.",
+    "i4953468093": "Matt-Cowsert suggests the UpdatedSince default also cover a previous delivery with no rows, falling back to that delivery's own UpdatedSince, so the empty case is handled.",
+    "i4953468111": "Matt-Cowsert suggests the scheduled-delivery default apply only when the previous delivery had rows, leaving the empty-delivery case to the rule for having no prior value.",
+    "i4953468122": "Matt-Cowsert suggests the full-delivery rule also exclude rows superseded by a later version of the same row key, so a price changed during a delivery is not silently dropped.",
+    "i4953468135": "Matt-Cowsert suggests the supporting document's steps deliver only rows updated before the delivery starts and fall back to this delivery's UpdatedSince after an empty delivery.",
+    "r6380686693": "Matt-Cowsert's review summary thanks flanakin for the start-limit changes, notes the line 49 question is still open, flags missing empty-delivery defaults, and notes a merge conflict with #2894.",
+    "i4953469176": "Matt-Cowsert says line 49 suits delivery but line 12 still defines moment of change, so both MUST rules conflict; offers keeping one column or adopting ijurica's separate column.",
+    "i4958426115": "flanakin applied Matt-Cowsert's suggested change to the UpdatedSince default for an empty previous delivery.",
+    "i4958426333": "flanakin applied Matt-Cowsert's suggested change limiting the scheduled-delivery default to deliveries where the previous one had rows.",
+    "i4958426592": "flanakin applied Matt-Cowsert's suggested change excluding rows superseded by a later version of the same row key.",
+    "i4958426815": "flanakin applied Matt-Cowsert's suggested change to the supporting document's delivery steps.",
+    "c7847001772": "flanakin escalated the line 49 versus line 12 question to Task Force 2 to choose between Matt-Cowsert's two options, noting the two downstream threads depend on that choice.",
+    "c7847011592": "flanakin's automated status report says nothing new has happened since the escalation, CI is green, and Task Force 2 has not yet decided.",
+    "i5008948459": "jerrysr99 asks Task Force 2 to state which version is current when change order and availability order differ, since a pipeline could keep different rows under each option."
    },
    "written_by": [
     "claude-haiku-5-5"

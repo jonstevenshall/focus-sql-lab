@@ -1,7 +1,71 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-12-25T23:29:55Z",
+ "generated_at": "2026-12-26T22:55:37Z",
  "days": [
+  {
+   "id": "2026-12-27",
+   "from": "2026-12-25T23:29:55Z",
+   "to": "2026-12-26T22:55:37Z",
+   "counts": {
+    "items": 2,
+    "threads": 2,
+    "people": 1,
+    "opened": 2,
+    "merged": 0,
+    "closed": 0
+   },
+   "threads": [
+    {
+     "n": 2946,
+     "kind": "issue",
+     "title": "[Feedback] Contract Commitment by Category query: join on the service provider as well as ContractCommitmentId",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "column:ContractCommitment.ContractCommitmentId",
+      "dataset:ContractCommitment",
+      "column:CostAndUsage.ServiceProviderName",
+      "dataset:CostAndUsage"
+     ],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2945,
+     "kind": "issue",
+     "title": "[Feedback] Exempt null from the 0.0 to 1.0 range of ContractCommitmentDiscountPercentage",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "column:ContractCommitment.ContractCommitmentDiscountPercentage",
+      "column:ContractCommitment.ContractCommitmentBenefitCategory"
+     ],
+     "change": null,
+     "opened": true
+    }
+   ],
+   "cost": 0.00176,
+   "runs": 1,
+   "text": "Matt-Cowsert opened two issues on 26 December, both about the Contract Commitment dataset. #2946 (Contract Commitment by Category query: join on the service provider as well as ContractCommitmentId) reports that the query in the contract commitments supported-features document joins cost and usage to commitments on ContractCommitmentId alone, so two providers sharing an ID can double-count applied cost. It proposes adding the service provider name to the join. The issue is linked to #2882, which covers the GROUP BY of the same query.\n\n#2945 (Exempt null from the 0.0 to 1.0 range of ContractCommitmentDiscountPercentage) points out that the range rule has no exception for null, while the column must be null for Availability rows. It proposes a non-null qualifier in the spec and a null check in the requirements model rule. The issue is linked to #2849 (Track the 1.5 errata from Maintainer assessment to one errata PR) and is similar to #2924 (Exempt null values from the allowed-values requirement in four nullable columns), though it concerns a number range.\n\nNeither issue has a reply or a review yet, so both are waiting on the working group.",
+   "written_by": "claude-haiku-5-5",
+   "titles": {
+    "2849": "[AI] Track the 1.5 errata from Maintainer assessment to one errata PR",
+    "2882": "[Feedback] Contract Commitment by Category query: unqualified ContractCommitmentId in GROUP BY fails on PostgreSQL-style engines",
+    "2924": "[Feedback] Exempt null values from the allowed-values requirement in four nullable columns",
+    "2945": "[Feedback] Exempt null from the 0.0 to 1.0 range of ContractCommitmentDiscountPercentage",
+    "2946": "[Feedback] Contract Commitment by Category query: join on the service provider as well as ContractCommitmentId"
+   }
+  },
   {
    "id": "2026-12-26",
    "from": "2026-12-24T23:40:11Z",

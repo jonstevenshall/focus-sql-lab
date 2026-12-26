@@ -15,7 +15,9 @@
    "2937": "2026-12-17T01:06:48Z",
    "2444": "2026-12-19T22:35:27Z",
    "2728": "2026-12-19T22:35:27Z",
-   "2939": "2026-12-19T22:35:27Z"
+   "2939": "2026-12-19T22:35:27Z",
+   "2945": "2026-12-26T22:57:59Z",
+   "2946": "2026-12-26T22:57:59Z"
   }
  },
  "items": [
@@ -2883,6 +2885,27 @@
    ],
    "written_by": "claude-haiku-5-5",
    "added": "2026-12-19"
+  },
+  {
+   "id": "ev-2946-1",
+   "category": "pain",
+   "statement": "The published Report on Usage Against Contract Commitment by Category query joins on ContractCommitmentId alone, so when two service providers reuse the same ID, applied cost can be double counted. The thread's example shows 24 where 12 is correct for one provider.",
+   "quote": "joins Cost and Usage to Contract Commitment on ContractCommitmentId alone",
+   "quote_from": "#2946",
+   "threads": [
+    2946
+   ],
+   "date": "2026-12",
+   "who": [
+    "FOCUS Working Group"
+   ],
+   "objects": [
+    "dataset:ContractCommitment",
+    "column:ContractCommitment.ContractCommitmentId",
+    "dataset:CostAndUsage"
+   ],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-26"
   }
  ]
 }
