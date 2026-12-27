@@ -1,10 +1,56 @@
 {
- "generated_at": "2026-12-26T22:55:37Z",
- "since": "2026-12-12T22:55:37Z",
+ "generated_at": "2026-12-27T23:06:18Z",
+ "since": "2026-12-13T23:06:18Z",
  "days": 14,
  "model": "claude-haiku-5-5",
  "about": "FOCUS_Spec issues and pull requests that people opened, commented on or reviewed in the last 14 days. Each summary (what is proposed and why, where the debate lies, how people feel and where it stands) and each one-line gist is written by an AI model from the thread and the issue it implements, and rewritten when the thread gains comments or reviews: they interpret, so check the thread before relying on one. Status changes are posted by the repository's own automation.",
  "threads": [
+  {
+   "number": 2947,
+   "kind": "issue",
+   "title": "[Feedback] PricingCurrencyEffectiveCost-C-004-M checks PricingCurrencyListUnitPrice in requirements models 1.2 and 1.3",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2947",
+   "state": "open",
+   "labels": [],
+   "author": "mendysmile",
+   "opened": "2026-12-27",
+   "last": "2026-12-27T01:39:27Z",
+   "earlier": 0,
+   "objects": [
+    "column:CostAndUsage.PricingCurrencyEffectiveCost",
+    "column:CostAndUsage.PricingCurrencyListUnitPrice",
+    "column:CostAndUsage.EffectiveCost",
+    "column:CostAndUsage.ConsumedQuantity"
+   ],
+   "files_matched": false,
+   "refs": [
+    {
+     "n": 1608,
+     "title": "[AI] Fix bug in Requirements Model EffectiveCost-C-004-M has incorrectly defined requirements"
+    }
+   ],
+   "basis": [
+    "o2947"
+   ],
+   "events": [
+    {
+     "id": "o2947",
+     "kind": "opened",
+     "author": "mendysmile",
+     "at": "2026-12-27T01:39:27Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2947",
+     "excerpt": "Feedback Summary PricingCurrencyEffectiveCost-C-004-M says \"PricingCurrencyEffectiveCost MUST be a valid decimal value\", but its check tests a different column: As a result, a valid PricingCurrencyEffectiveCost fails…"
+    }
+   ],
+   "summary": "mendysmile reports that PricingCurrencyEffectiveCost-C-004-M in requirements models 1.2 and 1.3 says the cost must be a valid decimal but actually checks PricingCurrencyListUnitPrice against zero. A valid cost therefore fails when the list unit price column is missing, and the cost column is never tested. The reporter reproduces this with focus-validator 2.3.0 on a one-column file. The suggested fix mirrors EffectiveCost-C-004-M after #1608: a null-value check on the cost column itself. Renaming the column alone would not be enough, because a zero-or-greater test would reject negative costs, which the spec does not forbid. The rule is removed in 1.4, so only 1.2 and 1.3 are affected. The reporter is not a FOCUS member and offers to test a fix. No replies yet, so the bug and proposed fix have not been confirmed or discussed.",
+   "gists": {
+    "o2947": "Reports that the rule tests PricingCurrencyListUnitPrice rather than the cost column, so valid costs fail when it is absent, and proposes a null-value check on the cost column."
+   },
+   "written_by": [
+    "claude-haiku-5-5"
+   ],
+   "style": 2
+  },
   {
    "number": 2946,
    "kind": "issue",
@@ -3739,7 +3785,7 @@
    "author": "Matt-Cowsert",
    "opened": "2026-11-12",
    "last": "2026-12-17T19:19:19Z",
-   "earlier": 3,
+   "earlier": 4,
    "objects": [
     "column:ContractCommitment.ContractId",
     "column:CostAndUsage.AllocatedResourceId",
@@ -3804,7 +3850,6 @@
     }
    ],
    "basis": [
-    "c7681418138",
     "c7703827357",
     "c7817829659",
     "i4914838278",
@@ -3825,15 +3870,6 @@
     "r6398427905"
    ],
    "events": [
-    {
-     "id": "c7681418138",
-     "kind": "comment",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-13T22:12:33Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2864#issuecomment-7681418138",
-     "parent": null,
-     "excerpt": "@ijurica Agreed. Your wording is now in this PR: Spec (19f70c8): line 13 in both column files uses your text. Model (19f70c8): the MustSatisfy text of CAU-CommitmentDiscountStatus-C-005-C and…"
-    },
     {
      "id": "i4914838278",
      "kind": "inline",
@@ -3870,7 +3906,7 @@
      "author": "ijurica",
      "at": "2026-12-14T15:16:31Z",
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2864#issuecomment-7703827357",
-     "parent": "c7681418138",
+     "parent": null,
      "excerpt": "@Matt-Cowsert Sure, including them works for me. I assume you already checked the other columns, so just for the record: as far as I can see, every other column with an allowed-values requirement is either not nullable…"
     },
     {
@@ -4061,27 +4097,26 @@
      "excerpt": "The group approved this PR without objections or abstentions during the December 17th Members’ call."
     }
    ],
-   "summary": "This PR gathers the 1.5 errata from #2849 into one PR: a Version 1.5 section in ERRATA.md, with matching spec and Requirements Model fixes. They are meant as non-material corrections, such as exempting null values from some allowed-values checks and fixing a few value names in the model. The late discussion was mostly about wording. ijurica suggested shortening the ServiceName text to 'corresponding to its ServiceCategory', and Matt-Cowsert adopted it everywhere. ijurica also accepted two SKU Price columns in the null fix and asked for changelog pointers to the 1.4 and 1.5 errata, which were added. An AllocatedResourceId formatting idea moved to a separate 1.6 editorial issue, #2936. Support is broad: davidearney, flanakin, ijurica, jpradocueva and pcuci approved, and the 17 December Members' call approved it without objection.",
+   "summary": "This PR gathers the 1.5 errata from #2849 into one section of ERRATA.md, with matching fixes in the spec and the 1.5 Requirements Model. Late changes were mostly polishing. ijurica suggested a shorter ServiceName wording for the Other subcategory rule, which Matt-Cowsert applied in the spec, the model and erratum #5. ijurica also checked the other allowed-values columns for null handling, found no further gaps beyond the SKU Price columns already included, and asked for changelog notes pointing to the 1.4 and 1.5 errata, which were added. A suggested flattening of the AllocatedResourceId bullet was agreed as a separate 1.6 editorial change, now #2936. Five reviewers approved (davidearney, flanakin, ijurica, jpradocueva, pcuci), and the Members' call approved it without objection on 17 December 2026.",
    "gists": {
-    "c7681418138": "Matt-Cowsert adopted ijurica's ServiceName wording in the spec, model and erratum, applied the same null fix to two SKU Price columns, and asked whether including them works.",
-    "i4914838278": "ijurica suggested a shorter ServiceName sentence, replacing the 'where' definition with 'corresponding to its ServiceCategory', with no change in meaning.",
-    "i4914868798": "ijurica asked for the same shorter wording in the Corrected cell of erratum #5 so it matches the spec and the model.",
-    "i4914881968": "ijurica asked for the same shorter wording in the MustSatisfy text of CAU-ServiceName-C-009-C so the rule keeps matching the spec line.",
-    "c7703827357": "ijurica agreed that including the two SKU Price columns works and reported that every other allowed-values column is either not nullable or already conditioned on not-null.",
-    "i4915358465": "ijurica asked for a note under the v1.5 and v1.4 changelog headings pointing to their errata, since both now have errata, as the v1.3 entry does.",
-    "i4916930098": "ijurica suggested flattening the AllocatedResourceId nested bullet for consistency with the guidelines, but as a 1.6 editorial change because the model would also need to change.",
-    "i4919887060": "Matt-Cowsert confirmed the shorter ServiceName wording is now in the spec line, the model rule and erratum #5.",
-    "i4919887556": "Matt-Cowsert added the v1.5 and v1.4 changelog notes pointing to their errata.",
-    "i4919975469": "Matt-Cowsert agreed to a 1.6 issue to flatten the AllocatedResourceId bullet, handled as a separate editorial change.",
-    "r6361837739": "davidearney approved the errata and their spec and model changes, saying the AllocatedResourceId follow-up is rightly out of scope, with no blocking concerns.",
-    "r6363219527": "flanakin approved the PR; the review has no written comment.",
-    "i4940160415": "ijurica created #2936 for the AllocatedResourceId formatting follow-up and resolved the thread.",
-    "i4940187834": "ijurica marked the ERRATA.md wording thread for erratum #5 as addressed and resolved.",
-    "i4940200820": "ijurica marked the servicename.json MustSatisfy wording thread as addressed and resolved.",
-    "r6364186440": "ijurica approved the PR after the wording and changelog points were addressed.",
-    "r6387366474": "jpradocueva approved the PR, saying it looks good.",
-    "r6398427905": "pcuci approved the PR; the review has no written comment.",
-    "c7817829659": "jpradocueva reported that the 17 December Members' call approved the PR without objections or abstentions."
+    "i4914838278": "ijurica suggested rewording the ServiceName rule in servicename.md so the Other value simply corresponds to its ServiceCategory, instead of a where-definition, with no change in meaning.",
+    "i4914868798": "ijurica asked for the same shorter ServiceName wording in the Corrected cell of erratum #5, so the erratum matches the spec and the model.",
+    "i4914881968": "ijurica asked for the same shorter wording in the MustSatisfy text of CAU-ServiceName-C-009-C, so the rule keeps matching the spec line.",
+    "c7703827357": "ijurica checked the other allowed-values columns at e6514b7 and found no further null-handling gaps; the two SKU Price columns were agreed to stay in #2924.",
+    "i4915358465": "ijurica asked for CHANGELOG.md notes pointing readers to the 1.4 and 1.5 errata, matching the existing 1.3 note, since the 1.5 rows also apply to 1.4.",
+    "i4916930098": "ijurica said flattening the single-child AllocatedResourceId condition bullet is out of scope here and suggested it as a 1.6 editorial change, since the Requirements Model would also change.",
+    "i4919887060": "Matt-Cowsert replied that the shorter ServiceName wording was applied in the spec line, the model rule and erratum #5.",
+    "i4919887556": "Matt-Cowsert replied that the v1.5 and v1.4 changelog entries now point to their respective errata.",
+    "i4919975469": "Matt-Cowsert agreed to open a 1.6 issue for the AllocatedResourceId flattening, handled as a separate editorial change.",
+    "r6361837739": "davidearney approved, saying the AllocatedResourceId formatting is appropriately out of scope and raising no blocking concerns.",
+    "r6363219527": "flanakin approved, with no review text.",
+    "i4940160415": "ijurica created #2936 for the AllocatedResourceId flattening and resolved the comment.",
+    "i4940187834": "ijurica marked the erratum #5 wording comment on ERRATA.md as addressed and resolved it.",
+    "i4940200820": "ijurica marked the servicename.json MustSatisfy comment as addressed and resolved it.",
+    "r6364186440": "ijurica approved the PR, with no review text.",
+    "r6387366474": "jpradocueva approved, saying the PR looks good.",
+    "r6398427905": "pcuci approved the PR, with no review text.",
+    "c7817829659": "jpradocueva reported that the Members' call approved the PR without objections or abstentions on 17 December 2026."
    },
    "written_by": [
     "claude-haiku-5-5"
@@ -6279,114 +6314,6 @@
    "summary": "Matt-Cowsert reports that the condition on requirements model rule CAU-ConsumedQuantity-C-006-C is the reverse of its text in the 1.2 to 1.5 models. The text says ConsumedQuantity must not be null when ChargeClass is not Correction, but the model applies the rule only to Correction rows. So normal rows with a null quantity wrongly pass, while correction rows with a null quantity, which C-007-C allows, will wrongly fail once a validator bug (#164 in the validator repository) is fixed. The fix is to switch CheckValue to CheckNotValue, with the spec text unchanged. Tested on the 1.4 model with the validator fix, the corrected rule behaves as intended. It is classed as a minor non-breaking bug fix and proposed for the 1.5 errata, tracked in #2849. There are no replies yet, so it looks like it is waiting for working group review.",
    "gists": {
     "o2928": "Reports that the rule's condition is inverted in the 1.2 to 1.5 models and proposes CheckNotValue, tested on 1.4 with a validator fix."
-   },
-   "written_by": [
-    "claude-haiku-5-5"
-   ],
-   "style": 2
-  },
-  {
-   "number": 2927,
-   "kind": "issue",
-   "title": "[Feedback] Requirements model has the wrong names for three ContractCommitmentFulfillmentInterval values in 1.4 and 1.5",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2927",
-   "state": "open",
-   "labels": [
-    "needs triage",
-    "feedback",
-    "errata"
-   ],
-   "author": "Matt-Cowsert",
-   "opened": "2026-12-13",
-   "last": "2026-12-13T22:02:44Z",
-   "earlier": 0,
-   "objects": [
-    "column:ContractCommitment.ContractCommitmentFulfillmentInterval"
-   ],
-   "files_matched": false,
-   "refs": [
-    {
-     "n": 1924,
-     "title": "AI #1803: Contract Commitment dataset extension"
-    },
-    {
-     "n": 2289,
-     "title": "AI #2288: Revisit `Total Term` allowed value in `Contract Commitment Fulfillment Interval` column"
-    },
-    {
-     "n": 2849,
-     "title": "[AI] Track the 1.5 errata from Maintainer assessment to one errata PR"
-    }
-   ],
-   "basis": [
-    "o2927"
-   ],
-   "events": [
-    {
-     "id": "o2927",
-     "kind": "opened",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-13T22:02:44Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2927",
-     "excerpt": "Submitting Organization (Optional) FOCUS Working Group Feedback Summary Three allowed values of ContractCommitmentFulfillmentInterval have different names in the requirements model than in the spec, in both 1.4 and 1.5.…"
-    }
-   ],
-   "summary": "Matt-Cowsert reports that the model rule for ContractCommitmentFulfillmentInterval uses three value names that differ from the spec in 1.4 and 1.5. The model says Semi-Annually, Annually and Total Term where the spec says Semi-Annual, Annual and Full Period. Rows with the spec's values therefore fail CCT-ContractCommitmentFulfillmentInterval-C-003-M, while rows with the model's names pass. The fix is to correct the model, not the spec. The spec has used the first two names since #1924, #2289 renamed Total Term before 1.4 was published, and C-004-C already uses Full Period, so the model looks like the outlier. It is flagged as a 1.5 errata candidate under #2849. No one has replied yet, so there is no visible disagreement or confirmation.",
-   "gists": {
-    "o2927": "Matt-Cowsert reported that three ContractCommitmentFulfillmentInterval names in the 1.4 and 1.5 model rule don't match the spec, and asked for the model to be corrected."
-   },
-   "written_by": [
-    "claude-haiku-5-5"
-   ],
-   "style": 2
-  },
-  {
-   "number": 2926,
-   "kind": "issue",
-   "title": "[Feedback] Requirements model rejects the ServiceSubcategory value \"Bare Metal\" in 1.5",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2926",
-   "state": "open",
-   "labels": [
-    "needs triage",
-    "feedback",
-    "errata"
-   ],
-   "author": "Matt-Cowsert",
-   "opened": "2026-12-13",
-   "last": "2026-12-13T22:02:41Z",
-   "earlier": 0,
-   "objects": [
-    "column:CostAndUsage.ServiceSubcategory",
-    "column:CostAndUsage.ServiceCategory",
-    "column:ContractCommitment.ContractCommitmentFulfillmentInterval"
-   ],
-   "files_matched": false,
-   "refs": [
-    {
-     "n": 2624,
-     "title": "AI #2616: Revise Compute Service Category and split Virtual Machines subcategory"
-    },
-    {
-     "n": 2849,
-     "title": "[AI] Track the 1.5 errata from Maintainer assessment to one errata PR"
-    }
-   ],
-   "basis": [
-    "o2926"
-   ],
-   "events": [
-    {
-     "id": "o2926",
-     "kind": "opened",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-13T22:02:41Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2926",
-     "excerpt": "Submitting Organization (Optional) FOCUS Working Group Feedback Summary \"Bare Metal\" is an allowed value of ServiceSubcategory in 1.5, but the 1.5 requirements model does not list it. A valid row with ServiceSubcategory…"
-    }
-   ],
-   "summary": "Matt-Cowsert reports that the 1.5 requirements model omits \"Bare Metal\", although the 1.5 spec allows it as a ServiceSubcategory value since #2624. As a result, valid rows using it fail rules C-003 and C-004 for that column. The proposed fix adds the value to the allowed list and pairs it with the ServiceCategory Compute. The spec text is said to stay unchanged, and versions 1.2 to 1.4 are unaffected because the value is new in 1.5. Anyone validating data against the model would wrongly reject these rows until it is corrected. The issue is a candidate for the 1.5 errata, tracked in #2849. So far there are no replies or other activity, so the working group's view isn't visible yet.",
-   "gists": {
-    "o2926": "Reports that the 1.5 model omits the allowed value Bare Metal, so valid rows fail C-003 and C-004, and proposes adding it and pairing it with Compute."
    },
    "written_by": [
     "claude-haiku-5-5"

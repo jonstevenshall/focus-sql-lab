@@ -17,7 +17,8 @@
    "2728": "2026-12-19T22:35:27Z",
    "2939": "2026-12-19T22:35:27Z",
    "2945": "2026-12-26T22:57:59Z",
-   "2946": "2026-12-26T22:57:59Z"
+   "2946": "2026-12-26T22:57:59Z",
+   "2947": "2026-12-27T23:08:12Z"
   }
  },
  "items": [
@@ -2906,6 +2907,61 @@
    ],
    "written_by": "claude-haiku-5-5",
    "added": "2026-12-26"
+  },
+  {
+   "id": "ev-2947-1",
+   "category": "pain",
+   "statement": "The PricingCurrencyEffectiveCost-C-004-M rule checks PricingCurrencyListUnitPrice instead of the column it names, so valid PricingCurrencyEffectiveCost data fails when PricingCurrencyListUnitPrice is absent. Users validating FOCUS 1.2 and 1.3 data are affected, and the rule never checks its own column.",
+   "quote": "a valid PricingCurrencyEffectiveCost fails when PricingCurrencyListUnitPrice is absent",
+   "quote_from": "#2947",
+   "threads": [
+    2947
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [
+    "column:CostAndUsage.PricingCurrencyEffectiveCost",
+    "column:CostAndUsage.PricingCurrencyListUnitPrice"
+   ],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-27"
+  },
+  {
+   "id": "ev-2947-2",
+   "category": "discovery",
+   "statement": "The mismatch was found by running the validator on a small test file with only PricingCurrencyEffectiveCost, which showed the rule failing on valid values. The reporter also used AI tools to help find and check the problem.",
+   "quote": "Then run focus-validator 2.3.0 from the root of the focus_validator repo",
+   "quote_from": "#2947",
+   "threads": [
+    2947
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [
+    "column:CostAndUsage.PricingCurrencyEffectiveCost",
+    "column:CostAndUsage.PricingCurrencyListUnitPrice"
+   ],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-27"
+  },
+  {
+   "id": "ev-2947-3",
+   "category": "tradeoff",
+   "statement": "A fix that only changes the column name would reject negative costs with a greater-or-equal-to-zero check, which the specification does not forbid. The reporter proposes a null-value check on the column itself, following the pattern used for EffectiveCost-C-004-M.",
+   "quote": "Changing only the column name would not be enough",
+   "quote_from": "#2947",
+   "threads": [
+    2947
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [
+    "column:CostAndUsage.EffectiveCost",
+    "column:CostAndUsage.PricingCurrencyEffectiveCost",
+    "column:CostAndUsage.PricingCurrencyListUnitPrice"
+   ],
+   "written_by": "claude-haiku-5-5",
+   "added": "2026-12-27"
   }
  ]
 }

@@ -1,7 +1,50 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-12-26T22:55:37Z",
+ "generated_at": "2026-12-27T23:06:18Z",
  "days": [
+  {
+   "id": "2026-12-28",
+   "from": "2026-12-26T22:55:37Z",
+   "to": "2026-12-27T23:06:18Z",
+   "counts": {
+    "items": 1,
+    "threads": 1,
+    "people": 1,
+    "opened": 1,
+    "merged": 0,
+    "closed": 0
+   },
+   "threads": [
+    {
+     "n": 2947,
+     "kind": "issue",
+     "title": "[Feedback] PricingCurrencyEffectiveCost-C-004-M checks PricingCurrencyListUnitPrice in requirements models 1.2 and 1.3",
+     "state": "open",
+     "items": 1,
+     "comments": 0,
+     "statuses": 0,
+     "people": [
+      "mendysmile"
+     ],
+     "objects": [
+      "column:CostAndUsage.PricingCurrencyEffectiveCost",
+      "column:CostAndUsage.PricingCurrencyListUnitPrice",
+      "column:CostAndUsage.EffectiveCost",
+      "column:CostAndUsage.ConsumedQuantity"
+     ],
+     "change": null,
+     "opened": true
+    }
+   ],
+   "cost": 0.00116,
+   "runs": 1,
+   "text": "mendysmile opened #2947 (PricingCurrencyEffectiveCost-C-004-M checks PricingCurrencyListUnitPrice in requirements models 1.2 and 1.3) to report that the rule requires the cost to be a valid decimal but tests the list unit price column instead. A valid cost therefore fails when that column is absent, and the cost column is never checked. The proposed fix is a null-value check on the cost column itself, mirroring the EffectiveCost rule after #1608 (Fix bug in Requirements Model EffectiveCost-C-004-M has incorrectly defined requirements). The issue is open with no replies yet, and only models 1.2 and 1.3 are affected because the rule is removed in 1.4.",
+   "written_by": "claude-haiku-5-5",
+   "titles": {
+    "1608": "[AI] Fix bug in Requirements Model EffectiveCost-C-004-M has incorrectly defined requirements",
+    "2947": "[Feedback] PricingCurrencyEffectiveCost-C-004-M checks PricingCurrencyListUnitPrice in requirements models 1.2 and 1.3"
+   }
+  },
   {
    "id": "2026-12-27",
    "from": "2026-12-25T23:29:55Z",
