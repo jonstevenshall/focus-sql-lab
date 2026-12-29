@@ -1,6 +1,6 @@
 {
  "about": "Summaries of the conversation in each FOCUS_Spec issue and pull request in the Data model's history that has three or more comments or reviews, written by an AI model from each thread, and rewritten when it gains comments or reviews. They paraphrase the discussion and name participants by GitHub username.",
- "written": "2026-12-27",
+ "written": "2026-12-29",
  "summaries": {
   "42": "udam-f2 opened this PR adding the ResourceId column specification and supporting notes for #5. Review was mostly editorial: flanakin suggested wording, asked whether to adopt a style guide, preferred \"provider\" to \"vendor\" and proposed moving action items into issues. udam-f2 said the supporting notes were meant to show the discussion behind the column, not spec text, and that the folder structure would evolve. It merged in May 2023.",
   "48": "JGrubb proposed spec text for an account-level column beneath the billing account, first drafted as a usage account ID and later as SubAccountId. flanakin objected that \"usage\" excluded non-usage charges, asked which level of the provider hierarchy the column represented (udam-f2 agreed and wanted a terminology table in the appendix), and corrected Microsoft mappings and example values. thecloudman supplied Azure EA field names for the hierarchy table, and flanakin's flag about curly quotes led mike-finopsorg to open #69 to catch them at build time. udam-f2 suggested defining a sub account as an optional provider construct for organizing resources, with a required, nullable String column, and approved twice pending fixes. It was closed without merging in June 2023, and the thread doesn't say why.",
@@ -623,7 +623,8 @@
   "2894": "On 21 November 2026, flanakin opened pull request #2894 to split Append into Additive and Versioned Append. Copilot found that rows sharing a row key and last-updated value could conflict. On 18 December flanakin escalated this as needing a new requirement. On 21 December jerrysr99 asked whether such rows should be required to hold identical values. The thread records no decision, and the pull request remains open.",
   "2900": "kk09v opened this pull request on 23 November 2026 to narrow 31 Cost and Usage rules so they depend on specific ChargeCategory rules, not the whole group, as an alternative to #2896, which removed dependency loops. On 2 December 2026, jpradocueva and finops-DaveMoreau reported that loops remained, and finops-DaveMoreau requested changes. On 3 December, mike-finopsorg pushed commits covering 29 more rules and reported no loops; jpradocueva and mike-finopsorg approved. Matt-Cowsert moved the PR to the v1.6 milestone. #2934 later applied a related change proposed by ijurica and merged on 15 December 2026. finops-DaveMoreau and davidearney approved on 15 December 2026. The thread does not record a merge; the PR is still open, and its description says it should merge only after the releases/1.6 folder exists.",
   "2935": "flanakin opened this pull request on 15 December 2026 to fix #1097. The Total savings table summed list and contracted cost over all rows, including amortized commitment principal, so those columns did not reconcile with savings. The change limited those two columns to the savings rows and added a spec entry with a test. The same day, flanakin closed it as a duplicate of #2919.",
-  "2754": "Matt-Cowsert opened this issue on 8 October 2026 to promote FOCUS 1.5 from working_draft through candidate_recommendation to main, following the 1.4 process in #2389 and using merge commits for promotion PRs. Several steps are ticked off, including the 1.5 release. On 9 December 2026 mike-finopsorg put the ticket on hold until errata work finishes, leaving the final working_draft_interim merge, branch deletion and staging notice open."
+  "2754": "Matt-Cowsert opened this issue on 8 October 2026 to promote FOCUS 1.5 from working_draft through candidate_recommendation to main, following the 1.4 process in #2389 and using merge commits for promotion PRs. Several steps are ticked off, including the 1.5 release. On 9 December 2026 mike-finopsorg put the ticket on hold until errata work finishes, leaving the final working_draft_interim merge, branch deletion and staging notice open.",
+  "2849": "Matt-Cowsert opened this action item on 10 November 2026 to track 1.5 errata candidates, each a sub-issue, from Maintainer assessment to one errata PR adding a Version 1.5 section to ERRATA.md. That PR merges only after 1.5 is published. The description says some candidates were agreed in December, #2900 was planned for 1.6 instead, and #2928 is not yet assessed. The thread doesn't record an outcome; it remains open."
  },
  "written_by": {
   "2358": "claude-haiku-5-5",
@@ -817,6 +818,7 @@
   "2900": "claude-haiku-5-5",
   "2935": "claude-haiku-5-5",
   "2754": "claude-haiku-5-5",
-  "2444": "claude-haiku-5-5"
+  "2444": "claude-haiku-5-5",
+  "2849": "claude-haiku-5-5"
  }
 }
