@@ -1,7 +1,22 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-12-27T23:06:18Z",
+ "generated_at": "2026-12-29T02:33:10Z",
  "days": [
+  {
+   "id": "2026-12-29",
+   "from": "2026-12-27T23:06:18Z",
+   "to": "2026-12-29T02:33:10Z",
+   "counts": {
+    "items": 0,
+    "threads": 0,
+    "people": 0,
+    "opened": 0,
+    "merged": 0,
+    "closed": 0
+   },
+   "threads": [],
+   "text": ""
+  },
   {
    "id": "2026-12-28",
    "from": "2026-12-26T22:55:37Z",

@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-27T23:06:18Z",
- "since": "2026-12-13T23:06:18Z",
+ "generated_at": "2026-12-29T02:33:10Z",
+ "since": "2026-12-15T02:33:10Z",
  "days": 14,
  "model": "claude-haiku-5-5",
  "about": "FOCUS_Spec issues and pull requests that people opened, commented on or reviewed in the last 14 days. Each summary (what is proposed and why, where the debate lies, how people feel and where it stands) and each one-line gist is written by an AI model from the thread and the issue it implements, and rewritten when the thread gains comments or reviews: they interpret, so check the thread before relying on one. Status changes are posted by the repository's own automation.",
@@ -123,7 +123,7 @@
    "refs": [
     {
      "n": 2924,
-     "title": "[Feedback] Exempt null values from the allowed-values requirement in four nullable columns"
+     "title": null
     },
     {
      "n": 2849,
@@ -813,7 +813,7 @@
    "author": "flanakin",
    "opened": "2026-12-07",
    "last": "2026-12-21T16:30:11Z",
-   "earlier": 1,
+   "earlier": 2,
    "objects": [],
    "files_matched": false,
    "refs": [
@@ -832,41 +832,14 @@
     {
      "n": 2864,
      "title": "AI #2849: Add 1.5 errata"
-    },
-    {
-     "n": 2910,
-     "title": "[AI] Set the merge date and open-PR plan for the repository naming changes (#2787)"
-    },
-    {
-     "n": 2815,
-     "title": "AI #2754 Merge working_draft_interim into working_draft"
     }
    ],
    "basis": [
     "c7847024929",
-    "r6323880666",
     "r6392505653",
     "r6444345776"
    ],
    "events": [
-    {
-     "id": "r6323880666",
-     "kind": "review",
-     "state": "approved",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T02:18:13Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2915#pullrequestreview-6323880666",
-     "excerpt": "2915 is right as is. It renames the attribute files and the requirementsmodel, modelrules and jsonschemas folders, and it updates the paths that point to them. The dataset folders under model-rules/datasets/ follow in…"
-    },
-    {
-     "id": "s7685410042",
-     "kind": "status",
-     "at": "2026-12-14T02:18:37Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2915#issuecomment-7685410042",
-     "lines": [
-      "Review Bot updated PR Approvals: 0 → 1"
-     ]
-    },
     {
      "id": "r6392505653",
      "kind": "review",
@@ -912,12 +885,11 @@
      ]
     }
    ],
-   "summary": "PR #2915 closes #1868, which asks for repository file and folder naming conventions to be applied during the 1.5 consistency review (#2509). It renames the attribute files to entity names, the requirements_model and other model folders to hyphenated names, and rm_extraction.yml, updating references to match. Dataset folders wait for #2787, to be rebuilt on working_draft after this and #2815 merge. No normative requirement text changes, so the effect is on paths and tooling, with the extractor handled by a companion FOCUS_RM_Extraction PR. Support looks solid: Matt-Cowsert, Arjun-Trident and qquigley have approved, and an automated flag about the extractor is marked resolved. Matt-Cowsert wants it merged only after the 1.5 errata release (#2864) ships. As of 21 December 2026 it has three approvals but is not merged, and flanakin reports a BLOCKED merge state with no clear cause.",
+   "summary": "PR #2915 applies the repository naming conventions to folders that don't clash with open PRs, closing #1868 ahead of the 1.5 consistency review. Most changes are renames: attribute files take entity names, requirements_model becomes requirements-model and rm_extraction.yml becomes rm-extraction.yml, with references updated. The model-rules/datasets renames are held back because the extractor matches them by name and they move with #2787. Tests pass, and with the companion FOCUS_RM_Extraction 2 change, extraction matches working_draft. Arjun-Trident, qquigley and Matt-Cowsert have approved, bringing the count to three by 21 December 2026. Copilot flagged the extraction workflow still expecting model_rules; the author marked that resolved as a known gap. Matt-Cowsert asks that the merge wait until the 1.5 errata release ships. Checks are green, but the merge state still shows blocked.",
    "gists": {
-    "r6323880666": "Matt-Cowsert approved the renames and path updates, noting passing checks and a clean merge with #2864. Asked that it merge after the errata release, keeping renames out of it.",
-    "r6392505653": "Arjun-Trident approved the pull request with no accompanying comment.",
-    "c7847024929": "flanakin's status note says all checks are green, two reviewers approved, and no threads are open. It flags a BLOCKED merge state and says merging should follow the errata release.",
-    "r6444345776": "qquigley approved after confirming all tests pass and links resolve, and saw nothing that appeared to be missed."
+    "r6392505653": "Arjun-Trident approved the pull request on 17 December 2026 without leaving any written comments.",
+    "c7847024929": "flanakin reports green checks, two approvals and no open threads, notes Matt-Cowsert wants merge after the 1.5 errata release, and flags a blocked merge state.",
+    "r6444345776": "qquigley approved, saying all tests pass, links resolve and nothing looks missed."
    },
    "written_by": [
     "claude-haiku-5-5"
@@ -987,9 +959,6 @@
     "c7796199072",
     "c7828677214",
     "c7828683941",
-    "i4922387966",
-    "i4922563330",
-    "i4922780295",
     "i4931491448",
     "i4932453844",
     "i4932457134",
@@ -1013,36 +982,6 @@
     "r6417502227"
    ],
    "events": [
-    {
-     "id": "i4922387966",
-     "kind": "inline",
-     "author": "ijurica",
-     "at": "2026-12-15T00:25:35Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4922387966",
-     "path": "specification/appendix/ai_context_window_pricing_examples.md",
-     "parent": null,
-     "excerpt": "Agree with limiting this sentence to the charges the property applies to. Suggest expressing that condition through the tier rather than the price, to match the table definition (\"Service provider's label for the…"
-    },
-    {
-     "id": "i4922563330",
-     "kind": "inline",
-     "author": "ijurica",
-     "at": "2026-12-15T00:47:26Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4922563330",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": null,
-     "excerpt": "Suggest aligning footnote 5 with the table definition (\"Service provider's label for the context-window tier\"), removing the sentence that relies on undefined terms, and covering the unnamed tier, building on Graham's…"
-    },
-    {
-     "id": "i4922780295",
-     "kind": "inline",
-     "author": "ijurica",
-     "at": "2026-12-15T01:13:16Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4922780295",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": null,
-     "excerpt": "Since this thread is on an outdated line, I've posted a combined footnote 5 suggestion on the current head that keeps your unnamed-tier rule (omit the property) and aligns the wording with the table definition."
-    },
     {
      "id": "i4931491448",
      "kind": "inline",
@@ -1098,7 +1037,7 @@
      "at": "2026-12-17T04:32:43Z",
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2871#discussion_r4957289616",
      "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": "i4922563330",
+     "parent": null,
      "excerpt": "Agree. The commit applies your combined footnote 5 wording word for word, with one change: the closing sentence, \"Examples: AI Context Window Pricing shows the property on two service providers that name their tiers…"
     },
     {
@@ -1311,37 +1250,34 @@
      "excerpt": "Agree — both empty and whitespace-only strings are absent-value placeholders, and excluding them matches footnote 5. I applied your suggestion verbatim in 9ff0989d. If 2939 introduces a column-wide rule for…"
     }
    ],
-   "summary": "This pull request adds TokenContextWindow, one FOCUS property, to SkuPriceDetails in Cost and Usage, so practitioners can see which context-window pricing tier a charge fell under without parsing provider text. Its value is the provider's own tier label, unnormalized. The main open question was whether a tier is a SKU or a SKU Price; that went to Task Force 2 on #2888, where the 16 December 2026 discussion leaned toward SKU, and the examples moved to #2938. Reviewers have largely agreed on wording: ijurica and jerrysr99 settled footnotes 4 and 5, including omitting the property when a provider names no tier, and ijurica added a rule against empty or whitespace-only values. ijurica and thecloudman approved on 18 December 2026. Task Force 1 needs to confirm the omission rule at its next meeting. No merge is recorded.",
+   "summary": "PR #2871 adds one FOCUS property, TokenContextWindow, to SkuPriceDetails on Cost and Usage, so practitioners can see which context-window pricing tier a charge was priced at without parsing provider text. The value is the provider's own tier label, not normalized by FOCUS. The main open point was what to do when a provider does not name its tier; the thread now leaves the property out rather than setting it to null, which jerrysr99 and Matt-Cowsert support, though Task Force 1 has not formally confirmed it. Whether a tier is a SKU or a SKU Price sits with #2888. ijurica and thecloudman approved on 18 December, and flanakin's automated review found no blockers. ijurica's empty and whitespace-only exclusions were applied, with a column-wide question in #2939. No merge is recorded; Task Force 1 confirmation is pending.",
    "gists": {
-    "i4922387966": "ijurica asked that the examples opening sentence tie the property to service offerings with named tiers rather than to price, matching the table definition.",
-    "i4922563330": "ijurica proposed footnote 5 wording: associated with the SKU Price rather than applies to, tier rather than price, and covering unnamed tiers, without prejudging #2888.",
-    "i4922780295": "ijurica pointed to a combined footnote 5 suggestion on the current head that keeps the unnamed-tier omission rule and aligns with the table definition.",
-    "i4931491448": "ijurica suggested footnote 4 say context-window tier instead of context-window size, to match the footnote's closing sentence and the table.",
-    "c7741146071": "Matt-Cowsert sorted jerrysr99's dependency list: items 1, 4 and 8 sit outside this PR, items 2 and 3 are settled by footnote 5, items 5 to 7 wait on #2888.",
-    "i4932453844": "ijurica suggested describing the tier as a property of a service offering rather than a price, dropping the counting clause and the tier-to-SKU Price sentence.",
-    "i4932457134": "Matt-Cowsert said ijurica's line 3 wording replaces their own suggestion because it ties the sentence to offerings with named context-window tiers.",
-    "i4957289493": "jerrysr99 agreed with the footnote 4 change to context-window tier and applied it word for word.",
-    "i4957289616": "jerrysr99 applied the combined footnote 5 wording but left out the closing example sentence until the stacked examples pull request.",
-    "i4957289721": "jerrysr99 applied the omit-rather-than-null wording for unnamed tiers and asked whether Task Force 1 should confirm it, since the 15 December 2026 discussion leaned that way.",
-    "i4957289869": "jerrysr99 agreed to omit TokenContextWindow when a provider does not name a tier, applied the combined wording without the SkuPriceId clause, and credited ijurica as co-author.",
-    "i4957289965": "jerrysr99 said the examples should not be the only place answering SKU versus SKU Price, and that point moves to the stacked examples pull request following #2888.",
-    "i4957290109": "jerrysr99 noted the agreed Solora General row wording is not yet committed and will be applied in the stacked examples pull request.",
-    "i4957290217": "jerrysr99 said their own line 3 suggestion is superseded by the later agreed wording, which will be applied in the stacked examples pull request.",
-    "i4957290333": "jerrysr99 agreed to give Scenario A its own model and rename its SkuId and SkuPriceId values, in the stacked pull request, with the ID pattern following #2888.",
-    "i4957290457": "jerrysr99 agreed to use Irena's 14 December 2026 wording for line 3 of the examples, to be applied in the stacked pull request.",
-    "i4957290573": "jerrysr99 agreed to apply ijurica's suggested wording for line 5 word for word, in the stacked examples pull request.",
-    "i4957290672": "jerrysr99 agreed the record should include 1 December 2026, removed the supporting design note, and added a dated chronology to the pull request description.",
-    "c7795207550": "jerrysr99 asked the reviewers to re-review the now single-file pull request before Members Weekly on 17 December 2026.",
-    "c7796199072": "jerrysr99 said the AI Context Window Pricing example and its CSVs are now in draft #2938, stacked on this pull request, with review comments addressed there.",
-    "c7828677214": "flanakin's automated review found no blockers and said the property, requirement, table row and footnotes match the Task Force 1 decisions, with one cosmetic suggestion to reorder the requirement block.",
-    "c7828683941": "flanakin's reactor note records no new findings since 9ff0989, leaves the ordering suggestion as the only open item for the author to decide, and requests no changes.",
-    "i4979741714": "ijurica said further example discussion continues in #2938, which follows Task Force 2's direction on #2888, and resolved the thread.",
-    "i4979854620": "ijurica noted the omit-versus-null question applies to every SkuPriceDetails property and opened #2939 to discuss column-wide rules.",
-    "i4979892448": "ijurica suggested the requirement also exclude empty and whitespace-only strings to match footnote 5, and said these lines can go if #2939 yields general rules.",
-    "r6413688380": "ijurica approved the pull request without a review comment.",
-    "r6417502227": "thecloudman approved the pull request without a review comment.",
-    "i4993653043": "Matt-Cowsert said footnote 5 settles the unnamed tier by leaving the property out, saw no reason to revisit it, and noted Task Force 1 still needs to confirm it.",
-    "i4996108250": "jerrysr99 agreed to exclude empty and whitespace-only values, applied the suggestion in 9ff0989d, and noted these lines may be dropped if #2939 adds a column-wide rule."
+    "i4931491448": "ijurica proposed changing footnote 4 from context-window size to context-window tier so it matches the table and the footnote's closing sentence.",
+    "c7741146071": "Matt-Cowsert split jerrysr99's dependency list: items 1, 4 and 8 sit outside this PR, items 2 and 3 can be settled now, and items 5 to 7 wait on #2888.",
+    "i4932453844": "ijurica suggested describing context-window tiers as a property of a service offering rather than a price, dropping the counting clause and the claim that every tier price carries the property.",
+    "i4932457134": "Matt-Cowsert said Irena's appendix introduction wording replaces their own suggestion, as it fits a service offering with named context-window tiers.",
+    "i4957289493": "jerrysr99 agreed and applied the footnote 4 change to context-window tier, matching the closing sentence and table description.",
+    "i4957289616": "jerrysr99 applied ijurica's combined footnote 5 wording but left out the closing appendix sentence until the stacked examples pull request.",
+    "i4957289721": "jerrysr99 asked Task Force 1 to confirm that an unnamed tier leaves the property out; the 15 December discussion leaned that way without a recorded decision.",
+    "i4957289869": "jerrysr99 agreed that an unnamed tier means TokenContextWindow is omitted, and noted the footnote wording no longer depends on #2888.",
+    "i4957289965": "jerrysr99 agreed the examples should not be the only place answering SKU versus SKU Price; that question moves to the stacked pull request, which will follow the #2888 outcome.",
+    "i4957290109": "jerrysr99 noted the accepted Solora General wording is not yet committed and will be applied in the stacked examples pull request.",
+    "i4957290217": "jerrysr99 said this line 3 suggestion is superseded by the agreed line 3 thread and will be updated in the stacked pull request.",
+    "i4957290333": "jerrysr99 agreed to give the Scenario A example its own model and rename its identifiers, deferred to the stacked examples pull request and the #2888 outcome.",
+    "i4957290457": "jerrysr99 said Irena's 14 December wording for line 3, which Matt-Cowsert supported, will be applied in the stacked examples pull request.",
+    "i4957290573": "jerrysr99 agreed to apply ijurica's suggested line 5 wording word for word in the stacked examples pull request.",
+    "i4957290672": "jerrysr99 agreed the record should include 1 December, removed the supporting design note, and added a dated chronology to the pull request description.",
+    "c7795207550": "jerrysr99 summarized how each dependency item was handled, reduced this PR to the skupricedetails.md change, and asked reviewers to re-review before Members Weekly.",
+    "c7796199072": "jerrysr99 noted the AI Context Window Pricing example and its two CSVs now sit in draft PR #2938, stacked on this one.",
+    "c7828677214": "flanakin's automated review found the property, requirement, table row and footnotes match the Task Force 1 decisions, with no blockers and one cosmetic suggestion to reorder the requirement block.",
+    "c7828683941": "flanakin's automated reactor context records no new findings since the earlier review, leaves the ordering suggestion open for the author and requests no changes.",
+    "i4979741714": "ijurica resolved the examples thread, noting the examples now move to #2938, which follows the Task Force 2 direction on #2888 of one SkuId per tier.",
+    "i4979854620": "ijurica noted that omitting a key versus setting null or an empty value applies to every SkuPriceDetails property and opened #2939 to discuss column-wide rules.",
+    "i4979892448": "ijurica suggested also excluding empty and whitespace-only strings for TokenContextWindow, matching footnote 5, since both act as absent-value placeholders like null.",
+    "r6413688380": "ijurica approved the pull request on 18 December 2026.",
+    "r6417502227": "thecloudman approved the pull request on 18 December 2026.",
+    "i4993653043": "Matt-Cowsert said footnote 5 omits TokenContextWindow for unnamed tiers, saw no reason to revisit it, and noted Task Force 1 must still confirm it at its 5 January meeting.",
+    "i4996108250": "jerrysr99 agreed with excluding empty and whitespace-only values, applied the suggestion verbatim, and noted those lines can be dropped if #2939 adds a column-wide rule."
    },
    "written_by": [
     "claude-haiku-5-5"
@@ -1473,7 +1409,7 @@
    "author": "Matt-Cowsert",
    "opened": "2026-09-30",
    "last": "2026-12-19T07:56:56Z",
-   "earlier": 5,
+   "earlier": 6,
    "objects": [
     "dataset:SkuPrice"
    ],
@@ -1500,15 +1436,6 @@
     "c7863484708"
    ],
    "events": [
-    {
-     "id": "s7714085423",
-     "kind": "status",
-     "at": "2026-12-14T21:13:29Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2735#issuecomment-7714085423",
-     "lines": [
-      "flanakin updated Due Date: 2026-12-10 → 2026-12-17"
-     ]
-    },
     {
      "id": "c7863484708",
      "kind": "comment",
@@ -1628,7 +1555,7 @@
    "author": "Matt-Cowsert",
    "opened": "2026-10-31",
    "last": "2026-12-19T07:56:46Z",
-   "earlier": 9,
+   "earlier": 10,
    "objects": [
     "dataset:SkuPrice",
     "dataset:CostAndUsage",
@@ -1687,18 +1614,9 @@
     }
    ],
    "basis": [
-    "c7714070432",
     "c7863482705"
    ],
    "events": [
-    {
-     "id": "c7714070432",
-     "kind": "comment",
-     "author": "flanakin",
-     "at": "2026-12-14T21:12:55Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2807#issuecomment-7714070432",
-     "excerpt": "🤖 [AI] Status Update - TF2 - December 9, 2026 Discussion No decisions were made. - AI 2888: The group compared two options for SKU properties. One keeps them in the SKU Price dataset. The other uses a separate SKU…"
-    },
     {
      "id": "c7863482705",
      "kind": "comment",
@@ -1708,10 +1626,9 @@
      "excerpt": "🤖 [AI] Status Update - TF2 - December 16, 2026 Discussion Decisions: - AI 2888: Keep two datasets, one for SKU properties and one for SKU Price. No combined dataset for now. Providers may deliver them joined. SKU…"
     }
    ],
-   "summary": "Matt-Cowsert asked for the SKU Price dataset to leave preview and become generally available, so practitioners and tool vendors can build price lookups and cost estimates on a stable shape. Open questions in #2768 about size, matching prices to charge dates, commitment discounts and unique records still block it. Two status updates cover the last two weeks. On 9 December 2026 views on where SKU properties should live were split. On 16 December 2026 the group decided to keep SKU properties in a separate dataset from SKU Price, which providers may deliver joined, and out of SKU Price for general availability. A SKU dataset moves to champion scope, outside v1.6. Naming, uniqueness rules, an availability column in #2826 and deletion handling remain open, so the thread is not settled. Next meeting: 6 January 2027.",
+   "summary": "Matt-Cowsert asked for the SKU Price dataset to leave preview so practitioners and data generators can build price lookups and cost estimates on a stable shape. A Task Force 2 status update from flanakin, dated 16 December 2026, shows the structure taking shape. SKU Price stays a separate dataset from SKU properties, which move to a later champion-scope dataset outside core v1.6, though providers may still deliver them joined. General availability is being narrowed to SKU Price only. Open questions include dataset names, primary key rules, whether to use one update column or a separate availability column, and deletion handling beyond expiration. No replies from others appear in the last two weeks, so the thread looks to be in design work rather than close to general availability. The next discussion is set for 6 January 2027.",
    "gists": {
-    "c7714070432": "The 9 December 2026 update says the group compared keeping SKU properties in SKU Price with a separate dataset, views were split, and no decision was made.",
-    "c7863482705": "The 16 December 2026 update records a decision to keep SKU properties and SKU Price as separate datasets, with SKU properties kept out of SKU Price for GA."
+    "c7863482705": "Status update from flanakin: keeps SKU properties and SKU Price as separate datasets, merges #2894 into #2826, and lists open naming, key and deletion questions."
    },
    "written_by": [
     "claude-haiku-5-5"
@@ -1728,7 +1645,7 @@
    "author": "flanakin",
    "opened": "2026-12-08",
    "last": "2026-12-18T18:38:34Z",
-   "earlier": 1,
+   "earlier": 2,
    "objects": [
     "column:ContractCommitment.ContractCommitmentApplicability",
     "column:CostAndUsage.AllocatedMethodDetails",
@@ -1754,37 +1671,14 @@
     {
      "n": 2553,
      "title": "AI #2547: Add `Requester Details` and `Credential ID` columns to `Cost and Usage` dataset"
-    },
-    {
-     "n": 2789,
-     "title": "AI #2703: Remove repeat schema link from JSON column example pointers"
     }
    ],
    "basis": [
     "c7832932429",
-    "r6334783582",
     "r6392599971",
     "r6416136337"
    ],
    "events": [
-    {
-     "id": "r6334783582",
-     "kind": "review",
-     "state": "approved",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T16:26:37Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2919#pullrequestreview-6334783582",
-     "excerpt": "Approving as is, with no line comments. Thanks, Michael. The casing fix reaches every column file. All 150 column files across the five datasets now label the row \"Operating model conditions\". The title-case uses left…"
-    },
-    {
-     "id": "s7706047477",
-     "kind": "status",
-     "at": "2026-12-14T16:26:58Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2919#issuecomment-7706047477",
-     "lines": [
-      "Review Bot updated PR Approvals: 0 → 1"
-     ]
-    },
     {
      "id": "r6392599971",
      "kind": "review",
@@ -1830,12 +1724,11 @@
      ]
     }
    ],
-   "summary": "This pull request makes two editorial fixes. It changes the Content Constraints row label Operating Model Conditions to sentence case, implementing #2715, which the group chose to handle in the 1.5 consistency review rather than in #2424. It also drops a duplicate JSON schema pointer line from five columns under #2703, leaving the conformance bullet's link in place. In practice, Matt-Cowsert reports that all 150 column files across five datasets now carry the same label, and PR #2553 will need to drop the pointer links it adds. Reception is positive: Matt-Cowsert, Arjun-Trident and ijurica have all approved without line comments, and no changes have been requested. The thread stands at three approvals as of 18 December 2026, with checks passing and no open feedback. It is still open and nothing has been merged.",
+   "summary": "flanakin's editorial pull request closes two consistency items from the 1.5 review. It changes the Operating Model Conditions row label to sentence case in 23 SKU Price column files (#2715) and removes a duplicate JSON schema pointer line from five JSON columns (#2703), keeping the conformance bullet links. Anchors are unchanged. PR #2553 adds links to those same pointer lines, so its branch will need to drop them to match. Nobody has raised concerns: the approvals from Matt-Cowsert, Arjun-Trident and ijurica are all unconditional, with no line comments, and checks pass. The last activity was the approvals on 17 and 18 December 2026, and the pull request remains open and mergeable with no merge yet.",
    "gists": {
-    "r6334783582": "Matt-Cowsert approved without line comments, noting the label fix covers all 150 column files and the schema link remains in the conformance bullet.",
-    "r6392599971": "Arjun-Trident approved with no comment text or line comments.",
-    "c7832932429": "flanakin posted an automated reactor-context note recording no open threads or requested changes, with checks passing and three unconditional approvals so far.",
-    "r6416136337": "ijurica approved without line comments, adding the third approval."
+    "r6392599971": "Arjun-Trident approved the pull request without any line comments.",
+    "c7832932429": "flanakin's AI-generated status comment reports all checks passing, three unconditional approvals, no human line comments and no outstanding feedback, so no changes were needed.",
+    "r6416136337": "ijurica approved the pull request without line comments, bringing the total approvals to three."
    },
    "written_by": [
     "claude-haiku-5-5"
@@ -1939,7 +1832,7 @@
    "author": "finops-DaveMoreau",
    "opened": "2026-11-30",
    "last": "2026-12-18T16:48:25Z",
-   "earlier": 3,
+   "earlier": 4,
    "objects": [
     "column:CostAndUsage.BilledCost",
     "column:CostAndUsage.ChargeCategory",
@@ -1962,7 +1855,7 @@
     },
     {
      "n": 2868,
-     "title": "AI #2906: Add migration tooling for semantic tags"
+     "title": null
     },
     {
      "n": 2906,
@@ -1970,15 +1863,15 @@
     },
     {
      "n": 2861,
-     "title": "[AI] Decide the conversion and rendering rules for semantic tags"
+     "title": null
     },
     {
      "n": 2862,
-     "title": "[AI] Convert existing references to semantic tags with the translation rules"
+     "title": null
     },
     {
      "n": 2863,
-     "title": "[AI] Tag plain Display Names, quoted values, and file datasets with the inference rules"
+     "title": null
     },
     {
      "n": 2787,
@@ -1994,7 +1887,6 @@
     }
    ],
    "basis": [
-    "c7718528617",
     "c7847125609",
     "i4936208270",
     "i4936533905",
@@ -2014,15 +1906,6 @@
     "r6363051160"
    ],
    "events": [
-    {
-     "id": "c7718528617",
-     "kind": "comment",
-     "author": "finops-DaveMoreau",
-     "at": "2026-12-15T00:19:06Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2907#issuecomment-7718528617",
-     "parent": null,
-     "excerpt": "@jpradocueva Thanks, this is a good plan. I checked each of the five against resolvesemantic.py on this branch. All five are real, and I've added \"Where the Resolver and the Guidelines Differ\" to the README, with a few…"
-    },
     {
      "id": "i4936208270",
      "kind": "inline",
@@ -2191,26 +2074,25 @@
      "excerpt": "<!-- reactor-context --> ⚛️ [Catalyst][Reactor] Reactor context for this PR. Reactor edits this comment after each run. Decisions - Scoped the review to the four review dimensions in AGENTS.md (quality, correctness,…"
     }
    ],
-   "summary": "PR #2907 adds semantic tag tooling to the spec build: an entity registry, a resolver that turns tags into today's links and italics, an opt-in make semantic=1 step, and a Semantic Tags guideline section, with no content change. Most debate centres on the {.link} Link Attribute, which keeps repeated hand-written links during conversion. ijurica wants it stated as an explicit exception to first-occurrence linking, while jpradocueva reports TF-SUP chose on 15 December to wait before allowing exceptions. Matt-Cowsert asks whether it should come out and reports several tool bugs, including a crash on values with no dataset. Tooling support looks solid, but the {.link} question is unresolved. finops-DaveMoreau has replied, and flanakin's automated review flags a crash and a rebase conflict. Next: fix the findings, settle {.link}, and rebase.",
+   "summary": "This PR adds opt-in semantic tag support to the specification build (make semantic=1): an entity registry, a resolver, and a Semantic Tags section in the Editorial Guidelines, with no content changes. It implements #2860 under FR #2779. Most discussion from 15 and 16 December 2026 concerns linking. ijurica supports {.link} for intended repeated links but wants it stated as an exception to first-occurrence linking. jpradocueva reported that TF-SUP decided to wait before allowing exceptions, and Matt-Cowsert's review asks whether {.link} should come out for now. Matt-Cowsert also found bugs to fix before conversion, including a crash on ambiguous value tags. Support for the goal looks solid, but the PR is not ready to merge: flanakin notes it needs a rebase onto the now-merged #2848.",
    "gists": {
-    "c7718528617": "finops-DaveMoreau confirmed the five resolver findings, corrected some points, added three more gaps to the README, and introduced the Link Attribute to keep repeated hand-written links during conversion.",
-    "i4936208270": "ijurica finds {.link} useful but argues it is a new MUST exception, so it should be stated as one, since current Linking wording reads two ways.",
-    "i4936533905": "ijurica proposes that files with semantic front matter disallow hand-written links to FOCUS entities and glossary terms, giving one convention and allowing file-by-file migration.",
-    "i4936655418": "ijurica suggests rewording the note to define a hand-written link by its target and to list {.link} as an exception to first-occurrence linking, if that is adopted.",
-    "i4936665045": "ijurica suggests the Link Attribute be stated as a MAY permission to link a repeated reference on purpose, not only to keep links that already exist.",
-    "i4937241797": "jpradocueva reports that the TF-SUP meeting on 15 December decided to wait before allowing exceptions to first-occurrence linking, in reply to ijurica.",
-    "i4939245823": "Matt-Cowsert found that an unqualified value tag with several matching datasets crashes the resolver, and suggests reporting a normal FOCUS008 error instead.",
-    "i4939245834": "Matt-Cowsert found a quoted Allowed Values cell registers with its quotes, so the matching tag fails, and suggests stripping one pair of straight double quotes.",
-    "i4939245846": "Matt-Cowsert found FOCUS004 misses a hand-written link whose text is only the ColumnId, so such links pass in reviewed files where tags are required.",
-    "i4939245854": "Matt-Cowsert found a failed strict build leaves a resolved spec.md that the next make treats as up to date, and suggests writing output on success or adding DELETE_ON_ERROR.",
-    "i4939245863": "Matt-Cowsert found make check-requirements-model always flags datamodel.json with REG017 because the Data Model is missing from the expected rule types, a false positive.",
-    "r6363051160": "Matt-Cowsert requests tool fixes and rule corrections before conversion, asks whether {.link} should come out under the no-exceptions agreement, and wants a before-and-after example in the body.",
-    "i4939245867": "Matt-Cowsert found merging the latest #2848 commits breaks the guideline fingerprint test because two cited sections changed, and tool tests are not yet run in CI to catch it.",
-    "i4939245880": "Matt-Cowsert says the Explicit ID rule clashes with the Qualifier guidance for column tags without a dataset, and suggests an exception wording that also covers glossary terms if intended.",
-    "i4939245894": "Matt-Cowsert suggests making the front matter list a MUST-level requirement, since its SHOULD bullets soften the dataset MUST that the build enforces as an error.",
-    "i4939245901": "Matt-Cowsert notes the covered-charge alias example clashes with the Explicit ID rule in three places, and suggests renaming the alias to fix all of them.",
-    "i4939245905": "Matt-Cowsert suggests rewording the AGENTS.md semantic tags line so front matter keys are a SHOULD and the tagging MUST applies only to reviewed kinds, matching the guidelines.",
-    "c7847125609": "flanakin's automated review reports a crash on a one-cell Dataset row, a disagreement between AGENTS.md and the guidelines, and a branch that needs rebasing."
+    "i4936208270": "ijurica supports the {.link} attribute for intended repeated links, but argues it should be stated as an explicit exception to Linking on First Occurrence, since the current wording is ambiguous.",
+    "i4936533905": "ijurica proposes that files with semantic front matter disallow hand-written links to FOCUS entities and glossary terms, so one convention applies per file and conversion can proceed file by file.",
+    "i4936655418": "ijurica suggests defining a hand-written link by its target and updating the linking note, if {.link} becomes an exception, since the note's last sentence would then be untrue.",
+    "i4936665045": "ijurica suggests the Link Attribute rule permit {.link} to link an occurrence the build would not otherwise link, rather than only to keep existing links.",
+    "i4937241797": "jpradocueva reports that the 15 December 2026 TF-SUP meeting decided to wait before allowing any exceptions to first-occurrence linking, in reply to ijurica.",
+    "i4939245823": "Matt-Cowsert reports that an unqualified value tag can crash the resolver when several datasets allow the value, and suggests returning a normal error instead.",
+    "i4939245834": "Matt-Cowsert notes that the registry keeps quotes around a quoted Allowed Values cell, so matching tags fail to resolve, and suggests stripping one pair of straight double quotes.",
+    "i4939245846": "Matt-Cowsert shows that the untagged-ColumnId check misses a bare ColumnId written as a hand-written link, so reviewed files can pass despite unconverted references.",
+    "i4939245854": "Matt-Cowsert reports that a failed strict build leaves a resolved spec.md the next make treats as up to date, and suggests writing output only on success or adding DELETE_ON_ERROR.",
+    "i4939245863": "Matt-Cowsert reports that the requirements model check falsely flags datamodel.json with REG017, because the Data Model is defined elsewhere and is missing from the expected set.",
+    "r6363051160": "Matt-Cowsert's review asks for fixes before the first conversion, covering the crash, quoted cells, failed builds, reviewed-file links, release check, fingerprints and rule mismatches, and whether to drop {.link}.",
+    "i4939245867": "Matt-Cowsert reports that merging the latest #2848 commits breaks the section fingerprint test, because two cited sections changed, and suggests checking the Allowed Values rule before updating fingerprints.",
+    "i4939245880": "Matt-Cowsert suggests narrowing the Explicit ID rule so it does not conflict with the column-tag Qualifier rule, and asks whether skipping term tags in that rule is intended.",
+    "i4939245894": "Matt-Cowsert suggests raising the Front Matter anchor from SHOULD to MUST, since the dataset value rule is a MUST and the build treats an unknown dataset as an error.",
+    "i4939245901": "Matt-Cowsert notes that the covered alias example conflicts with the Explicit ID rule in three places, and suggests renaming the alias so those tags can keep their Explicit IDs.",
+    "i4939245905": "Matt-Cowsert suggests AGENTS.md match the guidelines: front matter keys as a SHOULD rather than a hard limit, and the tagging MUST only for kinds listed as reviewed, not mechanical.",
+    "c7847125609": "flanakin's review finds a registry crash on one-cell Dataset rows, a conflict between AGENTS.md and the guidelines, and a merge conflict needing a rebase after #2848 merged."
    },
    "written_by": [
     "claude-haiku-5-5"
@@ -2907,18 +2789,18 @@
    "author": "Matt-Cowsert",
    "opened": "2026-12-14",
    "last": "2026-12-18T05:11:47Z",
-   "earlier": 0,
+   "earlier": 1,
    "objects": [
     "column:InvoiceDetail.PaymentCurrency",
     "column:SkuPrice.ContractId",
-    "column:CostAndUsage.CommitmentDiscountStatus",
     "column:CostAndUsage.ServiceCategory",
+    "column:CostAndUsage.CommitmentDiscountStatus",
     "column:CostAndUsage.ConsumedQuantity",
-    "column:CostAndUsage.ChargeClass",
     "column:CostAndUsage.ServiceName",
+    "column:CostAndUsage.AllocatedResourceId",
     "column:CostAndUsage.CommitmentDiscountCategory",
-    "column:CostAndUsage.ServiceSubcategory",
-    "column:CostAndUsage.AllocatedResourceId"
+    "column:CostAndUsage.ChargeClass",
+    "column:CostAndUsage.ServiceSubcategory"
    ],
    "files_matched": false,
    "refs": [
@@ -2932,15 +2814,15 @@
     },
     {
      "n": 2783,
-     "title": "[Feedback] `CAU-CommitmentDiscountStatus-C-005-M` and `CAU-CommitmentDiscountCategory-C-005-M`: no Condition, so null fails the allowed values (contradicts `C-003-C`)"
+     "title": null
     },
     {
      "n": 2928,
-     "title": "[Feedback] ConsumedQuantity-C-006-C condition is the opposite of its rule text (1.2 to 1.5)"
+     "title": null
     },
     {
      "n": 2837,
-     "title": "[Feedback] Correct the Payment Currency, Contract ID, and Time Sector End requirements"
+     "title": null
     },
     {
      "n": 2905,
@@ -2952,11 +2834,11 @@
     },
     {
      "n": 2927,
-     "title": "[Feedback] Requirements model has the wrong names for three ContractCommitmentFulfillmentInterval values in 1.4 and 1.5"
+     "title": null
     },
     {
      "n": 2924,
-     "title": "[Feedback] Exempt null values from the allowed-values requirement in four nullable columns"
+     "title": null
     },
     {
      "n": 2881,
@@ -2964,7 +2846,7 @@
     },
     {
      "n": 2926,
-     "title": "[Feedback] Requirements model rejects the ServiceSubcategory value \"Bare Metal\" in 1.5"
+     "title": null
     },
     {
      "n": 214,
@@ -2973,61 +2855,9 @@
    ],
    "basis": [
     "c7830975174",
-    "c7830982868",
-    "i4918808734",
-    "i4918827026",
-    "i4918848813",
-    "o2929"
+    "c7830982868"
    ],
    "events": [
-    {
-     "id": "o2929",
-     "kind": "opened",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T04:18:44Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2929",
-     "excerpt": "Summary This PR fixes the published 1.2, 1.3 and 1.4 Requirements Models for the defects that 2864 corrects in the 1.5 model only. It also fixes 2783 and 2928 in those models, and adds rows to each older version's…"
-    },
-    {
-     "id": "s7687439365",
-     "kind": "status",
-     "at": "2026-12-14T04:19:07Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2929#issuecomment-7687439365",
-     "lines": [
-      "Initialized PR Approvals: 0",
-      "Initialized PR Change Requests: 0"
-     ]
-    },
-    {
-     "id": "i4918808734",
-     "kind": "inline",
-     "author": "mike-finopsorg",
-     "at": "2026-12-14T19:19:32Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2929#discussion_r4918808734",
-     "path": "specification/requirements_model/releases/1.2/model_rules/columns/commitmentdiscountcategory.json",
-     "parent": null,
-     "excerpt": "This adds to the model MustSatisfy, but it's not being added to the spec normative text?"
-    },
-    {
-     "id": "i4918827026",
-     "kind": "inline",
-     "author": "mike-finopsorg",
-     "at": "2026-12-14T19:20:55Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2929#discussion_r4918827026",
-     "path": "specification/requirements_model/releases/1.2/model_rules/columns/servicename.json",
-     "parent": null,
-     "excerpt": "Once again update to the MustSatisfy but nothing updated in the previous specs?"
-    },
-    {
-     "id": "i4918848813",
-     "kind": "inline",
-     "author": "mike-finopsorg",
-     "at": "2026-12-14T19:22:37Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2929#discussion_r4918848813",
-     "path": "specification/requirements_model/releases/1.4/model_rules/datasets/invoice_detail/columns/paymentcurrency.json",
-     "parent": null,
-     "excerpt": "I dont see this rule in the spec?"
-    },
     {
      "id": "c7830975174",
      "kind": "comment",
@@ -3045,14 +2875,10 @@
      "excerpt": "<!-- reactor-context --> ⚛️ [Catalyst][Reactor] Reactor context for this PR. Reactor edits this comment after each run. Decisions - Did not post a review or comment to GitHub this run, per the explicit \"draft only, do…"
     }
    ],
-   "summary": "Matt-Cowsert proposes carrying the 1.5 requirements-model errata back into the published 1.2, 1.3 and 1.4 models, plus fixes for #2783 and #2928, with new ERRATA.md rows and no specification text changes. The main concern is that the model changes outrun the published spec text: mike-finopsorg asked on 14 December whether the added PaymentCurrency rule and ServiceName MustSatisfy wording appear in the normative text, and no reply is recorded. Tools looking up the old -M rule IDs will need the new -C IDs. flanakin's automated review on 18 December found the changes consistent with #2864 and raised no functional issues, but noted the author checklist is unticked. The PR is open and its branch is one commit behind working_draft. Support for the goal is clear, but the thread looks stalled until the spec-text question gets a maintainer answer.",
+   "summary": "Matt-Cowsert's #2929, opened 14 December 2026, backports the 1.5 requirements model errata from #2864 to the 1.2 to 1.4 models, changing no specification text. The practical effect is that CommitmentDiscount rule IDs ending in -M become -C, so tools looking up the old IDs will need updating. flanakin's 18 December review found the changes consistent with #2864 and raised no functional issues. A second flanakin comment that day escalates three unanswered mike-finopsorg threads from 14 December. They say the PaymentCurrency model rule lacks matching specification text, which also affects merged 1.5, and raise wording questions on ServiceName and CommitmentDiscount. With no reply from the author, the PR looks stalled on those points and on pending maintainer decisions for #2783, #2928, #2905 and #2912.",
    "gists": {
-    "o2929": "Matt-Cowsert backports the 1.5 requirements-model errata to the 1.2, 1.3 and 1.4 models, adds #2783 and #2928 fixes, and updates ERRATA.md, with no spec text changes.",
-    "i4918808734": "mike-finopsorg asks whether the added CommitmentDiscountCategory MustSatisfy text is being added to the normative spec text, since the model now requires it.",
-    "i4918827026": "mike-finopsorg asks the same about the ServiceName MustSatisfy change in 1.2, noting nothing was updated in the earlier specs.",
-    "i4918848813": "mike-finopsorg says they cannot find the PaymentCurrency rule in the 1.4 spec and asks whether it exists there.",
-    "c7830975174": "flanakin's automated review found the changes consistent with #2864 and the surrounding model files, with no functional issues, and suggests ticking the unchecked author checklist before merge.",
-    "c7830982868": "flanakin's reactor status note lists the three unanswered mike-finopsorg threads, a PaymentCurrency spec-text gap also present in 1.5, and the need for a maintainer decision."
+    "c7830975174": "flanakin's 18 December review checked each change against #2864 and the surrounding model files, found no functional issues, and suggested completing the unchecked author checklist.",
+    "c7830982868": "This 18 December flanakin comment says the earlier clean verdict missed three unanswered mike-finopsorg threads on PaymentCurrency, CommitmentDiscount wording and ServiceName, and that nothing was posted."
    },
    "written_by": [
     "claude-haiku-5-5"
@@ -3073,14 +2899,14 @@
    "objects": [
     "column:CostAndUsage.SkuPriceDetails",
     "column:CostAndUsage.RegionId",
-    "dataset:SkuPrice",
     "column:SkuPrice.PricingRegionId",
-    "column:CostAndUsage.SkuId",
-    "column:CostAndUsage.SkuPriceId",
+    "dataset:SkuPrice",
     "column:SkuPrice.SkuPriceEligibility",
     "dataset:CostAndUsage",
     "column:CostAndUsage.SkuMeter",
-    "column:CostAndUsage.PricingQuantity"
+    "column:CostAndUsage.PricingQuantity",
+    "column:CostAndUsage.ListCost",
+    "column:CostAndUsage.ConsumedUnit"
    ],
    "files_matched": true,
    "refs": [
@@ -3121,65 +2947,22 @@
      "title": null
     },
     {
-     "n": 2888,
-     "title": "[AI] Finalize where SKU properties live for SKU Price general availability"
-    },
-    {
      "n": 2873,
      "title": "FR #2437: Add ProcessingTier as a SkuPriceDetails property"
     },
     {
      "n": 2871,
      "title": "FR #2521: Add TokenContextWindow as a SkuPriceDetails property"
+    },
+    {
+     "n": 2888,
+     "title": "[AI] Finalize where SKU properties live for SKU Price general availability"
     }
    ],
    "basis": [
-    "c7830949445",
-    "i4918959768",
-    "i4918959785",
-    "i4918959803",
-    "r6338067937"
+    "c7830949445"
    ],
    "events": [
-    {
-     "id": "i4918959768",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-14T19:31:11Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2613#discussion_r4918959768",
-     "path": "specification/appendix/region_scope_examples.md",
-     "parent": "r6338067937",
-     "excerpt": "This line says region scope is a property of the SKU Price, and the Baseline Scenario bullet on line 17 says each scope is a distinct SKU with its own SkuId. Both can be true, because a SKU Price belongs to a SKU, but…"
-    },
-    {
-     "id": "r6338067937",
-     "kind": "review",
-     "state": "commented",
-     "author": "jerrysr99",
-     "at": "2026-12-14T19:31:11Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2613#pullrequestreview-6338067937",
-     "excerpt": "Review of the RegionScope property, focused on how it lines up with 2873, 2871 and 2888. One main question, one follow-up question, and a coordination note. 1. Is RegionScope the same kind of property? In my review of…"
-    },
-    {
-     "id": "i4918959785",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-14T19:31:12Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2613#discussion_r4918959785",
-     "path": "specification/appendix/region_scope_examples.md",
-     "parent": "r6338067937",
-     "excerpt": "This bullet fixes the identifier shape: each scope has its own SkuId and SkuPriceId. 2871 currently keeps one SkuId across context-window tiers and gives each tier its own SkuPriceId. Would the example still hold if…"
-    },
-    {
-     "id": "i4918959803",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-14T19:31:12Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2613#discussion_r4918959803",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": "r6338067937",
-     "excerpt": "Footnote 5 describes RegionScope as the breadth of the geographic area a SKU Price applies to and does not say when the property is included. The examples page says RegionScope appears only where the service provider…"
-    },
     {
      "id": "c7830949445",
      "kind": "comment",
@@ -3189,13 +2972,9 @@
      "excerpt": "<!-- reactor-context --> ⚛️ [Catalyst][Reactor] Reactor context for this PR. Reactor edits this comment after each run. Decisions - Confirmed the PR is unchanged since the last run (same head SHA 0b83753, same diff,…"
     }
    ],
-   "summary": "Matt-Cowsert's PR adds a FOCUS-defined RegionScope property to SkuPriceDetails, with values such as Global and Regional, to separate globally routed from region-pinned prices. jerrysr99's 14 December 2026 review raises a classification question: RegionScope changes the price of the same capability and a customer can choose it, like ProcessingTier (#2873) and TokenContextWindow (#2871), yet this PR gives each scope its own SkuId while #2871 keeps one. jerrysr99 asks whether one rule should settle all three under #2888. That decides whether each scope is a separate SKU or a price variant, which changes how producers identify rows. Nobody has answered in two weeks, so this looks stalled. The PR is postponed until the SKU Price dataset matures in 1.6, and footnote 5 still conflicts with #2871 and #2873. flanakin's automated review found no arithmetic or schema errors.",
+   "summary": "PR #2613 proposes a FOCUS-defined RegionScope property on SkuPriceDetails, with values such as Global, Regional and DataZone, plus an appendix example. It aims to separate globally routed from region-pinned prices, mainly AI model serving, using Cost and Usage data alone. Matt-Cowsert argues PricingRegionId from the SKU Price dataset cannot do this, since data generators may encode the same global price either way. The name settled on RegionScope in September, and the PR is postponed to the 1.6 cycle. The open question is jerrysr99's unanswered December review, asking whether RegionScope should follow the SKU versus SKU Price rule used for ProcessingTier and TokenContextWindow, which #2888 is meant to settle. The latest item is flanakin's context note recording an unchanged head and an unpublished draft note on footnote 5. Little has moved, so it looks stalled.",
    "gists": {
-    "i4918959768": "Asks whether the examples should treat region scope as a SKU Price property or as a distinct SKU with its own SkuId, and whether to wait for #2888.",
-    "r6338067937": "Review asks whether RegionScope should follow the SKU versus SKU Price rule of ProcessingTier and TokenContextWindow, and whether the missing inclusion bullets are deliberate; also flags footnote 5 conflicts.",
-    "i4918959785": "Asks whether the example still holds if #2888 settles on one SkuId with a SkuPriceId per scope, and suggests the bullet say it shows one possible outcome.",
-    "i4918959803": "Asks whether RegionScope is populated only where a provider prices several scopes, as the examples say, or whether the SHOULD rule for all FOCUS-defined properties applies.",
-    "c7830949445": "Automated review by flanakin finds no arithmetic or schema errors and flags a missing RegionId link in footnote 5 as a minor fix."
+    "c7830949445": "Records no change since the last run and drafts, without publishing, a should-fix note that footnote 5 should link RegionId on first mention."
    },
    "written_by": [
     "claude-haiku-5-5"
@@ -3216,8 +2995,6 @@
    "objects": [
     "column:CostAndUsage.SkuPriceDetails",
     "dataset:SkuPrice",
-    "column:CostAndUsage.SkuPriceId",
-    "column:CostAndUsage.SkuId",
     "column:CostAndUsage.PricingCategory"
    ],
    "files_matched": true,
@@ -3249,64 +3026,13 @@
     {
      "n": 2521,
      "title": "[FR] Distinguish AI model costs by context window size"
-    },
-    {
-     "n": 2888,
-     "title": "[AI] Finalize where SKU properties live for SKU Price general availability"
-    },
-    {
-     "n": 2871,
-     "title": "FR #2521: Add TokenContextWindow as a SkuPriceDetails property"
     }
    ],
    "basis": [
     "c7830936620",
-    "c7830944363",
-    "i4918845133",
-    "i4918845159",
-    "i4918845172",
-    "r6337931206"
+    "c7830944363"
    ],
    "events": [
-    {
-     "id": "i4918845133",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-14T19:22:20Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2873#discussion_r4918845133",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": "r6337931206",
-     "excerpt": "Footnote 5 says the property applies to SKUs and then that it identifies the tier at which the SKU Price applies. Which of the two carries the tier is the open question in 2888. Would it help to describe the property in…"
-    },
-    {
-     "id": "i4918845159",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-14T19:22:20Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2873#discussion_r4918845159",
-     "path": "specification/datasets/cost_and_usage/columns/skupricedetails.md",
-     "parent": "r6337931206",
-     "excerpt": "Question on this bullet and the SHOULD bullet on line 34. The general bullets above already say SkuPriceDetails MUST NOT include properties that are not applicable to the corresponding SkuPriceId, and the December 8…"
-    },
-    {
-     "id": "i4918845172",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-14T19:22:20Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2873#discussion_r4918845172",
-     "path": "specification/appendix/ai_processing_tier_examples.md",
-     "parent": "r6337931206",
-     "excerpt": "This bullet fixes the identifier shape: each tier has its own SkuId and SkuPriceId. Would the example still hold if 2888 lands on one SkuId with a SkuPriceId per tier? Should the bullet say the identifier shape…"
-    },
-    {
-     "id": "r6337931206",
-     "kind": "review",
-     "state": "commented",
-     "author": "jerrysr99",
-     "at": "2026-12-14T19:22:20Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2873#pullrequestreview-6337931206",
-     "excerpt": "Review of the ProcessingTier property, focused on how it lines up with 2871 and 2888. One main question, one follow-up question, and a coordination note. 1. One rule for request-selected tiers. ProcessingTier and the…"
-    },
     {
      "id": "c7830936620",
      "kind": "comment",
@@ -3324,14 +3050,10 @@
      "excerpt": "<!-- reactor-context --> ⚛️ [Catalyst][Reactor] Reactor context for this PR. Reactor edits this comment after each run. Decisions - Did not post a new review/comment: the PR's head commit and diff are unchanged since…"
     }
    ],
-   "summary": "This pull request adds ProcessingTier to SkuPriceDetails under #2437, with five allowed values: Standard, Priority, Flex, Batch and Other. The main open question is whether a tier chosen per request should be its own SKU with its own SkuId, as the examples assume, or a characteristic of the SKU Price, which #2888 is meant to settle. jerrysr99 notes that #2871 treats context-window tiers differently, with one SkuId and separate SkuPriceIds, and asks for one rule for both. jerrysr99 also asks whether a column-level inclusion rule would replace the per-property bullets. flanakin's 18 December review checked the example arithmetic and raised two link fixes and an ordering nit. No reply is recorded in the last two weeks and nothing is decided, so the thread looks to be waiting on #2888 and task force direction.",
+   "summary": "thecloudman's pull request #2873 adds ProcessingTier as a SkuPriceDetails property with five allowed values, answering FR #2437 on distinguishing AI processing tiers such as Standard, Priority and Batch. The open question is whether tiers belong to the SKU or the SKU Price, which jerrysr99 raised on 14 December alongside a possible column-level inclusion rule; neither has been settled. thecloudman addressed Matt-Cowsert's earlier request for rules on when the property applies on 7 December. flanakin's 18 December review found the example figures correct and raised only editorial fixes, including two glossary-link placements and an ordering nit. No commits have landed since, and no decision is recorded. The thread seems stalled on design rather than wording, so it likely needs Task Force 2 input before it can move.",
    "gists": {
-    "i4918845133": "jerrysr99 says footnote 5 mixes SKU and SKU Price wording, and suggests describing the tier itself until #2888 settles, to match #2871.",
-    "i4918845159": "jerrysr99 asks whether the two ProcessingTier MUST NOT and SHOULD bullets would be dropped if a column-level inclusion rule is adopted, or kept as explicit rules.",
-    "i4918845172": "jerrysr99 asks whether the example still holds if #2888 gives one SkuId with a SkuPriceId per tier, and suggests stating the identifier shape as one possible outcome.",
-    "r6337931206": "jerrysr99 asks why request-selected tiers in ProcessingTier and #2871's context-window tier should be handled differently, proposes one rule under #2888, and flags renumbering and inclusion questions.",
-    "c7830936620": "flanakin's review at 82035c3 says the bullets and example arithmetic check out, and raises two glossary link fixes and one alphabetical ordering nit.",
-    "c7830944363": "The review bot's context note says it posted nothing new because the head and diff were unchanged since its last run; design questions go to the task force."
+    "c7830936620": "flanakin's review at 82035c3 confirmed the Scenario A and B figures match the prose, and flagged two glossary link placements and one bullet-ordering nit as fixes.",
+    "c7830944363": "Reactor status comment: head unchanged since the last review, so nothing new posted; it escalates the unresolved design questions and three editorial fixes to people."
    },
    "written_by": [
     "claude-haiku-5-5"
@@ -3506,7 +3228,7 @@
     },
     {
      "n": 2868,
-     "title": "AI #2906: Add migration tooling for semantic tags"
+     "title": null
     },
     {
      "n": 2627,
@@ -3608,34 +3330,12 @@
    ],
    "basis": [
     "c7828736249",
-    "i4922511619",
-    "i4922512072",
     "i4933255829",
     "i4933257252",
     "i4967361427",
     "r6397995877"
    ],
    "events": [
-    {
-     "id": "i4922511619",
-     "kind": "inline",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-15T00:40:53Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2843#discussion_r4922511619",
-     "path": "guidelines/contributors/spec-change-guidelines.md",
-     "parent": null,
-     "excerpt": "Drafted a rewrite in 7305bfe7 from the December 8 discussion. A Promote choice is a pull request on the release's normal schedule: out of draft, Task Force review, then Members review and approval. Approving it confirms…"
-    },
-    {
-     "id": "i4922512072",
-     "kind": "inline",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-15T00:40:56Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2843#discussion_r4922512072",
-     "path": "guidelines/contributors/spec-change-guidelines.md",
-     "parent": null,
-     "excerpt": "Proposing to keep this out of PR 2843. No 1.5 content uses a supporting entity outside the SKU Price preview, and no open 1.6 PR adds one. The closest home is the part of question 4 on FR 2782 that goes in the follow-on…"
-    },
     {
      "id": "i4933255829",
      "kind": "inline",
@@ -3693,15 +3393,13 @@
      "excerpt": "<!-- reactor-context --> ⚛️ [Catalyst][Reactor] Reactor context for this PR. Reactor edits this comment after each run. Decisions - Confirmed this is still a light-pass review: same head SHA as the prior run, same…"
     }
    ],
-   "summary": "PR #2843 is a guideline-only change to the Preview Process, implementing part of FR #2782 on how a whole-dataset preview is promoted, extended or removed. It changes no specification text. The main idea is that each Promote, Extend or Remove choice becomes its own pull request on the normal release schedule, with approval confirming the evidence. Members have not agreed a maximum number of preview versions, and the new fallback for missed deadlines still needs TF-1's yes. Matt-Cowsert has moved the supporting-entity point to follow-on work and is resolving threads as they settle. ijurica has approved, and flanakin's automated review found no blockers. Support looks solid, but the thread is not close to merging: TF-1 must still settle the remaining threads, and the Promote wording is unresolved.",
+   "summary": "This PR adds guideline text saying how a whole-dataset preview ends its life: promoted to stable, extended, or removed. It fills a gap left open by PR #2762, which created the preview status but no rules after that, and the SKU Price dataset is the first preview. No specification text changes. TF-1 has already settled the scope-list and supported-feature points, and the supporting-entity question moves to a follow-on PR. The newest changes make every Extend or Remove outcome a pull request, remove previews with no new findings, and add a fallback when no outcome is approved by the member review deadline. That fallback is new and needs TF-1's yes. ijurica approved, and flanakin's review found no blockers, but the Preview note on supported features still lacks matching instructions. It merges once TF-1 resolves every question thread.",
    "gists": {
-    "i4922511619": "Matt-Cowsert drafted a rewrite making Promote a normal release-schedule pull request, approved only if evidence suffices, and asked TF-1 how Extend and Remove are recorded and whether versions are capped.",
-    "i4922512072": "Matt-Cowsert proposed moving the supporting-entity case to question 4 follow-on, as no 1.5 content or open 1.6 PR uses one outside SKU Price preview, and asked TF-1 to confirm.",
-    "i4933255829": "Matt-Cowsert resolved a thread noting an entity that stable content starts to use no longer exists only for the preview, so its handling goes to question 4's follow-on.",
-    "i4933257252": "Matt-Cowsert resolved the glossary thread: TF-1 agreed a feature depending on a preview is also a preview, and the Promote exception drew no objections.",
-    "i4967361427": "Matt-Cowsert made outcomes release-schedule pull requests, removes previews with no new finding, adds a missed-deadline fallback, and sets no version cap; TF-1 must approve the fallback.",
-    "r6397995877": "ijurica approved the PR on 17 December 2026 with no accompanying review text.",
-    "c7828736249": "flanakin's automated review found no blockers, drafted two unposted clarity suggestions, and flagged that the Promote step's Preview note lacks a matching instruction under Marking a Preview."
+    "i4933255829": "Matt-Cowsert resolved a thread: an entity that stable content begins to use no longer exists only for the preview, so that case moves to question 4 for the follow-on PR.",
+    "i4933257252": "Matt-Cowsert resolved this: a feature depending on a preview is also a preview, as TF-1 agreed in November and reviewed in December. Two parts stay open under question 11.",
+    "i4967361427": "Matt-Cowsert updated the text after the 15 December discussion: every Extend or Remove outcome becomes a pull request, unchanged previews are removed, and a new fallback needs TF-1's yes.",
+    "r6397995877": "ijurica approved the pull request on 17 December 2026 with no written comment.",
+    "c7828736249": "flanakin's review run found no blocking or should-fix issues and noted that the Promote step's Preview note has no matching instruction in the Marking a Preview section."
    },
    "written_by": [
     "claude-haiku-5-5"
@@ -3785,7 +3483,7 @@
    "author": "Matt-Cowsert",
    "opened": "2026-11-12",
    "last": "2026-12-17T19:19:19Z",
-   "earlier": 4,
+   "earlier": 5,
    "objects": [
     "column:ContractCommitment.ContractId",
     "column:CostAndUsage.AllocatedResourceId",
@@ -3794,8 +3492,8 @@
     "column:CostAndUsage.ServiceName",
     "column:SkuPrice.CommitmentDiscountCategory",
     "column:SkuPrice.PurchasePaymentModel",
+    "column:SkuPrice.ContractId",
     "column:CostAndUsage.ServiceCategory",
-    "column:CostAndUsage.ServiceSubcategory",
     "dataset:SkuPrice"
    ],
    "files_matched": true,
@@ -3806,7 +3504,7 @@
     },
     {
      "n": 2837,
-     "title": "[Feedback] Correct the Payment Currency, Contract ID, and Time Sector End requirements"
+     "title": null
     },
     {
      "n": 2905,
@@ -3818,7 +3516,7 @@
     },
     {
      "n": 2924,
-     "title": "[Feedback] Exempt null values from the allowed-values requirement in four nullable columns"
+     "title": null
     },
     {
      "n": 10,
@@ -3838,7 +3536,7 @@
     },
     {
      "n": 2926,
-     "title": "[Feedback] Requirements model rejects the ServiceSubcategory value \"Bare Metal\" in 1.5"
+     "title": null
     },
     {
      "n": 16,
@@ -3846,20 +3544,11 @@
     },
     {
      "n": 2927,
-     "title": "[Feedback] Requirements model has the wrong names for three ContractCommitmentFulfillmentInterval values in 1.4 and 1.5"
+     "title": null
     }
    ],
    "basis": [
-    "c7703827357",
     "c7817829659",
-    "i4914838278",
-    "i4914868798",
-    "i4914881968",
-    "i4915358465",
-    "i4916930098",
-    "i4919887060",
-    "i4919887556",
-    "i4919975469",
     "i4940160415",
     "i4940187834",
     "i4940200820",
@@ -3870,95 +3559,6 @@
     "r6398427905"
    ],
    "events": [
-    {
-     "id": "i4914838278",
-     "kind": "inline",
-     "author": "ijurica",
-     "at": "2026-12-14T14:49:13Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2864#discussion_r4914838278",
-     "path": "specification/datasets/cost_and_usage/columns/servicename.md",
-     "parent": null,
-     "excerpt": "Suggestion (non-blocking): the same meaning in one sentence. \"corresponding to its ServiceCategory\" replaces the \"where\" definition. The keyword, the condition and the meaning do not change. The same wording goes in two…"
-    },
-    {
-     "id": "i4914868798",
-     "kind": "inline",
-     "author": "ijurica",
-     "at": "2026-12-14T14:51:07Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2864#discussion_r4914868798",
-     "path": "ERRATA.md",
-     "parent": null,
-     "excerpt": "Suggestion (non-blocking): the same shorter wording in the Corrected cell of erratum 5, so the erratum matches the spec and the model. \"corresponding to its ServiceCategory\" replaces the \"where\" definition. The meaning…"
-    },
-    {
-     "id": "i4914881968",
-     "kind": "inline",
-     "author": "ijurica",
-     "at": "2026-12-14T14:52:03Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2864#discussion_r4914881968",
-     "path": "specification/requirements_model/releases/1.5/model_rules/datasets/cost_and_usage/columns/servicename.json",
-     "parent": null,
-     "excerpt": "Suggestion (non-blocking): the same shorter wording in the MustSatisfy text of CAU-ServiceName-C-009-C, so the rule text keeps matching the spec line. \"corresponding to its ServiceCategory\" replaces the \"where\"…"
-    },
-    {
-     "id": "c7703827357",
-     "kind": "comment",
-     "author": "ijurica",
-     "at": "2026-12-14T15:16:31Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2864#issuecomment-7703827357",
-     "parent": null,
-     "excerpt": "@Matt-Cowsert Sure, including them works for me. I assume you already checked the other columns, so just for the record: as far as I can see, every other column with an allowed-values requirement is either not nullable…"
-    },
-    {
-     "id": "i4915358465",
-     "kind": "inline",
-     "author": "ijurica",
-     "at": "2026-12-14T15:23:07Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2864#discussion_r4915358465",
-     "path": "ERRATA.md",
-     "parent": null,
-     "excerpt": "Nit (non-blocking): CHANGELOG.md points readers to the errata for 1.3, but not for 1.4 or 1.5. Both now have errata, including 1.5 rows that also apply to 1.4. Could this PR add the same note under the v1.5 and v1.4…"
-    },
-    {
-     "id": "i4916930098",
-     "kind": "inline",
-     "author": "ijurica",
-     "at": "2026-12-14T17:07:11Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2864#discussion_r4916930098",
-     "path": "specification/datasets/cost_and_usage/columns/allocatedresourceid.md",
-     "parent": null,
-     "excerpt": "Out of scope for this PR, so not a request to change it here. With the \"MAY NOT\" line removed, this condition group has a single nested bullet. It is the only \"When … is not null\" group in the spec with one child. The…"
-    },
-    {
-     "id": "i4919887060",
-     "kind": "inline",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T20:40:02Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2864#discussion_r4919887060",
-     "path": "specification/datasets/cost_and_usage/columns/servicename.md",
-     "parent": "i4914838278",
-     "excerpt": "The shorter ServiceName wording is in 45cf8d9e, in all three places: the spec line, the model rule and erratum 5."
-    },
-    {
-     "id": "i4919887556",
-     "kind": "inline",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T20:40:04Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2864#discussion_r4919887556",
-     "path": "ERRATA.md",
-     "parent": "i4915358465",
-     "excerpt": "The v1.5 and v1.4 changelog entries now point to their errata, in a66cdf18."
-    },
-    {
-     "id": "i4919975469",
-     "kind": "inline",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T20:47:02Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2864#discussion_r4919975469",
-     "path": "specification/datasets/cost_and_usage/columns/allocatedresourceid.md",
-     "parent": "i4916930098",
-     "excerpt": "Yes, please open the 1.6 issue to flatten the AllocatedResourceId bullet. It can go in as an editorial change, separate from this erratum."
-    },
     {
      "id": "r6361837739",
      "kind": "review",
@@ -4002,7 +3602,7 @@
      "at": "2026-12-16T02:59:51Z",
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2864#discussion_r4940160415",
      "path": "specification/datasets/cost_and_usage/columns/allocatedresourceid.md",
-     "parent": "i4916930098",
+     "parent": null,
      "excerpt": "Created Issue 2936. Resolving"
     },
     {
@@ -4012,7 +3612,7 @@
      "at": "2026-12-16T03:03:25Z",
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2864#discussion_r4940187834",
      "path": "ERRATA.md",
-     "parent": "i4914868798",
+     "parent": null,
      "excerpt": "This is addressed. Resolving"
     },
     {
@@ -4022,7 +3622,7 @@
      "at": "2026-12-16T03:05:15Z",
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2864#discussion_r4940200820",
      "path": "specification/requirements_model/releases/1.5/model_rules/datasets/cost_and_usage/columns/servicename.json",
-     "parent": "i4914881968",
+     "parent": null,
      "excerpt": "Addressed. Resolving."
     },
     {
@@ -4097,26 +3697,17 @@
      "excerpt": "The group approved this PR without objections or abstentions during the December 17th Members’ call."
     }
    ],
-   "summary": "This PR gathers the 1.5 errata from #2849 into one section of ERRATA.md, with matching fixes in the spec and the 1.5 Requirements Model. Late changes were mostly polishing. ijurica suggested a shorter ServiceName wording for the Other subcategory rule, which Matt-Cowsert applied in the spec, the model and erratum #5. ijurica also checked the other allowed-values columns for null handling, found no further gaps beyond the SKU Price columns already included, and asked for changelog notes pointing to the 1.4 and 1.5 errata, which were added. A suggested flattening of the AllocatedResourceId bullet was agreed as a separate 1.6 editorial change, now #2936. Five reviewers approved (davidearney, flanakin, ijurica, jpradocueva, pcuci), and the Members' call approved it without objection on 17 December 2026.",
+   "summary": "This pull request gathers the 1.5 errata from #2849 into one PR, adding a Version 1.5 section to ERRATA.md with fifteen rows and matching fixes to the spec and the 1.5 Requirements Model. It could only merge once 1.5 was published. Some candidates left the PR: TimeSectorEnd and PaymentCurrency became feature requests because they add or change requirements, and #2900 moved to 1.6. In practice, the 1.5 spec and model stop rejecting valid nulls and listed values, and the example SQL date filters are fixed. The 1.2 to 1.4 models are untouched for now. Recent reviews all approve with no blocking concerns. ijurica's inline points were resolved, and a follow-up on AllocatedResourceId was opened as #2936. The Members approved it without objection on 17 December 2026, and it is merged.",
    "gists": {
-    "i4914838278": "ijurica suggested rewording the ServiceName rule in servicename.md so the Other value simply corresponds to its ServiceCategory, instead of a where-definition, with no change in meaning.",
-    "i4914868798": "ijurica asked for the same shorter ServiceName wording in the Corrected cell of erratum #5, so the erratum matches the spec and the model.",
-    "i4914881968": "ijurica asked for the same shorter wording in the MustSatisfy text of CAU-ServiceName-C-009-C, so the rule keeps matching the spec line.",
-    "c7703827357": "ijurica checked the other allowed-values columns at e6514b7 and found no further null-handling gaps; the two SKU Price columns were agreed to stay in #2924.",
-    "i4915358465": "ijurica asked for CHANGELOG.md notes pointing readers to the 1.4 and 1.5 errata, matching the existing 1.3 note, since the 1.5 rows also apply to 1.4.",
-    "i4916930098": "ijurica said flattening the single-child AllocatedResourceId condition bullet is out of scope here and suggested it as a 1.6 editorial change, since the Requirements Model would also change.",
-    "i4919887060": "Matt-Cowsert replied that the shorter ServiceName wording was applied in the spec line, the model rule and erratum #5.",
-    "i4919887556": "Matt-Cowsert replied that the v1.5 and v1.4 changelog entries now point to their respective errata.",
-    "i4919975469": "Matt-Cowsert agreed to open a 1.6 issue for the AllocatedResourceId flattening, handled as a separate editorial change.",
-    "r6361837739": "davidearney approved, saying the AllocatedResourceId formatting is appropriately out of scope and raising no blocking concerns.",
-    "r6363219527": "flanakin approved, with no review text.",
-    "i4940160415": "ijurica created #2936 for the AllocatedResourceId flattening and resolved the comment.",
-    "i4940187834": "ijurica marked the erratum #5 wording comment on ERRATA.md as addressed and resolved it.",
-    "i4940200820": "ijurica marked the servicename.json MustSatisfy comment as addressed and resolved it.",
-    "r6364186440": "ijurica approved the PR, with no review text.",
-    "r6387366474": "jpradocueva approved, saying the PR looks good.",
-    "r6398427905": "pcuci approved the PR, with no review text.",
-    "c7817829659": "jpradocueva reported that the Members' call approved the PR without objections or abstentions on 17 December 2026."
+    "r6361837739": "davidearney approved after reviewing the errata and matching spec and model changes, saying the AllocatedResourceId formatting follow-up is out of scope here and raising no blocking concerns.",
+    "r6363219527": "flanakin approved the pull request with no written comment.",
+    "i4940160415": "ijurica created #2936 to track the AllocatedResourceId follow-up and resolved the related inline comment.",
+    "i4940187834": "ijurica marked an inline comment on ERRATA.md as addressed and resolved it.",
+    "i4940200820": "ijurica marked an inline comment on the 1.5 ServiceName Requirements Model rule as addressed and resolved it.",
+    "r6364186440": "ijurica approved the pull request once the inline points had been addressed.",
+    "r6387366474": "jpradocueva approved the pull request, saying it looks good.",
+    "r6398427905": "pcuci approved the pull request with no written comment.",
+    "c7817829659": "jpradocueva reported that the Members approved the pull request without objections or abstentions on the 17 December Members call."
    },
    "written_by": [
     "claude-haiku-5-5"
@@ -4153,7 +3744,7 @@
     },
     {
      "n": 2805,
-     "title": "[FR] Represent AI reasoning level in usage data"
+     "title": null
     },
     {
      "n": 2699,
@@ -4161,7 +3752,7 @@
     },
     {
      "n": 2931,
-     "title": "[FR] Break down token quantity when one meter covers several token types"
+     "title": null
     }
    ],
    "basis": [
@@ -4380,7 +3971,7 @@
    "author": "finops-DaveMoreau",
    "opened": "2026-11-10",
    "last": "2026-12-17T06:08:05Z",
-   "earlier": 13,
+   "earlier": 14,
    "objects": [
     "topic:sku-price-examples",
     "column:SkuPrice.SkuPriceCreated",
@@ -4408,39 +3999,9 @@
     }
    ],
    "basis": [
-    "i4918879320",
-    "i4958000212",
-    "r6337971821"
+    "i4958000212"
    ],
    "events": [
-    {
-     "id": "i4918879320",
-     "kind": "inline",
-     "author": "jerrysr99",
-     "at": "2026-12-14T19:24:58Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2845#discussion_r4918879320",
-     "path": "specification/datasets/sku_price/columns/skupriceeligibility.md",
-     "parent": "r6337971821",
-     "excerpt": "Lines 28 and 29 change what the requirements demand, and the description says no ERRATA.md entry is needed because this merges before 1.5 is published. Now that 1.5 is published and this PR targets workingdraftinterim,…"
-    },
-    {
-     "id": "r6337971821",
-     "kind": "review",
-     "state": "approved",
-     "author": "jerrysr99",
-     "at": "2026-12-14T19:24:58Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2845#pullrequestreview-6337971821",
-     "excerpt": "Approving. I checked the six changed lines against the table in 2735: each matches, and the wording on line 50 of dataset.md matches the neighboring criteria that use \"SKU Price record's\". One question on the release…"
-    },
-    {
-     "id": "s7711168280",
-     "kind": "status",
-     "at": "2026-12-14T19:25:22Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2845#issuecomment-7711168280",
-     "lines": [
-      "Review Bot updated PR Approvals: 6 → 7"
-     ]
-    },
     {
      "id": "i4958000212",
      "kind": "inline",
@@ -4448,15 +4009,13 @@
      "at": "2026-12-17T06:08:05Z",
      "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2845#discussion_r4958000212",
      "path": "specification/datasets/sku_price/columns/skupriceeligibility.md",
-     "parent": "i4918879320",
+     "parent": null,
      "excerpt": "No ERRATA.md entry is needed, and 2864 should not list it. Thanks for catching the stale note. This lands in 1.6, as Task Force 2 agreed on November 11. The SKU Price dataset is a preview, and a preview may change in…"
     }
    ],
-   "summary": "PR #2845 closes #2735 by rewording six lines in the SKU Price dataset and examples so that eligibility, audit timestamps and pricing currency belong to a SKU Price record, not the stable SKU Price. Records under one SKU Price ID can differ on those properties, and the old wording could have required IsGlobalScope true on a negotiated record too. Lines 28 and 29 of the eligibility column therefore change what the requirements demand, which needs a 1.6 changelog note. Recent activity is small: jerrysr99 approved and asked whether the 1.5 errata should list it. Matt-Cowsert replied that no entry is needed: the dataset is a preview, and the change lands in 1.6 as Task Force 2 agreed. Support looks settled, and the PR merged into working_draft_interim on 17 December 2026.",
+   "summary": "PR #2845 rewords six lines in the SKU Price dataset and examples so that eligibility, audit timestamps and pricing currency are described as properties of a SKU Price record, not the stable SKU Price construct, since records under one SKU Price ID can differ on them. Lines 28 and 29 change requirements, because IsGlobalScope can differ between public and negotiated records, so this is more than editorial. kk09v questioned the undefined term record and that was deferred to #1027. The last activity is Matt-Cowsert confirming no ERRATA entry is needed: the SKU Price dataset is a preview, so the change goes in the 1.6 changelog with migration notes. The PR merged on 17 December 2026 and #2735 was closed as completed on 19 December 2026.",
    "gists": {
-    "i4918879320": "jerrysr99 asked whether the preview status still means no ERRATA entry, now that 1.5 is published, or whether #2864 should list the change.",
-    "r6337971821": "jerrysr99 approved after checking the six changed lines against the #2735 table, noting the line 50 wording matches neighbouring criteria.",
-    "i4958000212": "Matt-Cowsert replied that no ERRATA entry is needed and #2864 should not list it, since the preview can change without notice and changes belong in the 1.6 changelog."
+    "i4958000212": "Matt-Cowsert says no ERRATA entry is needed and #2864 should not list one: the change belongs in the 1.6 changelog, since the SKU Price dataset is a preview."
    },
    "written_by": [
     "claude-haiku-5-5"
@@ -4728,6 +4287,14 @@
      "excerpt": "The promotion plan is here: It covers six launch activities (demo video, finops.org launch post, live walkthrough, data generator outreach, talk submissions, and social/Slack), each with a definition of done and success…"
     },
     {
+     "id": "c7753014805",
+     "kind": "comment",
+     "author": "Matt-Cowsert",
+     "at": "2026-12-15T23:14:20Z",
+     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2902#issuecomment-7753014805",
+     "excerpt": "Moving this to early in Jan, as the tooling isn't published yet for external review/feedback."
+    },
+    {
      "id": "s7753014681",
      "kind": "status",
      "at": "2026-12-15T23:14:20Z",
@@ -4736,14 +4303,6 @@
       "Matt-Cowsert updated Due Date: 2026-11-19 → 2027-01-12",
       "beau-finopsorg updated AI Status: In Review → On Hold"
      ]
-    },
-    {
-     "id": "c7753014805",
-     "kind": "comment",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-15T23:14:20Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2902#issuecomment-7753014805",
-     "excerpt": "Moving this to early in Jan, as the tooling isn't published yet for external review/feedback."
     }
    ],
    "summary": "This issue asks for five or six options to promote the FOCUS data mapping tool, each with clear definitions of done and measures. beau-finopsorg has drafted six launch activities in a linked plan (demo video, launch post, live walkthrough, data generator outreach, talk submissions, and social and Slack) and asked mike-finopsorg to answer open questions on publication, launch date and analytics. beau-finopsorg also wants a session on the release plan, including papers and training. Matt-Cowsert moved the due date from 19 November 2026 to 12 January 2027 because the tooling is not yet published for external review, and beau-finopsorg set the issue to On Hold. No reply from mike-finopsorg appears in the last two weeks, so the work looks paused until the tool is public and launch details are settled.",
@@ -5265,1055 +4824,6 @@
    "gists": {
     "c7749767776": "The 8 December status update records settled name TokenContextWindow, a String value, and column-level inclusion rules, while leaving open the unnamed standard tier and the SKU Price column.",
     "c7749772163": "The 15 December update says an unnamed standard tier should be omitted rather than null, notes disagreement about a column-wide no-null rule, and says draft #2872 waits on #2871."
-   },
-   "written_by": [
-    "claude-haiku-5-5"
-   ],
-   "style": 2
-  },
-  {
-   "number": 2863,
-   "kind": "issue",
-   "title": "[AI] Tag plain Display Names, quoted values, and file datasets with the inference rules",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2863",
-   "state": "open",
-   "labels": [],
-   "author": "finops-DaveMoreau",
-   "opened": "2026-11-12",
-   "last": "2026-12-15T01:47:54Z",
-   "earlier": 1,
-   "objects": [],
-   "files_matched": false,
-   "refs": [
-    {
-     "n": 2779,
-     "title": "[FR] Enable verifiable entity references in specification source"
-    },
-    {
-     "n": 2862,
-     "title": "[AI] Convert existing references to semantic tags with the translation rules"
-    },
-    {
-     "n": 2861,
-     "title": "[AI] Decide the conversion and rendering rules for semantic tags"
-    },
-    {
-     "n": 2868,
-     "title": "AI #2906: Add migration tooling for semantic tags"
-    }
-   ],
-   "basis": [
-    "c7720348434"
-   ],
-   "events": [
-    {
-     "id": "c7720348434",
-     "kind": "comment",
-     "author": "finops-DaveMoreau",
-     "at": "2026-12-15T01:47:54Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2863#issuecomment-7720348434",
-     "excerpt": "This AI becomes step 2, the review, and it now includes the semantic review that the description plans for later AIs (Conversion Process and semantic-review.md on 2868): The heuristic rules propose tags: italic glossary…"
-    }
-   ],
-   "summary": "This issue applies the rules approved in #2861 to the files converted in #2862. Plain Display Names, quoted values and shared ColumnIds get tags from context, not markup. They are kept apart from the translations, so a wrong inference doesn't look like a deliberate choice. Counts: 866 Display Name tags, 199 value tags and 166 dataset-related column tags, with 56 inferred datasets needing reviewer confirmation. With all rules on, the published spec changes on 812 lines, with no visible word changes. finops-DaveMoreau's comment of 15 December 2026 makes this AI step 2, the review, and folds in the semantic review planned for later AIs. Heuristics propose tags; a person accepts or reverts each, and a whole-spec trial made 2,630 proposals. No replies yet, so group reaction is unclear. The description awaits updating once #2861 confirms the split.",
-   "gists": {
-    "c7720348434": "Makes this AI step 2, the review, adding the semantic review; heuristics propose tags and a person accepts or reverts each, with 2,630 proposals in the trial."
-   },
-   "written_by": [
-    "claude-haiku-5-5"
-   ],
-   "style": 2
-  },
-  {
-   "number": 2862,
-   "kind": "issue",
-   "title": "[AI] Convert existing references to semantic tags with the translation rules",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2862",
-   "state": "open",
-   "labels": [],
-   "author": "finops-DaveMoreau",
-   "opened": "2026-11-12",
-   "last": "2026-12-15T01:47:53Z",
-   "earlier": 1,
-   "objects": [
-    "dataset:SkuPrice"
-   ],
-   "files_matched": false,
-   "refs": [
-    {
-     "n": 2779,
-     "title": "[FR] Enable verifiable entity references in specification source"
-    },
-    {
-     "n": 2861,
-     "title": "[AI] Decide the conversion and rendering rules for semantic tags"
-    },
-    {
-     "n": 2735,
-     "title": "[AI] Align the SKU Price record wording across the SKU Price dataset"
-    },
-    {
-     "n": 2787,
-     "title": "AI #1868: Apply repository naming conventions"
-    },
-    {
-     "n": 2868,
-     "title": "AI #2906: Add migration tooling for semantic tags"
-    },
-    {
-     "n": 2863,
-     "title": "[AI] Tag plain Display Names, quoted values, and file datasets with the inference rules"
-    }
-   ],
-   "basis": [
-    "c7720348075"
-   ],
-   "events": [
-    {
-     "id": "c7720348075",
-     "kind": "comment",
-     "author": "finops-DaveMoreau",
-     "at": "2026-12-15T01:47:53Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2862#issuecomment-7720348075",
-     "excerpt": "This AI becomes step 1, the certain conversion (Conversion Process in conversion-rules.md on 2868): It runs only the certain rules: entity links, plain entity IDs of more than one word, and values after a column…"
-    }
-   ],
-   "summary": "This action item would run the translation rules approved in #2861 over the specification, turning existing references into semantic tags recorded as mechanical so CI keeps them converted. The conversion copies current markup and fixes nothing; a glossary-italic SKU Price mention would link to the glossary entry, which #2735 says is not what the record means, and that fix is left for later. The latest comment from finops-DaveMoreau, on 15 December 2026, narrows it to step 1 of the process in #2868: only the certain rules, no links removed, and repeated hand-written links kept and flagged for review. Italic glossary terms and one-word IDs move to #2863. Counts still reflect the old rules, pending #2861's confirmation of the split. Nobody else has reacted yet, so the group's view is unknown.",
-   "gists": {
-    "c7720348075": "Narrows the work to certain rules as step 1 of #2868: no links removed, repeated links flagged for review, glossary italics and one-word IDs moved to #2863."
-   },
-   "written_by": [
-    "claude-haiku-5-5"
-   ],
-   "style": 2
-  },
-  {
-   "number": 2861,
-   "kind": "issue",
-   "title": "[AI] Decide the conversion and rendering rules for semantic tags",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2861",
-   "state": "open",
-   "labels": [],
-   "author": "finops-DaveMoreau",
-   "opened": "2026-11-12",
-   "last": "2026-12-15T01:47:52Z",
-   "earlier": 1,
-   "objects": [
-    "dataset:SkuPrice",
-    "column:CostAndUsage.ChargeClass",
-    "column:CostAndUsage.ServiceCategory",
-    "dataset:CostAndUsage",
-    "dataset:ContractCommitment",
-    "column:ContractCommitment.ContractPeriodStart",
-    "dataset:BillingPeriod",
-    "column:BillingPeriod.BillingPeriodStatus"
-   ],
-   "files_matched": false,
-   "refs": [
-    {
-     "n": 2779,
-     "title": "[FR] Enable verifiable entity references in specification source"
-    },
-    {
-     "n": 2906,
-     "title": null
-    },
-    {
-     "n": 2735,
-     "title": "[AI] Align the SKU Price record wording across the SKU Price dataset"
-    },
-    {
-     "n": 2514,
-     "title": null
-    },
-    {
-     "n": 2765,
-     "title": "AI #2486-Ext: Review changes to entity reference and linking rules proposed in #2514"
-    },
-    {
-     "n": 2907,
-     "title": "AI #2860: Add semantic tags and the entity registry to the specification build"
-    },
-    {
-     "n": 2868,
-     "title": "AI #2906: Add migration tooling for semantic tags"
-    },
-    {
-     "n": 2848,
-     "title": "AI #2847: Restructure the Editorial Guidelines and align the AGENTS.md grouping"
-    }
-   ],
-   "basis": [
-    "c7720347728"
-   ],
-   "events": [
-    {
-     "id": "c7720347728",
-     "kind": "comment",
-     "author": "finops-DaveMoreau",
-     "at": "2026-12-15T01:47:52Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2861#issuecomment-7720347728",
-     "excerpt": "An update from review on 2907 and 2868, which changes how the rules are grouped and one of the decisions below. Certain and heuristic rules instead of translations and inferences. The rules are now split by whether a…"
-    }
-   ],
-   "summary": "This issue sets out how the spec's markup converts to semantic tags, so the Working Group can approve each rule once instead of reviewing 300-plus files. finops-DaveMoreau's update regroups the rules: certain ones apply mechanically in step one, while heuristic ones are each decided by a person in step two. Italic glossary terms and one-word IDs move to the heuristic group; values after a column reference move to the certain group. Check mode reruns only certain rules, so reverted heuristic changes stay reverted. Repeated links are no longer dropped; a hand-written link the build wouldn't create becomes a tagged, reported link, so every link is kept. Whether repeated links are allowed is for the #2848 follow-up. Step one adds 273 links; step two proposes 2,630 changes. No one else has replied, so reaction is unclear.",
-   "gists": {
-    "c7720347728": "Regroups rules into certain (step one) and heuristic (step two, person-decided) sets, keeps repeated links as reported tags, and asks the Working Group to agree the split."
-   },
-   "written_by": [
-    "claude-haiku-5-5"
-   ],
-   "style": 2
-  },
-  {
-   "number": 2868,
-   "kind": "pr",
-   "title": "AI #2906: Add migration tooling for semantic tags",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868",
-   "state": "draft",
-   "labels": [],
-   "author": "finops-DaveMoreau",
-   "opened": "2026-11-13",
-   "last": "2026-12-15T01:47:51Z",
-   "earlier": 1,
-   "objects": [
-    "dataset:InvoiceDetail",
-    "column:CostAndUsage.BilledCost",
-    "column:CostAndUsage.ChargeCategory",
-    "dataset:CostAndUsage",
-    "dataset:BillingPeriod"
-   ],
-   "files_matched": false,
-   "refs": [
-    {
-     "n": 2906,
-     "title": null
-    },
-    {
-     "n": 2779,
-     "title": "[FR] Enable verifiable entity references in specification source"
-    },
-    {
-     "n": 2907,
-     "title": "AI #2860: Add semantic tags and the entity registry to the specification build"
-    },
-    {
-     "n": 2860,
-     "title": null
-    },
-    {
-     "n": 2861,
-     "title": "[AI] Decide the conversion and rendering rules for semantic tags"
-    },
-    {
-     "n": 2862,
-     "title": "[AI] Convert existing references to semantic tags with the translation rules"
-    },
-    {
-     "n": 2863,
-     "title": "[AI] Tag plain Display Names, quoted values, and file datasets with the inference rules"
-    },
-    {
-     "n": 2867,
-     "title": null
-    }
-   ],
-   "basis": [
-    "c7720343349",
-    "i4908350158",
-    "i4908350166",
-    "i4908350171",
-    "i4908350174",
-    "i4908350182",
-    "i4908350187",
-    "i4908350190",
-    "i4908350193",
-    "i4908350197",
-    "i4908350202",
-    "i4908350207",
-    "i4908350211",
-    "i4923049969",
-    "i4923050127",
-    "i4923050228",
-    "i4923050324",
-    "i4923050440",
-    "i4923050549",
-    "i4923050695",
-    "i4923050798",
-    "i4923050925",
-    "i4923051040",
-    "i4923051183",
-    "i4923051298",
-    "r6324724009"
-   ],
-   "events": [
-    {
-     "id": "i4908350158",
-     "kind": "inline",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T04:30:29Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#discussion_r4908350158",
-     "path": "specification/tools/semantic/tag_sources.py",
-     "parent": "r6324724009",
-     "excerpt": "For a kind listed as mechanical, a person cannot undo a known false positive and keep the text. Take the case at conversion-rules.md lines 193-197. There, Tags are key-value pairs. becomes Tags are key-value pairs. When…"
-    },
-    {
-     "id": "r6324724009",
-     "kind": "review",
-     "state": "commented",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T04:30:29Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#pullrequestreview-6324724009",
-     "excerpt": "@finops-DaveMoreau, my main question is on tagsources.py line 510. How can a conversion PR undo a known false positive in a mechanical file? I also found some cases where the converter or the comparison gives wrong…"
-    },
-    {
-     "id": "i4908350166",
-     "kind": "inline",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T04:30:30Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#discussion_r4908350166",
-     "path": "specification/Makefile",
-     "parent": "r6324724009",
-     "excerpt": "convertall.sh converts schemas/schemas.mdpp (its lines 11-12 and 42). But this check runs on $(SPECSOURCEMDFILES), which drops .mdpp files (line 37), so FOCUS021 never runs on it. There is a second effect.…"
-    },
-    {
-     "id": "i4908350171",
-     "kind": "inline",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T04:30:30Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#discussion_r4908350171",
-     "path": "specification/tools/semantic/tag_sources.py",
-     "parent": "r6324724009",
-     "excerpt": "A rerun can change a file the converter just wrote, which conversion-rules.md line 48 rules out. In a scratch copy, a file under appendix/ with InvoiceDetail.BilledCost and BilledCost. converted to…"
-    },
-    {
-     "id": "i4908350174",
-     "kind": "inline",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T04:30:30Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#discussion_r4908350174",
-     "path": "specification/tools/semantic/tag_sources.py",
-     "parent": "r6324724009",
-     "excerpt": "Converting kinds in two passes can leave a file failing its own check. In a scratch copy, I ran --kinds val and then --kinds col on datasets/costandusage/columns/effectivecost.md. --check then reported FOCUS021 six…"
-    },
-    {
-     "id": "i4908350182",
-     "kind": "inline",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T04:30:30Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#discussion_r4908350182",
-     "path": "specification/tools/semantic/tag_sources.py",
-     "parent": "r6324724009",
-     "excerpt": "Display Names are tagged here before plurals are checked on the next line, so a shorter name can take part of a plural. In a scratch copy of datasets/invoicedetail/columns/invoicedetailid.md, Invoice Detail IDs are…"
-    },
-    {
-     "id": "i4908350187",
-     "kind": "inline",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T04:30:30Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#discussion_r4908350187",
-     "path": "specification/tools/semantic/tag_sources.py",
-     "parent": "r6324724009",
-     "excerpt": "A link with a title, such as Charge Category, does not match this pattern, since the destination stops at the space. In a scratch copy of a Cost and Usage column file, it became [Charge Category]( \"details\"), which is a…"
-    },
-    {
-     "id": "i4908350190",
-     "kind": "inline",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T04:30:30Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#discussion_r4908350190",
-     "path": "specification/tools/semantic/tag_sources.py",
-     "parent": "r6324724009",
-     "excerpt": "--kinds \"\" gives an empty list here, and line 88 then reads an empty list as every kind. In a scratch copy of datasets/costandusage/columns/billedcost.md, ChargeCategory is set. became ChargeCategory is set. with no…"
-    },
-    {
-     "id": "i4908350193",
-     "kind": "inline",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T04:30:30Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#discussion_r4908350193",
-     "path": "specification/tools/semantic/classify_rendered.py",
-     "parent": "r6324724009",
-     "excerpt": "This drops every from the visible text, so the classification misses a change to an underscore inside a word. In a scratch test, a line changing xcustom to xcustom gave \"0 changed line(s), 0 difference(s)\". It still…"
-    },
-    {
-     "id": "i4908350197",
-     "kind": "inline",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T04:30:30Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#discussion_r4908350197",
-     "path": "specification/tools/semantic/classify_rendered.py",
-     "parent": "r6324724009",
-     "excerpt": "Counting links per line ignores their order, so two links that swap targets look unchanged. In a scratch test, swapping the datamodel.costandusage.billedcost and datamodel.invoicedetail.billedcost targets of two…"
-    },
-    {
-     "id": "i4908350202",
-     "kind": "inline",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T04:30:30Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#discussion_r4908350202",
-     "path": "specification/tools/semantic/tag_sources.py",
-     "parent": "r6324724009",
-     "excerpt": "Line 422 always writes the dataset for this rule, and so do the cases at conversion-rules.md lines 153 and 281. This makes the example match."
-    },
-    {
-     "id": "i4908350207",
-     "kind": "inline",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T04:30:30Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#discussion_r4908350207",
-     "path": "specification/tools/semantic/conversion-rules.md",
-     "parent": "r6324724009",
-     "excerpt": "The fourth Entity Links case (lines 78-82) is in datasets/costandusage/columns/billedcost.md, where File Dataset does not apply. The fifth (lines 84-88) is the one with evidence from two datasets and no dataset added."
-    },
-    {
-     "id": "i4908350211",
-     "kind": "inline",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T04:30:30Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#discussion_r4908350211",
-     "path": "specification/tools/semantic/README.md",
-     "parent": "r6324724009",
-     "excerpt": "bash tools/semantic/comparerendered.sh With no argument, the script compares against that merge base (comparerendered.sh lines 7-9 and 18). Passing the branch name compares against its tip. Then changes merged there…"
-    },
-    {
-     "id": "c7720343349",
-     "kind": "comment",
-     "author": "finops-DaveMoreau",
-     "at": "2026-12-15T01:47:39Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#issuecomment-7720343349",
-     "parent": "r6324724009",
-     "excerpt": "@Matt-Cowsert Thanks for the careful review and the reproductions. All of it is addressed in 0eba961e. Your main question led to a change in the process, so a summary first. Conversion now has two steps (Conversion…"
-    },
-    {
-     "id": "i4923049969",
-     "kind": "inline",
-     "author": "finops-DaveMoreau",
-     "at": "2026-12-15T01:47:40Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#discussion_r4923049969",
-     "path": "specification/tools/semantic/tag_sources.py",
-     "parent": "i4908350158",
-     "excerpt": "You're right: with FOCUS021 rerunning every rule, a person couldn't revert a known false positive without rewording. A marker in the text would put the tool's limits into the specification, so we split the rules instead…"
-    },
-    {
-     "id": "i4923050127",
-     "kind": "inline",
-     "author": "finops-DaveMoreau",
-     "at": "2026-12-15T01:47:41Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#discussion_r4923050127",
-     "path": "specification/Makefile",
-     "parent": "i4908350166",
-     "excerpt": "Confirmed. A full conversion hit FOCUS022 on it. For now, convertall.sh leaves schemas/schemas.mdpp as written, and its header says why. Covering it properly means reading front matter from .mdpp in the resolver (2907)…"
-    },
-    {
-     "id": "i4923050228",
-     "kind": "inline",
-     "author": "finops-DaveMoreau",
-     "at": "2026-12-15T01:47:42Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#discussion_r4923050228",
-     "path": "specification/tools/semantic/tag_sources.py",
-     "parent": "i4908350171",
-     "excerpt": "Fixed as you suggested. A written qualifier (InvoiceDetail.BilledCost) is now evidence for its own dataset, so inference gives the same answer before and after conversion.…"
-    },
-    {
-     "id": "i4923050324",
-     "kind": "inline",
-     "author": "finops-DaveMoreau",
-     "at": "2026-12-15T01:47:43Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#discussion_r4923050324",
-     "path": "specification/tools/semantic/tag_sources.py",
-     "parent": "i4908350174",
-     "excerpt": "Fixed with your first option. A run now also converts every kind the file already lists as mechanical, so --kinds val and then --kinds col leaves the file passing --check. A new case under Kinds and Status in…"
-    },
-    {
-     "id": "i4923050440",
-     "kind": "inline",
-     "author": "finops-DaveMoreau",
-     "at": "2026-12-15T01:47:44Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#discussion_r4923050440",
-     "path": "specification/tools/semantic/tag_sources.py",
-     "parent": "i4908350182",
-     "excerpt": "Fixed as you suggested. The plurals join the name pattern as protected phrases, so Invoice Detail IDs is no longer tagged as Invoice Detail IDs. It's left as written and reported as a plural.…"
-    },
-    {
-     "id": "i4923050549",
-     "kind": "inline",
-     "author": "finops-DaveMoreau",
-     "at": "2026-12-15T01:47:45Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#discussion_r4923050549",
-     "path": "specification/tools/semantic/tag_sources.py",
-     "parent": "i4908350187",
-     "excerpt": "Fixed. The link pattern accepts an optional title, and the step that converts text between links now keeps each link exactly as written. testalinkwithatitleisleftaswritten uses your example."
-    },
-    {
-     "id": "i4923050695",
-     "kind": "inline",
-     "author": "finops-DaveMoreau",
-     "at": "2026-12-15T01:47:46Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#discussion_r4923050695",
-     "path": "specification/tools/semantic/tag_sources.py",
-     "parent": "i4908350190",
-     "excerpt": "Fixed: an empty --kinds is rejected with a usage error (testemptykindsarerejected)."
-    },
-    {
-     "id": "i4923050798",
-     "kind": "inline",
-     "author": "finops-DaveMoreau",
-     "at": "2026-12-15T01:47:47Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#discussion_r4923050798",
-     "path": "specification/tools/semantic/classify_rendered.py",
-     "parent": "i4908350193",
-     "excerpt": "Fixed. Only underscores that mark emphasis (at a word edge) are dropped, so xcustom → xcustom is reported as a text change. The classifier now has tests (testclassifyrendered.py), including this case."
-    },
-    {
-     "id": "i4923050925",
-     "kind": "inline",
-     "author": "finops-DaveMoreau",
-     "at": "2026-12-15T01:47:48Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#discussion_r4923050925",
-     "path": "specification/tools/semantic/classify_rendered.py",
-     "parent": "i4908350197",
-     "excerpt": "Fixed. Links are compared in order: position by position when a line has the same number of links, and by sequence matching otherwise. Two links that swap targets are now reported as two retargets. A link that moves to…"
-    },
-    {
-     "id": "i4923051040",
-     "kind": "inline",
-     "author": "finops-DaveMoreau",
-     "at": "2026-12-15T01:47:49Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#discussion_r4923051040",
-     "path": "specification/tools/semantic/tag_sources.py",
-     "parent": "i4908350202",
-     "excerpt": "Applied in 0eba961e, in the rewritten docstring, which now lists the rules by step."
-    },
-    {
-     "id": "i4923051183",
-     "kind": "inline",
-     "author": "finops-DaveMoreau",
-     "at": "2026-12-15T01:47:50Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#discussion_r4923051183",
-     "path": "specification/tools/semantic/conversion-rules.md",
-     "parent": "i4908350207",
-     "excerpt": "Applied in 0eba961e. The rules have moved, but it's still the fifth Entity Links case."
-    },
-    {
-     "id": "i4923051298",
-     "kind": "inline",
-     "author": "finops-DaveMoreau",
-     "at": "2026-12-15T01:47:51Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2868#discussion_r4923051298",
-     "path": "specification/tools/semantic/README.md",
-     "parent": "i4908350211",
-     "excerpt": "Applied in 0eba961e."
-    }
-   ],
-   "summary": "This draft adds the tooling that converts existing specification references to semantic tags, changing no content. Matt-Cowsert's review on 14 December asked how a known false positive, such as Tags used as an ordinary word, can be reverted once a kind is marked mechanical, and reported several converter and comparison bugs. finops-DaveMoreau's reply on 15 December splits conversion into a certain step that only adds links and italics, and a heuristic step where a person accepts or reverts each proposal. The author says every reported case is fixed, with tests. The thread shows no reply to those fixes yet, and the schema file is left out of conversion for now.",
-   "gists": {
-    "i4908350158": "Asks how a known false positive such as Tags can be reverted in a mechanical file without rewording, since changing the kind turns the check off.",
-    "r6324724009": "Review by Matt-Cowsert asking the main question on mechanical false positives and listing reproduced bugs in the converter, check, and classifier, plus two small documentation fixes.",
-    "i4908350166": "The check skips schemas/schemas.mdpp, which the converter changes, so FOCUS021 never runs there and the resolver reports FOCUS022; asks whether to cover it or leave it out.",
-    "i4908350171": "A rerun changes a file the converter just wrote, because a dropped qualifier like InvoiceDetail.BilledCost is counted differently before and after conversion; suggests reading the qualifier.",
-    "i4908350174": "Converting val and then col in two passes leaves a file failing its check; asks that runs rerun mechanical kinds too, or that the guideline say they convert together.",
-    "i4908350182": "Display Names are tagged before plurals are checked, so Invoice Detail IDs became a tag on the shorter name; suggests treating plurals as protected phrases.",
-    "i4908350187": "A link with a title gets a tag nested inside it because the link pattern does not match titles; suggests matching an optional title so such links are left alone.",
-    "i4908350190": "An empty --kinds value is read as every kind but records none, so the resolver reports FOCUS022; suggests rejecting an empty list.",
-    "i4908350193": "Stripping every underscore hides changes such as x_custom becoming xcustom from the summary and classification; suggests stripping only emphasis underscores.",
-    "i4908350197": "Unordered link comparison misses links that swap targets or move to phrases with the same text; suggests ordered comparison and a fallback category for unmatched changed lines.",
-    "i4908350202": "Suggests a docstring example that includes the dataset, matching how this rule always writes it and the cases in the conversion rules.",
-    "i4908350207": "Suggests the conversion rules point to the fifth Entity Links case, where evidence covers two datasets and no dataset is added.",
-    "i4908350211": "Suggests a README instruction to run compare_rendered.sh with no argument, explaining it compares against the merge base with the integration branch.",
-    "c7720343349": "Author summary: conversion now has a certain step checked by --check and a heuristic review step decided by a person, with trial results and two more bugs fixed.",
-    "i4923049969": "Agrees a reverted false positive could not stay reverted under the old check; rules are split into certain and heuristic, and a test covers the revert case.",
-    "i4923050127": "Confirms the FOCUS022 problem on schemas.mdpp; convert_all.sh now leaves that file as written, with the reason in its header, until the resolver and check handle .mdpp files.",
-    "i4923050228": "Fixed: a written qualifier now counts as evidence for its own dataset, so inference gives the same result before and after conversion, and dataset inference is now a heuristic rule.",
-    "i4923050324": "Fixed with the first option: a run also converts kinds already marked mechanical, so two-pass runs leave the file passing the check, covered by a rule and a test.",
-    "i4923050440": "Fixed: plurals are protected phrases, left as written and reported, and a test uses the Invoice Detail example.",
-    "i4923050549": "Fixed: the link pattern accepts an optional title and text between links is kept as written, with a test using the reported example.",
-    "i4923050695": "Fixed: an empty --kinds value is now rejected with a usage error, covered by a test.",
-    "i4923050798": "Fixed: only emphasis underscores at word edges are dropped, so x_custom changing to xcustom is reported as a text change, with new classifier tests.",
-    "i4923050925": "Fixed: links are compared in order, swapped targets are reported as two retargets, and a new other category catches changed lines that fit no kind; both cases have tests.",
-    "i4923051040": "Applied the suggested example in the rewritten docstring, which now lists the rules by step.",
-    "i4923051183": "Applied the suggested cross-reference to the fifth Entity Links case; the rules have moved, but the reference points to the same case.",
-    "i4923051298": "Applied the suggested README change for running compare_rendered.sh."
-   },
-   "written_by": [
-    "claude-haiku-5-5"
-   ],
-   "style": 2
-  },
-  {
-   "number": 2931,
-   "kind": "issue",
-   "title": "[FR] Break down token quantity when one meter covers several token types",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2931",
-   "state": "open",
-   "labels": [
-    "feature"
-   ],
-   "author": "Matt-Cowsert",
-   "opened": "2026-12-14",
-   "last": "2026-12-14T21:39:27Z",
-   "earlier": 0,
-   "objects": [
-    "column:CostAndUsage.ContractApplied",
-    "column:CostAndUsage.SkuPriceDetails",
-    "column:CostAndUsage.SkuPriceId",
-    "dataset:SkuPrice",
-    "dataset:CostAndUsage"
-   ],
-   "files_matched": false,
-   "refs": [
-    {
-     "n": 2489,
-     "title": "[FR] Identify multimodal AI input charges across providers"
-    },
-    {
-     "n": 2487,
-     "title": "[FR] Standardize billing representation for AI reasoning tokens"
-    },
-    {
-     "n": 2805,
-     "title": "[FR] Represent AI reasoning level in usage data"
-    }
-   ],
-   "basis": [
-    "c7714769258",
-    "o2931"
-   ],
-   "events": [
-    {
-     "id": "o2931",
-     "kind": "opened",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T20:28:25Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2931",
-     "excerpt": "Problem Statement Some AI charges bill several kinds of tokens on one meter. For example, text and image input can be billed together as input tokens. The charge shows the total token quantity, but practitioners cannot…"
-    },
-    {
-     "id": "c7714769258",
-     "kind": "comment",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T21:39:27Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2931#issuecomment-7714769258",
-     "excerpt": "Need sample data for why this is problematic before we can do a deeper assessment. Until then, it's not clear how/why we would need to ask data generators to do something different than what is being published today."
-    }
-   ],
-   "summary": "Matt-Cowsert asks for a way to see how many input tokens on one AI charge came from text, images, audio or video, since some providers bill several token types on one meter. Practitioners could then add up and cost tokens as they do today, with nothing counted twice. The working group must choose between a new column and another row-level structure, with ContractApplied as one pattern to consider. Only the FinOps Foundation backs it so far, as nice to have, and the request was split from #2489. The sole reply, also from Matt-Cowsert, asks for sample data showing the problem before a deeper assessment, since it is unclear why data generators would need to publish anything different. The thread looks stalled on evidence rather than design, and nothing is decided.",
-   "gists": {
-    "o2931": "Matt-Cowsert requested a breakdown of token quantity by type on AI meters covering several token types, so practitioners can see what drives usage; split from #2489.",
-    "c7714769258": "Matt-Cowsert asks for sample data showing why this is a problem before a deeper assessment, since it is unclear why data generators would need to change what they publish."
-   },
-   "written_by": [
-    "claude-haiku-5-5"
-   ],
-   "style": 2
-  },
-  {
-   "number": 2933,
-   "kind": "pr",
-   "title": "FR #2932: Add the CurrencyFormat requirement to PaymentCurrency",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2933",
-   "state": "draft",
-   "labels": [],
-   "author": "Matt-Cowsert",
-   "opened": "2026-12-14",
-   "last": "2026-12-14T20:43:39Z",
-   "earlier": 0,
-   "objects": [
-    "column:InvoiceDetail.PaymentCurrency",
-    "attribute:StringHandling",
-    "column:CostAndUsage.BillingCurrency",
-    "attribute:CurrencyFormat",
-    "dataset:InvoiceDetail",
-    "column:ContractCommitment.ContractCommitmentDurationType"
-   ],
-   "files_matched": true,
-   "refs": [
-    {
-     "n": 2932,
-     "title": "[FR] Add a Currency Format requirement to PaymentCurrency"
-    },
-    {
-     "n": 2837,
-     "title": "[Feedback] Correct the Payment Currency, Contract ID, and Time Sector End requirements"
-    }
-   ],
-   "basis": [
-    "o2933"
-   ],
-   "events": [
-    {
-     "id": "o2933",
-     "kind": "opened",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T20:43:39Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2933",
-     "excerpt": "Summary This PR adds one requirement to PaymentCurrency in the Invoice Detail dataset: The value must then be a three-letter ISO 4217 code, such as USD or EUR. The line goes after the StringHandling line, as it does for…"
-    },
-    {
-     "id": "s7713298217",
-     "kind": "status",
-     "at": "2026-12-14T20:44:00Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2933#issuecomment-7713298217",
-     "lines": [
-      "Initialized PR Approvals: 0",
-      "Initialized PR Change Requests: 0"
-     ]
-    }
-   ],
-   "summary": "PR #2933 proposes adding a requirement that PaymentCurrency must conform to CurrencyFormat, so its values would have to be three-letter ISO 4217 codes such as USD rather than names like \"US Dollars\". The motivation is that v1.5 asks for a national currency without saying how to write it, while the other currency columns and the published requirements model already expect a code. If it goes ahead, data generators writing names would need to switch to codes, and practitioners filtering on a name would need to filter on the code instead; data already using codes is unaffected. It is proposed for a later release and leaves the published models alone. It is still a draft, and nobody has commented or reviewed yet, so there is no sign of support or objection so far.",
-   "gists": {
-    "o2933": "Matt-Cowsert opened this draft to add the CurrencyFormat requirement to PaymentCurrency, so values must be ISO 4217 codes, closing a gap that lets names like US Dollars pass."
-   },
-   "written_by": [
-    "claude-haiku-5-5"
-   ],
-   "style": 2
-  },
-  {
-   "number": 2932,
-   "kind": "issue",
-   "title": "[FR] Add a Currency Format requirement to PaymentCurrency",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2932",
-   "state": "open",
-   "labels": [
-    "needs triage",
-    "feature"
-   ],
-   "author": "Matt-Cowsert",
-   "opened": "2026-12-14",
-   "last": "2026-12-14T20:41:29Z",
-   "earlier": 0,
-   "objects": [
-    "column:InvoiceDetail.PaymentCurrency",
-    "attribute:CurrencyFormat",
-    "column:CostAndUsage.BillingCurrency",
-    "attribute:StringHandling",
-    "dataset:CostAndUsage"
-   ],
-   "files_matched": false,
-   "refs": [
-    {
-     "n": 2837,
-     "title": "[Feedback] Correct the Payment Currency, Contract ID, and Time Sector End requirements"
-    },
-    {
-     "n": 1997,
-     "title": null
-    },
-    {
-     "n": 2864,
-     "title": "AI #2849: Add 1.5 errata"
-    }
-   ],
-   "basis": [
-    "o2932"
-   ],
-   "events": [
-    {
-     "id": "o2932",
-     "kind": "opened",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T20:41:29Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2932",
-     "excerpt": "Problem Statement PaymentCurrency does not say how its value must be written. In v1.5, seven column definitions list Currency Format as their value format. Six of them also have a requirement to conform to…"
-    }
-   ],
-   "summary": "Matt-Cowsert proposes adding a requirement that PaymentCurrency must conform to CurrencyFormat, as the other six Currency Format columns, BillingCurrency included, already do. The text asks for national currency with examples like USD, but a value such as \"US Dollars\" can meet that wording and still fail the requirements model check IND-PaymentCurrency-C-005-M, which wants a valid national currency code. The goal is that data generators know how to write values and practitioners can compare PaymentCurrency with BillingCurrency without cleaning values first. If accepted, the next requirements model would gain a matching rule, while published 1.4 and 1.5 specs and models stay unchanged. It comes from the 1.5 errata review (#2837) and is here because errata cannot carry normative changes. Nobody has replied yet, so there is no visible support or pushback, and nothing has moved since opening.",
-   "gists": {
-    "o2932": "Matt-Cowsert asks for a PaymentCurrency requirement to conform to CurrencyFormat, since the text accepts values like US Dollars that the model rejects."
-   },
-   "written_by": [
-    "claude-haiku-5-5"
-   ],
-   "style": 2
-  },
-  {
-   "number": 2837,
-   "kind": "issue",
-   "title": "[Feedback] Correct the Payment Currency, Contract ID, and Time Sector End requirements",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2837",
-   "state": "open",
-   "labels": [
-    "feedback",
-    "errata"
-   ],
-   "author": "Matt-Cowsert",
-   "opened": "2026-11-05",
-   "last": "2026-12-14T20:40:00Z",
-   "earlier": 1,
-   "objects": [
-    "column:SkuPrice.ContractId",
-    "column:InvoiceDetail.PaymentCurrency",
-    "attribute:CurrencyFormat",
-    "column:CostAndUsage.BillingCurrency",
-    "attribute:StringHandling"
-   ],
-   "files_matched": false,
-   "refs": [
-    {
-     "n": 2832,
-     "title": "[Editorial] Correct the Contract Commitment and commitment program examples for the 1.5 release"
-    },
-    {
-     "n": 2833,
-     "title": "[Editorial] Correct the split cost allocation and commitment discount examples for the 1.5 release"
-    },
-    {
-     "n": 2834,
-     "title": "[Editorial] Correct the metadata links, key names, and examples for the 1.5 release"
-    },
-    {
-     "n": 2835,
-     "title": "[Editorial] Correct summary tables, glossary entries, labels, and links for the 1.5 release"
-    },
-    {
-     "n": 2932,
-     "title": "[FR] Add a Currency Format requirement to PaymentCurrency"
-    },
-    {
-     "n": 2923,
-     "title": null
-    },
-    {
-     "n": 2864,
-     "title": "AI #2849: Add 1.5 errata"
-    }
-   ],
-   "basis": [
-    "c7713191903"
-   ],
-   "events": [
-    {
-     "id": "c7713191903",
-     "kind": "comment",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T20:40:00Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2837#issuecomment-7713191903",
-     "excerpt": "Row 1 (PaymentCurrency) is no longer an erratum. It adds a new requirement, and data that meets the published text could fail it. It moved to Feature Request 2932, as row 3 moved to 2923. Row 2 (ContractId) stays in the…"
-    }
-   ],
-   "summary": "Issue #2837 is a feedback item from the 1.5 specification review, flagging three requirement lines that don't match their surrounding definitions. The proposed fixes were to add a Currency Format requirement to PaymentCurrency, drop an always-true 'not null' condition from ContractId, and treat a lowercase 'must' in TimeSectorEnd as MUST. Matt-Cowsert, who opened it, is the only one who has commented in the last fortnight, so there is little wider reaction. The 14 December 2026 update splits the items. PaymentCurrency is no longer an erratum, since adding the check would make data that meets the current text fail it, so it moves to feature request #2932. TimeSectorEnd moves to #2923. The ContractId correction stays in the 1.5 errata pull request #2864. Practically, the errata bundle would carry only the ContractId fix, with the other two waiting for feature request decisions.",
-   "gists": {
-    "c7713191903": "Matt-Cowsert says PaymentCurrency is not an erratum since it adds a requirement data could fail, so it moves to feature request #2932; TimeSectorEnd moves to #2923; ContractId stays in #2864."
-   },
-   "written_by": [
-    "claude-haiku-5-5"
-   ],
-   "style": 2
-  },
-  {
-   "number": 2489,
-   "kind": "issue",
-   "title": "[FR] Identify multimodal AI input charges across providers",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2489",
-   "state": "open",
-   "labels": [
-    "feature"
-   ],
-   "author": "davidearney",
-   "opened": "2026-06-25",
-   "last": "2026-12-14T20:34:18Z",
-   "earlier": 4,
-   "objects": [
-    "column:CostAndUsage.SkuPriceDetails",
-    "column:CostAndUsage.SkuMeter",
-    "dataset:SkuPrice",
-    "column:CostAndUsage.SkuId",
-    "column:CostAndUsage.SkuPriceId",
-    "attribute:UnitFormat",
-    "column:CostAndUsage.PricingUnit",
-    "column:CostAndUsage.ConsumedQuantity",
-    "column:CostAndUsage.ConsumedUnit"
-   ],
-   "files_matched": false,
-   "refs": [
-    {
-     "n": 2405,
-     "title": null
-    },
-    {
-     "n": 2363,
-     "title": "[FR] Expand list of recommended `Unit Format` values"
-    },
-    {
-     "n": 2442,
-     "title": "FR #2018: AI model identity as SkuPriceDetails properties"
-    },
-    {
-     "n": 2487,
-     "title": "[FR] Standardize billing representation for AI reasoning tokens"
-    },
-    {
-     "n": 2931,
-     "title": "[FR] Break down token quantity when one meter covers several token types"
-    }
-   ],
-   "basis": [
-    "c7713031749",
-    "c7713037809"
-   ],
-   "events": [
-    {
-     "id": "c7713031749",
-     "kind": "comment",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T20:34:04Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2489#issuecomment-7713031749",
-     "parent": null,
-     "excerpt": "@davidearney I revised this feature request for today's Maintainers agenda, where the Maintainers rate its ambiguity, effort, and impact. The title, use case, and success criteria now describe the outcome, following the…"
-    },
-    {
-     "id": "c7713037809",
-     "kind": "comment",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T20:34:18Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2489#issuecomment-7713037809",
-     "parent": null,
-     "excerpt": "@davidearney This request is now split between this issue and 2931. Could you help with three things? 1. Which providers in your data bill image, audio or video input on a separate SKU, and which combine it with text?…"
-    }
-   ],
-   "summary": "davidearney asked for a normative way to classify image, video and audio input charges for AI models, so practitioners could compare them across providers without parsing SkuId strings. Providers bill these inputs in incompatible units: tokens, per image, per second or per minute. Matt-Cowsert has narrowed the request for the Maintainers' agenda. It now proposes a single InputModality property on SkuPriceDetails, drops the earlier recommended SkuMeter values, and moves token meters covering several modalities to #2931. The intent is that a SKU metering one modality can be isolated by modality. The thread has no reaction beyond these two maintainer comments, so support is unknown. It is waiting on davidearney: Matt-Cowsert asked which providers bill inputs on separate SKUs, for sanitized sample rows, and whether the American Express Nice to Have rating covers both requests.",
-   "gists": {
-    "c7713031749": "Matt-Cowsert revised the request for the Maintainers' agenda: one InputModality property replaces the SkuMeter values, and multi-modality token meters move to #2931.",
-    "c7713037809": "Matt-Cowsert asks davidearney which providers bill input on separate SKUs, for sanitized sample rows, and whether the American Express Nice to Have rating applies to both requests."
-   },
-   "written_by": [
-    "claude-haiku-5-5"
-   ],
-   "style": 2
-  },
-  {
-   "number": 2165,
-   "kind": "issue",
-   "title": "[FR] Set data generator expectations for mapping documentation",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2165",
-   "state": "open",
-   "labels": [
-    "feature"
-   ],
-   "author": "Matt-Cowsert",
-   "opened": "2026-04-06",
-   "last": "2026-12-14T20:05:15Z",
-   "earlier": 0,
-   "objects": [],
-   "files_matched": false,
-   "refs": [
-    {
-     "n": 1869,
-     "title": null
-    },
-    {
-     "n": 1098,
-     "title": null
-    }
-   ],
-   "basis": [
-    "c7712244471"
-   ],
-   "events": [
-    {
-     "id": "c7712244471",
-     "kind": "comment",
-     "author": "ijurica",
-     "at": "2026-12-14T20:05:15Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2165#issuecomment-7712244471",
-     "excerpt": "The FR leaves a pointer to mapping documentation in FOCUS metadata out of scope. The Dataset Mapping Documentation guidelines (Accessibility) give \"include a URL in FOCUS metadata\" as one option, while FOCUS metadata…"
-    }
-   ],
-   "summary": "Matt-Cowsert asks the working group to make data generators' mapping documentation an expectation in the spec, since the guidelines from #1869 are informative and nothing normative references them. Without that, practitioners cannot assume mapping documentation exists, which limits validating FOCUS data against native billing. Options include a normative requirement in Dataset Completeness or widening conformance scope; the mechanism is undecided. Support looks thin: the FinOps Foundation rates it nice to have, the original requesters' backing for formal expectations is unconfirmed, and maintainers were mixed on whether it was already in #1098. The only recent activity is a 14 December 2026 comment from ijurica, noting the guidelines point to a metadata URL that FOCUS metadata has no property for, and asking whether to open a separate FR. No replies are recorded, so the thread looks stalled and the issue remains open.",
-   "gists": {
-    "c7712244471": "ijurica notes the guidelines suggest a mapping URL in FOCUS metadata, which has no such property, and asks whether to open an FR to add one."
-   },
-   "written_by": [
-    "claude-haiku-5-5"
-   ],
-   "style": 2
-  },
-  {
-   "number": 2930,
-   "kind": "issue",
-   "title": "[Feedback] Refine Commitment Discount Scenario CSVs - Update Participating Entities Columns",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2930",
-   "state": "open",
-   "labels": [
-    "needs triage",
-    "feedback"
-   ],
-   "author": "ijurica",
-   "opened": "2026-12-14",
-   "last": "2026-12-14T19:18:48Z",
-   "earlier": 0,
-   "objects": [
-    "column:CostAndUsage.ServiceProviderName",
-    "column:CostAndUsage.HostProviderName",
-    "column:CostAndUsage.InvoiceIssuerName",
-    "dataset:CostAndUsage"
-   ],
-   "files_matched": false,
-   "refs": [],
-   "basis": [
-    "o2930"
-   ],
-   "events": [
-    {
-     "id": "o2930",
-     "kind": "opened",
-     "author": "ijurica",
-     "at": "2026-12-14T19:18:48Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2930",
-     "excerpt": "Submitting Organization (Optional) CloudVane Feedback Summary The 14 commitment discount scenario CSV files in specification/data/commitmentdiscountscenarios/ use the removed ProviderName and PublisherName columns and…"
-    }
-   ],
-   "summary": "ijurica opened #2930 on 14 December 2026 because the 14 commitment discount scenario CSVs still carry ProviderName and PublisherName, which were removed, and lack their replacements, ServiceProviderName and HostProviderName. In every file those provider columns hold the same value, so the proposal is to drop the old columns and add the new ones with that value, keeping HostProviderName equal to ServiceProviderName as the specification requires. It also asks for consistent column naming and order, and for the appendix to drop references to the removed columns, none of which the author found. A table flags other example folders missing one or both successor columns and leaves that choice to the working group. No one has replied yet, so there is no visible reaction, and nothing has moved in the last two weeks beyond the opening post.",
-   "gists": {
-    "o2930": "Reports that the 14 scenario CSVs use removed ProviderName and PublisherName columns and lack their successors; proposes adding ServiceProviderName and HostProviderName with the shared provider value."
-   },
-   "written_by": [
-    "claude-haiku-5-5"
-   ],
-   "style": 2
-  },
-  {
-   "number": 2928,
-   "kind": "issue",
-   "title": "[Feedback] ConsumedQuantity-C-006-C condition is the opposite of its rule text (1.2 to 1.5)",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2928",
-   "state": "open",
-   "labels": [
-    "needs triage",
-    "feedback"
-   ],
-   "author": "Matt-Cowsert",
-   "opened": "2026-12-14",
-   "last": "2026-12-14T02:38:00Z",
-   "earlier": 0,
-   "objects": [
-    "column:CostAndUsage.ConsumedQuantity",
-    "column:CostAndUsage.ChargeClass"
-   ],
-   "files_matched": false,
-   "refs": [
-    {
-     "n": 2849,
-     "title": "[AI] Track the 1.5 errata from Maintainer assessment to one errata PR"
-    }
-   ],
-   "basis": [
-    "o2928"
-   ],
-   "events": [
-    {
-     "id": "o2928",
-     "kind": "opened",
-     "author": "Matt-Cowsert",
-     "at": "2026-12-14T02:38:00Z",
-     "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/issues/2928",
-     "excerpt": "Submitting Organization (Optional) FOCUS Working Group Feedback Summary The requirements model rule CAU-ConsumedQuantity-C-006-C has a condition that is the opposite of its text. The 1.2, 1.3, 1.4 and 1.5 models all…"
-    }
-   ],
-   "summary": "Matt-Cowsert reports that the condition on requirements model rule CAU-ConsumedQuantity-C-006-C is the reverse of its text in the 1.2 to 1.5 models. The text says ConsumedQuantity must not be null when ChargeClass is not Correction, but the model applies the rule only to Correction rows. So normal rows with a null quantity wrongly pass, while correction rows with a null quantity, which C-007-C allows, will wrongly fail once a validator bug (#164 in the validator repository) is fixed. The fix is to switch CheckValue to CheckNotValue, with the spec text unchanged. Tested on the 1.4 model with the validator fix, the corrected rule behaves as intended. It is classed as a minor non-breaking bug fix and proposed for the 1.5 errata, tracked in #2849. There are no replies yet, so it looks like it is waiting for working group review.",
-   "gists": {
-    "o2928": "Reports that the rule's condition is inverted in the 1.2 to 1.5 models and proposes CheckNotValue, tested on 1.4 with a validator fix."
    },
    "written_by": [
     "claude-haiku-5-5"
