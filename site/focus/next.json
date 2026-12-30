@@ -1,12 +1,12 @@
 {
  "about": "What the draft of the next FOCUS version has changed since the release, and the open pull requests for it. Built by tools/next_version.py.",
- "checked_at": "2026-12-29T23:50:37Z",
+ "checked_at": "2026-12-30T23:52:35Z",
  "release": "1.5",
  "draft": {
   "version": "1.6",
-  "branch": "working_draft_interim",
-  "commit": "c6c77765d594078915a5dbebee73428f03869c18",
-  "date": "2026-12-18"
+  "branch": "working_draft",
+  "commit": "ceaefde0b2e41eef424e4184c4fd0fc00a674628",
+  "date": "2026-12-30"
  },
  "datasets": {
   "CostAndUsage": "Cost and Usage",
@@ -18,110 +18,11 @@
  "milestone": {
   "title": "v1.6",
   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/milestone/8",
-  "open": 87,
-  "closed": 22,
+  "open": 83,
+  "closed": 26,
   "due": "2027-03-25"
  },
  "changes": [
-  {
-   "key": "column:ContractCommitment.ContractId",
-   "name": "Contract ID",
-   "source": "specification/datasets/contract_commitment/columns/contractid.md",
-   "change": "changed",
-   "fields": [],
-   "added": {
-    "Requirements": [
-     "ContractId MUST be a unique identifier within the service provider.",
-     "ContractId SHOULD be a fully-qualified identifier."
-    ]
-   },
-   "removed": {
-    "Requirements": [
-     "When ContractId is not null, ContractId MUST adhere to the following requirements:",
-     "  ContractId MUST be a unique identifier within the service provider.",
-     "  ContractId SHOULD be a fully-qualified identifier."
-    ]
-   },
-   "prs": [
-    2864
-   ]
-  },
-  {
-   "key": "column:CostAndUsage.AllocatedResourceId",
-   "name": "Allocated Resource ID",
-   "source": "specification/datasets/cost_and_usage/columns/allocatedresourceid.md",
-   "change": "changed",
-   "fields": [],
-   "added": {},
-   "removed": {
-    "Requirements": [
-     "  AllocatedResourceId MAY NOT be unique across ResourceId or ChargePeriod values."
-    ]
-   },
-   "prs": [
-    2864
-   ]
-  },
-  {
-   "key": "column:CostAndUsage.CommitmentDiscountCategory",
-   "name": "Commitment Discount Category",
-   "source": "specification/datasets/cost_and_usage/columns/commitmentdiscountcategory.md",
-   "change": "changed",
-   "fields": [],
-   "added": {
-    "Requirements": [
-     "CommitmentDiscountCategory MUST be one of the allowed values when CommitmentDiscountCategory is not null."
-    ]
-   },
-   "removed": {
-    "Requirements": [
-     "CommitmentDiscountCategory MUST be one of the allowed values."
-    ]
-   },
-   "prs": [
-    2864
-   ]
-  },
-  {
-   "key": "column:CostAndUsage.CommitmentDiscountStatus",
-   "name": "Commitment Discount Status",
-   "source": "specification/datasets/cost_and_usage/columns/commitmentdiscountstatus.md",
-   "change": "changed",
-   "fields": [],
-   "added": {
-    "Requirements": [
-     "CommitmentDiscountStatus MUST be one of the allowed values when CommitmentDiscountStatus is not null."
-    ]
-   },
-   "removed": {
-    "Requirements": [
-     "CommitmentDiscountStatus MUST be one of the allowed values."
-    ]
-   },
-   "prs": [
-    2864
-   ]
-  },
-  {
-   "key": "column:CostAndUsage.ServiceName",
-   "name": "Service Name",
-   "source": "specification/datasets/cost_and_usage/columns/servicename.md",
-   "change": "changed",
-   "fields": [],
-   "added": {
-    "Requirements": [
-     "  ServiceName SHOULD be associated with the ServiceSubcategory \"Other ([ServiceCategory])\" corresponding to its ServiceCategory (e.g., \"Other (Compute)\") when no suitable ServiceSubcategory is available."
-    ]
-   },
-   "removed": {
-    "Requirements": [
-     "  ServiceName SHOULD be associated with the ServiceSubcategory \"Other\" when no suitable ServiceSubcategory is available."
-    ]
-   },
-   "prs": [
-    2864
-   ]
-  },
   {
    "key": "dataset:SkuPrice",
    "name": "SKU Price",
@@ -139,47 +40,7 @@
     ]
    },
    "prs": [
-    2845
-   ]
-  },
-  {
-   "key": "column:SkuPrice.CommitmentDiscountCategory",
-   "name": "Commitment Discount Category",
-   "source": "specification/datasets/sku_price/columns/commitmentdiscountcategory.md",
-   "change": "changed",
-   "fields": [],
-   "added": {
-    "Requirements": [
-     "CommitmentDiscountCategory MUST be one of the allowed values when CommitmentDiscountCategory is not null."
-    ]
-   },
-   "removed": {
-    "Requirements": [
-     "CommitmentDiscountCategory MUST be one of the allowed values."
-    ]
-   },
-   "prs": [
-    2864
-   ]
-  },
-  {
-   "key": "column:SkuPrice.PurchasePaymentModel",
-   "name": "Purchase Payment Model",
-   "source": "specification/datasets/sku_price/columns/purchasepaymentmodel.md",
-   "change": "changed",
-   "fields": [],
-   "added": {
-    "Requirements": [
-     "PurchasePaymentModel MUST be one of the allowed values when PurchasePaymentModel is not null."
-    ]
-   },
-   "removed": {
-    "Requirements": [
-     "PurchasePaymentModel MUST be one of the allowed values."
-    ]
-   },
-   "prs": [
-    2864
+    2815
    ]
   },
   {
@@ -199,7 +60,7 @@
     ]
    },
    "prs": [
-    2845
+    2815
    ]
   },
   {
@@ -219,7 +80,7 @@
     ]
    },
    "prs": [
-    2845
+    2815
    ]
   }
  ],
@@ -230,166 +91,61 @@
    "source": "specification/appendix/sku_price_examples/price_effectivity_and_currency.md",
    "change": "changed",
    "prs": [
-    2845
-   ]
-  },
-  {
-   "title": "Account Structures",
-   "area": "supported features",
-   "source": "specification/supported_features/account_structures.md",
-   "change": "changed",
-   "prs": [
-    2864
-   ]
-  },
-  {
-   "title": "Charge Categorization",
-   "area": "supported features",
-   "source": "specification/supported_features/charge_categorization.md",
-   "change": "changed",
-   "prs": [
-    2864
-   ]
-  },
-  {
-   "title": "Commit Usage and Under Usage",
-   "area": "supported features",
-   "source": "specification/supported_features/commit_usage_and_under_usage.md",
-   "change": "changed",
-   "prs": [
-    2864
-   ]
-  },
-  {
-   "title": "Commitment Program Eligibility Details",
-   "area": "supported features",
-   "source": "specification/supported_features/commitment_program_eligibility_details.md",
-   "change": "changed",
-   "prs": [
-    2864
-   ]
-  },
-  {
-   "title": "Contract Commitments",
-   "area": "supported features",
-   "source": "specification/supported_features/contract_commitments.md",
-   "change": "changed",
-   "prs": [
-    2864
-   ]
-  },
-  {
-   "title": "Cost and Usage Attribution",
-   "area": "supported features",
-   "source": "specification/supported_features/cost_and_usage_attribution.md",
-   "change": "changed",
-   "prs": [
-    2864
-   ]
-  },
-  {
-   "title": "Cost Comparison",
-   "area": "supported features",
-   "source": "specification/supported_features/cost_comparison.md",
-   "change": "changed",
-   "prs": [
-    2864
-   ]
-  },
-  {
-   "title": "Effective Cost Analysis",
-   "area": "supported features",
-   "source": "specification/supported_features/effective_cost.md",
-   "change": "changed",
-   "prs": [
-    2864
-   ]
-  },
-  {
-   "title": "Participating Entity Identification",
-   "area": "supported features",
-   "source": "specification/supported_features/participating_entity_identification.md",
-   "change": "changed",
-   "prs": [
-    2864
-   ]
-  },
-  {
-   "title": "Service Categorization",
-   "area": "supported features",
-   "source": "specification/supported_features/service_categorization.md",
-   "change": "changed",
-   "prs": [
-    2864
-   ]
-  },
-  {
-   "title": "Verification, Comparison, and Fluctuation Tracking of Unit Prices",
-   "area": "supported features",
-   "source": "specification/supported_features/verify_compare_track_unit_prices.md",
-   "change": "changed",
-   "prs": [
-    2864
+    2815
    ]
   }
  ],
  "merged": [
   {
-   "number": 2864,
-   "title": "AI #2849: Add 1.5 errata",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2864",
-   "merged": "2026-12-17",
-   "files": 28,
+   "number": 2815,
+   "title": "AI #2754 Merge working_draft_interim into working_draft",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2815",
+   "merged": "2026-12-30",
+   "files": 13,
    "areas": [
-    "project guidelines",
-    "requirements model",
-    "specification build",
-    "supported features"
-   ]
-  },
-  {
-   "number": 2848,
-   "title": "AI #2847: Restructure the Editorial Guidelines and align the AGENTS.md grouping",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2848",
-   "merged": "2026-12-17",
-   "files": 3,
-   "areas": [
-    "project guidelines"
-   ]
-  },
-  {
-   "number": 2845,
-   "title": "AI #2735: Align SKU Price record wording across the SKU Price dataset",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2845",
-   "merged": "2026-12-17",
-   "files": 5,
-   "areas": [
+    "GitHub automation",
     "examples",
-    "specification build"
-   ]
-  },
-  {
-   "number": 2823,
-   "title": "AI #2822: Add spec.md in builds",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2823",
-   "merged": "2026-11-19",
-   "files": 2,
-   "areas": [
-    "GitHub automation"
-   ]
-  },
-  {
-   "number": 2814,
-   "title": "[ADMIN] AI #2754: Change candidate release version to v1.6 & copyright to 2027",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2814",
-   "merged": "2026-11-03",
-   "files": 3,
-   "areas": [
+    "project guidelines",
     "specification build"
    ]
   }
  ],
  "proposed": [
+  {
+   "number": 2948,
+   "title": "Maintenance #1831: Run the example queries on the example data",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2948",
+   "draft": false,
+   "author": "Matt-Cowsert",
+   "opened": "2026-12-30",
+   "milestone": null,
+   "files": 2,
+   "into": "working_draft",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "specification build",
+    "tools and settings"
+   ],
+   "group": "process"
+  },
+  {
+   "number": 2944,
+   "title": "Maintenance #2943: Assign new Maintenance issues to Matt Cowsert",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2944",
+   "draft": false,
+   "author": "Matt-Cowsert",
+   "opened": "2026-12-21",
+   "milestone": null,
+   "files": 1,
+   "into": "working_draft",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "GitHub automation"
+   ],
+   "group": "process"
+  },
   {
    "number": 2938,
    "title": "FR #2521: Add the AI Context Window Pricing examples (stacked on #2871)",
@@ -412,6 +168,41 @@
    "group": "CostAndUsage"
   },
   {
+   "number": 2933,
+   "title": "FR #2932: Add the CurrencyFormat requirement to PaymentCurrency",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2933",
+   "draft": true,
+   "author": "Matt-Cowsert",
+   "opened": "2026-12-14",
+   "milestone": null,
+   "files": 1,
+   "into": "working_draft",
+   "adds": [],
+   "changes": [
+    "column:InvoiceDetail.PaymentCurrency"
+   ],
+   "areas": [],
+   "group": "InvoiceDetail"
+  },
+  {
+   "number": 2929,
+   "title": "AI #2849: Backport the 1.5 Requirements Model errata to the 1.2, 1.3 and 1.4 models",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2929",
+   "draft": false,
+   "author": "Matt-Cowsert",
+   "opened": "2026-12-14",
+   "milestone": null,
+   "files": 22,
+   "into": "working_draft",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "project guidelines",
+    "requirements model"
+   ],
+   "group": "process"
+  },
+  {
    "number": 2919,
    "title": "AI #2715, AI #2703: Align column file consistency",
    "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2919",
@@ -419,13 +210,54 @@
    "author": "flanakin",
    "opened": "2026-12-08",
    "milestone": null,
-   "files": 28,
-   "into": "working_draft_interim",
+   "files": 33,
+   "into": "working_draft",
    "adds": [],
    "changes": [],
-   "areas": [],
+   "areas": [
+    "GitHub automation",
+    "specification build"
+   ],
    "definitions": 28,
    "group": "wide"
+  },
+  {
+   "number": 2915,
+   "title": "AI #1868: Apply repository naming conventions to conflict-free folders",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2915",
+   "draft": false,
+   "author": "flanakin",
+   "opened": "2026-12-07",
+   "milestone": "v1.5",
+   "files": 606,
+   "into": "working_draft",
+   "adds": [],
+   "changes": [
+    "attribute:CorrectionHandling",
+    "attribute:CurrencyFormat",
+    "attribute:CustomColumnHandling",
+    "attribute:DataGeneratorCalculatedSplitCostAllocationHandling",
+    "attribute:DatasetCompleteness",
+    "attribute:DatasetConfiguration",
+    "attribute:DateTimeFormat",
+    "attribute:DeliveryHandling",
+    "attribute:FocusColumnHandling",
+    "attribute:JsonObjectFormat",
+    "attribute:KeyValueFormat",
+    "attribute:NullHandling",
+    "attribute:NumericFormat",
+    "attribute:StringHandling",
+    "attribute:UnitFormat"
+   ],
+   "areas": [
+    "GitHub automation",
+    "project guidelines",
+    "requirements model",
+    "specification build",
+    "supporting content",
+    "tools and settings"
+   ],
+   "group": "rules"
   },
   {
    "number": 2907,
@@ -435,11 +267,12 @@
    "author": "finops-DaveMoreau",
    "opened": "2026-11-30",
    "milestone": "v1.6",
-   "files": 20,
-   "into": "working_draft_interim",
+   "files": 25,
+   "into": "working_draft",
    "adds": [],
    "changes": [],
    "areas": [
+    "GitHub automation",
     "project guidelines",
     "specification build",
     "supporting content",
@@ -456,7 +289,7 @@
    "opened": "2026-11-23",
    "milestone": "v1.6",
    "files": 188,
-   "into": "working_draft_interim",
+   "into": "working_draft",
    "adds": [],
    "changes": [],
    "areas": [
@@ -490,6 +323,23 @@
    "group": "rules"
   },
   {
+   "number": 2879,
+   "title": "Add Azure practitioner scenarios to SKU Price supported features",
+   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2879",
+   "draft": true,
+   "author": "flanakin",
+   "opened": "2026-11-18",
+   "milestone": null,
+   "files": 2,
+   "into": "working_draft",
+   "adds": [],
+   "changes": [],
+   "areas": [
+    "supported features"
+   ],
+   "group": "support"
+  },
+  {
    "number": 2873,
    "title": "FR #2437: Add ProcessingTier as a SkuPriceDetails property",
    "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2873",
@@ -497,8 +347,8 @@
    "author": "thecloudman",
    "opened": "2026-11-15",
    "milestone": "v1.6",
-   "files": 11,
-   "into": "working_draft_interim",
+   "files": 14,
+   "into": "working_draft",
    "adds": [],
    "changes": [
     "column:CostAndUsage.SkuPriceDetails"
@@ -506,6 +356,7 @@
    "areas": [
     "example data",
     "examples",
+    "specification build",
     "supporting content"
    ],
    "group": "CostAndUsage"
@@ -554,13 +405,15 @@
    "author": "jerrysr99",
    "opened": "2026-11-14",
    "milestone": "v1.6",
-   "files": 1,
-   "into": "working_draft_interim",
+   "files": 4,
+   "into": "working_draft",
    "adds": [],
    "changes": [
     "column:CostAndUsage.SkuPriceDetails"
    ],
-   "areas": [],
+   "areas": [
+    "specification build"
+   ],
    "group": "CostAndUsage"
   },
   {
@@ -609,7 +462,7 @@
    "opened": "2026-11-09",
    "milestone": "v1.6",
    "files": 1,
-   "into": "working_draft_interim",
+   "into": "working_draft",
    "adds": [],
    "changes": [],
    "areas": [
@@ -626,7 +479,7 @@
    "opened": "2026-11-06",
    "milestone": "v1.6",
    "files": 1,
-   "into": "working_draft_interim",
+   "into": "working_draft",
    "adds": [],
    "changes": [],
    "areas": [
@@ -688,8 +541,8 @@
    "author": "finops-DaveMoreau",
    "opened": "2026-11-03",
    "milestone": null,
-   "files": 362,
-   "into": "working_draft_interim",
+   "files": 365,
+   "into": "working_draft",
    "adds": [],
    "changes": [],
    "areas": [
@@ -706,31 +559,6 @@
    "group": "wide"
   },
   {
-   "number": 2815,
-   "title": "AI #2754 Merge working_draft_interim into working_draft",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2815",
-   "draft": true,
-   "author": "jpradocueva",
-   "opened": "2026-11-03",
-   "milestone": "v1.6",
-   "files": 13,
-   "into": "working_draft",
-   "adds": [],
-   "changes": [
-    "column:SkuPrice.SkuPriceCreated",
-    "column:SkuPrice.SkuPriceEligibility",
-    "column:SkuPrice.SkuPriceLastUpdated",
-    "dataset:SkuPrice"
-   ],
-   "areas": [
-    "GitHub automation",
-    "examples",
-    "project guidelines",
-    "specification build"
-   ],
-   "group": "SkuPrice"
-  },
-  {
    "number": 2813,
    "title": "[Maintenance] Show each pull request's linked issue on the project board",
    "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2813",
@@ -739,7 +567,7 @@
    "opened": "2026-11-02",
    "milestone": "v1.6",
    "files": 3,
-   "into": "working_draft_interim",
+   "into": "working_draft",
    "adds": [],
    "changes": [],
    "areas": [
@@ -756,7 +584,7 @@
    "opened": "2026-10-31",
    "milestone": "v1.6",
    "files": 3,
-   "into": "working_draft_interim",
+   "into": "working_draft",
    "adds": [],
    "changes": [],
    "areas": [
@@ -773,8 +601,8 @@
    "author": "flanakin",
    "opened": "2026-10-23",
    "milestone": "v1.5",
-   "files": 1217,
-   "into": "working_draft_interim",
+   "files": 1201,
+   "into": "working_draft",
    "adds": [],
    "changes": [],
    "areas": [
@@ -782,7 +610,6 @@
     "JSON schemas",
     "example data",
     "examples",
-    "glossary",
     "metadata",
     "project guidelines",
     "requirements model",
@@ -803,7 +630,7 @@
    "opened": "2026-10-17",
    "milestone": "v1.6",
    "files": 5,
-   "into": "working_draft_interim",
+   "into": "working_draft",
    "adds": [],
    "changes": [],
    "areas": [
@@ -820,14 +647,22 @@
    "author": "Matt-Cowsert",
    "opened": "2026-10-15",
    "milestone": "v1.6",
-   "files": 1,
-   "into": "working_draft_interim",
+   "files": 13,
+   "into": "working_draft",
    "adds": [],
-   "changes": [],
-   "areas": [
-    "project guidelines"
+   "changes": [
+    "column:SkuPrice.SkuPriceCreated",
+    "column:SkuPrice.SkuPriceEligibility",
+    "column:SkuPrice.SkuPriceLastUpdated",
+    "dataset:SkuPrice"
    ],
-   "group": "process"
+   "areas": [
+    "GitHub automation",
+    "examples",
+    "project guidelines",
+    "specification build"
+   ],
+   "group": "SkuPrice"
   },
   {
    "number": 2776,
@@ -838,7 +673,7 @@
    "opened": "2026-10-15",
    "milestone": "v1.6",
    "files": 229,
-   "into": "working_draft_interim",
+   "into": "working_draft",
    "adds": [],
    "changes": [],
    "areas": [
@@ -875,7 +710,7 @@
    "opened": "2026-10-09",
    "milestone": "v1.6",
    "files": 24,
-   "into": "working_draft_interim",
+   "into": "working_draft",
    "adds": [],
    "changes": [
     "column:ContractCommitment.BillingCurrency",
@@ -899,8 +734,8 @@
    "author": "ijurica",
    "opened": "2026-10-08",
    "milestone": "v1.6",
-   "files": 25,
-   "into": "working_draft_interim",
+   "files": 28,
+   "into": "working_draft",
    "adds": [
     [
      "column:SkuPrice.CommitmentApplicability",
@@ -929,8 +764,8 @@
    "author": "shawnalpay",
    "opened": "2026-10-07",
    "milestone": "v1.6",
-   "files": 3,
-   "into": "working_draft_interim",
+   "files": 6,
+   "into": "working_draft",
    "adds": [
     [
      "column:SkuPrice.SkuMeter",
@@ -954,7 +789,7 @@
    "opened": "2026-10-07",
    "milestone": "v1.6",
    "files": 58,
-   "into": "working_draft_interim",
+   "into": "working_draft",
    "adds": [
     [
      "column:SkuPrice.QuantityTierCategory",
@@ -980,8 +815,8 @@
    "author": "Matt-Cowsert",
    "opened": "2026-09-28",
    "milestone": "v1.6",
-   "files": 1,
-   "into": "working_draft_interim",
+   "files": 4,
+   "into": "working_draft",
    "adds": [],
    "changes": [],
    "areas": [
@@ -998,7 +833,7 @@
    "opened": "2026-09-22",
    "milestone": "v1.6",
    "files": 3,
-   "into": "working_draft_interim",
+   "into": "working_draft",
    "adds": [],
    "changes": [
     "column:CostAndUsage.AllocatedMethodDetails"
@@ -1010,41 +845,6 @@
    "group": "CostAndUsage"
   },
   {
-   "number": 2662,
-   "title": "FR #1974: Update commitment discount examples to the FOCUS 1.3 schema",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2662",
-   "draft": false,
-   "author": "izadoraluizalabs",
-   "opened": "2026-08-29",
-   "milestone": "v1.6",
-   "files": 18,
-   "into": "working_draft_interim",
-   "adds": [],
-   "changes": [],
-   "areas": [
-    "example data"
-   ],
-   "group": "support"
-  },
-  {
-   "number": 2661,
-   "title": "FR #1974: Update SaaS examples to the FOCUS 1.3 schema",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2661",
-   "draft": false,
-   "author": "izadoraluizalabs",
-   "opened": "2026-08-29",
-   "milestone": "v1.6",
-   "files": 29,
-   "into": "working_draft_interim",
-   "adds": [],
-   "changes": [],
-   "areas": [
-    "example data",
-    "project guidelines"
-   ],
-   "group": "support"
-  },
-  {
    "number": 2645,
    "title": "Adding in examples of custom columns on sku price dataset",
    "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2645",
@@ -1053,7 +853,7 @@
    "opened": "2026-08-17",
    "milestone": "v1.6",
    "files": 57,
-   "into": "working_draft_interim",
+   "into": "working_draft",
    "adds": [],
    "changes": [],
    "areas": [
@@ -1075,8 +875,8 @@
    "author": "Matt-Cowsert",
    "opened": "2026-08-10",
    "milestone": "v1.6",
-   "files": 7,
-   "into": "working_draft_interim",
+   "files": 10,
+   "into": "working_draft",
    "adds": [],
    "changes": [
     "column:CostAndUsage.SkuPriceDetails"
@@ -1084,6 +884,7 @@
    "areas": [
     "example data",
     "examples",
+    "specification build",
     "supporting content"
    ],
    "group": "CostAndUsage"
@@ -1097,7 +898,7 @@
    "opened": "2026-08-05",
    "milestone": "v1.6",
    "files": 3,
-   "into": "working_draft_interim",
+   "into": "working_draft",
    "adds": [],
    "changes": [],
    "areas": [
@@ -1127,24 +928,6 @@
    "group": "new"
   },
   {
-   "number": 2558,
-   "title": "FR #1974: add adjusted validation path for flexibility examples",
-   "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2558",
-   "draft": false,
-   "author": "izadoraluizalabs",
-   "opened": "2026-07-24",
-   "milestone": "v1.6",
-   "files": 7,
-   "into": "working_draft_interim",
-   "adds": [],
-   "changes": [],
-   "areas": [
-    "example data",
-    "project guidelines"
-   ],
-   "group": "support"
-  },
-  {
    "number": 2473,
    "title": "AI #2415: Add scoped detail configuration",
    "url": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2473",
@@ -1153,7 +936,7 @@
    "opened": "2026-06-17",
    "milestone": "v1.6",
    "files": 9,
-   "into": "working_draft_interim",
+   "into": "working_draft",
    "adds": [],
    "changes": [
     "attribute:DatasetConfiguration"
@@ -1175,7 +958,7 @@
    "opened": "2026-06-05",
    "milestone": "v1.6",
    "files": 36,
-   "into": "working_draft_interim",
+   "into": "working_draft",
    "adds": [
     [
      "column:Recommendation.BillingAccountId",

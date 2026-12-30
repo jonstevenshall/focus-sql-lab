@@ -1,8 +1,8 @@
 {
  "spec": {
   "repo": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec",
-  "ref": "a586261",
-  "date": "2026-12-09",
+  "ref": "381876a",
+  "date": "2026-12-30",
   "release": "1.5",
   "tag": "v1.5"
  },
@@ -705,11 +705,6 @@
        "depth": 1,
        "md": "AllocatedResourceId SHOULD be a locally unique identifier within the associated ResourceId and ChargePeriod.",
        "line": 16
-      },
-      {
-       "depth": 1,
-       "md": "AllocatedResourceId MAY NOT be unique across ResourceId or ChargePeriod values.",
-       "line": 17
       }
      ],
      "allowed_values": []
@@ -1822,7 +1817,7 @@
       },
       {
        "depth": 0,
-       "md": "CommitmentDiscountCategory MUST be one of the allowed values.",
+       "md": "CommitmentDiscountCategory MUST be one of the allowed values when CommitmentDiscountCategory is not null.",
        "line": 13
       }
      ],
@@ -2099,7 +2094,7 @@
       },
       {
        "depth": 0,
-       "md": "CommitmentDiscountStatus MUST be one of the allowed values.",
+       "md": "CommitmentDiscountStatus MUST be one of the allowed values when CommitmentDiscountStatus is not null.",
        "line": 13
       },
       {
@@ -4298,7 +4293,7 @@
       },
       {
        "depth": 1,
-       "md": "ServiceName SHOULD be associated with the ServiceSubcategory \"Other\" when no suitable ServiceSubcategory is available.",
+       "md": "ServiceName SHOULD be associated with the ServiceSubcategory \"Other ([ServiceCategory])\" corresponding to its ServiceCategory (e.g., \"Other (Compute)\") when no suitable ServiceSubcategory is available.",
        "line": 19
       }
      ],
@@ -5873,7 +5868,7 @@
       },
       {
        "depth": 0,
-       "md": "CommitmentDiscountCategory MUST be one of the allowed values.",
+       "md": "CommitmentDiscountCategory MUST be one of the allowed values when CommitmentDiscountCategory is not null.",
        "line": 13
       }
      ],
@@ -6378,7 +6373,7 @@
       },
       {
        "depth": 0,
-       "md": "PurchasePaymentModel MUST be one of the allowed values.",
+       "md": "PurchasePaymentModel MUST be one of the allowed values when PurchasePaymentModel is not null.",
        "line": 14
       }
      ],
@@ -10026,18 +10021,13 @@
       },
       {
        "depth": 0,
-       "md": "When ContractId is not null, ContractId MUST adhere to the following requirements:",
+       "md": "ContractId MUST be a unique identifier within the service provider.",
        "line": 12
       },
       {
-       "depth": 1,
-       "md": "ContractId MUST be a unique identifier within the service provider.",
-       "line": 13
-      },
-      {
-       "depth": 1,
+       "depth": 0,
        "md": "ContractId SHOULD be a fully-qualified identifier.",
-       "line": 14
+       "line": 13
       }
      ],
      "allowed_values": []

@@ -387,8 +387,10 @@
     {"name": "#2813", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2813", "does": "Adds a workflow that shows each pull request's linked issues on the board.", "files": ["sync-pr-linked-issues.yml", "track-project-changes.yml"]},
     {"name": "#2759", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2759", "does": "Shows the draft build's lint errors on the pull request's changed lines, and tests a new lint rule.", "files": ["working_draft.yml"]},
     {"name": "#2787", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2787", "does": "Renames `rm_extraction.yml` to `rm-extraction.yml`, and updates paths for the repository's naming conventions.", "files": ["candidate_release.yml", "main.yml", "rm-extraction.yml", "working_draft.yml"]},
-    {"name": "#2815", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2815", "does": "Makes the same change as #2907 to the two builds.", "files": ["candidate_release.yml", "main.yml"]},
-    {"name": "#2915", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2915", "does": "Apply repository naming conventions to conflict-free folders. Changes `candidate_release.yml`, `main.yml`, `rm-extraction.yml`, `working_draft.yml`.", "files": ["candidate_release.yml", "main.yml", "rm-extraction.yml", "working_draft.yml"]}
+    {"name": "#2915", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2915", "does": "Apply repository naming conventions to conflict-free folders. Changes `candidate_release.yml`, `main.yml`, `rm-extraction.yml`, `working_draft.yml`.", "files": ["candidate_release.yml", "main.yml", "rm-extraction.yml", "working_draft.yml"]},
+    {"name": "#2778", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2778", "does": "Update the editorial guidelines for section heading naming and supported column coverage. Changes `candidate_release.yml`, `main.yml`.", "files": ["candidate_release.yml", "main.yml"]},
+    {"name": "#2907", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2907", "does": "Add semantic tags and the entity registry to the specification build. Changes `candidate_release.yml`, `main.yml`.", "files": ["candidate_release.yml", "main.yml"]},
+    {"name": "#2919", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2919", "does": ", AI #2703: Align column file consistency. Changes `candidate_release.yml`, `main.yml`.", "files": ["candidate_release.yml", "main.yml"]}
    ]
   },
   {
@@ -403,5 +405,5 @@
   }
  ],
  "untold": {},
- "check": {"at": "2026-12-29T23:51:25Z", "updated": [], "missed": [], "last_update": {"at": "2026-12-27T22:34:28Z", "what": ["GitHub Copilot"]}}
+ "check": {"at": "2026-12-30T23:53:21Z", "updated": ["#2815 (no longer open)", "#2778", "#2907", "#2919"], "missed": ["generate_candidate_release_spec", "generate_publication_spec"], "last_update": {"at": "2026-12-30T23:53:21Z", "what": ["#2815 (no longer open)", "#2778", "#2907", "#2919"]}}
 }

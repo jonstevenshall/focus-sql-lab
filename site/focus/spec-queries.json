@@ -5,7 +5,7 @@
   "title": "Example SQL Query",
   "intro": "",
   "source": "specification/supported_features/account_structures.md",
-  "sql": "SELECT\n  BillingAccountId,\n  BillingAccountName,\n  BillingAccountType,\n  SubAccountId,\n  SubAccountName,\n  SubAccountType,\n  BillingCurrency,\n  SUM(BilledCost)\nFROM CostAndUsage\nWHERE BillingPeriodStart >= ? AND BillingPeriodEnd < ?\nGROUP BY\n  BillingAccountId,\n  BillingAccountName,\n  BillingAccountType,\n  SubAccountId,\n  SubAccountName,\n  SubAccountType,\n  BillingCurrency",
+  "sql": "SELECT\n  BillingAccountId,\n  BillingAccountName,\n  BillingAccountType,\n  SubAccountId,\n  SubAccountName,\n  SubAccountType,\n  BillingCurrency,\n  SUM(BilledCost)\nFROM CostAndUsage\nWHERE BillingPeriodStart >= ? AND BillingPeriodEnd <= ?\nGROUP BY\n  BillingAccountId,\n  BillingAccountName,\n  BillingAccountType,\n  SubAccountId,\n  SubAccountName,\n  SubAccountType,\n  BillingCurrency",
   "params": [
    {
     "value": "2000-01-01 00:00:00",
@@ -397,7 +397,7 @@
   "title": "Report on Commitment Discount Purchases",
   "intro": "",
   "source": "specification/supported_features/charge_categorization.md",
-  "sql": "SELECT\n  MIN(ChargePeriodStart) AS ChargePeriodStart,\n  MAX(ChargePeriodEnd) AS ChargePeriodEnd,\n  ServiceProviderName,\n  BillingAccountId,\n  CommitmentDiscountId,\n  CommitmentDiscountType,\n  CommitmentDiscountUnit,\n  CommitmentDiscountQuantity,\n  ChargeFrequency,\n  SUM(BilledCost) AS TotalBilledCost\nFROM CostAndUsage\nWHERE ChargePeriodStart >= ? AND ChargePeriodEnd < ?\n  AND ChargeCategory = 'Purchase'\n  AND CommitmentDiscountId IS NOT NULL\nGROUP BY\n  ServiceProviderName,\n  BillingAccountId,\n  CommitmentDiscountId,\n  CommitmentDiscountType,\n  CommitmentDiscountUnit,\n  CommitmentDiscountQuantity,\n  ChargeFrequency",
+  "sql": "SELECT\n  MIN(ChargePeriodStart) AS ChargePeriodStart,\n  MAX(ChargePeriodEnd) AS ChargePeriodEnd,\n  ServiceProviderName,\n  BillingAccountId,\n  CommitmentDiscountId,\n  CommitmentDiscountType,\n  CommitmentDiscountUnit,\n  CommitmentDiscountQuantity,\n  ChargeFrequency,\n  SUM(BilledCost) AS TotalBilledCost\nFROM CostAndUsage\nWHERE ChargePeriodStart >= ? AND ChargePeriodEnd <= ?\n  AND ChargeCategory = 'Purchase'\n  AND CommitmentDiscountId IS NOT NULL\nGROUP BY\n  ServiceProviderName,\n  BillingAccountId,\n  CommitmentDiscountId,\n  CommitmentDiscountType,\n  CommitmentDiscountUnit,\n  CommitmentDiscountQuantity,\n  ChargeFrequency",
   "params": [
    {
     "value": "2000-01-01 00:00:00",
@@ -433,7 +433,7 @@
   "title": "Report on Corrections",
   "intro": "",
   "source": "specification/supported_features/charge_categorization.md",
-  "sql": "SELECT\n  ServiceProviderName,\n  BillingAccountId,\n  ChargeCategory,\n  ServiceCategory,\n  ServiceName,\n  SUM(BilledCost) AS TotalBilledCost\nFROM CostAndUsage\nWHERE BillingPeriodStart >= ? AND BillingPeriodEnd < ?\n  AND ChargeClass = 'Correction'\nGROUP BY\n  ServiceProviderName,\n  BillingAccountId,\n  ChargeCategory,\n  ServiceCategory,\n  ServiceName",
+  "sql": "SELECT\n  ServiceProviderName,\n  BillingAccountId,\n  ChargeCategory,\n  ServiceCategory,\n  ServiceName,\n  SUM(BilledCost) AS TotalBilledCost\nFROM CostAndUsage\nWHERE BillingPeriodStart >= ? AND BillingPeriodEnd <= ?\n  AND ChargeClass = 'Correction'\nGROUP BY\n  ServiceProviderName,\n  BillingAccountId,\n  ChargeCategory,\n  ServiceCategory,\n  ServiceName",
   "params": [
    {
     "value": "2000-01-01 00:00:00",
@@ -505,7 +505,7 @@
   "title": "Report on Unused Commitment Discounts",
   "intro": "",
   "source": "specification/supported_features/commit_usage_and_under_usage.md",
-  "sql": "SELECT\n  ServiceProviderName,\n  BillingAccountId,\n  CommitmentDiscountId,\n  CommitmentDiscountType,\n  CommitmentDiscountStatus,\n  SUM(BilledCost) AS TotalBilledCost,\n  SUM(EffectiveCost) AS TotalEffectiveCost\nFROM CostAndUsage\nWHERE ChargePeriodStart >= ? AND ChargePeriodEnd < ?\n  AND CommitmentDiscountStatus = 'Unused'\nGROUP BY\n  ServiceProviderName,\n  BillingAccountId,\n  CommitmentDiscountId,\n  CommitmentDiscountType,\n  CommitmentDiscountStatus",
+  "sql": "SELECT\n  ServiceProviderName,\n  BillingAccountId,\n  CommitmentDiscountId,\n  CommitmentDiscountType,\n  CommitmentDiscountStatus,\n  SUM(BilledCost) AS TotalBilledCost,\n  SUM(EffectiveCost) AS TotalEffectiveCost\nFROM CostAndUsage\nWHERE ChargePeriodStart >= ? AND ChargePeriodEnd <= ?\n  AND CommitmentDiscountStatus = 'Unused'\nGROUP BY\n  ServiceProviderName,\n  BillingAccountId,\n  CommitmentDiscountId,\n  CommitmentDiscountType,\n  CommitmentDiscountStatus",
   "params": [
    {
     "value": "2000-01-01 00:00:00",
@@ -541,7 +541,7 @@
   "title": "Report on Unused Capacity Reservations",
   "intro": "",
   "source": "specification/supported_features/commit_usage_and_under_usage.md",
-  "sql": "SELECT\n  ServiceProviderName,\n  BillingAccountId,\n  CapacityReservationId,\n  CapacityReservationStatus,\n  SUM(BilledCost) AS TotalBilledCost,\n  SUM(EffectiveCost) AS TotalEffectiveCost\nFROM CostAndUsage\nWHERE ChargePeriodStart >= ? AND ChargePeriodEnd < ?\n  AND CapacityReservationStatus = 'Unused'\nGROUP BY\n  ServiceProviderName,\n  BillingAccountId,\n  CapacityReservationId,\n  CapacityReservationStatus",
+  "sql": "SELECT\n  ServiceProviderName,\n  BillingAccountId,\n  CapacityReservationId,\n  CapacityReservationStatus,\n  SUM(BilledCost) AS TotalBilledCost,\n  SUM(EffectiveCost) AS TotalEffectiveCost\nFROM CostAndUsage\nWHERE ChargePeriodStart >= ? AND ChargePeriodEnd <= ?\n  AND CapacityReservationStatus = 'Unused'\nGROUP BY\n  ServiceProviderName,\n  BillingAccountId,\n  CapacityReservationId,\n  CapacityReservationStatus",
   "params": [
    {
     "value": "2000-01-01 00:00:00",
@@ -577,7 +577,7 @@
   "title": "Identify Eligible Uncovered Spend by Program Type",
   "intro": "> **Note:** When a *charge* is eligible for multiple *commitment program* types, it appears once per eligible type. Costs are not deduplicated across types, since each type represents an independent purchasing opportunity.",
   "source": "specification/supported_features/commitment_program_eligibility_details.md",
-  "sql": "SELECT\n  CU.ServiceProviderName,\n  CU.ServiceName,\n  JSON_VALUE(CP, '$.ProgramType') AS EligibleProgramType,\n  SUM(CU.BilledCost) AS EligibleUncoveredCost\nFROM CostAndUsage CU\nCROSS JOIN\n  UNNEST(JSON_EXTRACT_ARRAY(CU.CommitmentProgramEligibilityDetails, '$.CommitmentPrograms')) AS CP\nWHERE CU.ChargePeriodStart >= ? AND CU.ChargePeriodEnd < ?\n  AND CU.ChargeCategory = 'Usage'\n  AND CU.CommitmentDiscountId IS NULL\n  AND CU.CommitmentProgramEligibilityDetails IS NOT NULL\n  -- Replace with provider-specific discount-bearing program types\n  AND JSON_VALUE(CP, '$.ProgramType') IN ('Flexible Spend Plan', 'Resource Reservation')\nGROUP BY\n  CU.ServiceProviderName,\n  CU.ServiceName,\n  JSON_VALUE(CP, '$.ProgramType')\nORDER BY EligibleUncoveredCost DESC",
+  "sql": "SELECT\n  CU.ServiceProviderName,\n  CU.ServiceName,\n  JSON_VALUE(CP, '$.ProgramType') AS EligibleProgramType,\n  SUM(CU.BilledCost) AS EligibleUncoveredCost\nFROM CostAndUsage CU\nCROSS JOIN\n  UNNEST(JSON_EXTRACT_ARRAY(CU.CommitmentProgramEligibilityDetails, '$.CommitmentPrograms')) AS CP\nWHERE CU.ChargePeriodStart >= ? AND CU.ChargePeriodEnd <= ?\n  AND CU.ChargeCategory = 'Usage'\n  AND CU.CommitmentDiscountId IS NULL\n  AND CU.CommitmentProgramEligibilityDetails IS NOT NULL\n  -- Replace with provider-specific discount-bearing program types\n  AND JSON_VALUE(CP, '$.ProgramType') IN ('Flexible Spend Plan', 'Resource Reservation')\nGROUP BY\n  CU.ServiceProviderName,\n  CU.ServiceName,\n  JSON_VALUE(CP, '$.ProgramType')\nORDER BY EligibleUncoveredCost DESC",
   "params": [
    {
     "value": "2000-01-01 00:00:00",
@@ -613,7 +613,7 @@
   "title": "Calculate Commitment Discount Coverage Rate with Eligibility-Adjusted Denominator",
   "intro": "> **Note:** Unused *commitment discount* rows ([Commitment Discount Status](#datamodel.costandusage.commitmentdiscountstatus) is \"Unused\") have Commitment Discount ID populated and would artificially inflate both the numerator and the denominator, so the query excludes them. Commitment Discount Status is null on rows without a *commitment discount*, so the filter also keeps null values.",
   "source": "specification/supported_features/commitment_program_eligibility_details.md",
-  "sql": "WITH CommitmentDiscountEligible AS (\n  SELECT\n    CU.ServiceProviderName,\n    CU.EffectiveCost,\n    CU.CommitmentDiscountId\n  FROM CostAndUsage CU\n  WHERE CU.ChargePeriodStart >= ? AND CU.ChargePeriodEnd < ?\n    AND CU.ChargeCategory = 'Usage'\n    -- Exclude unused commitment rows; keep rows without a commitment discount\n    AND (CU.CommitmentDiscountStatus IS NULL OR CU.CommitmentDiscountStatus != 'Unused')\n    AND (\n      -- Include covered rows in the denominator\n      CU.CommitmentDiscountId IS NOT NULL\n      -- If uncovered, check if the JSON array contains an eligible program type\n      OR EXISTS (\n        SELECT 1\n        FROM UNNEST(JSON_EXTRACT_ARRAY(CU.CommitmentProgramEligibilityDetails, '$.CommitmentPrograms')) AS CP\n        WHERE JSON_VALUE(CP, '$.ProgramType') IN ('Flexible Spend Plan', 'Resource Reservation')\n      )\n    )\n)\nSELECT\n  ServiceProviderName,\n  SUM(CASE WHEN CommitmentDiscountId IS NOT NULL THEN EffectiveCost ELSE 0 END) AS CoveredCost,\n  SUM(EffectiveCost) AS EligibleCost,\n  SUM(CASE WHEN CommitmentDiscountId IS NOT NULL THEN EffectiveCost ELSE 0 END)\n    / NULLIF(SUM(EffectiveCost), 0) AS CommitmentCoverageRate\nFROM CommitmentDiscountEligible\nGROUP BY ServiceProviderName",
+  "sql": "WITH CommitmentDiscountEligible AS (\n  SELECT\n    CU.ServiceProviderName,\n    CU.EffectiveCost,\n    CU.CommitmentDiscountId\n  FROM CostAndUsage CU\n  WHERE CU.ChargePeriodStart >= ? AND CU.ChargePeriodEnd <= ?\n    AND CU.ChargeCategory = 'Usage'\n    -- Exclude unused commitment rows; keep rows without a commitment discount\n    AND (CU.CommitmentDiscountStatus IS NULL OR CU.CommitmentDiscountStatus != 'Unused')\n    AND (\n      -- Include covered rows in the denominator\n      CU.CommitmentDiscountId IS NOT NULL\n      -- If uncovered, check if the JSON array contains an eligible program type\n      OR EXISTS (\n        SELECT 1\n        FROM UNNEST(JSON_EXTRACT_ARRAY(CU.CommitmentProgramEligibilityDetails, '$.CommitmentPrograms')) AS CP\n        WHERE JSON_VALUE(CP, '$.ProgramType') IN ('Flexible Spend Plan', 'Resource Reservation')\n      )\n    )\n)\nSELECT\n  ServiceProviderName,\n  SUM(CASE WHEN CommitmentDiscountId IS NOT NULL THEN EffectiveCost ELSE 0 END) AS CoveredCost,\n  SUM(EffectiveCost) AS EligibleCost,\n  SUM(CASE WHEN CommitmentDiscountId IS NOT NULL THEN EffectiveCost ELSE 0 END)\n    / NULLIF(SUM(EffectiveCost), 0) AS CommitmentCoverageRate\nFROM CommitmentDiscountEligible\nGROUP BY ServiceProviderName",
   "params": [
    {
     "value": "2000-01-01 00:00:00",
@@ -649,7 +649,7 @@
   "title": "Compare Commitment Opportunities Across Providers (Cross-Provider with SaaS)",
   "intro": "> **Note:** As with the first query above, when a *charge* is eligible for multiple *commitment program* types, it appears once per eligible type. Removing the `EligibleProgramType` grouping without deduplicating would inflate totals.",
   "source": "specification/supported_features/commitment_program_eligibility_details.md",
-  "sql": "WITH CommitmentDiscountEligible AS (\n  SELECT\n    CU.ServiceProviderName,\n    JSON_VALUE(CP, '$.ProgramType') AS ProgramType,\n    CU.EffectiveCost,\n    -- EffectiveCost = BilledCost for uncovered rows; used here for ratio consistency\n    CASE WHEN CU.CommitmentDiscountId IS NULL THEN CU.EffectiveCost ELSE 0 END AS UncoveredCost\n  FROM CostAndUsage CU\n  CROSS JOIN\n    UNNEST(JSON_EXTRACT_ARRAY(CU.CommitmentProgramEligibilityDetails, '$.CommitmentPrograms')) AS CP\n  WHERE CU.ChargePeriodStart >= ? AND CU.ChargePeriodEnd < ?\n    AND CU.ChargeCategory = 'Usage'\n    AND CU.CommitmentProgramEligibilityDetails IS NOT NULL\n    -- Replace with provider-specific discount-bearing program types\n    AND JSON_VALUE(CP, '$.ProgramType') IN ('Flexible Spend Plan', 'Resource Reservation')\n)\nSELECT\n  ServiceProviderName,\n  ProgramType AS EligibleProgramType,\n  SUM(EffectiveCost) AS EligibleCost,\n  SUM(UncoveredCost) AS UncoveredEligibleCost,\n  SUM(UncoveredCost) / NULLIF(SUM(EffectiveCost), 0) AS UncoveredRate\nFROM CommitmentDiscountEligible\nGROUP BY ServiceProviderName, ProgramType\nORDER BY UncoveredEligibleCost DESC",
+  "sql": "WITH CommitmentDiscountEligible AS (\n  SELECT\n    CU.ServiceProviderName,\n    JSON_VALUE(CP, '$.ProgramType') AS ProgramType,\n    CU.EffectiveCost,\n    -- EffectiveCost = BilledCost for uncovered rows; used here for ratio consistency\n    CASE WHEN CU.CommitmentDiscountId IS NULL THEN CU.EffectiveCost ELSE 0 END AS UncoveredCost\n  FROM CostAndUsage CU\n  CROSS JOIN\n    UNNEST(JSON_EXTRACT_ARRAY(CU.CommitmentProgramEligibilityDetails, '$.CommitmentPrograms')) AS CP\n  WHERE CU.ChargePeriodStart >= ? AND CU.ChargePeriodEnd <= ?\n    AND CU.ChargeCategory = 'Usage'\n    AND CU.CommitmentProgramEligibilityDetails IS NOT NULL\n    -- Replace with provider-specific discount-bearing program types\n    AND JSON_VALUE(CP, '$.ProgramType') IN ('Flexible Spend Plan', 'Resource Reservation')\n)\nSELECT\n  ServiceProviderName,\n  ProgramType AS EligibleProgramType,\n  SUM(EffectiveCost) AS EligibleCost,\n  SUM(UncoveredCost) AS UncoveredEligibleCost,\n  SUM(UncoveredCost) / NULLIF(SUM(EffectiveCost), 0) AS UncoveredRate\nFROM CommitmentDiscountEligible\nGROUP BY ServiceProviderName, ProgramType\nORDER BY UncoveredEligibleCost DESC",
   "params": [
    {
     "value": "2000-01-01 00:00:00",
@@ -685,7 +685,7 @@
   "title": "Identify Eligible Capacity Reservation Spend",
   "intro": "> **Note:** The FOCUS specification requires Capacity Reservation ID to not be null when a *charge* represents unused capacity, but only recommends populating it when a *charge* is related to a used *capacity reservation*. Where a data generator does not populate Capacity Reservation ID on used rows, this query will show those rows with a null Capacity Reservation Status.",
   "source": "specification/supported_features/commitment_program_eligibility_details.md",
-  "sql": "SELECT\n  CU.ServiceProviderName,\n  CU.ServiceName,\n  JSON_VALUE(CP, '$.ProgramType') AS EligibleProgramType,\n  CU.CapacityReservationId,\n  CU.CapacityReservationStatus,\n  SUM(CU.BilledCost) AS BilledCost,\n  COUNT(*) AS RowCount\nFROM CostAndUsage CU\nCROSS JOIN\n  UNNEST(JSON_EXTRACT_ARRAY(CU.CommitmentProgramEligibilityDetails, '$.CommitmentPrograms')) AS CP\nWHERE CU.ChargePeriodStart >= ? AND CU.ChargePeriodEnd < ?\n  AND CU.ChargeCategory = 'Usage'\n  AND CU.CommitmentProgramEligibilityDetails IS NOT NULL\n  AND JSON_VALUE(CP, '$.ProgramType') IN ('Advance Resource Commitment', 'Zonal Resource Commitment')\nGROUP BY\n  CU.ServiceProviderName,\n  CU.ServiceName,\n  JSON_VALUE(CP, '$.ProgramType'),\n  CU.CapacityReservationId,\n  CU.CapacityReservationStatus\nORDER BY BilledCost DESC",
+  "sql": "SELECT\n  CU.ServiceProviderName,\n  CU.ServiceName,\n  JSON_VALUE(CP, '$.ProgramType') AS EligibleProgramType,\n  CU.CapacityReservationId,\n  CU.CapacityReservationStatus,\n  SUM(CU.BilledCost) AS BilledCost,\n  COUNT(*) AS RowCount\nFROM CostAndUsage CU\nCROSS JOIN\n  UNNEST(JSON_EXTRACT_ARRAY(CU.CommitmentProgramEligibilityDetails, '$.CommitmentPrograms')) AS CP\nWHERE CU.ChargePeriodStart >= ? AND CU.ChargePeriodEnd <= ?\n  AND CU.ChargeCategory = 'Usage'\n  AND CU.CommitmentProgramEligibilityDetails IS NOT NULL\n  AND JSON_VALUE(CP, '$.ProgramType') IN ('Advance Resource Commitment', 'Zonal Resource Commitment')\nGROUP BY\n  CU.ServiceProviderName,\n  CU.ServiceName,\n  JSON_VALUE(CP, '$.ProgramType'),\n  CU.CapacityReservationId,\n  CU.CapacityReservationStatus\nORDER BY BilledCost DESC",
   "params": [
    {
     "value": "2000-01-01 00:00:00",
@@ -721,7 +721,7 @@
   "title": "Report on Initial Contract Commitment",
   "intro": "This query takes inputs of a time range via [Charge Period Start](#datamodel.costandusage.chargeperiodstart) and [Charge Period End](#datamodel.costandusage.chargeperiodend), then presents the aggregation of initial *contract commitments* from the Cost and Usage dataset per [Service Provider Name](#datamodel.costandusage.serviceprovidername) and Contract Commitment ID by filtering on the specified time range, along with [Charge Category](#datamodel.costandusage.chargecategory) of \"Purchase\".",
   "source": "specification/supported_features/contract_commitments.md",
-  "sql": "SELECT\n  MIN(CU.ChargePeriodStart) AS ChargePeriodStart,\n  MAX(CU.ChargePeriodEnd) AS ChargePeriodEnd,\n  CU.ServiceProviderName,\n  JSON_VALUE(CA, '$.ContractCommitmentId') AS ContractCommitmentId,\n  SUM(CAST(JSON_VALUE(CA, '$.ContractCommitmentAppliedCost') AS FLOAT64)) AS ContractCommitmentAppliedCost\nFROM CostAndUsage CU\nCROSS JOIN\n  UNNEST(JSON_EXTRACT_ARRAY(CU.ContractApplied, '$.Elements')) AS CA\nWHERE JSON_VALUE(CA, '$.ContractCommitmentAppliedCost') IS NOT NULL\n  AND ChargePeriodStart >= ? AND ChargePeriodEnd < ?\n  AND ChargeCategory = 'Purchase'\nGROUP BY ServiceProviderName, ContractCommitmentId\nORDER BY ServiceProviderName, ContractCommitmentId",
+  "sql": "SELECT\n  MIN(CU.ChargePeriodStart) AS ChargePeriodStart,\n  MAX(CU.ChargePeriodEnd) AS ChargePeriodEnd,\n  CU.ServiceProviderName,\n  JSON_VALUE(CA, '$.ContractCommitmentId') AS ContractCommitmentId,\n  SUM(CAST(JSON_VALUE(CA, '$.ContractCommitmentAppliedCost') AS FLOAT64)) AS ContractCommitmentAppliedCost\nFROM CostAndUsage CU\nCROSS JOIN\n  UNNEST(JSON_EXTRACT_ARRAY(CU.ContractApplied, '$.Elements')) AS CA\nWHERE JSON_VALUE(CA, '$.ContractCommitmentAppliedCost') IS NOT NULL\n  AND ChargePeriodStart >= ? AND ChargePeriodEnd <= ?\n  AND ChargeCategory = 'Purchase'\nGROUP BY ServiceProviderName, ContractCommitmentId\nORDER BY ServiceProviderName, ContractCommitmentId",
   "params": [
    {
     "value": "2000-01-01 00:00:00",
@@ -757,7 +757,7 @@
   "title": "Report on Usage Against Contract Commitment",
   "intro": "This query takes inputs of a time range via Charge Period Start and Charge Period End, then presents the aggregation of the application of *contract commitments* from the Cost and Usage dataset per Service Provider Name and Contract Commitment ID by filtering on the specified time range, along with Charge Category of \"Usage\".",
   "source": "specification/supported_features/contract_commitments.md",
-  "sql": "SELECT\n  MIN(CU.ChargePeriodStart) AS ChargePeriodStart,\n  MAX(CU.ChargePeriodEnd) AS ChargePeriodEnd,\n  CU.ServiceProviderName,\n  JSON_VALUE(CA, '$.ContractCommitmentId') AS ContractCommitmentId,\n  SUM(CAST(JSON_VALUE(CA, '$.ContractCommitmentAppliedCost') AS FLOAT64)) AS ContractCommitmentAppliedCost\nFROM CostAndUsage CU\nCROSS JOIN\n  UNNEST(JSON_EXTRACT_ARRAY(CU.ContractApplied, '$.Elements')) AS CA\nWHERE JSON_VALUE(CA, '$.ContractCommitmentAppliedCost') IS NOT NULL\n  AND ChargePeriodStart >= ? AND ChargePeriodEnd < ?\n  AND ChargeCategory = 'Usage'\nGROUP BY ServiceProviderName, ContractCommitmentId\nORDER BY ServiceProviderName, ContractCommitmentId",
+  "sql": "SELECT\n  MIN(CU.ChargePeriodStart) AS ChargePeriodStart,\n  MAX(CU.ChargePeriodEnd) AS ChargePeriodEnd,\n  CU.ServiceProviderName,\n  JSON_VALUE(CA, '$.ContractCommitmentId') AS ContractCommitmentId,\n  SUM(CAST(JSON_VALUE(CA, '$.ContractCommitmentAppliedCost') AS FLOAT64)) AS ContractCommitmentAppliedCost\nFROM CostAndUsage CU\nCROSS JOIN\n  UNNEST(JSON_EXTRACT_ARRAY(CU.ContractApplied, '$.Elements')) AS CA\nWHERE JSON_VALUE(CA, '$.ContractCommitmentAppliedCost') IS NOT NULL\n  AND ChargePeriodStart >= ? AND ChargePeriodEnd <= ?\n  AND ChargeCategory = 'Usage'\nGROUP BY ServiceProviderName, ContractCommitmentId\nORDER BY ServiceProviderName, ContractCommitmentId",
   "params": [
    {
     "value": "2000-01-01 00:00:00",
@@ -793,7 +793,7 @@
   "title": "Report on Usage Against Contract Commitment by Category",
   "intro": "This query takes inputs of a time range via Charge Period Start and Charge Period End, then presents the aggregation of the application of *contract commitments* from the Cost and Usage dataset per Service Provider Name and Contract Commitment ID by filtering on the specified time range, along with Charge Category of \"Usage\". It also joins in the Contract Commitment dataset to provide further information about each *contract commitment* (in this case, the contract, category, type, start and end date/time, committed cost, and committed quantity and unit). It reports applied cost only, so Contract Applied entries that record an applied quantity without an applied cost are excluded.",
   "source": "specification/supported_features/contract_commitments.md",
-  "sql": "SELECT\n  MIN(CU.ChargePeriodStart) AS ChargePeriodStart,\n  MAX(CU.ChargePeriodEnd) AS ChargePeriodEnd,\n  CU.ServiceProviderName,\n  CC.ContractId,\n  JSON_VALUE(CA, '$.ContractCommitmentId') AS ContractCommitmentId,\n  CC.ContractCommitmentCategory,\n  CC.ContractCommitmentType,\n  CC.ContractCommitmentPeriodStart,\n  CC.ContractCommitmentPeriodEnd,\n  CC.BillingCurrency,\n  CC.ContractCommitmentCost,\n  CC.ContractCommitmentQuantity,\n  CC.ContractCommitmentUnit,\n  SUM(CAST(JSON_VALUE(CA, '$.ContractCommitmentAppliedCost') AS FLOAT64)) AS ContractCommitmentAppliedCost\nFROM CostAndUsage CU\nCROSS JOIN\n  UNNEST(JSON_EXTRACT_ARRAY(CU.ContractApplied, '$.Elements')) AS CA\nINNER JOIN\n  ContractCommitment CC\nON\n  JSON_VALUE(CA, '$.ContractCommitmentId') = CC.ContractCommitmentId\nWHERE JSON_VALUE(CA, '$.ContractCommitmentAppliedCost') IS NOT NULL\n  AND ChargePeriodStart >= ? AND ChargePeriodEnd < ?\n  AND ChargeCategory = 'Usage'\nGROUP BY\n  CU.ServiceProviderName,\n  CC.ContractId,\n  ContractCommitmentId,\n  CC.ContractCommitmentCategory,\n  CC.ContractCommitmentType,\n  CC.ContractCommitmentPeriodStart,\n  CC.ContractCommitmentPeriodEnd,\n  CC.BillingCurrency,\n  CC.ContractCommitmentCost,\n  CC.ContractCommitmentQuantity,\n  CC.ContractCommitmentUnit\nORDER BY\n  CU.ServiceProviderName,\n  CC.ContractCommitmentCategory,\n  ContractCommitmentId",
+  "sql": "SELECT\n  MIN(CU.ChargePeriodStart) AS ChargePeriodStart,\n  MAX(CU.ChargePeriodEnd) AS ChargePeriodEnd,\n  CU.ServiceProviderName,\n  CC.ContractId,\n  JSON_VALUE(CA, '$.ContractCommitmentId') AS ContractCommitmentId,\n  CC.ContractCommitmentCategory,\n  CC.ContractCommitmentType,\n  CC.ContractCommitmentPeriodStart,\n  CC.ContractCommitmentPeriodEnd,\n  CC.BillingCurrency,\n  CC.ContractCommitmentCost,\n  CC.ContractCommitmentQuantity,\n  CC.ContractCommitmentUnit,\n  SUM(CAST(JSON_VALUE(CA, '$.ContractCommitmentAppliedCost') AS FLOAT64)) AS ContractCommitmentAppliedCost\nFROM CostAndUsage CU\nCROSS JOIN\n  UNNEST(JSON_EXTRACT_ARRAY(CU.ContractApplied, '$.Elements')) AS CA\nINNER JOIN\n  ContractCommitment CC\nON\n  JSON_VALUE(CA, '$.ContractCommitmentId') = CC.ContractCommitmentId\nWHERE JSON_VALUE(CA, '$.ContractCommitmentAppliedCost') IS NOT NULL\n  AND ChargePeriodStart >= ? AND ChargePeriodEnd <= ?\n  AND ChargeCategory = 'Usage'\nGROUP BY\n  CU.ServiceProviderName,\n  CC.ContractId,\n  ContractCommitmentId,\n  CC.ContractCommitmentCategory,\n  CC.ContractCommitmentType,\n  CC.ContractCommitmentPeriodStart,\n  CC.ContractCommitmentPeriodEnd,\n  CC.BillingCurrency,\n  CC.ContractCommitmentCost,\n  CC.ContractCommitmentQuantity,\n  CC.ContractCommitmentUnit\nORDER BY\n  CU.ServiceProviderName,\n  CC.ContractCommitmentCategory,\n  ContractCommitmentId",
   "params": [
    {
     "value": "2000-01-01 00:00:00",
@@ -830,7 +830,7 @@
   "title": "Example SQL Query",
   "intro": "",
   "source": "specification/supported_features/cost_and_usage_attribution.md",
-  "sql": "SELECT\n  Tags,\n  ConsumedUnit,\n  SUM(BilledCost),\n  SUM(EffectiveCost),\n  SUM(ConsumedQuantity)\nFROM CostAndUsage\nWHERE BillingPeriodStart >= ? AND BillingPeriodEnd < ?\nGROUP BY\n  Tags,\n  ConsumedUnit",
+  "sql": "SELECT\n  Tags,\n  ConsumedUnit,\n  SUM(BilledCost),\n  SUM(EffectiveCost),\n  SUM(ConsumedQuantity)\nFROM CostAndUsage\nWHERE BillingPeriodStart >= ? AND BillingPeriodEnd <= ?\nGROUP BY\n  Tags,\n  ConsumedUnit",
   "params": [
    {
     "value": "2000-01-01 00:00:00",
@@ -866,7 +866,7 @@
   "title": "Discount Effectiveness by Service",
   "intro": "",
   "source": "specification/supported_features/cost_comparison.md",
-  "sql": "WITH AggregatedData AS (\n  SELECT\n    ServiceProviderName,\n    BillingAccountId,\n    BillingAccountName,\n    BillingCurrency,\n    ServiceName,\n    SUM(EffectiveCost) AS TotalEffectiveCost,\n    SUM(BilledCost) AS TotalBilledCost,\n    SUM(CASE\n          WHEN ChargeCategory = 'Usage' AND BilledCost = 0 AND EffectiveCost != 0\n          THEN 0\n          ELSE ContractedCost\n        END) AS TotalContractedCost,\n    SUM(CASE\n          WHEN ChargeCategory = 'Usage' AND BilledCost = 0 AND EffectiveCost != 0\n          THEN 0\n          ELSE ListCost\n        END) AS TotalListCost\n  FROM CostAndUsage\n  WHERE BillingPeriodStart >= ?\n    AND BillingPeriodEnd < ?\n    AND ChargeClass IS NULL\n  GROUP BY\n    ServiceProviderName,\n    BillingAccountId,\n    BillingAccountName,\n    BillingCurrency,\n    ServiceName\n)\nSELECT ServiceProviderName,\n    BillingAccountId,\n    BillingAccountName,\n    BillingCurrency,\n    ServiceName,\n    TotalEffectiveCost,\n    TotalBilledCost,\n    TotalListCost,\n    (1 - TotalContractedCost / NULLIF(TotalListCost, 0)) * 100 AS ContractedDiscount,\n    (1 - TotalEffectiveCost / NULLIF(TotalListCost, 0)) * 100 AS EffectiveDiscount\nFROM AggregatedData",
+  "sql": "WITH AggregatedData AS (\n  SELECT\n    ServiceProviderName,\n    BillingAccountId,\n    BillingAccountName,\n    BillingCurrency,\n    ServiceName,\n    SUM(EffectiveCost) AS TotalEffectiveCost,\n    SUM(BilledCost) AS TotalBilledCost,\n    SUM(CASE\n          WHEN ChargeCategory = 'Usage' AND BilledCost = 0 AND EffectiveCost != 0\n          THEN 0\n          ELSE ContractedCost\n        END) AS TotalContractedCost,\n    SUM(CASE\n          WHEN ChargeCategory = 'Usage' AND BilledCost = 0 AND EffectiveCost != 0\n          THEN 0\n          ELSE ListCost\n        END) AS TotalListCost\n  FROM CostAndUsage\n  WHERE BillingPeriodStart >= ?\n    AND BillingPeriodEnd <= ?\n    AND ChargeClass IS NULL\n  GROUP BY\n    ServiceProviderName,\n    BillingAccountId,\n    BillingAccountName,\n    BillingCurrency,\n    ServiceName\n)\nSELECT ServiceProviderName,\n    BillingAccountId,\n    BillingAccountName,\n    BillingCurrency,\n    ServiceName,\n    TotalEffectiveCost,\n    TotalBilledCost,\n    TotalListCost,\n    (1 - TotalContractedCost / NULLIF(TotalListCost, 0)) * 100 AS ContractedDiscount,\n    (1 - TotalEffectiveCost / NULLIF(TotalListCost, 0)) * 100 AS EffectiveDiscount\nFROM AggregatedData",
   "params": [
    {
     "value": "2000-01-01 00:00:00",
@@ -902,7 +902,7 @@
   "title": "Cash vs. Accrual Comparison by Billing Period",
   "intro": "",
   "source": "specification/supported_features/cost_comparison.md",
-  "sql": "SELECT\n  ServiceProviderName,\n  InvoiceIssuerName,\n  BillingPeriodStart,\n  BillingPeriodEnd,\n  SUM(BilledCost) AS TotalBilledCost,\n  SUM(EffectiveCost) AS TotalEffectiveCost,\n  SUM(EffectiveCost) - SUM(BilledCost) AS CostBasisDifference\nFROM CostAndUsage\nWHERE BillingPeriodStart >= ? AND BillingPeriodEnd < ?\nGROUP BY\n  ServiceProviderName,\n  InvoiceIssuerName,\n  BillingPeriodStart,\n  BillingPeriodEnd\nHAVING ABS(SUM(EffectiveCost) - SUM(BilledCost)) > 0.01",
+  "sql": "SELECT\n  ServiceProviderName,\n  InvoiceIssuerName,\n  BillingPeriodStart,\n  BillingPeriodEnd,\n  SUM(BilledCost) AS TotalBilledCost,\n  SUM(EffectiveCost) AS TotalEffectiveCost,\n  SUM(EffectiveCost) - SUM(BilledCost) AS CostBasisDifference\nFROM CostAndUsage\nWHERE BillingPeriodStart >= ? AND BillingPeriodEnd <= ?\nGROUP BY\n  ServiceProviderName,\n  InvoiceIssuerName,\n  BillingPeriodStart,\n  BillingPeriodEnd\nHAVING ABS(SUM(EffectiveCost) - SUM(BilledCost)) > 0.01",
   "params": [
    {
     "value": "2000-01-01 00:00:00",
@@ -938,7 +938,7 @@
   "title": "Commitment Discount Savings for a Charge Period Range",
   "intro": "For each *commitment discount* within a [*charge period*](#glossary:chargeperiod) range, compares the Contracted Cost of the usage it covered with its total Effective Cost, including the unused portion (i.e., where [Commitment Discount Status](#datamodel.costandusage.commitmentdiscountstatus) is \"Unused\"). The difference is the net savings attributable to the *commitment discount*, and a negative value means the unused portion cost more than the *commitment discount* saved on covered usage.",
   "source": "specification/supported_features/cost_comparison.md",
-  "sql": "SELECT\n  ServiceProviderName,\n  BillingCurrency,\n  CommitmentDiscountId,\n  MIN(ChargePeriodStart) AS ChargePeriodStart,\n  MAX(ChargePeriodEnd) AS ChargePeriodEnd,\n  SUM(CASE WHEN CommitmentDiscountStatus = 'Used' THEN ContractedCost ELSE 0 END) AS TotalContractedCost,\n  SUM(EffectiveCost) AS TotalEffectiveCost,\n  SUM(CASE WHEN CommitmentDiscountStatus = 'Used' THEN ContractedCost ELSE 0 END) - SUM(EffectiveCost) AS CommitmentDiscountSavings\nFROM CostAndUsage\nWHERE ChargePeriodStart >= ? AND ChargePeriodEnd < ?\n  AND ChargeCategory = 'Usage'\n  AND CommitmentDiscountId IS NOT NULL\nGROUP BY\n  ServiceProviderName,\n  BillingCurrency,\n  CommitmentDiscountId",
+  "sql": "SELECT\n  ServiceProviderName,\n  BillingCurrency,\n  CommitmentDiscountId,\n  MIN(ChargePeriodStart) AS ChargePeriodStart,\n  MAX(ChargePeriodEnd) AS ChargePeriodEnd,\n  SUM(CASE WHEN CommitmentDiscountStatus = 'Used' THEN ContractedCost ELSE 0 END) AS TotalContractedCost,\n  SUM(EffectiveCost) AS TotalEffectiveCost,\n  SUM(CASE WHEN CommitmentDiscountStatus = 'Used' THEN ContractedCost ELSE 0 END) - SUM(EffectiveCost) AS CommitmentDiscountSavings\nFROM CostAndUsage\nWHERE ChargePeriodStart >= ? AND ChargePeriodEnd <= ?\n  AND ChargeCategory = 'Usage'\n  AND CommitmentDiscountId IS NOT NULL\nGROUP BY\n  ServiceProviderName,\n  BillingCurrency,\n  CommitmentDiscountId",
   "params": [
    {
     "value": "2000-01-01 00:00:00",
@@ -974,7 +974,7 @@
   "title": "Billing Period vs. Charge Period Comparison",
   "intro": "A *billing period* identifies when a *charge* is invoiced, while a *charge period* identifies when the *charge* was incurred, so filtering the same data by each can return different totals. This query separates the *charges* in each *billing period* into those whose *charge period* falls within the *billing period* and those whose *charge period* extends outside it (e.g., purchases that cover a longer term).",
   "source": "specification/supported_features/cost_comparison.md",
-  "sql": "SELECT\n  ServiceProviderName,\n  BillingCurrency,\n  BillingPeriodStart,\n  BillingPeriodEnd,\n  CASE\n    WHEN ChargePeriodStart >= BillingPeriodStart AND ChargePeriodEnd <= BillingPeriodEnd\n    THEN 'Within Billing Period'\n    ELSE 'Outside Billing Period'\n  END AS ChargePeriodAlignment,\n  MIN(ChargePeriodStart) AS EarliestChargePeriodStart,\n  MAX(ChargePeriodEnd) AS LatestChargePeriodEnd,\n  SUM(BilledCost) AS TotalBilledCost,\n  SUM(EffectiveCost) AS TotalEffectiveCost\nFROM CostAndUsage\nWHERE BillingPeriodStart >= ? AND BillingPeriodEnd < ?\nGROUP BY\n  ServiceProviderName,\n  BillingCurrency,\n  BillingPeriodStart,\n  BillingPeriodEnd,\n  CASE\n    WHEN ChargePeriodStart >= BillingPeriodStart AND ChargePeriodEnd <= BillingPeriodEnd\n    THEN 'Within Billing Period'\n    ELSE 'Outside Billing Period'\n  END",
+  "sql": "SELECT\n  ServiceProviderName,\n  BillingCurrency,\n  BillingPeriodStart,\n  BillingPeriodEnd,\n  CASE\n    WHEN ChargePeriodStart >= BillingPeriodStart AND ChargePeriodEnd <= BillingPeriodEnd\n    THEN 'Within Billing Period'\n    ELSE 'Outside Billing Period'\n  END AS ChargePeriodAlignment,\n  MIN(ChargePeriodStart) AS EarliestChargePeriodStart,\n  MAX(ChargePeriodEnd) AS LatestChargePeriodEnd,\n  SUM(BilledCost) AS TotalBilledCost,\n  SUM(EffectiveCost) AS TotalEffectiveCost\nFROM CostAndUsage\nWHERE BillingPeriodStart >= ? AND BillingPeriodEnd <= ?\nGROUP BY\n  ServiceProviderName,\n  BillingCurrency,\n  BillingPeriodStart,\n  BillingPeriodEnd,\n  CASE\n    WHEN ChargePeriodStart >= BillingPeriodStart AND ChargePeriodEnd <= BillingPeriodEnd\n    THEN 'Within Billing Period'\n    ELSE 'Outside Billing Period'\n  END",
   "params": [
    {
     "value": "2000-01-01 00:00:00",
@@ -1326,7 +1326,7 @@
   "title": "Effective Cost by Service and Region",
   "intro": "Aggregates Effective Cost by *billing period* to align *accrual-based* cost reporting with invoice cycles.",
   "source": "specification/supported_features/effective_cost.md",
-  "sql": "SELECT\n  ServiceProviderName,\n  BillingPeriodStart,\n  BillingPeriodEnd,\n  ServiceCategory,\n  ServiceName,\n  RegionId,\n  RegionName,\n  PricingUnit,\n  SUM(EffectiveCost) AS TotalEffectiveCost,\n  SUM(PricingQuantity) AS TotalPricingQuantity\nFROM CostAndUsage\nWHERE BillingPeriodStart >= ? AND BillingPeriodEnd < ?\nGROUP BY\n  ServiceProviderName,\n  BillingPeriodStart,\n  BillingPeriodEnd,\n  ServiceCategory,\n  ServiceName,\n  RegionId,\n  RegionName,\n  PricingUnit",
+  "sql": "SELECT\n  ServiceProviderName,\n  BillingPeriodStart,\n  BillingPeriodEnd,\n  ServiceCategory,\n  ServiceName,\n  RegionId,\n  RegionName,\n  PricingUnit,\n  SUM(EffectiveCost) AS TotalEffectiveCost,\n  SUM(PricingQuantity) AS TotalPricingQuantity\nFROM CostAndUsage\nWHERE BillingPeriodStart >= ? AND BillingPeriodEnd <= ?\nGROUP BY\n  ServiceProviderName,\n  BillingPeriodStart,\n  BillingPeriodEnd,\n  ServiceCategory,\n  ServiceName,\n  RegionId,\n  RegionName,\n  PricingUnit",
   "params": [
    {
     "value": "2000-01-01 00:00:00",
@@ -1362,7 +1362,7 @@
   "title": "Commitment Discount Effective Cost Breakdown",
   "intro": "Analyzes *commitment discount* [*amortization*](#glossary:amortization) by *charge period*, capturing costs based on when *resources* were consumed.",
   "source": "specification/supported_features/effective_cost.md",
-  "sql": "SELECT\n  ServiceProviderName,\n  CommitmentDiscountId,\n  CommitmentDiscountStatus,\n  ChargePeriodStart,\n  ChargePeriodEnd,\n  SUM(EffectiveCost) AS TotalEffectiveCost\nFROM CostAndUsage\nWHERE ChargePeriodStart >= ? AND ChargePeriodEnd < ?\n  AND CommitmentDiscountId IS NOT NULL\n  AND ChargeCategory = 'Usage'\nGROUP BY\n  ServiceProviderName,\n  CommitmentDiscountId,\n  CommitmentDiscountStatus,\n  ChargePeriodStart,\n  ChargePeriodEnd",
+  "sql": "SELECT\n  ServiceProviderName,\n  CommitmentDiscountId,\n  CommitmentDiscountStatus,\n  ChargePeriodStart,\n  ChargePeriodEnd,\n  SUM(EffectiveCost) AS TotalEffectiveCost\nFROM CostAndUsage\nWHERE ChargePeriodStart >= ? AND ChargePeriodEnd <= ?\n  AND CommitmentDiscountId IS NOT NULL\n  AND ChargeCategory = 'Usage'\nGROUP BY\n  ServiceProviderName,\n  CommitmentDiscountId,\n  CommitmentDiscountStatus,\n  ChargePeriodStart,\n  ChargePeriodEnd",
   "params": [
    {
     "value": "2000-01-01 00:00:00",
@@ -1398,7 +1398,7 @@
   "title": "Effective Cost by Consumed Quantity and Pricing Quantity",
   "intro": "Compares the quantity consumed with the quantity priced for the same usage *charges*, per SKU. [Consumed Quantity](#datamodel.costandusage.consumedquantity) and [Consumed Unit](#datamodel.costandusage.consumedunit) measure what was used (e.g., hours, GB), while [Pricing Quantity](#datamodel.costandusage.pricingquantity) and [Pricing Unit](#datamodel.costandusage.pricingunit) measure what the unit price was applied to, which can use a different unit or block size (e.g., GB-months, blocks of 1,000 requests). Dividing Effective Cost by each quantity gives the cost per unit consumed and the effective price per unit priced. Rows where Consumed Quantity is null (e.g., when [Charge Category](#datamodel.costandusage.chargecategory) is not \"Usage\", or when Commitment Discount Status is \"Unused\") are excluded.",
   "source": "specification/supported_features/effective_cost.md",
-  "sql": "SELECT\n  ServiceProviderName,\n  BillingCurrency,\n  ServiceName,\n  SkuId,\n  ConsumedUnit,\n  PricingUnit,\n  SUM(ConsumedQuantity) AS TotalConsumedQuantity,\n  SUM(PricingQuantity) AS TotalPricingQuantity,\n  SUM(EffectiveCost) AS TotalEffectiveCost,\n  SUM(EffectiveCost) / NULLIF(SUM(ConsumedQuantity), 0) AS EffectiveCostPerConsumedUnit,\n  SUM(EffectiveCost) / NULLIF(SUM(PricingQuantity), 0) AS EffectiveCostPerPricingUnit\nFROM CostAndUsage\nWHERE ChargePeriodStart >= ? AND ChargePeriodEnd < ?\n  AND ChargeCategory = 'Usage'\n  AND ConsumedQuantity IS NOT NULL\nGROUP BY\n  ServiceProviderName,\n  BillingCurrency,\n  ServiceName,\n  SkuId,\n  ConsumedUnit,\n  PricingUnit",
+  "sql": "SELECT\n  ServiceProviderName,\n  BillingCurrency,\n  ServiceName,\n  SkuId,\n  ConsumedUnit,\n  PricingUnit,\n  SUM(ConsumedQuantity) AS TotalConsumedQuantity,\n  SUM(PricingQuantity) AS TotalPricingQuantity,\n  SUM(EffectiveCost) AS TotalEffectiveCost,\n  SUM(EffectiveCost) / NULLIF(SUM(ConsumedQuantity), 0) AS EffectiveCostPerConsumedUnit,\n  SUM(EffectiveCost) / NULLIF(SUM(PricingQuantity), 0) AS EffectiveCostPerPricingUnit\nFROM CostAndUsage\nWHERE ChargePeriodStart >= ? AND ChargePeriodEnd <= ?\n  AND ChargeCategory = 'Usage'\n  AND ConsumedQuantity IS NOT NULL\nGROUP BY\n  ServiceProviderName,\n  BillingCurrency,\n  ServiceName,\n  SkuId,\n  ConsumedUnit,\n  PricingUnit",
   "params": [
    {
     "value": "2000-01-01 00:00:00",
@@ -1656,7 +1656,7 @@
   "title": "Example SQL Query",
   "intro": "",
   "source": "specification/supported_features/participating_entity_identification.md",
-  "sql": "SELECT\n  BillingPeriodStart,\n  BillingPeriodEnd,\n  ServiceProviderName,\n  InvoiceIssuerName,\n  HostProviderName,\n  ServiceName,\n  BillingCurrency,\n  SUM(BilledCost) AS TotalBilledCost\nFROM CostAndUsage\nWHERE BillingPeriodStart >= ? and BillingPeriodEnd < ?\nGROUP BY\n  BillingPeriodStart,\n  BillingPeriodEnd,\n  ServiceProviderName,\n  InvoiceIssuerName,\n  HostProviderName,\n  ServiceName,\n  BillingCurrency",
+  "sql": "SELECT\n  BillingPeriodStart,\n  BillingPeriodEnd,\n  ServiceProviderName,\n  InvoiceIssuerName,\n  HostProviderName,\n  ServiceName,\n  BillingCurrency,\n  SUM(BilledCost) AS TotalBilledCost\nFROM CostAndUsage\nWHERE BillingPeriodStart >= ? and BillingPeriodEnd <= ?\nGROUP BY\n  BillingPeriodStart,\n  BillingPeriodEnd,\n  ServiceProviderName,\n  InvoiceIssuerName,\n  HostProviderName,\n  ServiceName,\n  BillingCurrency",
   "params": [
    {
     "value": "2000-01-01 00:00:00",
@@ -2132,7 +2132,7 @@
   "title": "Example SQL Query",
   "intro": "",
   "source": "specification/supported_features/service_categorization.md",
-  "sql": "SELECT\n  BillingPeriodStart,\n  BillingPeriodEnd,\n  ServiceProviderName,\n  ServiceCategory,\n  ServiceSubcategory,\n  ServiceName,\n  BillingCurrency,\n  SUM(BilledCost) AS TotalBilledCost\nFROM CostAndUsage\nWHERE BillingPeriodStart >= ? and BillingPeriodEnd < ?\nGROUP BY\n  BillingPeriodStart,\n  BillingPeriodEnd,\n  ServiceProviderName,\n  ServiceCategory,\n  ServiceSubcategory,\n  ServiceName,\n  BillingCurrency",
+  "sql": "SELECT\n  BillingPeriodStart,\n  BillingPeriodEnd,\n  ServiceProviderName,\n  ServiceCategory,\n  ServiceSubcategory,\n  ServiceName,\n  BillingCurrency,\n  SUM(BilledCost) AS TotalBilledCost\nFROM CostAndUsage\nWHERE BillingPeriodStart >= ? and BillingPeriodEnd <= ?\nGROUP BY\n  BillingPeriodStart,\n  BillingPeriodEnd,\n  ServiceProviderName,\n  ServiceCategory,\n  ServiceSubcategory,\n  ServiceName,\n  BillingCurrency",
   "params": [
    {
     "value": "2000-01-01 00:00:00",
@@ -2208,7 +2208,7 @@
   "title": "Example SQL Query",
   "intro": "",
   "source": "specification/supported_features/verify_compare_track_unit_prices.md",
-  "sql": "SELECT DISTINCT\n  SkuId,\n  SkuPriceId,\n  SkuPriceDetails,\n  BillingPeriodStart,\n  ChargePeriodStart,\n  ChargePeriodEnd,\n  BillingCurrency,\n  ListUnitPrice,\n  ContractedUnitPrice\nFROM CostAndUsage\nWHERE\n  SkuPriceId = ?\n  AND ChargePeriodStart >= ?\n  AND ChargePeriodEnd < ?",
+  "sql": "SELECT DISTINCT\n  SkuId,\n  SkuPriceId,\n  SkuPriceDetails,\n  BillingPeriodStart,\n  ChargePeriodStart,\n  ChargePeriodEnd,\n  BillingCurrency,\n  ListUnitPrice,\n  ContractedUnitPrice\nFROM CostAndUsage\nWHERE\n  SkuPriceId = ?\n  AND ChargePeriodStart >= ?\n  AND ChargePeriodEnd <= ?",
   "params": [
    {
     "value": "AURAWEB-USEAST1-COMPUTE-USAGE-FLEXSPEND-ALL-UPFRONT",
