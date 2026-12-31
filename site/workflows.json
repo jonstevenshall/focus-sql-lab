@@ -255,7 +255,7 @@
     {
      "id": "candidate_release",
      "file": "candidate_release.yml",
-     "blob": "e075ffd9563612c7c505395784def2516e3a8582",
+     "blob": "80add0947923b0d0d9aa7e6e9d5eb07490e3903d",
      "name": "generate_candidate_release_spec",
      "does": "Builds the candidate release.",
      "when": [
@@ -264,20 +264,22 @@
      "steps": [
       {"t": "Install the build tools: make, wkhtmltopdf and the [Python requirements](requirements.txt).", "l": [16, 23]},
       {"t": "Run the [Makefile](specification/Makefile), as for the [working draft](#workflows/working_draft), in the [candidate release style](specification/styles/candidate_release.css).", "l": [24, 28]},
-      {"t": "[Test](specification/requirements_model/tests/) and build the Requirements Model JSON, with [build_json.py](specification/requirements_model/build_json.py).", "l": [29, 34]},
+      {"t": "Install the Requirements Model Python requirements, then build the Requirements Model JSON with [build_json.py](specification/requirements_model/build_json.py).", "l": [29, 34]},
       {
        "t": "Attach the results to the run. Nothing is published as a release.",
        "b": [
         {"if": "A step failed", "t": "only `spec.md`.", "l": [35, 40]},
-        {"if": "Otherwise", "t": "the HTML, PDF and JSON.", "l": [41, 50]}
+        {"if": "Otherwise", "t": "the HTML, PDF, Markdown and JSON.", "l": [41, 51]}
        ]
       }
-     ]
+     ],
+     "commit": "45023ceef0b0bfab5c3660a9f630a08655b4e7c1",
+     "read_on": "2026-12-31"
     },
     {
      "id": "main",
      "file": "main.yml",
-     "blob": "651214c6dbf9894e12e7d2903206edbf316523ec",
+     "blob": "e320882901cd3bef7bf92eb76b033fc1a731564e",
      "name": "generate_publication_spec",
      "does": "Builds the published version.",
      "when": [
@@ -286,15 +288,17 @@
      "steps": [
       {"t": "Install the build tools: make, wkhtmltopdf and the [Python requirements](requirements.txt).", "l": [16, 23]},
       {"t": "Run the [Makefile](specification/Makefile), as for the [working draft](#workflows/working_draft), in the [publication style](specification/styles/main.css).", "l": [24, 28]},
-      {"t": "[Test](specification/requirements_model/tests/) and build the Requirements Model JSON, with [build_json.py](specification/requirements_model/build_json.py).", "l": [29, 34]},
+      {"t": "Install the Requirements Model's Python requirements, then build the Requirements Model JSON with [build_json.py](specification/requirements_model/build_json.py).", "l": [29, 34]},
       {
        "t": "Attach the results to the run. Nothing is published as a release.",
        "b": [
         {"if": "A step failed", "t": "only `spec.md`.", "l": [35, 40]},
-        {"if": "Otherwise", "t": "the HTML, PDF and JSON.", "l": [41, 50]}
+        {"if": "Otherwise", "t": "the HTML, PDF, `spec.md` and JSON.", "l": [41, 51]}
        ]
       }
-     ]
+     ],
+     "commit": "45023ceef0b0bfab5c3660a9f630a08655b4e7c1",
+     "read_on": "2026-12-31"
     }
    ]
   },
@@ -387,10 +391,7 @@
     {"name": "#2813", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2813", "does": "Adds a workflow that shows each pull request's linked issues on the board.", "files": ["sync-pr-linked-issues.yml", "track-project-changes.yml"]},
     {"name": "#2759", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2759", "does": "Shows the draft build's lint errors on the pull request's changed lines, and tests a new lint rule.", "files": ["working_draft.yml"]},
     {"name": "#2787", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2787", "does": "Renames `rm_extraction.yml` to `rm-extraction.yml`, and updates paths for the repository's naming conventions.", "files": ["candidate_release.yml", "main.yml", "rm-extraction.yml", "working_draft.yml"]},
-    {"name": "#2915", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2915", "does": "Apply repository naming conventions to conflict-free folders. Changes `candidate_release.yml`, `main.yml`, `rm-extraction.yml`, `working_draft.yml`.", "files": ["candidate_release.yml", "main.yml", "rm-extraction.yml", "working_draft.yml"]},
-    {"name": "#2778", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2778", "does": "Update the editorial guidelines for section heading naming and supported column coverage. Changes `candidate_release.yml`, `main.yml`.", "files": ["candidate_release.yml", "main.yml"]},
-    {"name": "#2907", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2907", "does": "Add semantic tags and the entity registry to the specification build. Changes `candidate_release.yml`, `main.yml`.", "files": ["candidate_release.yml", "main.yml"]},
-    {"name": "#2919", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2919", "does": ", AI #2703: Align column file consistency. Changes `candidate_release.yml`, `main.yml`.", "files": ["candidate_release.yml", "main.yml"]}
+    {"name": "#2915", "u": "https://github.com/FinOps-Open-Cost-and-Usage-Spec/FOCUS_Spec/pull/2915", "does": "Apply repository naming conventions to conflict-free folders. Changes `candidate_release.yml`, `main.yml`, `rm-extraction.yml`, `working_draft.yml`.", "files": ["candidate_release.yml", "main.yml", "rm-extraction.yml", "working_draft.yml"]}
    ]
   },
   {
@@ -405,5 +406,5 @@
   }
  ],
  "untold": {},
- "check": {"at": "2026-12-30T23:53:21Z", "updated": ["#2815 (no longer open)", "#2778", "#2907", "#2919"], "missed": ["generate_candidate_release_spec", "generate_publication_spec"], "last_update": {"at": "2026-12-30T23:53:21Z", "what": ["#2815 (no longer open)", "#2778", "#2907", "#2919"]}}
+ "check": {"at": "2026-12-31T23:52:42Z", "updated": ["#2778 (no longer open)", "#2907 (no longer open)", "#2919 (no longer open)", "generate_candidate_release_spec", "generate_publication_spec"], "missed": [], "last_update": {"at": "2026-12-31T23:52:42Z", "what": ["#2778 (no longer open)", "#2907 (no longer open)", "#2919 (no longer open)", "generate_candidate_release_spec", "generate_publication_spec"]}}
 }

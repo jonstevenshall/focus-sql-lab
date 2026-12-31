@@ -1,6 +1,166 @@
 {
  "runs": [
   {
+   "at": "2026-12-31T23:53:48Z",
+   "task": "workflows",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "reviewer": "claude-haiku-5-5",
+   "attempted": 2,
+   "first_pass": 2,
+   "escalated": 0,
+   "escalated_passed": 0,
+   "failed": 0,
+   "escalated_pct": 0.0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 19393,
+     "output": 8096,
+     "cost": 0.006,
+     "price": [
+      0.1,
+      0.5
+     ]
+    }
+   },
+   "cost": 0.006,
+   "estimate": {
+    "input": 10432,
+    "output": 4146,
+    "cost": 0.0031
+   },
+   "escalations": [],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/53057577176"
+  },
+  {
+   "at": "2026-12-31T23:52:42Z",
+   "task": "summaries",
+   "model": "claude-haiku-5-5",
+   "effort": "high",
+   "fallback": "claude-sonnet-5-5",
+   "pages": 7,
+   "threads": 5,
+   "attempted": 12,
+   "first_pass": 10,
+   "escalated": 2,
+   "escalated_passed": 2,
+   "failed": 0,
+   "escalated_pct": 16.7,
+   "left": 0,
+   "spend": {
+    "claude-haiku-5-5": {
+     "input": 87065,
+     "output": 36480,
+     "cost": 0.0269,
+     "price": [
+      0.1,
+      0.5
+     ]
+    },
+    "claude-sonnet-5-5": {
+     "input": 5460,
+     "output": 365,
+     "cost": 0.0146,
+     "price": [
+      2.0,
+      10.0
+     ]
+    }
+   },
+   "cost": 0.0415,
+   "estimate": {
+    "input": 62412,
+    "output": 25008,
+    "cost": 0.0247
+   },
+   "escalations": [
+    {
+     "key": "specification/datasets/cost_and_usage/columns/servicename.md",
+     "title": "column CostAndUsage.ServiceName (Service Name)",
+     "result": "passed",
+     "tries": [
+      {
+       "model": "claude-haiku-5-5",
+       "try": 1,
+       "problems": [
+        "the quote \"Other (ServiceCategory)\" isn't in the source word for word"
+       ],
+       "input": 1466,
+       "output": 2578,
+       "cost": 0.00144
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "try": 2,
+       "problems": [
+        "it has 108 words; the limit is 100"
+       ],
+       "input": 1723,
+       "output": 828,
+       "cost": 0.00059
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 1,
+       "problems": [],
+       "input": 1465,
+       "output": 203,
+       "cost": 0.00496
+      }
+     ],
+     "cost": 0.00699
+    },
+    {
+     "key": "2753",
+     "title": "AI #2751: Adding CommitmentApplicability to the SKU Price dataset",
+     "result": "passed",
+     "tries": [
+      {
+       "model": "claude-haiku-5-5",
+       "try": 1,
+       "problems": [
+        "it has 72 words; the limit is 70"
+       ],
+       "input": 3996,
+       "output": 1519,
+       "cost": 0.00116
+      },
+      {
+       "model": "claude-haiku-5-5",
+       "try": 2,
+       "problems": [
+        "it has 71 words; the limit is 70"
+       ],
+       "input": 4227,
+       "output": 178,
+       "cost": 0.00051
+      },
+      {
+       "model": "claude-sonnet-5-5",
+       "try": 1,
+       "problems": [],
+       "input": 3995,
+       "output": 162,
+       "cost": 0.00961
+      }
+     ],
+     "cost": 0.01128
+    }
+   ],
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/53057577176"
+  },
+  {
+   "at": "2026-12-31T23:49:48Z",
+   "task": "rebuild",
+   "spec": "381876a",
+   "spec_date": "2026-12-30",
+   "trigger": "schedule",
+   "run": "https://github.com/jonstevenshall/focus-sql-lab/actions/runs/53057577176"
+  },
+  {
    "at": "2026-12-31T00:35:26Z",
    "task": "open-requests",
    "model": "claude-haiku-5-5",
