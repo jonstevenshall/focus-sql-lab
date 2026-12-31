@@ -1,7 +1,177 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-12-30T00:54:27Z",
+ "generated_at": "2026-12-31T00:33:42Z",
  "days": [
+  {
+   "id": "2026-12-31",
+   "from": "2026-12-30T00:54:27Z",
+   "to": "2026-12-31T00:33:42Z",
+   "counts": {
+    "items": 15,
+    "threads": 8,
+    "people": 3,
+    "opened": 4,
+    "merged": 3,
+    "closed": 1
+   },
+   "threads": [
+    {
+     "n": 2951,
+     "kind": "pr",
+     "title": "[ADMIN] AI #2754: Merge candidate_recommendation into main (1.5 errata)",
+     "state": "merged",
+     "items": 4,
+     "comments": 3,
+     "statuses": 1,
+     "people": [
+      "Matt-Cowsert",
+      "flanakin",
+      "mike-finopsorg"
+     ],
+     "objects": [
+      "column:ContractCommitment.ContractId",
+      "column:CostAndUsage.AllocatedResourceId",
+      "column:CostAndUsage.CommitmentDiscountCategory",
+      "column:CostAndUsage.CommitmentDiscountStatus",
+      "column:CostAndUsage.ServiceName",
+      "column:SkuPrice.CommitmentDiscountCategory"
+     ],
+     "change": "merged",
+     "opened": true
+    },
+    {
+     "n": 2948,
+     "kind": "pr",
+     "title": "Maintenance #1831: Run the example queries on the example data",
+     "state": "open",
+     "items": 3,
+     "comments": 2,
+     "statuses": 1,
+     "people": [
+      "Matt-Cowsert",
+      "flanakin"
+     ],
+     "objects": [],
+     "change": null,
+     "opened": true
+    },
+    {
+     "n": 2950,
+     "kind": "pr",
+     "title": "[ADMIN] AI #2754: Merge working_draft into candidate_recommendation (1.5 errata)",
+     "state": "merged",
+     "items": 2,
+     "comments": 1,
+     "statuses": 1,
+     "people": [
+      "Matt-Cowsert",
+      "mike-finopsorg"
+     ],
+     "objects": [
+      "column:ContractCommitment.ContractId",
+      "column:CostAndUsage.AllocatedResourceId",
+      "column:CostAndUsage.CommitmentDiscountCategory",
+      "column:CostAndUsage.CommitmentDiscountStatus",
+      "column:CostAndUsage.ServiceName",
+      "column:SkuPrice.CommitmentDiscountCategory"
+     ],
+     "change": "merged",
+     "opened": true
+    },
+    {
+     "n": 2776,
+     "kind": "pr",
+     "title": "Label Version Introduced with GA",
+     "state": "draft",
+     "items": 2,
+     "comments": 2,
+     "statuses": 0,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "attribute:CorrectionHandling",
+      "attribute:CurrencyFormat",
+      "attribute:CustomColumnHandling",
+      "attribute:DataGeneratorCalculatedSplitCostAllocationHandling",
+      "attribute:DatasetCompleteness",
+      "attribute:DatasetConfiguration"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2949,
+     "kind": "pr",
+     "title": "AI #2754: Set the publication version to 1.5.0.1",
+     "state": "closed",
+     "items": 1,
+     "comments": 0,
+     "statuses": 1,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [],
+     "change": "closed without merging",
+     "opened": true
+    },
+    {
+     "n": 2815,
+     "kind": "pr",
+     "title": "AI #2754 Merge working_draft_interim into working_draft",
+     "state": "merged",
+     "items": 1,
+     "comments": 1,
+     "statuses": 1,
+     "people": [
+      "mike-finopsorg"
+     ],
+     "objects": [
+      "topic:sku-price-examples",
+      "column:SkuPrice.SkuPriceCreated",
+      "column:SkuPrice.SkuPriceEligibility",
+      "column:SkuPrice.SkuPriceLastUpdated",
+      "dataset:SkuPrice"
+     ],
+     "change": "merged",
+     "opened": false
+    },
+    {
+     "n": 2944,
+     "kind": "pr",
+     "title": "Maintenance #2943: Assign new Maintenance issues to Matt Cowsert",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 1,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 1831,
+     "kind": "issue",
+     "title": "[MAINTENANCE]: Add support to the build to run parsing of SQL code blocks in the spec to test for parsing",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [],
+     "change": null,
+     "opened": false
+    }
+   ],
+   "cost": 0,
+   "runs": 1,
+   "text": null,
+   "failed": true
+  },
   {
    "id": "2026-12-30",
    "from": "2026-12-29T02:33:10Z",
