@@ -1,6 +1,6 @@
 {
  "about": "What the draft of the next FOCUS version has changed since the release, and the open pull requests for it. Built by tools/next_version.py.",
- "checked_at": "2026-12-31T23:48:52Z",
+ "checked_at": "2027-01-01T23:56:55Z",
  "release": "1.5",
  "draft": {
   "version": "1.6",

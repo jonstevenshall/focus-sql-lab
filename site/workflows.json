@@ -406,5 +406,5 @@
   }
  ],
  "untold": {},
- "check": {"at": "2026-12-31T23:52:42Z", "updated": ["#2778 (no longer open)", "#2907 (no longer open)", "#2919 (no longer open)", "generate_candidate_release_spec", "generate_publication_spec"], "missed": [], "last_update": {"at": "2026-12-31T23:52:42Z", "what": ["#2778 (no longer open)", "#2907 (no longer open)", "#2919 (no longer open)", "generate_candidate_release_spec", "generate_publication_spec"]}}
+ "check": {"at": "2027-01-01T23:57:28Z", "updated": [], "missed": [], "last_update": {"at": "2026-12-31T23:52:42Z", "what": ["#2778 (no longer open)", "#2907 (no longer open)", "#2919 (no longer open)", "generate_candidate_release_spec", "generate_publication_spec"]}}
 }
