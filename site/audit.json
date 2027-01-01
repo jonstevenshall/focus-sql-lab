@@ -141,6 +141,68 @@
      "result": "updated",
      "detail": "#2778 (no longer open), #2907 (no longer open), #2919 (no longer open), generate_candidate_release_spec, generate_publication_spec.",
      "cost": 0.006
+    },
+    {
+     "id": "refresh-ran",
+     "name": "The daily refresh itself",
+     "at": "2027-01-01T01:02:21Z",
+     "run": "daily",
+     "result": "same",
+     "detail": "It ran and saved its results."
+    },
+    {
+     "id": "recent",
+     "name": "Most recent updates",
+     "at": "2027-01-01T01:02:21Z",
+     "run": "daily",
+     "result": "updated",
+     "detail": "23 threads written.",
+     "cost": 0.0627
+    },
+    {
+     "id": "daily",
+     "name": "Daily summary",
+     "at": "2027-01-01T01:02:21Z",
+     "run": "daily",
+     "result": "updated",
+     "detail": "2 days written.",
+     "cost": 0.0112
+    },
+    {
+     "id": "open-requests",
+     "name": "Open requests on datasets and columns",
+     "at": "2027-01-01T01:02:21Z",
+     "run": "daily",
+     "result": "updated",
+     "detail": "6 texts written.",
+     "cost": 0.0133
+    },
+    {
+     "id": "notes",
+     "name": "Notes on the join-key columns",
+     "at": "2027-01-01T01:02:21Z",
+     "run": "daily",
+     "result": "same",
+     "detail": "None of the 31 threads it cites has had comments or closed since it was last read on 11 December.",
+     "cost": 0.0
+    },
+    {
+     "id": "evidence",
+     "name": "Evidence",
+     "at": "2027-01-01T01:02:21Z",
+     "run": "daily",
+     "result": "updated",
+     "detail": "Read the new issues and comments on #2895, #2826: added 1 item.",
+     "cost": 0.00164
+    },
+    {
+     "id": "ai-gaps",
+     "name": "AI tokens: where it stops",
+     "at": "2027-01-01T01:02:21Z",
+     "run": "daily",
+     "result": "same",
+     "detail": "Read the new comments on #2895: nothing to change.",
+     "cost": 0.00037
     }
    ]
   },

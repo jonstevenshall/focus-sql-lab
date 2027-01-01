@@ -1,7 +1,225 @@
 {
  "about": "What the FOCUS working group did on GitHub each day. Written each morning by an AI model from the day's comments, reviews, merges and closures, then fact-checked against them by a second call. It interprets, so check the threads before relying on it.",
- "generated_at": "2026-12-31T00:33:42Z",
+ "generated_at": "2027-01-01T00:52:03Z",
  "days": [
+  {
+   "id": "2027-01-01",
+   "from": "2026-12-31T00:33:42Z",
+   "to": "2027-01-01T00:52:03Z",
+   "counts": {
+    "items": 15,
+    "threads": 9,
+    "people": 3,
+    "opened": 0,
+    "merged": 0,
+    "closed": 0
+   },
+   "threads": [
+    {
+     "n": 2879,
+     "kind": "pr",
+     "title": "Add Azure practitioner scenarios to SKU Price supported features",
+     "state": "draft",
+     "items": 5,
+     "comments": 5,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "column:SkuPrice.UnitPrice",
+      "dataset:SkuPrice",
+      "column:CostAndUsage.ServiceProviderName",
+      "column:CostAndUsage.SkuId",
+      "column:CostAndUsage.CommitmentDiscountCategory",
+      "dataset:CostAndUsage"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2843,
+     "kind": "pr",
+     "title": "FR #2782: Define the preview lifecycle for whole datasets",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "column:CostAndUsage.ChargeCategory",
+      "dataset:BillingPeriod"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2842,
+     "kind": "pr",
+     "title": "AI #2841: Add 1.4 to 1.5 migration guide",
+     "state": "open",
+     "items": 2,
+     "comments": 2,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "dataset:SkuPrice",
+      "column:CostAndUsage.ContractedUnitPrice",
+      "column:CostAndUsage.ChargeCategory",
+      "column:CostAndUsage.ServiceProviderName",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.SkuPriceId"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2929,
+     "kind": "pr",
+     "title": "AI #2849: Backport the 1.5 Requirements Model errata to the 1.2, 1.3 and 1.4 models",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "column:SkuPrice.ContractId",
+      "column:InvoiceDetail.PaymentCurrency",
+      "column:CostAndUsage.CommitmentDiscountStatus",
+      "column:CostAndUsage.ServiceCategory",
+      "column:CostAndUsage.ConsumedQuantity",
+      "column:CostAndUsage.ServiceSubcategory"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2895,
+     "kind": "issue",
+     "title": "[FR] Enable comparing delivered capacity with reserved capacity",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "annimch04"
+     ],
+     "objects": [
+      "column:CostAndUsage.CapacityReservationId",
+      "column:CostAndUsage.PricingQuantity",
+      "column:CostAndUsage.CapacityReservationStatus",
+      "column:CostAndUsage.PricingUnit",
+      "dataset:CostAndUsage",
+      "column:CostAndUsage.ChargeCategory"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2826,
+     "kind": "pr",
+     "title": "Period and Update Date Filtering for DatasetConfiguration",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [
+      "attribute:DatasetConfiguration",
+      "column:SkuPrice.SkuPriceLastUpdated",
+      "dataset:SkuPrice",
+      "column:SkuPrice.SkuPriceEffectiveStart",
+      "column:SkuPrice.SkuPriceEffectiveEnd"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2787,
+     "kind": "pr",
+     "title": "AI #1868: Apply repository naming conventions",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "flanakin"
+     ],
+     "objects": [],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2753,
+     "kind": "pr",
+     "title": "AI #2751: Adding CommitmentApplicability to the SKU Price dataset",
+     "state": "draft",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "topic:json-object-examples",
+      "topic:sku-price-examples",
+      "column:SkuPrice.CommitmentDiscountCategory",
+      "column:SkuPrice.UnitPriceType",
+      "dataset:SkuPrice",
+      "column:CostAndUsage.ServiceProviderName"
+     ],
+     "change": null,
+     "opened": false
+    },
+    {
+     "n": 2748,
+     "kind": "pr",
+     "title": "AI #2364: Add `QuantityTierCategory` to `SkuPrice` dataset",
+     "state": "open",
+     "items": 1,
+     "comments": 1,
+     "statuses": 0,
+     "people": [
+      "Matt-Cowsert"
+     ],
+     "objects": [
+      "topic:json-object-examples",
+      "topic:sku-price-examples",
+      "column:CostAndUsage.ChargeCategory",
+      "column:SkuPrice.ChargeCategory",
+      "column:SkuPrice.CommitmentDiscountCategory",
+      "column:SkuPrice.ContractId"
+     ],
+     "change": null,
+     "opened": false
+    }
+   ],
+   "cost": 0.00582,
+   "runs": 1,
+   "text": "Matt-Cowsert filed most of the day's comments, and most of them point to errors. On #2879 (Add Azure practitioner scenarios to SKU Price supported features), the offer join counts a charge once per matching offer, so one example total comes out at USD 18 instead of USD 6, and the price change query has no end date. The same review warns that two commitment queries would return nothing if #2753 (Adding CommitmentApplicability to the SKU Price dataset) merges as drafted, and suggests waiting for #2742 to settle where the commitment rate sits. On #2753 itself, several pages still describe the old records, and two example files do not match the price list.\n\nOn #2842 (Add 1.4 to 1.5 migration guide), Matt-Cowsert reports that ContractApplied key spellings changed between 1.3 and 1.4, so old queries return wrong results without an error, and proposes a COALESCE expression naming both keys. On #2929 (Backport the 1.5 Requirements Model errata to the 1.2, 1.3 and 1.4 models), three rules test for null where the text says not null, and Matt-Cowsert asks whether all five defects found should go into this pull request. On #2748 (Add QuantityTierCategory to SkuPrice dataset), the allowed-values rule contradicts the null rule. None of these has a reply yet.\n\nOn #2843 (Define the preview lifecycle for whole datasets), Matt-Cowsert asks TF-1 to confirm what happens if the fallback pull request lacks Members approval before the Final Consistency Review ends. On #2826 (Period and Update Date Filtering for DatasetConfiguration), flanakin agrees the chosen meaning of the update date should also say which version is current when the two orders differ, and nothing changes until Task Force 2 decides. On #2895 (Enable comparing delivered capacity with reserved capacity), annimch04 shows the contract-based delivered figure is the same whether or not an outage hits the hours needed, and suggests a test case.\n\nflanakin merged the working draft into #2787 (Apply repository naming conventions) to clear a conflict. The merge was clean and no threads remain open, so the pull request is waiting on the merge itself.",
+   "written_by": "claude-haiku-5-5",
+   "titles": {
+    "2742": "[FR] Enable comparing commitment discounts with on-demand rates",
+    "2748": "AI #2364: Add `QuantityTierCategory` to `SkuPrice` dataset",
+    "2753": "AI #2751: Adding CommitmentApplicability to the SKU Price dataset",
+    "2787": "AI #1868: Apply repository naming conventions",
+    "2826": "Period and Update Date Filtering for DatasetConfiguration",
+    "2842": "AI #2841: Add 1.4 to 1.5 migration guide",
+    "2843": "FR #2782: Define the preview lifecycle for whole datasets",
+    "2879": "Add Azure practitioner scenarios to SKU Price supported features",
+    "2895": "[FR] Enable comparing delivered capacity with reserved capacity",
+    "2929": "AI #2849: Backport the 1.5 Requirements Model errata to the 1.2, 1.3 and 1.4 models"
+   }
+  },
   {
    "id": "2026-12-31",
    "from": "2026-12-30T00:54:27Z",
@@ -167,10 +385,23 @@
      "opened": false
     }
    ],
-   "cost": 0,
-   "runs": 1,
-   "text": null,
-   "failed": true
+   "background": "earlier items",
+   "cost": 0.00539,
+   "runs": 2,
+   "text": "#2951 (Merge candidate_recommendation into main (1.5 errata)) was merged after mike-finopsorg approved it, bringing the 1.5 errata onto main as model-1.5.0.1.json and leaving the v1.5 files untouched. Matt-Cowsert opened it to carry over errata that members approved on 17 December. It follows #2950 (Merge working_draft into candidate_recommendation (1.5 errata)), which Matt-Cowsert opened to move the errata from working_draft into candidate_recommendation, asking for a merge commit rather than a squash. mike-finopsorg approved #2950 too, and it was merged the same day. #2949 (Set the publication version to 1.5.0.1), which would have relabelled the publication builds before the errata landed, was closed without merging.\n\n#2948 (Run the example queries on the example data) is open. Matt-Cowsert proposes running all 60 example queries against the example data and checking that owner-scoped IDs are paired with their owner column, listing 17 and 19 exceptions respectively. flanakin's automated draft reports passing CI and no defects, but escalates the PR to a human because the author checklist is unchecked. On #1831 (: Add support to the build to run parsing of SQL code blocks in the spec to test for parsing), Matt-Cowsert says the parse check added under #2510 (Validate spec components during build) already does what the issue asks, and proposes closing it once #2948 merges.\n\n#2776 (Label Version Introduced with GA) is a draft from flanakin, and its automated note says both review threads are resolved, CI passes, and the PR is mergeable while it awaits a required review. #2815 (AI #2754 Merge working_draft_interim into working_draft) was merged after mike-finopsorg approved it with no written comments. #2944 (Assign new Maintenance issues to Matt Cowsert), which changes the Maintenance template's assignee after the WG Chair change, now has three approvals, the latest from flanakin on 30 December.",
+   "written_by": "claude-haiku-5-5",
+   "titles": {
+    "1831": "[MAINTENANCE]: Add support to the build to run parsing of SQL code blocks in the spec to test for parsing",
+    "2510": "AI #2239: Validate spec components during build",
+    "2754": "[AI] Promote various branches to complete 1.5 release and prepare for 1.6 release",
+    "2776": "Label Version Introduced with GA",
+    "2815": "AI #2754 Merge working_draft_interim into working_draft",
+    "2944": "Maintenance #2943: Assign new Maintenance issues to Matt Cowsert",
+    "2948": "Maintenance #1831: Run the example queries on the example data",
+    "2949": "AI #2754: Set the publication version to 1.5.0.1",
+    "2950": "[ADMIN] AI #2754: Merge working_draft into candidate_recommendation (1.5 errata)",
+    "2951": "[ADMIN] AI #2754: Merge candidate_recommendation into main (1.5 errata)"
+   }
   },
   {
    "id": "2026-12-30",

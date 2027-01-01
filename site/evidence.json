@@ -3,7 +3,7 @@
  "read": {
   "from": "2026-12-11T17:00:00Z",
   "threads": {
-   "2826": "2026-12-22T01:56:01Z",
+   "2826": "2027-01-01T01:01:57Z",
    "2926": "2026-12-14T08:47:01Z",
    "2927": "2026-12-14T08:47:01Z",
    "2928": "2026-12-14T08:47:01Z",
@@ -18,7 +18,8 @@
    "2939": "2026-12-19T22:35:27Z",
    "2945": "2026-12-26T22:57:59Z",
    "2946": "2026-12-26T22:57:59Z",
-   "2947": "2026-12-27T23:08:12Z"
+   "2947": "2026-12-27T23:08:12Z",
+   "2895": "2027-01-01T01:01:57Z"
   }
  },
  "items": [
@@ -2962,6 +2963,21 @@
    ],
    "written_by": "claude-haiku-5-5",
    "added": "2026-12-27"
+  },
+  {
+   "id": "ev-2895-2",
+   "category": "tradeoff",
+   "statement": "Delivered capacity can be counted against the contract or as working GPU-hours, and the two give different figures when maintenance falls inside a reservation. A contributor testing an eight-GPU, eight-hour example proposes keeping the contract figure and explaining why Unused alone cannot show whether the customer had a choice.",
+   "quote": "I'd keep the contract figure and add a line explaining why",
+   "quote_from": "#2895",
+   "threads": [
+    2895
+   ],
+   "date": "2026-12",
+   "who": [],
+   "objects": [],
+   "written_by": "claude-haiku-5-5",
+   "added": "2027-01-01"
   }
  ]
 }
